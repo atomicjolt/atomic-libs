@@ -1,7 +1,7 @@
 {
   "extends": "../../tsconfig.json",
   "include": ["lib"],
-  "exclude": ["lib/**/*.spec.tsx", "lib/**/*.spec.ts", "lib/testing"],
+  "exclude": ["lib/**/*.spec.tsx", "lib/**/*.spec.ts", "lib/testing", "lib/stories"],
   "compilerOptions": {
     "rootDir": "./lib",
     "outDir": "./dist",

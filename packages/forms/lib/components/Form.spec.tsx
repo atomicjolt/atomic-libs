@@ -1,3 +1,4 @@
+import { Item as AtomicItem, Label as AtomicLabel } from "@atomicjolt/atomic-elements";
 import { describe, expect, test } from "vitest";
 import { screen } from "@testing-library/react";
 import { Form } from "./Form";
@@ -79,5 +80,26 @@ describe("Form", () => {
       combo: "c1",
       multi: ["m1"],
     });
+  });
+});
+
+const nameOf = (component: unknown) =>
+  (component as { displayName?: string }).displayName;
+
+describe("display names", () => {
+  test("forms' own components are named after their usage", () => {
+    expect(nameOf(Form.TextInput)).toBe("Form.TextInput");
+    expect(nameOf(Form.CheckBox)).toBe("Form.CheckBox");
+    expect(nameOf(Form.SelectField)).toBe("Form.SelectField");
+    expect(nameOf(Form.SubmitButton)).toBe("Form.SubmitButton");
+    expect(nameOf(Form.ErrorMessage)).toBe("Form.ErrorMessage");
+    expect(nameOf(Form.Item)).toBe("Form.Item");
+    expect(nameOf(Form.Radio)).toBe("Form.Radio");
+    expect(nameOf(Form.Label)).toBe("Form.Label");
+  });
+
+  test("renaming the wrappers doesn't rename the atomic-elements originals", () => {
+    expect(nameOf(AtomicItem)).not.toBe("Form.Item");
+    expect(nameOf(AtomicLabel)).not.toBe("Form.Label");
   });
 });
