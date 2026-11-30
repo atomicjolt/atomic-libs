@@ -138,4 +138,20 @@ describe("DateInput", () => {
       expect(result.asFragment()).toMatchSnapshot();
     });
   });
+
+  describe("size", () => {
+    test("defaults to medium", () => {
+      const { container } = render(<DateInput label="Date" />);
+      expect(container.firstElementChild).toHaveClass("is-medium");
+    });
+
+    test.each(["full", "small"] as const)(
+      "size=%s is the only size class",
+      (size) => {
+        const { container } = render(<DateInput label="Date" size={size} />);
+        expect(container.firstElementChild).toHaveClass(`is-${size}`);
+        expect(container.firstElementChild).not.toHaveClass("is-medium");
+      }
+    );
+  });
 });

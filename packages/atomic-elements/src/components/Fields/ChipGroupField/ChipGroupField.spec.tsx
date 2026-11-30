@@ -24,6 +24,34 @@ describe("ChipGroupField", () => {
     expect(result.asFragment()).toMatchSnapshot();
   });
 
+  describe("size", () => {
+    const renderChipGroupField = (size?: "full" | "large") =>
+      render(
+        <ChipGroupField size={size}>
+          <ChipGroupField.List>
+            <Chip>Item 1</Chip>
+          </ChipGroupField.List>
+        </ChipGroupField>
+      );
+
+    test("defaults to medium", () => {
+      const { container } = renderChipGroupField();
+      expect(container.querySelector(".aje-chip-group")).toHaveClass(
+        "is-medium"
+      );
+    });
+
+    test.each(["full", "large"] as const)("size=%s overrides it", (size) => {
+      const { container } = renderChipGroupField(size);
+      expect(container.querySelector(".aje-chip-group")).toHaveClass(
+        `is-${size}`
+      );
+      expect(container.querySelector(".aje-chip-group")).not.toHaveClass(
+        "is-medium"
+      );
+    });
+  });
+
   test("renders label", () => {
     render(
       <ChipGroupField>

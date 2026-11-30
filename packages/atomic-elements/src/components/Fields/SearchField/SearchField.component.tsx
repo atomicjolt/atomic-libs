@@ -39,6 +39,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
       name,
       isLoading,
       loadingLabel,
+      size = "medium",
     } = props;
 
     const inputRef = useRef<HTMLInputElement>(null);
@@ -63,6 +64,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
 
     const renderProps = useRenderProps({
       ...props,
+      size,
       componentClassName: "aje-field__search",
       values: { isInvalid, isDisabled, isReadOnly, isRequired },
       selectors: {
