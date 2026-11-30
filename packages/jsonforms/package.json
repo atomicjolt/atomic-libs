@@ -1,6 +1,6 @@
 {
   "name": "@atomicjolt/jsonforms",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
@@ -21,7 +21,7 @@
     "react": "^18 || ^19"
   },
   "devDependencies": {
-    "@atomicjolt/atomic-elements": "^3.12.0",
+    "@atomicjolt/atomic-elements": "^3.13.1",
     "@jsonforms/core": "3.8.0",
     "@jsonforms/react": "3.8.0",
     "@types/react": "^19.0.8",
