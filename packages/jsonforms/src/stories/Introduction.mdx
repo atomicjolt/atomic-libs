@@ -1,0 +1,49 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# JSON Forms
+
+`@atomicjolt/jsonforms` renders [JSON Forms](https://jsonforms.io) with atomic-elements. Describe a
+form as data, with a JSON Schema for the values and a UI schema for the layout, and it renders
+atomic-elements inputs, labels and errors.
+
+```sh
+npm install @atomicjolt/jsonforms @jsonforms/core @jsonforms/react @atomicjolt/atomic-elements
+```
+
+```tsx
+import { JsonForms } from "@jsonforms/react";
+import { useJsonForm } from "@atomicjolt/jsonforms";
+
+const form = useJsonForm({ schema, uischema, data, onSubmit: save });
+
+<JsonForms {...form.props} />;
+<Button onPress={form.submit}>Save</Button>;
+```
+
+## In this section
+
+Every story renders a real form. Edit its `schema`, `uischema` and `data` in the Controls panel to
+try your own.
+
+- **[useJsonForm](?path=/docs/json-forms-usejsonform--overview):** the hook: submit, reset,
+  custom rules and server errors.
+- **[Controls](?path=/docs/json-forms-controls--overview):** which input each schema type and
+  option renders.
+- **[Layouts](?path=/docs/json-forms-layouts--overview):** vertical, horizontal, group, card and
+  label elements, and their options.
+- **[Rules](?path=/docs/json-forms-rules--overview):** showing, hiding and disabling elements
+  based on the data.
+
+## Guides
+
+Setup, `useJsonForm`, validation, every UI schema option, and custom renderers are covered on the
+[JSON Forms docs](https://atomicjolt.github.io/atomic-libs/jsonforms).
+
+## Links
+
+- [Docs](https://atomicjolt.github.io/atomic-libs/jsonforms)
+- [npm](https://www.npmjs.com/package/@atomicjolt/jsonforms)
+- [Source](https://github.com/atomicjolt/atomic-libs/tree/main/packages/jsonforms)
+- [JSON Forms](https://jsonforms.io/docs): schemas, UI schemas and rules in depth

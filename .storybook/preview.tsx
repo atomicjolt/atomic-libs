@@ -98,8 +98,10 @@ const preview: Preview = {
     options: {
       storySort: {
         order: [
+          "Welcome",
           "Elements",
           [
+            "Introduction",
             "Layouts",
             "Typography",
             "Content",
@@ -110,9 +112,10 @@ const preview: Preview = {
             "Fields",
           ],
           "JSON Forms",
-          ["useJsonForm", "Controls", "Layouts", "Rules"],
+          ["Introduction", "useJsonForm", "Controls", "Layouts", "Rules"],
           "Forms",
           [
+            "Introduction",
             "Validation",
             "Composed Fields",
             "All Inputs",

@@ -1,0 +1,56 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Atomic Elements
+
+`@atomicjolt/atomic-elements` is Atomic Jolt's React component library, built on
+[React Aria](https://react-spectrum.adobe.com/react-aria/) for accessibility. This section has a
+page for every component.
+
+```sh
+npm install @atomicjolt/atomic-elements
+```
+
+Wrap your app once in `ElementsProvider`; it supplies the theme and base styles:
+
+```tsx
+import { ElementsProvider, Button } from "@atomicjolt/atomic-elements";
+
+<ElementsProvider applyDefaultStyles>
+  <Button onPress={() => alert("Hi")}>Say hi</Button>
+</ElementsProvider>;
+```
+
+## Reading a component page
+
+Each component's **Overview** page has:
+
+- **A live example** with every prop editable in the controls table.
+- **Style props** (`$p`, `$mt`, `$gap`, `$width`, …) the component accepts, in their own table.
+- **CSS variables** you can set to restyle it.
+- **Stories** for its variants and states, each with **Show code**.
+
+The **Color scheme** button in the toolbar switches every story between light and dark.
+
+## Sections
+
+- **Layouts, Typography, Content:** page structure, text, cards, tabs, tables.
+- **Inputs, Dropdowns, Fields, Chips:** form controls. Inputs are all-in-one (label, message and
+  error props); Fields let you compose those parts yourself.
+- **Buttons, Overlays:** actions, menus, popovers, tooltips and modals.
+- **Feedback, Banners, Animations:** loading states, messages and progress.
+- **Format, Icons, Pagination, Drag & Drop:** locale-aware formatting, Material icons, paging and
+  drop zones.
+
+## Guides
+
+Installation, theming and color schemes, layout and style props, collections, localization,
+accessibility and migrating between versions are covered on the
+[Atomic Elements docs](https://atomicjolt.github.io/atomic-libs/elements).
+
+## Links
+
+- [Docs](https://atomicjolt.github.io/atomic-libs/elements)
+- [npm](https://www.npmjs.com/package/@atomicjolt/atomic-elements)
+- [Source](https://github.com/atomicjolt/atomic-libs/tree/main/packages/atomic-elements)

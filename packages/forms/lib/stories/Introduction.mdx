@@ -1,0 +1,50 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Forms
+
+`@atomicjolt/forms` connects atomic-elements inputs to
+[react-hook-form](https://react-hook-form.com). Write the form in JSX: `Form` manages values and
+validation, and each `Form.*` input registers itself and shows its own errors.
+
+```sh
+npm install @atomicjolt/forms react-hook-form @atomicjolt/atomic-elements
+```
+
+```tsx
+import { Form } from "@atomicjolt/forms";
+
+<Form onSubmit={save}>
+  <Form.TextInput name="name" label="Name" isRequired="Name is required" />
+  <Form.SubmitButton>Save</Form.SubmitButton>
+</Form>;
+```
+
+## In this section
+
+Each story shows the values the form submits next to it.
+
+- **[Validation](?path=/docs/forms-validation--overview):** required fields, rules, cross-field
+  checks, and when errors appear (`mode`).
+- **[Composed Fields](?path=/docs/forms-composed-fields--overview):** all-in-one inputs vs
+  fields you arrange yourself.
+- **[All Inputs](?path=/docs/forms-all-inputs--overview):** every `Form.*` input and what it
+  stores.
+- **[Defaults And Reset](?path=/docs/forms-defaults-and-reset--overview):** default values,
+  `useForm` and `FormProvider`.
+- **[Server Errors](?path=/docs/forms-server-errors--overview):** putting API errors on fields.
+
+For each input's own props, see its page under **Elements**: `Form.TextInput` wraps `TextInput`,
+and so on.
+
+## Guides
+
+Usage, every component, and validation are covered on the
+[Forms docs](https://atomicjolt.github.io/atomic-libs/forms).
+
+## Links
+
+- [Docs](https://atomicjolt.github.io/atomic-libs/forms)
+- [npm](https://www.npmjs.com/package/@atomicjolt/forms)
+- [Source](https://github.com/atomicjolt/atomic-libs/tree/main/packages/forms)
