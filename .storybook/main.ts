@@ -21,12 +21,25 @@ const config: StorybookConfig = {
       files: "**/*.@(mdx|stories.@(js|jsx|ts|tsx))",
       titlePrefix: "JSON Forms",
     },
+    {
+      directory: "../packages/forms/lib/stories",
+      files: "**/*.stories.@(js|jsx|ts|tsx)",
+      titlePrefix: "Forms",
+    },
   ],
 
   async viteFinal(config) {
     return mergeConfig(config, {
       resolve: {
         alias: [
+          // Forms stories show copyable examples that import from the
+          // package by name; resolve that to its source.
+          {
+            find: /^@atomicjolt\/forms$/,
+            replacement: fileURLToPath(
+              new URL("../packages/forms/lib/index.ts", import.meta.url)
+            ),
+          },
           // Other packages import the built `@atomicjolt/atomic-elements`.
           // Point them at its source, so Storybook has one copy of the
           // library (one ElementsProvider/theme context) and picks up
