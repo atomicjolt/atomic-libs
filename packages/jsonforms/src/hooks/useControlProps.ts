@@ -1,11 +1,33 @@
 import type { CellProps, ControlProps } from "@jsonforms/core";
+import type { ExtendedSize } from "@atomicjolt/atomic-elements";
+
+export interface FieldPropsOptions {
+  /**
+   * Whether the component takes a width `size`. CheckBox, ToggleSwitch and
+   * RadioGroup don't, so they pass `false` and get no default size.
+   * @default true
+   */
+  sized?: boolean;
+}
+
+/**
+ * The default width of a sized field: `full`, so the layout decides how wide
+ * it is, or `medium` with material's `options.trim: true`.
+ */
+export function defaultSize(options: { trim?: boolean }): ExtendedSize {
+  return options.trim ? "medium" : "full";
+}
 
 /**
  * Maps JSON Forms control props onto the props shared by atomic-elements
- * fields. `uischema.options.props` is spread last so a schema can pass any
- * field prop through.
+ * fields. Sized fields default to `size: "full"` (`"medium"` with
+ * `options.trim`). `uischema.options.props` is spread last so a schema can
+ * pass any field prop through, including `size`.
  */
-export function useControlProps(props: ControlProps) {
+export function useControlProps(
+  props: ControlProps,
+  { sized = true }: FieldPropsOptions = {},
+) {
   const { label, description, errors, required, enabled, uischema, config } =
     props;
 
@@ -30,6 +52,7 @@ export function useControlProps(props: ControlProps) {
       // A read-only form (or a DISABLE rule) keeps text selectable rather than greying out.
       isReadOnly: !enabled,
       isInvalid,
+      ...(sized && { size: defaultSize(options) }),
       ...passthrough,
     },
   };
@@ -39,7 +62,10 @@ export function useControlProps(props: ControlProps) {
  * The cell equivalent of `useControlProps`: no label, description or error
  * text, so the input is named with `aria-label` instead.
  */
-export function useCellProps(props: CellProps) {
+export function useCellProps(
+  props: CellProps,
+  { sized = true }: FieldPropsOptions = {},
+) {
   const { enabled, isValid, schema, path, uischema, config } = props;
 
   const options = { ...config, ...uischema.options };
@@ -51,6 +77,7 @@ export function useCellProps(props: CellProps) {
       "aria-label": schema.title ?? path,
       isReadOnly: !enabled,
       isInvalid: !isValid,
+      ...(sized && { size: defaultSize(options) }),
       ...passthrough,
     },
   };

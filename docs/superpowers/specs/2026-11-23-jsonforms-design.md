@@ -65,8 +65,8 @@ app overrides a renderer by registering its own at a higher rank.
 
 | Schema / UI schema | Component | Stored value |
 |---|---|---|
-| `string` | `TextField` | string |
-| `string` + `options.multi` | `TextField` with `FieldTextArea` | string |
+| `string` | `TextInput` | string |
+| `string` + `options.multi` | `TextAreaInput` | string |
 | `number` / `integer` | `NumberInput` (integers format with 0 decimals) | number |
 | `boolean` | `CheckBox` | boolean |
 | `boolean` + `options.toggle` | `ToggleSwitch` | boolean |
@@ -78,9 +78,11 @@ app overrides a renderer by registering its own at a higher rank.
 | `format: time` | `TimeInput` | `HH:mm:ss` |
 | `format: date-time` | `DatePicker`, minute granularity | ISO instant (UTC) |
 
-The text control composes `TextField` with `FieldLabel`, `FieldInput`, `FieldMessage`
-and `FieldErrorMessage`. The other controls use the high-level inputs, whose `label`,
-`message` and `error` props are optional. Cells use the same inputs with an `aria-label`
+Every control uses the all-in-one inputs, whose `label`, `message` and `error` props
+are optional. Every control and cell with a width defaults to `size: "full"` (set in
+`useControlProps` / `useCellProps`), so the layout decides its width; `options.trim: true`
+gives `"medium"`, as in the material renderers, and `options.props.size` overrides both.
+CheckBox, ToggleSwitch and RadioGroup have no width and take no size. Cells use the same inputs with an `aria-label`
 (the schema title, or the path) and no help text. Cells exist for text, number, boolean,
 select, date, time and date-time; radio, combobox and multi-select fall back to the
 select cell or have none.
