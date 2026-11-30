@@ -100,12 +100,30 @@ run("npm", ["install", "--no-audit", "--no-fund", "--loglevel", "error"], appDir
 
 // 4. Run both runners; report both even if the first fails.
 const results = {};
+// Jest can crash mid-run (e.g. in a reporter) and still exit 0, so it also
+// writes JSON results, and the run only counts if every suite was reported.
+const jestResults = join(appDir, "jest-results.json");
+rmSync(jestResults, { force: true });
+const runnerArgs = {
+  vitest: [],
+  jest: ["--", "--json", `--outputFile=${jestResults}`],
+};
 for (const runner of ["vitest", "jest"]) {
   console.log(`\n=== ${runner} ===`);
-  results[runner] = spawnSync("npm", ["run", `test:${runner}`], {
+  results[runner] = spawnSync("npm", ["run", `test:${runner}`, ...runnerArgs[runner]], {
     cwd: appDir,
     stdio: "inherit",
   }).status;
+}
+if (results.jest === 0) {
+  const summary = existsSync(jestResults) ? JSON.parse(readFileSync(jestResults, "utf8")) : null;
+  const reported = summary ? summary.numPassedTestSuites + summary.numFailedTestSuites : 0;
+  if (!summary || !summary.success || reported !== summary.numTotalTestSuites) {
+    console.error(
+      `\njest exited 0 but reported ${reported} of ${summary?.numTotalTestSuites ?? "?"} suites; treating it as failed.`
+    );
+    results.jest = 1;
+  }
 }
 
 console.log(
