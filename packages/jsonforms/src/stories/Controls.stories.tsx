@@ -35,12 +35,12 @@ const describe = (text: string) => ({ docs: { description: { story: text } } });
 
 export const Text: Story = {
   args: field({ type: "string", title: "Name", description: "As it appears on your ID" }),
-  parameters: describe("`type: \"string\"` renders a TextField. The schema `description` shows under the input."),
+  parameters: describe("`type: \"string\"` renders a TextInput. The schema `description` shows under the input."),
 };
 
 export const TextArea: Story = {
   args: field({ type: "string", title: "Bio" }, { multi: true }),
-  parameters: describe("`options.multi: true` renders a textarea."),
+  parameters: describe("`options.multi: true` renders a TextAreaInput."),
 };
 
 export const Number: Story = {
@@ -125,6 +125,34 @@ export const DateTime: Story = {
   args: field({ type: "string", format: "date-time", title: "Meeting" }, undefined, "2026-11-25T16:30:00.000Z"),
   parameters: describe(
     "`format: \"date-time\"` renders a DatePicker to the minute, in local time, and stores an ISO instant (UTC).",
+  ),
+};
+
+export const Width: Story = {
+  args: {
+    schema: {
+      type: "object",
+      properties: {
+        name: { type: "string", title: "Name" },
+        role: { type: "string", title: "Role", enum: ["Teacher", "Student"] },
+        zip: { type: "string", title: "Zip code" },
+        due: { type: "string", format: "date", title: "Due" },
+      },
+    },
+    uischema: {
+      type: "VerticalLayout",
+      elements: [
+        control("name"),
+        control("role"),
+        control("zip", { options: { trim: true } }),
+        control("due", { options: { props: { size: "large" } } }),
+      ],
+    } as never,
+  },
+  parameters: describe(
+    "Every control fills its layout by default (`size: \"full\"`). `options.trim: true` gives a " +
+      "compact `\"medium\"` width (Zip code), and `options.props.size` sets any size for one field " +
+      "(Due is `\"large\"`).",
   ),
 };
 
