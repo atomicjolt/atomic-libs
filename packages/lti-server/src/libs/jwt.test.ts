@@ -5,10 +5,10 @@ import {
   signJwt,
   verifyJwt,
   getIss,
-} from './jwt';
+} from './jwt.js';
 import { importPKCS8, importSPKI } from 'jose';
-import { TEST_ID_TOKEN, genJwt } from '../tests/helper';
-import { generateKeySet } from './jwks';
+import { TEST_ID_TOKEN, genJwt } from '../tests/helper.js';
+import { generateKeySet } from './jwks.js';
 
 describe('jwt', async () => {
   const expiresIn = '10m';

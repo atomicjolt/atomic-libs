@@ -1,5 +1,5 @@
 import { expect, describe, vi, it } from 'vitest';
-import { listResults, showResult } from './results';
+import { listResults, showResult } from './results.js';
 
 describe('list function', () => {
   it('should list results', async () => {

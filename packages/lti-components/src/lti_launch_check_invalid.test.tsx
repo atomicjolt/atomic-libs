@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import LtiLaunchCheck from './lti_launch_check';
+import LtiLaunchCheck from './lti_launch_check.js';
 import { 
   IdToken, 
   ResourceLinkClaim,

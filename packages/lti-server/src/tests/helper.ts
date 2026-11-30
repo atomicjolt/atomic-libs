@@ -12,9 +12,9 @@ import {
   NAMES_AND_ROLES_CLAIM,
   AGSScopes,
 } from '@atomicjolt/lti-types';
-import { generateKeySet } from '../libs/jwks';
-import { signJwt, ALGORITHM } from '../libs/jwt';
-import type { KeySet } from '../types';
+import { generateKeySet } from '../libs/jwks.js';
+import { signJwt, ALGORITHM } from '../libs/jwt.js';
+import type { KeySet } from '../types.js';
 
 const clientId = '43460000000000572';
 

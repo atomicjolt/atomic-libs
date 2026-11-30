@@ -4,7 +4,7 @@ import {
   createMessage,
   getCustomParameters,
   ToolConfigurationParams,
-} from './tool_configuration';
+} from './tool_configuration.js';
 import { LTI_TOOL_CONFIGURATION, MessageTypes } from '@atomicjolt/lti-types';
 import {
   CANVAS_PLACEMENT_VISIBILITY,

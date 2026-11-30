@@ -2,8 +2,16 @@
   "name": "@atomicjolt/lti-server",
   "version": "3.3.3",
   "description": "Server side Javascript libraries to handle LTI",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "author": "Atomic Jolt",
   "license": "MIT",
   "files": [
