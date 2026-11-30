@@ -5,6 +5,8 @@ import type { StorybookConfig } from "@storybook/react-vite";
 const config: StorybookConfig = {
   // Each package gets its own section in the sidebar.
   stories: [
+    // The landing page: what's in this Storybook and where the guides are.
+    "./Welcome.mdx",
     {
       directory: "../packages/atomic-elements",
       files: "**/*.stories.@(js|jsx|ts|tsx)",
@@ -23,7 +25,7 @@ const config: StorybookConfig = {
     },
     {
       directory: "../packages/forms/lib/stories",
-      files: "**/*.stories.@(js|jsx|ts|tsx)",
+      files: "**/*.@(mdx|stories.@(js|jsx|ts|tsx))",
       titlePrefix: "Forms",
     },
   ],
