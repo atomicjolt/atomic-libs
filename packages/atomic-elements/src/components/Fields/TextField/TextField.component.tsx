@@ -32,6 +32,7 @@ export function TextField(props: TextFieldProps) {
     name,
     isLoading,
     loadingLabel,
+    size = "medium",
   } = props;
 
   const [inputElementType, setInputElementType] = useState<
@@ -75,6 +76,7 @@ export function TextField(props: TextFieldProps) {
 
   const renderProps = useRenderProps({
     ...props,
+    size,
     componentClassName: `aje-input__${type}`,
     values: { isInvalid, isDisabled, isReadOnly, isRequired },
     selectors: {

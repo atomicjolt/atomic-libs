@@ -65,7 +65,7 @@ Input and field components share these props:
 | `isRequired`, `isDisabled`, `isReadOnly` | Field states. Each also adds a `data-required`, `data-disabled` or `data-readonly` attribute you can style. |
 | `value` / `defaultValue` / `onChange` | Controlled or uncontrolled value. `onChange` receives the **value**, not a DOM event. |
 | `name` | Name submitted with a native `<form>`. |
-| `size` | Width: `"small"`, `"medium"`, `"large"`, `"auto"` or `"full"`. |
+| `size` | Width: `"small"`, `"medium"`, `"large"`, `"auto"` or `"full"`. Defaults to `"medium"`; see [Sizing](#sizing). |
 | `isLoading` / `loadingLabel` | Shows a loading state. A `<Loading>` provider sets this for everything inside it. |
 
 ```tsx
@@ -82,6 +82,27 @@ const isInvalid = email !== "" && !email.includes("@");
   error="Enter a valid email address"
 />
 ```
+
+## Sizing
+
+Every input and field component defaults to `size="medium"`, a fixed width (200px with the
+default theme). That includes the field components: a `TextField` without a `size` is as wide
+as a `TextInput` without one.
+
+To make an input or field fill its container, pass `size="full"`:
+
+```tsx
+<TextInput label="Course name" size="full" />
+
+<TextField size="full">
+  <Label>Course name</Label>
+  <Input />
+</TextField>
+```
+
+`"small"` and `"large"` are fixed widths too, and `"auto"` lets the content decide. The widths
+come from the `--size-{sm,md,lg,full}-x` theme variables (see [Theme](../../Theme/Intro.mdx)).
+`ChipGroupField` (and `ChipGroup`) use wider steps, so a medium chip group is 30rem.
 
 ## Composing a field
 

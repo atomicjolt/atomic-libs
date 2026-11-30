@@ -23,6 +23,9 @@ export default {
     ...FieldStateControls,
     ...LoadingArgTypes,
     ...RenderPropsArgTypes,
+    size: {
+      table: { defaultValue: { summary: '"medium"' } },
+    },
     defaultValue: {
       control: "text",
       description: "Initial search text (uncontrolled)",

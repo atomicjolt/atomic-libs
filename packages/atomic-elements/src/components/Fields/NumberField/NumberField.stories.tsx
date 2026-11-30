@@ -17,6 +17,9 @@ export default {
   argTypes: {
     ...FieldStateControls,
     ...LoadingArgTypes,
+    size: {
+      table: { defaultValue: { summary: '"medium"' } },
+    },
     onChange: {
       action: "onChange",
       description: "Handler called when the numeric value changes",
