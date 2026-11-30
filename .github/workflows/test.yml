@@ -28,10 +28,9 @@ jobs:
       - name: Run tests
         run: npm run test --workspaces --if-present
 
-  # The consumer tests (consumer-tests/) also run in the build job above, as
-  # part of `npm run test --workspaces`, against the workspace builds. This
-  # job runs them against `npm pack` tarballs installed into a separate app,
-  # to check the packages as they'd be published.
+  # Installs every package from `npm pack` tarballs into a separate test app
+  # and uses them the way an app does, under Vitest and Jest
+  # (consumer-tests/), to check the packages as they'd be published.
   consumer-tarballs:
     runs-on: ubuntu-latest
     steps:
@@ -50,7 +49,7 @@ jobs:
         run: npm run build --workspaces
 
       - name: Consumer tests against packed tarballs
-        run: npm run test:consumers:tarball
+        run: npm run test:consumers
 
   docs:
     runs-on: ubuntu-latest

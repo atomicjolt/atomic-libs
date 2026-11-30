@@ -1,13 +1,10 @@
 {
   "name": "@atomicjolt/consumer-tests",
   "private": true,
-  "description": "Smoke tests that use the published @atomicjolt packages the way an app does: through their built entry points, under Vitest (ESM) and Jest (CommonJS), with default dependency handling.",
+  "description": "A test app that installs the @atomicjolt packages from `npm pack` tarballs and uses them the way an app does, under Vitest (ESM) and Jest (CommonJS). Not a workspace: scripts/run-tarball.mjs installs it in a temp directory.",
   "scripts": {
-    "build": "exit 0",
-    "test": "npm run test:vitest; vitest_status=$?; npm run test:jest; jest_status=$?; exit $(( vitest_status || jest_status ))",
     "test:vitest": "vitest run",
-    "test:jest": "jest",
-    "test:tarball": "node scripts/run-tarball.mjs"
+    "test:jest": "jest"
   },
   "dependencies": {
     "@atomicjolt/atomic-elements": "*",

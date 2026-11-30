@@ -1,12 +1,12 @@
 # Consumer tests
 
-Smoke tests that use the published `@atomicjolt/*` packages **the way an app does**: through
-their built entry points (`main` / `module` / `exports`), under both **Vitest** (ESM) and **Jest**
-(CommonJS), with each runner's default handling of dependencies (no inlining, transforming or
-aliasing of `@atomicjolt/*`).
+A small test app that installs the `@atomicjolt/*` packages **from `npm pack` tarballs** and uses
+them the way an app does: through their published entry points (`main` / `module` / `exports`),
+under both **Vitest** (ESM) and **Jest** (CommonJS), with each runner's default handling of
+dependencies (no inlining, transforming or aliasing of `@atomicjolt/*`).
 
 Each package's own tests run against its *source* through Vite, so they pass even when the
-published build can't be loaded by an app. These tests catch that: missing file extensions in ESM
+published package can't be used by an app. These tests catch that: missing file extensions in ESM
 output, ESM-only packages that Jest can't `require`, CommonJS/ESM interop bugs, missing `files`,
 wrong `main` / `exports`, and dependencies that only resolve inside the monorepo.
 
@@ -15,30 +15,33 @@ thing with it. Behavior belongs in each package's own tests.
 
 ## Running
 
-Build first: these test `dist`, not source.
+Build first: the tarballs contain `dist`, not source.
 
 ```sh
 npm run build --workspaces
 
-# Against the workspace builds (quick)
-npm run test:consumers
-npm run test:vitest --workspace @atomicjolt/consumer-tests   # one runner
-npm run test:jest --workspace @atomicjolt/consumer-tests
-
-# Against `npm pack` tarballs installed into a temporary app outside the repo
-npm run test:consumers:tarball            # add -- --keep to keep the temp app
+npm run test:consumers                # clean install in a temp directory (what CI runs)
+npm run test:consumers -- --reuse     # keep the app between runs; later runs only
+                                      # reinstall the @atomicjolt tarballs (much faster)
 ```
 
-## How each mode works
+After changing a package, rebuild it (`npm run build --workspace @atomicjolt/<name>`) and run
+again; `--reuse` repacks every package and reinstalls just the tarballs.
 
-- **Local:** the workspace links each package to its build output. Linked packages aren't inside
-  `node_modules`, so both runners would compile them like source by default; the configs mark
-  them external (`server.deps.external` in Vitest, `transformIgnorePatterns` in Jest) to match
-  how an installed package is loaded.
-- **Tarball** (`scripts/run-tarball.mjs`): `npm pack` every publishable workspace, copy this
-  harness to a temp directory, point its `@atomicjolt/*` dependencies at the tarballs (plus
-  `overrides` for packages that depend on each other), `npm install`, and run both runners. This
-  is the closest thing to installing from npm, so it also checks packaging.
+## How it works
+
+`scripts/run-tarball.mjs`:
+
+1. Runs `npm pack` on every publishable workspace package.
+2. Copies this directory (tests and config) into an app directory **outside the repo**, and points
+   its `@atomicjolt/*` dependencies at the tarballs. `overrides` makes packages that depend on
+   each other (e.g. lti-server → lti-client) use the tarballs too.
+3. Runs `npm install` there, like an app would.
+4. Runs Vitest and Jest, reporting both, and exits non-zero if either fails.
+
+The app is never inside the repo: there, Node would fall back to the monorepo's `node_modules`
+(and its workspace links) for anything the app is missing, hiding the problems these tests look
+for. This directory is not an npm workspace for the same reason.
 
 ## Environment notes
 
