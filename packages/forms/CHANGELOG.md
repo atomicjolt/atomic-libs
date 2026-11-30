@@ -1,5 +1,20 @@
 # @atomicjolt/forms
 
+## 6.3.0
+
+### Minor Changes
+
+- 2ce8fc6: Add form wrappers for the rest of the atomic-elements inputs and fields: `Form.SearchInput`, `Form.SearchField`, `Form.DateInput`, `Form.DateField`, `Form.DatePicker`, `Form.TimeInput`, `Form.FileInput`, `Form.SelectField`, `Form.MultiSelectField`, `Form.ComboBoxField`, `Form.ChipGroup` and `Form.ChipGroupField`. Date and time fields store their `@internationalized/date` values as-is, `FileInput` stores the selected `File`, and the multi-selection fields store an array of keys. Also exports the `DateValue` and `TimeValue` types and adds a vitest test suite.
+
+  The `@atomicjolt/atomic-elements` peer dependency is now `^3.13.0`, which these wrappers need (`DateField` and the `FileInput` fixes first shipped there).
+
+### Patch Changes
+
+- b80cf09: Avoid spreading Sets (`[...set]`), which bundlers that transpile spread in "loose" mode (such as Docusaurus's Babel setup) turn into an array containing the Set itself. In atomic-elements this crashed `createTheme` with `Color scheme "[object Set]" needs a mode`; in forms it affected multi-select values.
+- 2ffbe66: Every `Form.*` component now has a display name matching its usage (`Form.TextInput`, `Form.Item`, ...), so React DevTools and Storybook code snippets show how to write it. The atomic-elements components `Form` re-exports (`Item`, `Section`, `Radio`, `Input`, `Label`, `Message`) go through thin wrappers so their original names are unchanged.
+- 4f586c7: - Inputs now get their react-hook-form field `name`, so native form submission and autofill see them.
+  - Inside a composed field (`Form.TextField`, `Form.NumberField`, `Form.SearchField`, `Form.DateField`, `Form.SelectField`, `Form.MultiSelectField`, `Form.ComboBoxField`, `Form.ChipGroupField`), `<Form.ErrorMessage />` with no children shows the field's validation message. Explicit children still win.
+
 ## 6.2.0
 
 ### Minor Changes
