@@ -1,4 +1,5 @@
 import { setDisplayName } from "@utils/displayName";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import React, { DOMAttributes, forwardRef, RefAttributes, useContext, type JSX } from "react";
 import { useTagGroup } from "@react-aria/tag";
 import { useListState } from "react-stately";
@@ -116,7 +117,7 @@ function ChipGroupFieldInner<T extends object>(
   });
 
   return (
-    <ChipGroupWrapper {...renderProps}>
+    <ChipGroupWrapper {...renderProps} {...fieldWrapperDOMProps(props)}>
       <Provider
         values={[
           [FieldLabelContext.Provider, labelProps],

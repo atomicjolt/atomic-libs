@@ -11,7 +11,7 @@ import {
   FieldMessageContext,
 } from "../contexts";
 import { useRenderProps } from "@hooks";
-import { filterDOMProps } from "@react-aria/utils";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { ComboInputContext } from "../ComboInput";
 import { TextAreaContext } from "../Atoms/TextArea";
 
@@ -97,7 +97,7 @@ export function TextField(props: TextFieldProps) {
   };
 
   return (
-    <StyledField {...renderProps} {...filterDOMProps(props)}>
+    <StyledField {...renderProps} {...fieldWrapperDOMProps(props)}>
       <Provider
         values={[
           [FieldLabelContext.Provider, labelProps],
