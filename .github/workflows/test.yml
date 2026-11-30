@@ -25,6 +25,9 @@ jobs:
       - name: Build
         run: npm run build --workspaces
 
+      - name: Check packages load in Node
+        run: node bin/check-node-imports.mjs
+
       - name: Run tests
         run: npm run test --workspaces --if-present
 
