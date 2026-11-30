@@ -1,0 +1,1 @@
+import{$ as r}from"./context-BYfezJFk.js";import{$ as o}from"./NumberFormatter-DNR9MAW-.js";import{r as a}from"./iframe-BmxXzLjA.js";function b(e={}){let{locale:f}=r();return a.useMemo(()=>new o(f,e),[f,e])}export{b as $};
