@@ -1,4 +1,4 @@
-import styled, { keyframes } from "styled-components";
+import { styled, keyframes } from "styled-components";
 import mixins from "../../../styles/mixins";
 import { SkeletonLoader } from "@components/Feedback/SkeletonLoader";
 
