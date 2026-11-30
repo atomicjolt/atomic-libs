@@ -11,7 +11,8 @@
     "packages/lti-client",
     "packages/lti-server",
     "packages/lti-components",
-    "packages/canvas-client"
+    "packages/canvas-client",
+    "consumer-tests"
   ],
   "scripts": {
     "prepare": "ts-patch install -s",
@@ -28,7 +29,9 @@
     "docs:serve": "npm run docusaurus:serve",
     "docs:publish": "gh-pages -d docs/build -f",
     "scaffold:component": "simple-scaffold -k component -c scaffold.config.js",
-    "scaffold:package": "simple-scaffold -k package -c scaffold.config.js"
+    "scaffold:package": "simple-scaffold -k package -c scaffold.config.js",
+    "test:consumers": "npm test --workspace @atomicjolt/consumer-tests",
+    "test:consumers:tarball": "node consumer-tests/scripts/run-tarball.mjs"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.8",
