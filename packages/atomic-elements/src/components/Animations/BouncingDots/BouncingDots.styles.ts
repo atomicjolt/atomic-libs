@@ -1,5 +1,5 @@
 import mixins from "@styles/mixins";
-import styled, { keyframes } from "styled-components";
+import { styled, keyframes } from "styled-components";
 
 export const DotsContainer = styled.div<{ $duration?: number }>`
   ${mixins.Sizing}

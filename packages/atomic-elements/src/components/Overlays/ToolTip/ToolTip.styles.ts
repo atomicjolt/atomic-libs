@@ -1,5 +1,5 @@
 import mixins from "@styles/mixins";
-import styled from "styled-components";
+import { styled } from "styled-components";
 
 export const ToolTipArrow = styled.div`
   position: absolute;

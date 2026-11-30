@@ -1,5 +1,5 @@
 import mixins from "@styles/mixins";
-import styled from "styled-components";
+import { styled } from "styled-components";
 import { PaddingSide } from "./ComboInput.types";
 import { SkeletonLoader } from "@components/Feedback/SkeletonLoader";
 
