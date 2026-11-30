@@ -28,7 +28,7 @@ they overlap, so existing UI schemas carry over.
 
 | Option | |
 |---|---|
-| `trim` | `true` gives the field a compact width (`size: "medium"`, 200px) instead of filling its layout. As in the material renderers. |
+| `trim` | `true` gives the field its compact width (`size: "medium"`) instead of filling its layout. The width depends on the component: 200px for most inputs, 300px for a textarea, 230px for a time input. As in the material renderers. |
 | `props` | Any props for the underlying atomic-elements component, e.g. `{ "placeholder": "e.g. Ada" }`. Applied last, so they win over the defaults and `trim`. |
 
 Shared behavior:
