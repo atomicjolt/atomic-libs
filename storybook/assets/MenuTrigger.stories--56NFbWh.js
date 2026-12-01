@@ -1,0 +1,24 @@
+import{j as t}from"./iframe-ec9B4GQv.js";import{M as I}from"./MenuTrigger-DM7dTnoL.js";import{I as d}from"./IconButton.component-CAe5SA8p.js";import{M as u}from"./MaterialIcon.component-DIzBeq7t.js";import{O as g}from"./helpers-Bkjsamof.js";import{I as o}from"./Collection-DBNPPRSX.js";import{P as c}from"./Popover.component-DJ-62m9l.js";import{M as l}from"./Menu.component-CroS3WMA.js";import{B as h}from"./Button.component-Cdg_qgdT.js";import"./preload-helper-Dp1pzeXC.js";import"./useMenuTrigger-4hIBCpLI.js";import"./useObjectRef-BWKPmz46.js";import"./SSRProvider-DOF0XmQ2.js";import"./useFocusable-kqOf9hCg.js";import"./useSelectableItem-DKPxnn6P.js";import"./usePress-CYHIjFyA.js";import"./useEvent-CuPcWaY2.js";import"./scrollIntoView-DuDju04b.js";import"./isScrollable-BSEN4xi5.js";import"./FocusScope-B5l8jgnF.js";import"./context-DbTLF7vv.js";import"./useDescription-wOjuRDig.js";import"./useLocalizedStringFormatter-mjH2n0Qf.js";import"./useOverlayTrigger-DG8e4tWX.js";import"./useCloseOnScroll-SHTsNr90.js";import"./PressResponder-C9GUF_1_.js";import"./Provider-C7jzY-D7.js";import"./Popover.context-CjU2XTDl.js";import"./index-BF9GtI8q.js";import"./context-WCM19A6C.js";import"./useFocusWithin-Clk-oMPR.js";import"./getScrollParent-BL0kfGii.js";import"./useOverlayTriggerState-NBZLcmc8.js";import"./BaseButton-CfIOhegq.js";import"./mixins-hFhjTf_P.js";import"./useRenderProps-Bc8VOaF3.js";import"./index-CBjKvOJ2.js";import"./useFocusRing-CNWKjXiJ.js";import"./useButton-Ogjlf_JQ.js";import"./filterDOMProps-CeZl_uWj.js";import"./useLink-BBvlQ6Mc.js";import"./Loading.context-DmqOMZp-.js";import"./SpinnerLoader.component-B9WfDeUf.js";import"./Loader.component-DEgh0XB8.js";import"./Flex.component-oSndixDD.js";import"./layout-Dd7m2B0D.js";import"./spacing-Bd-CIscW.js";import"./utils-DqmNl-Il.js";import"./Checkmark.component-D-ZhrqG3.js";import"./Spinner.component-Bl7NhJPV.js";import"./ProgressCircle.component-BnzjFWTs.js";import"./useLabel-CwEQBRol.js";import"./useLabels-BYAFS1HK.js";import"./useNumberFormatter-Co6uPhD7.js";import"./NumberFormatter-DNR9MAW-.js";import"./colors-PU9nFmCW.js";import"./Icons.styles-lAUpXTeI.js";import"./scale-CqCDTNu0.js";import"./VisuallyHidden-BP0Tj2h0.js";import"./useOverlayPosition-CD5zFVF8.js";import"./useForwardedRef-PBrrOCZg.js";import"./displayName-CEXLPPBu.js";import"./useSelectableList-CnKsMKEM.js";import"./DOMLayoutDelegate-a6SKhEsw.js";import"./useCollator-tYNEjfLU.js";import"./getItemCount-BR7BM8c-.js";import"./useHover-CNAeNfER.js";import"./useCollectionRenderer-DUIBmA2V.js";import"./Divider.component-Cc4k_iiG.js";const Et={title:"Dropdowns/Menu/MenuTrigger",component:I,parameters:{layout:"centered"},argTypes:{...g,children:{control:!1,description:"The trigger element followed by a Popover containing a Menu"},trigger:{control:"select",options:["press","longPress"],description:"The trigger type for opening the menu.",table:{defaultValue:{summary:'"press"'}}}}},r={args:{children:[t.jsxs(h,{children:["Open Me",t.jsx(u,{icon:"arrow_drop_down"})]},"button"),t.jsx(c,{placement:"bottom left",children:t.jsxs(l,{children:[t.jsx(o,{onAction:()=>alert("Item 1"),children:"Item 1"}),t.jsx(o,{onAction:()=>alert("Item 2"),children:"Item 2"}),t.jsx(o,{onAction:()=>alert("Item 3"),children:"Item 3"})]})},"popover")]}},e={args:{children:[t.jsx(d,{icon:"arrow_drop_down","aria-label":"Open menu"},"button"),t.jsx(c,{placement:"bottom left",children:t.jsxs(l,{children:[t.jsx(o,{onAction:()=>alert("Item 1"),children:"Item 1"}),t.jsx(o,{onAction:()=>alert("Item 2"),children:"Item 2"}),t.jsx(o,{onAction:()=>alert("Item 3"),children:"Item 3"})]})},"popover")]}},St=["Primary","IconButtonTrigger"];var m,n,i;r.parameters={...r.parameters,docs:{...(m=r.parameters)==null?void 0:m.docs,source:{originalSource:`{
+  args: {
+    children: [<Button key="button">
+        Open Me
+        <MaterialIcon icon="arrow_drop_down" />
+      </Button>, <Popover placement="bottom left" key="popover">
+        <Menu>
+          <Item onAction={() => alert("Item 1")}>Item 1</Item>
+          <Item onAction={() => alert("Item 2")}>Item 2</Item>
+          <Item onAction={() => alert("Item 3")}>Item 3</Item>
+        </Menu>
+      </Popover>]
+  }
+}`,...(i=(n=r.parameters)==null?void 0:n.docs)==null?void 0:i.source}}};var p,a,s;e.parameters={...e.parameters,docs:{...(p=e.parameters)==null?void 0:p.docs,source:{originalSource:`{
+  args: {
+    children: [<IconButton key="button" icon="arrow_drop_down" aria-label="Open menu" />, <Popover placement="bottom left" key="popover">
+        <Menu>
+          <Item onAction={() => alert("Item 1")}>Item 1</Item>
+          <Item onAction={() => alert("Item 2")}>Item 2</Item>
+          <Item onAction={() => alert("Item 3")}>Item 3</Item>
+        </Menu>
+      </Popover>]
+  }
+}`,...(s=(a=e.parameters)==null?void 0:a.docs)==null?void 0:s.source}}};export{e as IconButtonTrigger,r as Primary,St as __namedExportsOrder,Et as default};
