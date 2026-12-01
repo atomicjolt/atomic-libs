@@ -1,5 +1,5 @@
 import { resolveNumber } from "@styles/utils";
-import styled from "styled-components";
+import { styled } from "styled-components";
 
 function handlePrimaryMargin({ $spacing }: { $spacing?: string | number }) {
   if ($spacing) {

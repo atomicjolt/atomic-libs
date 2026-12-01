@@ -1,5 +1,5 @@
 import { scale } from "@styles/animations";
-import styled from "styled-components";
+import { styled } from "styled-components";
 
 export const PopoverUnderlay = styled.div`
   position: fixed;

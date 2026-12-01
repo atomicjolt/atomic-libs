@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import styled from "styled-components";
+import { styled } from "styled-components";
 import { filterDOMProps } from "@react-aria/utils";
 import mixins from "../../../../styles/mixins";
 import { ElementWrapperProps, LoadingProps } from "../../../../types";

@@ -1,7 +1,7 @@
 import React from "react";
 import { ErrorMessage, Label, Message } from "../Fields";
 import { HelpTextProps } from "../../types";
-import styled from "styled-components";
+import { styled } from "styled-components";
 
 const FloatingLabelWrapper = styled.div`
   position: relative;
