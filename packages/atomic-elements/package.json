@@ -83,7 +83,7 @@
     "@types/react-dom": "^19.0.0",
     "@types/react-transition-group": "^4.4.10",
     "@types/stylis": "^4.2.7",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "gh-pages": "^5.0.0",
     "react": "^19.0.0",
     "react-docgen-typescript": "^2.2.2",

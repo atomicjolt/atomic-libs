@@ -33,7 +33,7 @@
     "@atomicjolt/lti-client": "^2.7.1",
     "@atomicjolt/lti-types": "^1.2.8",
     "@types/react": "^18.2.38",
-    "@vitejs/plugin-react": "^4.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "i18next": "^26.3.4",
     "i18next-browser-languagedetector": "^7.2.0",
     "react": "^19.0.0",
