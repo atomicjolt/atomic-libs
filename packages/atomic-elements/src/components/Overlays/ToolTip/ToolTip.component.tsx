@@ -1,4 +1,4 @@
-import { useContext, useRef } from "react";
+import { RefObject, useContext, useRef } from "react";
 import {
   Overlay,
   useOverlayPosition,
@@ -7,12 +7,15 @@ import {
 } from "@react-aria/overlays";
 import { useTooltip } from "@react-aria/tooltip";
 import { OverlayTriggerProps } from "react-stately";
-import { Transition } from "react-transition-group";
 import { ToolTipArrow, ToolTipOverlay } from "./ToolTip.styles";
 import { RenderBaseProps } from "../../../types";
 import { TooltipContext, TooltipStateContext } from "./ToolTip.context";
 import { useContextProps } from "../../../hooks/useContextProps";
-import { mergeProps } from "@react-aria/utils";
+import {
+  mergeProps,
+  useEnterAnimation,
+  useExitAnimation,
+} from "@react-aria/utils";
 import { useRenderProps } from "@hooks";
 
 export interface ToolTipProps
@@ -32,7 +35,8 @@ export interface ToolTipProps
    */
   placement?: "right" | "left" | "top" | "bottom";
 
-  /** Time in milliseconds for the tooltip to fade in and out
+  /** Time in milliseconds for the tooltip to fade in and out. The tooltip
+   * stays mounted until the fade-out finishes.
    * @default 300
    */
   transitionDuration?: number;
@@ -40,18 +44,22 @@ export interface ToolTipProps
 
 /** A ToolTip component displays a popup with additional information when a user hovers over or focuses on an element. */
 export function ToolTip(props: ToolTipProps) {
-  let ref = useRef(null);
+  let ref = useRef<HTMLDivElement>(null);
   [props, ref] = useContextProps(TooltipContext, props, ref);
   const { triggerRef, transitionDuration = 300, ...rest } = props;
 
   const state = useContext(TooltipStateContext);
+
+  // Stays true while the fade-out runs, so the tooltip unmounts only once the
+  // CSS transition has finished.
+  const isExiting = useExitAnimation(ref, state.isOpen);
 
   const { tooltipProps } = useTooltip({ ...rest }, state);
 
   const { overlayProps, arrowProps, placement } = useOverlayPosition({
     targetRef: triggerRef!,
     overlayRef: ref,
-    isOpen: state.isOpen,
+    isOpen: state.isOpen || isExiting,
     placement: props.placement || "top",
     offset: props.offset ?? 2,
     crossOffset: props.crossOffset,
@@ -64,35 +72,60 @@ export function ToolTip(props: ToolTipProps) {
     ...props,
   });
 
+  if (!state.isOpen && !isExiting) return null;
+
   const mergedProps = mergeProps(overlayProps, tooltipProps, renderProps);
 
   return (
     <Overlay>
-      <Transition
-        nodeRef={ref}
-        in={state.isOpen}
-        timeout={transitionDuration}
-        unmountOnExit
+      <ToolTipContent
+        overlayRef={ref}
+        isExiting={isExiting}
+        transitionDuration={transitionDuration}
+        placement={placement ?? undefined}
+        {...mergedProps}
+        style={{
+          ...mergedProps.style,
+          // Override Z-index to be one higher than popovers
+          // so tooltips can be used inside of popovers without issue
+          zIndex: 100_001,
+        }}
       >
-        {(state) => (
-          <ToolTipOverlay
-            $transitionDuration={transitionDuration}
-            ref={ref}
-            data-placement={placement}
-            {...mergedProps}
-            {...{ [`data-${state}`]: true }}
-            style={{
-              ...mergedProps.style,
-              // Override Z-index to be one higher than popovers
-              // so tooltips can be used inside of popovers without issue
-              zIndex: 100_001,
-            }}
-          >
-            {renderProps.children}
-            <ToolTipArrow {...arrowProps} />
-          </ToolTipOverlay>
-        )}
-      </Transition>
+        {renderProps.children}
+        <ToolTipArrow {...arrowProps} />
+      </ToolTipContent>
     </Overlay>
+  );
+}
+
+interface ToolTipContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  overlayRef: RefObject<HTMLDivElement | null>;
+  isExiting: boolean;
+  transitionDuration: number;
+  placement?: string;
+}
+
+/** The tooltip element. Separate from ToolTip so the enter animation starts
+ * when it mounts. */
+function ToolTipContent({
+  overlayRef,
+  isExiting,
+  transitionDuration,
+  placement,
+  ...props
+}: ToolTipContentProps) {
+  // True on the first render: the element mounts with its "hidden" styles,
+  // then [data-entering] is removed and the CSS transition runs.
+  const isEntering = useEnterAnimation(overlayRef);
+
+  return (
+    <ToolTipOverlay
+      ref={overlayRef}
+      $transitionDuration={transitionDuration}
+      data-entering={isEntering || undefined}
+      data-exiting={isExiting || undefined}
+      data-placement={placement ?? undefined}
+      {...props}
+    />
   );
 }

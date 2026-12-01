@@ -44,7 +44,6 @@
     "@react-aria/disclosure": "^3.0.0",
     "@react-aria/dnd": "^3.6.1",
     "@react-aria/focus": "^3.17.1",
-    "@react-aria/grid": "^3.9.1",
     "@react-aria/i18n": "^3.11.1",
     "@react-aria/interactions": "^3.21.3",
     "@react-aria/label": "^3.7.8",
@@ -80,26 +79,19 @@
     "@react-types/shared": "^3.28.0",
     "classnames": "^2.3.1",
     "react-stately": "^3.34.0",
-    "react-transition-group": "^4.4.5",
     "styled-components": "6.4.2",
-    "stylis": "^4.3.6",
-    "tslib": "^2.4.0"
+    "stylis": "^4.3.6"
   },
   "peerDependencies": {
     "react": "^18 || ^19",
     "react-dom": "^18 || ^19"
   },
   "devDependencies": {
-    "@react-types/shared": "^3.23.1",
-    "@types/node": "^20.14.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@types/react-transition-group": "^4.4.10",
     "@types/stylis": "^4.2.7",
     "@vitejs/plugin-react": "^5.2.0",
-    "gh-pages": "^5.0.0",
     "react": "^19.0.0",
-    "react-docgen-typescript": "^2.2.2",
     "react-dom": "^19.0.0",
     "vite-plugin-dts": "^4.5.3"
   },
