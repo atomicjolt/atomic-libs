@@ -22,6 +22,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "fmt": "prettier --write \"src/**/*.ts\"",
     "test": "vitest run",
     "prepublishOnly": "npm run build"

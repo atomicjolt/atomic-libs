@@ -11,11 +11,11 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      "@components": path.resolve(__dirname, "src/components"),
-      "@hooks": path.resolve(__dirname, "src/hooks"),
-      "@styles": path.resolve(__dirname, "src/styles"),
-      "@utils": path.resolve(__dirname, "src/utils"),
-      "@sb": path.resolve(__dirname, "storybook"),
+      "@components": path.resolve(import.meta.dirname, "src/components"),
+      "@hooks": path.resolve(import.meta.dirname, "src/hooks"),
+      "@styles": path.resolve(import.meta.dirname, "src/styles"),
+      "@utils": path.resolve(import.meta.dirname, "src/utils"),
+      "@sb": path.resolve(import.meta.dirname, "storybook"),
     },
   },
   test: {

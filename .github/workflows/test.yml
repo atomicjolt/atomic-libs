@@ -25,6 +25,10 @@ jobs:
       - name: Build
         run: npm run build --workspaces
 
+      # After the build: packages typecheck against each other's built types.
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Run tests
         run: npm run test --workspaces --if-present
 

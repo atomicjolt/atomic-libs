@@ -10,13 +10,13 @@ export default defineConfig({
   resolve: {
     alias: {
       "@components": path.resolve(
-        __dirname,
+        import.meta.dirname,
         "packages/atomic-elements/src/components"
       ),
-      "@hooks": path.resolve(__dirname, "packages/atomic-elements/src/hooks"),
-      "@styles": path.resolve(__dirname, "packages/atomic-elements/src/styles"),
-      "@utils": path.resolve(__dirname, "packages/atomic-elements/src/utils"),
-      "@sb": path.resolve(__dirname, "packages/atomic-elements/storybook"),
+      "@hooks": path.resolve(import.meta.dirname, "packages/atomic-elements/src/hooks"),
+      "@styles": path.resolve(import.meta.dirname, "packages/atomic-elements/src/styles"),
+      "@utils": path.resolve(import.meta.dirname, "packages/atomic-elements/src/utils"),
+      "@sb": path.resolve(import.meta.dirname, "packages/atomic-elements/storybook"),
     },
   },
 });

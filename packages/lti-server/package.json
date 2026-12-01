@@ -32,6 +32,7 @@
   "scripts": {
     "clean": "rm -rf dist",
     "build": "npm run clean && tsc",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "pretest": "npm run build",
     "test": "vitest run",
     "prepublishOnly": "npm run build"

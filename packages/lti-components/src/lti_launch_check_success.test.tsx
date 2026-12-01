@@ -2,8 +2,7 @@ import React from 'react';
 import { render, screen, act } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import LtiLaunchCheck from './lti_launch_check.js';
-import type { LaunchSettings } from '@atomicjolt/lti-client/types';
-import { idToken } from '../tests/helper.js';
+import type { LaunchSettings } from '@atomicjolt/lti-client';
 
 vi.mock('@atomicjolt/lti-client', async () => {
   const originalModule = await vi.importActual('@atomicjolt/lti-client') as typeof import('@atomicjolt/lti-client');
@@ -18,7 +17,6 @@ describe('LtiLaunchCheck', () => {
 
   it('renders children when ltiLaunch returns true', async () => {
     const mockStateValidation: LaunchSettings = {
-      idToken: idToken,
       state: 'validState',
       stateVerified: false,
       ltiStorageParams: {
