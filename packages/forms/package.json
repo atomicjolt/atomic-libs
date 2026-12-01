@@ -2,9 +2,19 @@
   "name": "@atomicjolt/forms",
   "version": "6.3.0",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "dist",
     "lib",
@@ -13,10 +23,9 @@
     "!lib/testing"
   ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -p ./tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p ./tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "preview": "vite preview",
+    "lint:package": "publint --strict --pack npm && attw --pack . --profile esm-only",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepublishOnly": "npm run build"
@@ -32,10 +41,8 @@
     "@types/node": "^20.8.4",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react-swc": "^4.3.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-hook-form": "^7.47.0",
-    "vite-plugin-dts": "^4.5.3"
+    "react-hook-form": "^7.47.0"
   }
 }

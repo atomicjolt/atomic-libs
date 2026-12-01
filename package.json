@@ -14,7 +14,6 @@
     "packages/canvas-client"
   ],
   "scripts": {
-    "prepare": "ts-patch install -s",
     "playground": "vite --config playground/vite.config.mts dev",
     "storybook:dev": "storybook dev -p 6006 ",
     "storybook:build": "storybook build -o docs/build/storybook",
@@ -30,9 +29,11 @@
     "scaffold:component": "simple-scaffold -k component -c scaffold.config.js",
     "scaffold:package": "simple-scaffold -k package -c scaffold.config.js",
     "test:consumers": "node consumer-tests/scripts/run-tarball.mjs",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint:packages": "npm run lint:package --workspaces --if-present"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@changesets/cli": "^2.29.8",
     "@docusaurus/core": "^3.9.2",
     "@docusaurus/plugin-content-docs": "^3.9.2",
@@ -49,14 +50,13 @@
     "@vitest/ui": "^5.0.5",
     "gh-pages": "^6.2.0",
     "jsdom": "^26.0.0",
+    "publint": "^0.3.25",
     "simple-scaffold": "^2.3.2",
     "storybook": "^10.6.8",
     "styled-components": "^6.4.2",
-    "ts-patch": "^4.0.1",
     "tsx": "^4.19.2",
     "typescript": "^6.0.0",
     "vite": "^8.4.0",
-    "vite-plugin-dts": "4.5.3",
     "vitest": "^5.0.0",
     "wouter": "^3.13.0"
   },
@@ -64,8 +64,5 @@
     "react-json-view-lite": "2.4.1",
     "uuid": "^11.1.1",
     "serialize-javascript": "^7.0.5"
-  },
-  "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.26.0"
   }
 }

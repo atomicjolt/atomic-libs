@@ -14,17 +14,22 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "!src/**/*.test.tsx"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack . --profile esm-only",
     "test": "vitest run",
     "prepublishOnly": "npm run build"
   },
   "keywords": [],
   "author": "Atomic Jolt",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "peerDependencies": {
     "@atomicjolt/lti-client": "^2.7.1",
     "react": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
