@@ -1,5 +1,5 @@
 import { expect, it, describe } from 'vitest';
-import { parseLinkHeader } from './link_header';
+import { parseLinkHeader } from './link_header.js';
 
 describe('parseLinkHeader', () => {
   it('should parse a single link header correctly', () => {

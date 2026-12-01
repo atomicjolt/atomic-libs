@@ -1,6 +1,6 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { listLineItems, showLineItem, createLineItem, updateLineItem, deleteLineItem } from './line_items';
-import { NewLineItem, UpdateLineItem } from '../types';
+import { listLineItems, showLineItem, createLineItem, updateLineItem, deleteLineItem } from './line_items.js';
+import { NewLineItem, UpdateLineItem } from '../types.js';
 
 const accessToken = 'not a real token';
 

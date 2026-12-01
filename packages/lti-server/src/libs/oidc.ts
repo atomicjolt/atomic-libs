@@ -2,9 +2,9 @@ import type {
   InitSettings,
 } from '@atomicjolt/lti-client';
 
-import { OPEN_ID_COOKIE_PREFIX, ALLOWED_LAUNCH_TIME } from './constants';
-import { IdToken, OIDCState } from '../types';
-import { getLtiStorageParams } from './platform_storage';
+import { OPEN_ID_COOKIE_PREFIX, ALLOWED_LAUNCH_TIME } from './constants.js';
+import { IdToken, OIDCState } from '../types.js';
+import { getLtiStorageParams } from './platform_storage.js';
 
 export function buildInit(
   requestUrl: string,

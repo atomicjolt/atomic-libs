@@ -2,8 +2,20 @@
   "name": "@atomicjolt/lti-components",
   "version": "1.2.1",
   "description": "React components for LTI",
+  "type": "module",
   "main": "dist/index.js",
-  "typings": "types/index.d.ts",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",

@@ -13,7 +13,7 @@ import {
   TARGET_LINK_URI_CLAIM,
 } from '@atomicjolt/lti-types';
 
-import { validateIdTokenContents } from './lti_validation';
+import { validateIdTokenContents } from './lti_validation.js';
 
 const resourceLinkClaim: ResourceLinkClaim = {
   id: 'resource-link-id',

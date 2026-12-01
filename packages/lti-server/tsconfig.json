@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "module": "es2022",
+    "module": "nodenext",
     "target": "es2021",
     "lib": ["ESNext", "dom"],
     "rootDir": "./src",
@@ -11,11 +11,9 @@
     "strict": true,
     "alwaysStrict": true,
     "preserveConstEnums": true,
-    "moduleResolution": "node",
-    "ignoreDeprecations": "6.0",
+    "moduleResolution": "nodenext",
     "sourceMap": true,
     "inlineSources": true,
-    "sourceRoot": "/",
     "types": ["node"],
     "resolveJsonModule": true,
     "allowJs": true,

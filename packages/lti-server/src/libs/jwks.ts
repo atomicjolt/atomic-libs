@@ -1,4 +1,4 @@
-import type { KeySet, JwtValidationResult, IdToken, KeySetMap } from '../types';
+import type { KeySet, JwtValidationResult, IdToken, KeySetMap } from '../types.js';
 import {
   generateKeyPair,
   importSPKI,
@@ -9,7 +9,7 @@ import {
   createLocalJWKSet,
   JSONWebKeySet,
 } from 'jose';
-import { ALGORITHM } from './jwt';
+import { ALGORITHM } from './jwt.js';
 
 export async function generateKeySet(): Promise<KeySet> {
   const { publicKey, privateKey } = await generateKeyPair(ALGORITHM, { extractable: true });
