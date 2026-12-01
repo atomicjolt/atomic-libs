@@ -1,0 +1,53 @@
+import{n as e,o as t}from"./rolldown-runtime-DUjHZjTj.js";import{M as n,N as r,k as i,kt as a,lt as o}from"./iframe-D2iqttqn.js";import{f as s,i as c,p as l,r as ee}from"./useObjectRef-7_lz5OEV.js";import{i as u,r as d}from"./utils-ro7CiFIi.js";import{n as f,t as p}from"./useLabels-Ds9MVlUS.js";import{n as m,t as te}from"./useOverlayPosition-2qCtLydD.js";import{n as ne,r as re}from"./useRenderProps-BaFSb8FU.js";import{n as ie,r as ae}from"./useLocalizedStringFormatter-CW6R6HN7.js";import{a as oe,c as se,i as ce,l as le,n as ue,o as de,r as fe,s as pe,t as me}from"./context-CEtPtIq4.js";import{r as he,t as ge}from"./VisuallyHidden-DXuG7pV-.js";import{a as _e,i as ve,n as ye,t as be}from"./useOverlayTriggerState-GLSfF-6a.js";import{f as xe,p as Se}from"./Collection-DJ7gRSif.js";import{n as Ce,t as we}from"./useForwardedRef-BKi8MY7h.js";import{n as Te,t as Ee}from"./Popover.context-eUPbaPhA.js";var h;function De(){return(De=e((()=>{h={},h={dismiss:`تجاهل`}})))()}var g;function Oe(){return(Oe=e((()=>{g={},g={dismiss:`Отхвърляне`}})))()}var _;function ke(){return(ke=e((()=>{_={},_={dismiss:`Odstranit`}})))()}var v;function Ae(){return(Ae=e((()=>{v={},v={dismiss:`Luk`}})))()}var y;function je(){return(je=e((()=>{y={},y={dismiss:`Schließen`}})))()}var b;function Me(){return(Me=e((()=>{b={},b={dismiss:`Απόρριψη`}})))()}var x;function Ne(){return(Ne=e((()=>{x={},x={dismiss:`Dismiss`}})))()}var S;function Pe(){return(Pe=e((()=>{S={},S={dismiss:`Descartar`}})))()}var C;function Fe(){return(Fe=e((()=>{C={},C={dismiss:`Lõpeta`}})))()}var w;function Ie(){return(Ie=e((()=>{w={},w={dismiss:`Hylkää`}})))()}var T;function Le(){return(Le=e((()=>{T={},T={dismiss:`Rejeter`}})))()}var E;function Re(){return(Re=e((()=>{E={},E={dismiss:`התעלם`}})))()}var D;function ze(){return(ze=e((()=>{D={},D={dismiss:`Odbaci`}})))()}var O;function Be(){return(Be=e((()=>{O={},O={dismiss:`Elutasítás`}})))()}var k;function Ve(){return(Ve=e((()=>{k={},k={dismiss:`Ignora`}})))()}var A;function He(){return(He=e((()=>{A={},A={dismiss:`閉じる`}})))()}var j;function Ue(){return(Ue=e((()=>{j={},j={dismiss:`무시`}})))()}var M;function We(){return(We=e((()=>{M={},M={dismiss:`Atmesti`}})))()}var N;function Ge(){return(Ge=e((()=>{N={},N={dismiss:`Nerādīt`}})))()}var P;function Ke(){return(Ke=e((()=>{P={},P={dismiss:`Lukk`}})))()}var F;function qe(){return(qe=e((()=>{F={},F={dismiss:`Negeren`}})))()}var I;function Je(){return(Je=e((()=>{I={},I={dismiss:`Zignoruj`}})))()}var L;function Ye(){return(Ye=e((()=>{L={},L={dismiss:`Descartar`}})))()}var R;function Xe(){return(Xe=e((()=>{R={},R={dismiss:`Dispensar`}})))()}var z;function Ze(){return(Ze=e((()=>{z={},z={dismiss:`Revocare`}})))()}var B;function Qe(){return(Qe=e((()=>{B={},B={dismiss:`Пропустить`}})))()}var V;function $e(){return($e=e((()=>{V={},V={dismiss:`Zrušiť`}})))()}var H;function et(){return(et=e((()=>{H={},H={dismiss:`Opusti`}})))()}var U;function tt(){return(tt=e((()=>{U={},U={dismiss:`Odbaci`}})))()}var W;function nt(){return(nt=e((()=>{W={},W={dismiss:`Avvisa`}})))()}var G;function rt(){return(rt=e((()=>{G={},G={dismiss:`Kapat`}})))()}var K;function it(){return(it=e((()=>{K={},K={dismiss:`Скасувати`}})))()}var q;function at(){return(at=e((()=>{q={},q={dismiss:`取消`}})))()}var J;function ot(){return(ot=e((()=>{J={},J={dismiss:`關閉`}})))()}var Y;function st(){return(st=e((()=>{De(),Oe(),ke(),Ae(),je(),Me(),Ne(),Pe(),Fe(),Ie(),Le(),Re(),ze(),Be(),Ve(),He(),Ue(),We(),Ge(),Ke(),qe(),Je(),Ye(),Xe(),Ze(),Qe(),$e(),et(),tt(),nt(),rt(),it(),at(),ot(),Y={},Y={"ar-AE":h,"bg-BG":g,"cs-CZ":_,"da-DK":v,"de-DE":y,"el-GR":b,"en-US":x,"es-ES":S,"et-EE":C,"fi-FI":w,"fr-FR":T,"he-IL":E,"hr-HR":D,"hu-HU":O,"it-IT":k,"ja-JP":A,"ko-KR":j,"lt-LT":M,"lv-LV":N,"nb-NO":P,"nl-NL":F,"pl-PL":I,"pt-BR":L,"pt-PT":R,"ro-RO":z,"ru-RU":B,"sk-SK":V,"sl-SI":H,"sr-SP":U,"sv-SE":W,"tr-TR":G,"uk-UA":K,"zh-CN":q,"zh-TW":J}})))()}function ct(e){return e&&e.__esModule?e.default:e}function lt(e){let{onDismiss:t,...n}=e,r=ie(ct(Y),`@react-aria/overlays`),i=p(n,r.format(`dismiss`)),a=()=>{t&&t()};return X.createElement(ge,null,X.createElement(`button`,{...i,tabIndex:-1,onClick:a,style:{width:1,height:1}}))}var X;function ut(){return(ut=e((()=>{st(),X=t(a(),1),f(),ae(),he()})))()}function dt(e,t){let{triggerRef:n,popoverRef:r,groupRef:i,isNonModal:a,isKeyboardDismissDisabled:o,shouldCloseOnInteractOutside:c,...l}=e,u=l.trigger===`SubmenuTrigger`,{overlayProps:d,underlayProps:f}=se({isOpen:t.isOpen,onClose:t.close,shouldCloseOnBlur:!0,isDismissable:!a||u,isKeyboardDismissDisabled:o,shouldCloseOnInteractOutside:c},i??r),{overlayProps:p,arrowProps:m,placement:ne}=te({...l,targetRef:n,overlayRef:r,isOpen:t.isOpen,onClose:a&&!u?t.close:null});return de({isDisabled:a||!t.isOpen}),s(()=>{if(t.isOpen&&r.current)return a?fe(i?.current??r.current):ce([i?.current??r.current])},[a,t.isOpen,r,i]),{popoverProps:ee(d,p),arrowProps:m,underlayProps:f,placement:ne}}function ft(){return(ft=e((()=>{oe(),m(),le(),pe(),l(),c()})))()}function pt(e,t,n={}){(0,mt.useLayoutEffect)(()=>{if(!e||!window.ResizeObserver)return;let r=new ResizeObserver(t);return r.observe(e,n),()=>r.disconnect()},[e,t,n.box])}var mt;function ht(){return(ht=e((()=>{mt=a()})))()}var gt;function _t(){return(_t=e((()=>{r(),gt=i`
+  from {
+    transform: scaleY(0.9);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+`})))()}var vt,yt;function bt(){return(bt=e((()=>{_t(),r(),vt=n.div`
+  position: fixed;
+  inset: 0;
+`,yt=n.div`
+  min-height: var(--popover-min-height, 80px);
+  box-shadow: var(--popover-box-shadow, none);
+  border-radius: var(--popover-radius, 0px);
+  border: var(--popover-border, none);
+  background-color: var(--popover-bg-clr, transparent);
+  padding: var(--popover-padding, 0);
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  transform-origin: ${({$transformOrigin:e})=>e||`top`};
+  animation: ${gt} 0.2s ease-in-out;
+
+  &.aje-popover--listbox {
+    --popover-min-height: var(--listbox-item-height);
+    --popover-box-shadow: var(--listbox-box-shadow);
+    --popover-radius: var(--listbox-border-radius);
+  }
+
+  &.aje-popover--menu {
+    --popover-min-height: var(--menu-item-height);
+    --popover-box-shadow: var(--menu-box-shadow);
+    --popover-radius: var(--menu-border-radius);
+  }
+
+  /* A general-purpose surface for content of your own. */
+  &.aje-popover--popup {
+    --popover-min-height: auto;
+    --popover-bg-clr: var(--popup-bg-clr);
+    --popover-border: var(--popup-border);
+    --popover-radius: var(--popup-radius);
+    --popover-box-shadow: var(--popup-shadow);
+    --popover-padding: var(--popup-padding);
+  }
+
+  &.aje-popover--datepicker {
+    --popover-min-height: auto;
+    --popover-box-shadow: var(--shadow-md);
+    --popover-radius: 5px;
+    --popover-border: 1px solid var(--border-clr);
+  }
+`})))()}function xt(e){return St[e]}var St;function Ct(){return(Ct=e((()=>{St={left:`right`,right:`left`,top:`bottom`,bottom:`top`,center:`center`}})))()}var Z,Q,$,wt;function Tt(){return(Tt=e((()=>{Z=t(a(),1),ut(),_e(),ft(),ye(),Se(),c(),ne(),d(),ht(),we(),bt(),Te(),ue(),Ct(),Q=o(),$=Z.forwardRef((e,t)=>{[e,t]=u(Ee,e,t);let{triggerRef:n,...r}=e,i=(0,Z.useContext)(me),a=be(e),o=i??a;return xe()?typeof e.children==`function`?e.children({triggerWidth:0}):e.children:o.isOpen?(0,Q.jsx)(wt,{...r,popoverRef:t,triggerRef:n,state:o}):null}),wt=e=>{let{children:t,offset:n=8,placement:r=`bottom`,triggerRef:i,popoverRef:a,state:o,...s}=e,c=Ce(a),{popoverProps:l,underlayProps:u,placement:d}=dt({...s,placement:r,offset:n,triggerRef:i,popoverRef:c},o),[f,p]=(0,Z.useState)(i?.current?.offsetWidth||0);pt(i?.current,(0,Z.useCallback)(()=>p(i?.current?.offsetWidth||0),[]));let m=re({componentClassName:`aje-popover`,values:{triggerWidth:f},...e}),te=xt(d??`bottom`);return(0,Q.jsxs)(ve,{children:[(0,Q.jsx)(vt,{...u,className:`aje-popover-underlay`}),(0,Q.jsxs)(yt,{ref:c,id:s.id,...ee(l,m),style:{...l.style,...m.style,"--trigger-width":`${f}px`},$transformOrigin:te,children:[(0,Q.jsx)(lt,{onDismiss:o.close}),m.children,(0,Q.jsx)(lt,{onDismiss:o.close})]})]})};try{$.displayName=`Popover`,$.__docgenInfo={description:'An overlay positioned next to a target, such as a panel that opens from a\nbutton. Put it in an `OverlayTrigger` after its trigger, or position it\nyourself with `triggerRef` and `isOpen`. Clicking outside it or pressing\nEscape closes it.\n\nFor content of your own, use `variant="popup"`: a padded surface with a\nborder and shadow. Without a variant it has no visual style of its own.\nMenus, selects and date pickers style it through their own variants.',displayName:`Popover`,filePath:`/home/runner/work/atomic-libs/atomic-libs/packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx`,methods:[],props:{triggerRef:{defaultValue:null,declarations:[{fileName:`atomic-libs/packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx`,name:`PopoverProps`}],description:`A ref to the element that triggers the popover to appear. Not necessary when used with trigger wrapper`,name:`triggerRef`,parent:{fileName:`atomic-libs/packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx`,name:`PopoverProps`},required:!1,tags:{},type:{name:`RefObject<HTMLElement | null>`}},id:{defaultValue:null,declarations:[{fileName:`atomic-libs/packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx`,name:`PopoverProps`}],description:`Id applied to the popover element`,name:`id`,parent:{fileName:`atomic-libs/packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx`,name:`PopoverProps`},required:!1,tags:{},type:{name:`string`}},className:{defaultValue:null,declarations:[{fileName:`atomic-libs/packages/atomic-elements/src/types/render.ts`,name:`RenderStyleProps`}],description:``,name:`className`,parent:{fileName:`atomic-libs/packages/atomic-elements/src/types/render.ts`,name:`RenderStyleProps`},required:!1,tags:{},type:{name:`RenderClassName<PopoverRenderProps>`}},style:{defaultValue:null,declarations:[{fileName:`atomic-libs/packages/atomic-elements/src/types/render.ts`,name:`RenderStyleProps`}],description:``,name:`style`,parent:{fileName:`atomic-libs/packages/atomic-elements/src/types/render.ts`,name:`RenderStyleProps`},required:!1,tags:{},type:{name:`RenderStyle<PopoverRenderProps>`}},variant:{defaultValue:null,declarations:[{fileName:`atomic-libs/packages/atomic-elements/src/types/common.ts`,name:`HasVariant`}],description:`Visual style of the component.`,name:`variant`,parent:{fileName:`atomic-libs/packages/atomic-elements/src/types/common.ts`,name:`HasVariant`},required:!1,tags:{},type:{name:`SuggestStrings<"listbox" | "menu" | "popup" | "datepicker">`}}},tags:{}}}catch{}})))()}export{Tt as n,$ as t};

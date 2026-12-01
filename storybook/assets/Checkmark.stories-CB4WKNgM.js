@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{f as t,i as n}from"./iframe-D2iqttqn.js";import{n as r,t as i}from"./Checkmark.component-CygTvlzi.js";import{b as a,w as o}from"./helpers-wzDJOMcT.js";var s,c,l;function u(){return(u=e((()=>{r(),o(),t(),s={title:`Feedback/Animations/Checkmark`,component:i,parameters:{layout:`centered`,cssprops:{animation:n}},argTypes:{...a}},c={args:{}},l=[`Primary`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: {}
+}`,...c.parameters?.docs?.source}}}})))()}u();export{c as Primary,l as __namedExportsOrder,s as default};
