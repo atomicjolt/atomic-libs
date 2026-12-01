@@ -97,6 +97,44 @@ describe("useJsonForm", () => {
     expect(screen.queryByText("Required")).not.toBeInTheDocument();
   });
 
+  describe("schema defaults", () => {
+    const withDefault: JsonSchema = {
+      type: "object",
+      properties: {
+        name: { type: "string", title: "Name" },
+        subtitle: { type: "string", default: "" },
+      },
+    };
+
+    it("doesn't write defaults into the caller's data", async () => {
+      const initial = { name: "Ada" };
+      const { form } = setup({ schema: withDefault, data: initial });
+
+      await waitFor(() => expect(form().data).toEqual({ name: "Ada", subtitle: "" }));
+      expect(initial).toEqual({ name: "Ada" });
+    });
+
+    it("isn't dirty on a fresh form whose data lacks a defaulted key", async () => {
+      const { form } = setup({ schema: withDefault, data: { name: "Ada" } });
+
+      await waitFor(() => expect(form().data).toEqual({ name: "Ada", subtitle: "" }));
+      expect(form().isDirty).toBe(false);
+    });
+
+    it("resets to the defaulted data without touching the caller's data", async () => {
+      const initial = { name: "Ada" };
+      const { form } = setup({ schema: withDefault, data: initial });
+
+      await userEvent.type(nameInput(), "!");
+      await waitFor(() => expect(form().isDirty).toBe(true));
+      act(() => form().reset());
+
+      await waitFor(() => expect(form().data).toEqual({ name: "Ada", subtitle: "" }));
+      expect(form().isDirty).toBe(false);
+      expect(initial).toEqual({ name: "Ada" });
+    });
+  });
+
   describe("showErrors", () => {
     it("is false until a submit is blocked", async () => {
       const { form } = setup();

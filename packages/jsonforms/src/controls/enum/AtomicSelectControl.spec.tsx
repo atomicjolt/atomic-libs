@@ -75,3 +75,64 @@ describe("AtomicComboBoxControl", () => {
     await waitFor(() => expect(form.latestData()).toEqual({ color: "green" }));
   });
 });
+
+// A nullable choice: `null` must be one of the choices, or it fails `enum` /
+// `oneOf` validation. See "Nullable fields" in docs/Validation.mdx.
+describe("nullable choices", () => {
+  const nullable: JsonSchema = {
+    type: "object",
+    properties: {
+      region: {
+        type: ["string", "null"],
+        title: "Region",
+        oneOf: [
+          { const: "us", title: "United States" },
+          { const: null, title: "None" },
+        ],
+      },
+      zone: { type: ["string", "null"], title: "Zone", enum: ["us", null] },
+      strict: { type: ["string", "null"], title: "Strict", enum: ["us"] },
+    },
+  };
+
+  it("shows a stored null as the titled null option", () => {
+    renderForm(nullable, { uischema: controlFor("region"), data: { region: null } });
+    expect(screen.getByRole("button", { name: /Region/ })).toHaveTextContent("None");
+  });
+
+  it("shows a stored null in a combobox and radio group", () => {
+    const { unmount } = renderForm(nullable, {
+      uischema: controlFor("region", { autocomplete: true }),
+      data: { region: null },
+    });
+    expect(screen.getByRole("combobox", { name: "Region" })).toHaveValue("None");
+    unmount();
+
+    renderForm(nullable, {
+      uischema: controlFor("region", { format: "radio" }),
+      data: { region: null },
+    });
+    expect(screen.getByRole("radio", { name: "None" })).toBeChecked();
+  });
+
+  it("stores null when the null option is picked", async () => {
+    const form = renderForm(nullable, { uischema: controlFor("region"), data: { region: "us" } });
+
+    await choose("Region", "None");
+
+    await waitFor(() => expect(form.latestData()).toEqual({ region: null }));
+    expect(form.latestErrors()).toEqual([]);
+  });
+
+  it("accepts null when it's in the enum", async () => {
+    const form = renderForm(nullable, { uischema: controlFor("zone"), data: { zone: null } });
+    await waitFor(() => expect(form.latestErrors()).toEqual([]));
+  });
+
+  it("rejects null when the choices don't include it, even with a nullable type", async () => {
+    const form = renderForm(nullable, { uischema: controlFor("strict"), data: { strict: null } });
+    await waitFor(() =>
+      expect(form.latestErrors().map((error: { keyword: string }) => error.keyword)).toContain("enum"),
+    );
+  });
+});

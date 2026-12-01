@@ -73,12 +73,20 @@ export function useJsonForm<T>(options: UseJsonFormOptions<T>): UseJsonFormResul
     ...rest
   } = options;
 
-  const [data, setData] = useState<T>(initialData);
+  // The initial data with schema defaults applied (AJV's `useDefaults`), as
+  // JSON Forms will see it. `isDirty` and `reset()` compare to this, so a
+  // defaulted key doesn't count as a change. The caller's object is never
+  // passed to JSON Forms: it validates in place, which would write the
+  // defaults into it.
+  const baseline = useMemo(
+    () => validateData(ajv, rest.schema, initialData),
+    [ajv, rest.schema, initialData],
+  );
+
+  const [data, setData] = useState<T>(() => structuredClone(baseline.data));
   // JSON Forms reports errors through a debounced onChange, so validate the
   // initial data here; otherwise the form counts as valid until the first emit.
-  const [schemaErrors, setSchemaErrors] = useState<ErrorObject[]>(() =>
-    validateData(ajv, rest.schema, initialData),
-  );
+  const [schemaErrors, setSchemaErrors] = useState<ErrorObject[]>(baseline.errors);
   const [validationMode, setValidationMode] =
     useState<ValidationMode>("ValidateAndHide");
 
@@ -134,15 +142,15 @@ export function useJsonForm<T>(options: UseJsonFormOptions<T>): UseJsonFormResul
   }, [isValid, onSubmit, data]);
 
   const reset = useCallback(() => {
-    setData(initialData);
+    setData(structuredClone(baseline.data));
     setValidationMode("ValidateAndHide");
-  }, [initialData]);
+  }, [baseline]);
 
   return {
     data,
     errors,
     isValid,
-    isDirty: !equal(data, initialData),
+    isDirty: !equal(data, baseline.data),
     showErrors: validationMode === "ValidateAndShow",
     submit,
     reset,
@@ -160,11 +168,19 @@ export function useJsonForm<T>(options: UseJsonFormOptions<T>): UseJsonFormResul
   };
 }
 
-function validateData(ajv: Ajv, schema: JsonSchema, data: unknown): ErrorObject[] {
+/**
+ * Validates a clone of `data`, so `useDefaults` writes into the clone rather
+ * than the caller's data. Returns the clone (with defaults) and its errors.
+ */
+function validateData<T>(
+  ajv: Ajv,
+  schema: JsonSchema,
+  data: T,
+): { data: T; errors: ErrorObject[] } {
   const validate = ajv.compile(schema);
-  // structuredClone: `useDefaults` would otherwise write into the caller's data.
-  validate(structuredClone(data));
-  return validate.errors ?? [];
+  const defaulted = structuredClone(data);
+  validate(defaulted);
+  return { data: defaulted, errors: validate.errors ?? [] };
 }
 
 function valueAt(data: unknown, instancePath: string): unknown {

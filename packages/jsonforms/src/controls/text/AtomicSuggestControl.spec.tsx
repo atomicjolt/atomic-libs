@@ -70,6 +70,22 @@ describe("AtomicSuggestControl", () => {
     expect(issuer()).toHaveAttribute("readonly");
   });
 
+  it("can't be changed through its list in a readonly form", async () => {
+    const form = renderForm(schema, {
+      uischema: controlFor("iss", { suggest }),
+      data: { iss: suggest[0] },
+      readonly: true,
+    });
+
+    expect(screen.getByRole("button")).toBeDisabled();
+    issuer().focus();
+    await userEvent.keyboard("{ArrowDown}");
+    await userEvent.keyboard("{Alt>}{ArrowDown}{/Alt}");
+
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(form.latestData()).toEqual({ iss: suggest[0] });
+  });
+
   it("is a plain text input without options.suggest", () => {
     renderForm(schema, { uischema: controlFor("iss") });
     expect(screen.getByRole("textbox", { name: "Issuer" })).toBeInTheDocument();
