@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { FlexBoxItemProperties } from "./FlexItem.types";
 import { resolveNumber } from "@styles/utils";
 

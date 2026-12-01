@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { DirectionProps } from "../../../types";
 import mixins from "@styles/mixins";
 import { direction } from "@styles/utils";

@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import mixins from "../../../styles/mixins";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 

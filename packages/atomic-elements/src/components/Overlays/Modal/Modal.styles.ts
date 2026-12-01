@@ -1,5 +1,5 @@
 import { layout, LayoutProps } from "@styles/layout";
-import { styled } from "styled-components";
+import styled from "styled-components";
 
 export const ModalWrapper = styled.div<LayoutProps>`
   border-radius: calc(var(--radius) * 2);

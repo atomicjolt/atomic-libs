@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { layout, LayoutProps } from "@styles/layout";
 import { grid, GridStyleProps } from "@styles/grid";
 

@@ -1,5 +1,5 @@
 import { Button } from "@components/Buttons/Button";
-import { styled } from "styled-components";
+import styled from "styled-components";
 
 export const DisclosureWrapper = styled.div``;
 

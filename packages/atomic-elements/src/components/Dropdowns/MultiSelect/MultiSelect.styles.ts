@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { MultiSelectField } from "@components/Fields/MultiSelectField";
 import { MultiSelectFieldWrapper } from "@components/Fields/MultiSelectField/MultiSelectField.styles";
 import { FloatingDropdown } from "../Dropdowns.styles";

@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { dimensions, DimensionsProps, MarginProps, margins } from "@styles/layout";
 import { typography, TypographyProps } from "@styles/typography";
 import { TextColorProps, textColor } from "@styles/colors";

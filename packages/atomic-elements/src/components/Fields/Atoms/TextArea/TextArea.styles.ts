@@ -1,5 +1,5 @@
 import mixins from "@styles/mixins";
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { SkeletonLoader } from "@components/Feedback/SkeletonLoader";
 
 export const StyledLoadingTextArea = styled(SkeletonLoader)`

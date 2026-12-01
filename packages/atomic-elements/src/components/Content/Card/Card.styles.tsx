@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { backgroundColor, BackgroundColorProps } from "@styles/colors";
 import { display, DisplayProps, layout, LayoutProps } from "@styles/layout";
 

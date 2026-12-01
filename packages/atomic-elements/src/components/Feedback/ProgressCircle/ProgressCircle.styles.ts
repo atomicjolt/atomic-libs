@@ -4,7 +4,7 @@ import {
   strokeColor,
   StrokeColorProps,
 } from "@styles/colors";
-import { styled, keyframes } from "styled-components";
+import styled, { keyframes } from "styled-components";
 
 const rotate = keyframes`
   100% {

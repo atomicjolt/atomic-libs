@@ -1,4 +1,4 @@
-import { styled } from "styled-components";
+import styled from "styled-components";
 import { SkeletonLoader } from "../../Feedback/SkeletonLoader";
 
 /** Lays out the label and placeholder like the loaded chip group. */
