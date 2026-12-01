@@ -1,18 +1,16 @@
-// Library build (`npm run build:vite`). Tests use vitest.config.ts, which
-// Vitest picks over this file.
+// Library build (`npm run build`). Tests use vitest.config.ts, which Vitest
+// picks over this file.
 //
-// Matches the Rollup build (rollup.config.js): ESM with one file per source
-// module, a single CommonJS bundle, every bare import left external, and
-// source maps that point at the shipped `src/`. Type declarations come from
+// ESM with one file per source module (dist/esm), a single CommonJS bundle
+// (dist/cjs/index.cjs), every bare import left external, and source maps that
+// point at the shipped `src/`. Type declarations (dist/types) come from
 // vite-plugin-dts (the TypeScript compiler), and type errors fail the build.
-// Output goes to `dist-vite/` for now so the two builds can be compared side
-// by side.
 import { isAbsolute, resolve } from "node:path";
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
 
 const root = import.meta.dirname;
-const outDir = "dist-vite";
+const outDir = "dist";
 
 // Aliases from tsconfig.json `paths`. They look like scoped npm packages, so
 // `external` has to recognise them, or they'd be left as bare imports.

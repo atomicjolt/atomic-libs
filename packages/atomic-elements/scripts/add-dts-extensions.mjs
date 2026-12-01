@@ -3,7 +3,8 @@
 // TypeScript consumers using `moduleResolution: "node16"` / `"nodenext"` treat
 // these files as ESM and can't resolve extensionless relative imports: every
 // `export * from "./components"` would silently export nothing.
-// tsc never adds extensions, and the JS output already has them (Rollup).
+// The TypeScript compiler (run by vite-plugin-dts) never adds extensions; the
+// JS output already has them (Vite).
 
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

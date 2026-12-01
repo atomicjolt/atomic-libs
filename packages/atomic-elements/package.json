@@ -3,7 +3,7 @@
   "version": "3.13.1",
   "sideEffects": false,
   "module": "dist/esm/index.js",
-  "main": "dist/cjs/index.js",
+  "main": "dist/cjs/index.cjs",
   "type": "module",
   "types": "dist/types/index.d.ts",
   "files": [
@@ -13,7 +13,7 @@
   "exports": {
     "types": "./dist/types/index.d.ts",
     "import": "./dist/esm/index.js",
-    "require": "./dist/cjs/index.js"
+    "require": "./dist/cjs/index.cjs"
   },
   "license": "MIT",
   "dependencies": {
@@ -75,9 +75,6 @@
   },
   "devDependencies": {
     "@react-types/shared": "^3.23.1",
-    "@rollup/plugin-commonjs": "^28.0.3",
-    "@rollup/plugin-node-resolve": "^16.0.1",
-    "@rollup/plugin-typescript": "^12.1.2 ",
     "@types/node": "^20.14.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
@@ -88,13 +85,10 @@
     "react": "^19.0.0",
     "react-docgen-typescript": "^2.2.2",
     "react-dom": "^19.0.0",
-    "rollup": "^3.30.0",
-    "typescript-transform-paths": "^4.0.0",
     "vite-plugin-dts": "^4.5.3"
   },
   "scripts": {
-    "build": "rm -rf dist && rollup --config rollup.config.js && rm -rf dist/cjs/types && mv dist/esm/types dist/types && node scripts/add-dts-extensions.mjs",
-    "build:vite": "vite build && node scripts/add-dts-extensions.mjs dist-vite/types",
+    "build": "vite build && node scripts/add-dts-extensions.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
