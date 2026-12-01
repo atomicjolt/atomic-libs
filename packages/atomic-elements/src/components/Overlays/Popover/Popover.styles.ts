@@ -13,6 +13,8 @@ export const PopoverContent = styled.div<{
   box-shadow: var(--popover-box-shadow, none);
   border-radius: var(--popover-radius, 0px);
   border: var(--popover-border, none);
+  background-color: var(--popover-bg-clr, transparent);
+  padding: var(--popover-padding, 0);
   overflow-y: auto;
   overflow-x: hidden;
 
@@ -29,6 +31,16 @@ export const PopoverContent = styled.div<{
     --popover-min-height: var(--menu-item-height);
     --popover-box-shadow: var(--menu-box-shadow);
     --popover-radius: var(--menu-border-radius);
+  }
+
+  /* A general-purpose surface for content of your own. */
+  &.aje-popover--popup {
+    --popover-min-height: auto;
+    --popover-bg-clr: var(--popup-bg-clr);
+    --popover-border: var(--popup-border);
+    --popover-radius: var(--popup-radius);
+    --popover-box-shadow: var(--popup-shadow);
+    --popover-padding: var(--popup-padding);
   }
 
   &.aje-popover--datepicker {

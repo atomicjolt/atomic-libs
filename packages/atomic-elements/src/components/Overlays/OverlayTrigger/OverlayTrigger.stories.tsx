@@ -7,7 +7,6 @@ import { Modal } from "../Modal";
 import { Button } from "../../Buttons/Button";
 import { IconButton } from "../../Buttons/IconButton";
 import { Flex } from "@components/Layout/Flex";
-import { View } from "@components/Layout/View";
 import { Text } from "@components/Typography/Text";
 import { OverlayTriggerArgTypes } from "@sb/helpers";
 
@@ -35,15 +34,6 @@ export default {
 
 type Story = StoryObj<typeof OverlayTrigger>;
 
-// A surface for the example popovers (a Popover has none of its own).
-const surface = {
-  "--popover-min-height": "auto",
-  "--popover-radius": "var(--radius)",
-  "--popover-border": "1px solid var(--border-clr)",
-  "--popover-box-shadow": "var(--shadow-md)",
-  background: "var(--background-clr-raised)",
-} as React.CSSProperties;
-
 /** `OverlayTrigger` takes two children: the trigger, then the overlay. Pressing
  * the trigger opens the overlay; it closes on Escape, or for a popover, a
  * click outside. The trigger can be any component that handles presses, like
@@ -52,17 +42,15 @@ export const Primary: Story = {
   render: (args) => (
     <OverlayTrigger {...args}>
       <Button variant="secondary">What's new?</Button>
-      <Popover style={surface}>
-        <View $p="4" style={{ width: "280px" }}>
-          <Flex $direction="column" $gap="2">
-            <Text $size="4" $weight="bold">
-              New this week
-            </Text>
-            <Text $size="3" $color="text-clr-secondary">
-              Search is faster, and you can now pin your favorite projects.
-            </Text>
-          </Flex>
-        </View>
+      <Popover variant="popup" style={{ width: "280px" }}>
+        <Flex $direction="column" $gap="2">
+          <Text $size="4" $weight="bold">
+            New this week
+          </Text>
+          <Text $size="3" $color="text-clr-secondary">
+            Search is faster, and you can now pin your favorite projects.
+          </Text>
+        </Flex>
       </Popover>
     </OverlayTrigger>
   ),
@@ -123,10 +111,8 @@ export const Controlled: Story = {
       <Flex $direction="column" $align="center" $gap="3">
         <OverlayTrigger {...args} isOpen={isOpen} onOpenChange={setIsOpen}>
           <Button variant="secondary">Toggle details</Button>
-          <Popover style={surface}>
-            <View $p="3">
-              <Text $size="3">Details go here.</Text>
-            </View>
+          <Popover variant="popup">
+            <Text $size="3">Details go here.</Text>
           </Popover>
         </OverlayTrigger>
         <Text $size="3" $color="text-clr-secondary">
@@ -164,17 +150,15 @@ export const CustomTriggerTarget: Story = {
           AL
         </span>
       </Pressable>
-      <Popover style={surface}>
-        <View $p="4">
-          <Flex $direction="column" $gap="1">
-            <Text $size="4" $weight="bold">
-              Ada Lovelace
-            </Text>
-            <Text $size="3" $color="text-clr-secondary">
-              ada@example.com
-            </Text>
-          </Flex>
-        </View>
+      <Popover variant="popup">
+        <Flex $direction="column" $gap="1">
+          <Text $size="4" $weight="bold">
+            Ada Lovelace
+          </Text>
+          <Text $size="3" $color="text-clr-secondary">
+            ada@example.com
+          </Text>
+        </Flex>
       </Popover>
     </OverlayTrigger>
   ),

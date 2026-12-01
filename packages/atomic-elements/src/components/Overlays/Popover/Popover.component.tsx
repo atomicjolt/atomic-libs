@@ -33,7 +33,7 @@ export interface PopoverProps
   extends Omit<AriaPopoverProps, "popoverRef" | "triggerRef">,
     OverlayTriggerProps,
     RenderBaseProps<PopoverRenderProps>,
-    HasVariant<"listbox" | "menu" | "datepicker"> {
+    HasVariant<"popup" | "listbox" | "menu" | "datepicker"> {
   /** A ref to the element that triggers the popover to appear. Not necessary when used with trigger wrapper */
   triggerRef?: React.RefObject<HTMLElement | null>;
   /** Id applied to the popover element */
@@ -46,9 +46,9 @@ export interface PopoverProps
  * yourself with `triggerRef` and `isOpen`. Clicking outside it or pressing
  * Escape closes it.
  *
- * It has no visual style of its own: give it a surface with its `--popover-*`
- * CSS variables and a background. Menus, selects and date pickers style it
- * through `variant`.
+ * For content of your own, use `variant="popup"`: a padded surface with a
+ * border and shadow. Without a variant it has no visual style of its own.
+ * Menus, selects and date pickers style it through their own variants.
  */
 export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
   (props: PopoverProps, ref) => {

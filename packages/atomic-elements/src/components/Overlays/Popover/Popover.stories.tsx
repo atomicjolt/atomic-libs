@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
 import { PlacementArgType } from "@sb/helpers";
+import { popover } from "@styles/theme/component";
 import { MenuTrigger } from "../../Dropdowns/Menu/MenuTrigger";
 import { Popover } from ".";
 import { OverlayTrigger } from "../OverlayTrigger";
@@ -8,7 +9,6 @@ import { Menu } from "../../Dropdowns/Menu";
 import { Button } from "../../Buttons/Button";
 import { Item } from "@components/Collection";
 import { Flex } from "@components/Layout/Flex";
-import { View } from "@components/Layout/View";
 import { Text } from "@components/Typography/Text";
 import { ToggleSwitch } from "@components/Inputs/ToggleSwitch";
 
@@ -17,6 +17,7 @@ export default {
   component: Popover,
   parameters: {
     layout: "centered",
+    cssprops: { popover },
   },
   argTypes: {
     offset: {
@@ -27,7 +28,7 @@ export default {
     },
     variant: {
       control: "select",
-      options: ["listbox", "menu", "datepicker"],
+      options: ["popup", "listbox", "menu", "datepicker"],
     },
     isOpen: {
       control: "boolean",
@@ -49,38 +50,24 @@ export default {
 
 type Story = StoryObj<typeof Popover>;
 
-// A Popover only positions its content: it has no background, border or
-// shadow of its own. These give it a surface, through its --popover-* CSS
-// variables and a background.
-const surface = {
-  "--popover-min-height": "auto",
-  "--popover-radius": "var(--radius)",
-  "--popover-border": "1px solid var(--border-clr)",
-  "--popover-box-shadow": "var(--shadow-md)",
-  background: "var(--background-clr-raised)",
-} as React.CSSProperties;
-
 /** Press the button. Inside an `OverlayTrigger`, the trigger opens the
  * popover, and clicking outside it or pressing Escape closes it.
  *
- * A `Popover` has no visual style of its own; it only positions its content.
- * Give it a surface with its `--popover-*` CSS variables (`--popover-radius`,
- * `--popover-border`, `--popover-box-shadow`, `--popover-min-height`) and a
- * background, as these stories do through `style`. */
+ * `variant="popup"` gives it a padded surface with a border and shadow, for
+ * content of your own. Restyle it with the `popup-*` theme tokens. Without a
+ * variant, a `Popover` has no visual style: it only positions its content. */
 export const Default: Story = {
   render: (args) => (
     <OverlayTrigger>
       <Button variant="secondary">Notifications</Button>
-      <Popover {...args} style={surface}>
-        <View $p="4" style={{ width: "280px" }}>
-          <Flex $direction="column" $gap="3">
-            <Text $size="4" $weight="bold">
-              Notifications
-            </Text>
-            <ToggleSwitch defaultSelected>Email me about comments</ToggleSwitch>
-            <ToggleSwitch>Email me weekly summaries</ToggleSwitch>
-          </Flex>
-        </View>
+      <Popover variant="popup" {...args} style={{ width: "280px" }}>
+        <Flex $direction="column" $gap="3">
+          <Text $size="4" $weight="bold">
+            Notifications
+          </Text>
+          <ToggleSwitch defaultSelected>Email me about comments</ToggleSwitch>
+          <ToggleSwitch>Email me weekly summaries</ToggleSwitch>
+        </Flex>
       </Popover>
     </OverlayTrigger>
   ),
@@ -95,10 +82,8 @@ export const Placement: Story = {
       {(["top", "bottom", "left", "right"] as const).map((placement) => (
         <OverlayTrigger key={placement}>
           <Button variant="secondary">{placement}</Button>
-          <Popover {...args} placement={placement} style={surface}>
-            <View $p="3">
-              <Text $size="3">Placed {placement}</Text>
-            </View>
+          <Popover variant="popup" {...args} placement={placement}>
+            <Text $size="3">Placed {placement}</Text>
           </Popover>
         </OverlayTrigger>
       ))}
@@ -106,21 +91,22 @@ export const Placement: Story = {
   ),
 };
 
-/** The popover sets `--trigger-width` to the trigger's width, so its content
- * can match it, as here. A function child receives the same value as
- * `triggerWidth`. */
+/** The popover sets `--trigger-width` to the trigger's width, so it can match
+ * it, as here. A function child receives the same value as `triggerWidth`. */
 export const MatchTriggerWidth: Story = {
   render: (args) => (
     <OverlayTrigger>
       <Button variant="secondary" style={{ width: "320px" }}>
         Choose a workspace
       </Button>
-      <Popover {...args} style={surface}>
-        <View $p="3" style={{ width: "var(--trigger-width)" }}>
-          <Text $size="3">
-            This popover is exactly as wide as the button that opened it.
-          </Text>
-        </View>
+      <Popover
+        variant="popup"
+        {...args}
+        style={{ width: "var(--trigger-width)" }}
+      >
+        <Text $size="3">
+          This popover is exactly as wide as the button that opened it.
+        </Text>
       </Popover>
     </OverlayTrigger>
   ),
@@ -160,15 +146,13 @@ export const Standalone: Story = {
           Trigger
         </Button>
         <Popover
+          variant="popup"
           {...args}
           triggerRef={triggerRef}
           isOpen={isOpen}
           onOpenChange={setIsOpen}
-          style={surface}
         >
-          <View $p="3">
-            <Text $size="3">Positioned next to the trigger.</Text>
-          </View>
+          <Text $size="3">Positioned next to the trigger.</Text>
         </Popover>
       </>
     );
@@ -187,10 +171,8 @@ const triggerRef = useRef(null);
 const [isOpen, setIsOpen] = useState(true);
 
 <Button ref={triggerRef} onPress={() => setIsOpen(!isOpen)}>Trigger</Button>
-<Popover triggerRef={triggerRef} isOpen={isOpen} onOpenChange={setIsOpen}>
-  <View $p="3">
-    <Text $size="3">Positioned next to the trigger.</Text>
-  </View>
+<Popover variant="popup" triggerRef={triggerRef} isOpen={isOpen} onOpenChange={setIsOpen}>
+  <Text $size="3">Positioned next to the trigger.</Text>
 </Popover>
         `,
       },
