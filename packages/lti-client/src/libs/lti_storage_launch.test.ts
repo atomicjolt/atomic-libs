@@ -12,6 +12,15 @@ i18next.init({
 
 const openIdCookiePrefix = "oid_";
 
+// The Storage Access API methods are optional here so tests can add and
+// remove them; mocks of window.location / window.top are partial objects.
+const doc = document as unknown as {
+  hasStorageAccess?: () => Promise<boolean>;
+  requestStorageAccess?: () => Promise<boolean>;
+};
+const fakeLocation = (replace: () => void) => ({ replace }) as unknown as Location;
+const fakeTop = {} as Window;
+
 const settings: InitSettings = {
   state: "state",
   responseUrl:
@@ -27,6 +36,13 @@ const settings: InitSettings = {
   openIdCookiePrefix,
 };
 
+// ltiStorageLaunch handles settings without storage params (the platform
+// doesn't support the postMessage storage API), though the type requires them.
+const withoutStorageParams = {
+  ...settings,
+  ltiStorageParams: null,
+} as unknown as InitSettings;
+
 describe("test", () => {
   beforeEach(() => {
     document.body.innerHTML = `
@@ -39,17 +55,17 @@ describe("test", () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
-    delete document.hasStorageAccess;
-    delete document.requestStorageAccess;
+    delete doc.hasStorageAccess;
+    delete doc.requestStorageAccess;
     document.cookie = `${openIdCookiePrefix}state=; path=/; max-age=-1; SameSite=None;`;
   });
 
   it("launches in new window", () => {
     const openSpy = vi.spyOn(window, "open");
-    openSpy.mockImplementation(() => {});
+    openSpy.mockImplementation(() => null);
     launchNewWindow(settings);
     expect(openSpy).toHaveBeenCalledWith(settings.relaunchInitUrl);
-    expect(document.getElementById("button_launch_new_window").disabled).toBe(
+    expect((document.getElementById("button_launch_new_window") as HTMLButtonElement).disabled).toBe(
       true
     );
     expect(document.body.innerHTML).toContain("Please click");
@@ -61,58 +77,54 @@ describe("test", () => {
       `${openIdCookiePrefix}state=jwt`
     );
     const mockReplace = vi.fn();
-    vi.spyOn(window, "location", "get").mockReturnValue({
-      replace: mockReplace,
-    });
+    vi.spyOn(window, "location", "get").mockReturnValue(fakeLocation(mockReplace));
     await ltiStorageLaunch(settings);
     expect(mockReplace).toHaveBeenCalledWith(settings.responseUrl);
   });
 
   it("shows cookie error when in top frame", async () => {
-    await ltiStorageLaunch({ ...settings, ltiStorageParams: null });
+    await ltiStorageLaunch(withoutStorageParams);
     expect(document.body.innerHTML).toContain("check your browser");
     expect(document.body.innerHTML).not.toContain("Open in a new window");
   });
 
   it("shows launch in new window when not in top frame", async () => {
-    vi.spyOn(window, "top", "get").mockReturnValue({});
-    await ltiStorageLaunch({ ...settings, ltiStorageParams: null });
+    vi.spyOn(window, "top", "get").mockReturnValue(fakeTop);
+    await ltiStorageLaunch(withoutStorageParams);
     expect(document.body.innerHTML).toContain("Open in a new window");
   });
 
   it("shows storage api access link when available and not in top frame", async () => {
-    document.hasStorageAccess = () => Promise.resolve(false);
-    document.requestStorageAccess = () => Promise.resolve(false);
-    vi.spyOn(window, "top", "get").mockReturnValue({});
-    await ltiStorageLaunch({ ...settings, ltiStorageParams: null });
+    doc.hasStorageAccess = () => Promise.resolve(false);
+    doc.requestStorageAccess = () => Promise.resolve(false);
+    vi.spyOn(window, "top", "get").mockReturnValue(fakeTop);
+    await ltiStorageLaunch(withoutStorageParams);
     await new Promise(process.nextTick);
     expect(document.body.innerHTML).toContain("enable cookies");
   });
 
   it("doesn't show storage api access link when not available", async () => {
-    document.hasStorageAccess = () => Promise.reject();
-    document.requestStorageAccess = () => Promise.resolve(true);
-    vi.spyOn(window, "top", "get").mockReturnValue({});
-    await ltiStorageLaunch({ ...settings, ltiStorageParams: null });
+    doc.hasStorageAccess = () => Promise.reject();
+    doc.requestStorageAccess = () => Promise.resolve(true);
+    vi.spyOn(window, "top", "get").mockReturnValue(fakeTop);
+    await ltiStorageLaunch(withoutStorageParams);
     await new Promise(process.nextTick);
     expect(document.body.innerHTML).not.toContain("enable cookies");
   });
 
   it("doesn't show storage api access link when we already have access", async () => {
-    document.hasStorageAccess = () => Promise.resolve(true);
-    document.requestStorageAccess = () => Promise.resolve(true);
-    vi.spyOn(window, "top", "get").mockReturnValue({});
-    await ltiStorageLaunch({ ...settings, ltiStorageParams: null });
+    doc.hasStorageAccess = () => Promise.resolve(true);
+    doc.requestStorageAccess = () => Promise.resolve(true);
+    vi.spyOn(window, "top", "get").mockReturnValue(fakeTop);
+    await ltiStorageLaunch(withoutStorageParams);
     await new Promise(process.nextTick);
     expect(document.body.innerHTML).not.toContain("enable cookies");
   });
 
   it("redirects and sets cookie if storage access is granted", async () => {
-    document.requestStorageAccess = () => Promise.resolve(true);
+    doc.requestStorageAccess = () => Promise.resolve(true);
     const mockReplace = vi.fn();
-    vi.spyOn(window, "location", "get").mockReturnValue({
-      replace: mockReplace,
-    });
+    vi.spyOn(window, "location", "get").mockReturnValue(fakeLocation(mockReplace));
     const cookieSet = vi.spyOn(document, "cookie", "set");
     tryRequestStorageAccess(settings);
     await new Promise(process.nextTick);
@@ -124,7 +136,7 @@ describe("test", () => {
 
   it("shows an error if storage access is not granted", async () => {
     const logSpy = vi.spyOn(console, "log").mockReturnValue();
-    document.requestStorageAccess = () =>
+    doc.requestStorageAccess = () =>
       new Promise(function () {
         throw new Error("No Access");
       });

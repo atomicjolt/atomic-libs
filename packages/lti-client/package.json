@@ -6,6 +6,7 @@
   "typings": "dist/types/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "pretest": "npm run build",
     "test": "vitest run",
     "prepublishOnly": "npm run build"

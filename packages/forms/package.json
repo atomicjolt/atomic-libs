@@ -15,6 +15,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -p ./tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

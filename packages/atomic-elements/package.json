@@ -93,6 +93,7 @@
   },
   "scripts": {
     "build": "rm -rf dist && rollup --config rollup.config.js && rm -rf dist/cjs/types && mv dist/esm/types dist/types && node scripts/add-dts-extensions.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
