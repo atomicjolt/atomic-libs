@@ -1,5 +1,7 @@
 import React, { useContext, useRef } from "react";
 import { AriaModalOverlayProps, useModalOverlay } from "@react-aria/overlays";
+import { useDialog } from "@react-aria/dialog";
+import { mergeProps } from "@react-aria/utils";
 import { OverlayTriggerState, useOverlayTriggerState } from "react-stately";
 
 import { useContextProps } from "@hooks/useContextProps";
@@ -7,7 +9,7 @@ import { useRenderProps } from "@hooks/useRenderProps";
 import { OverlayTriggerStateContext } from "../OverlayTrigger/context";
 
 import { BaseModalProps, ModalChildren } from "./Modal.types";
-import { ModalContext } from "./Modal.context";
+import { ModalContext, ModalTitleContext } from "./Modal.context";
 import { ModalWrapper } from "./Modal.styles";
 import { ModalOverlay } from "./components/ModalOverlay";
 import { ModalHeader } from "./components/ModalHeader";
@@ -73,6 +75,17 @@ function ModalInternal(props: ModalInternalProps) {
   } = props;
   const ref = useRef<HTMLDivElement | null>(null);
   const { modalProps, underlayProps } = useModalOverlay(props, state, ref);
+  // role="dialog", labelled by Modal.Title (or by aria-label /
+  // aria-labelledby when there's no title).
+  const { dialogProps, titleProps } = useDialog(
+    {
+      id: rest.id,
+      "aria-label": rest["aria-label"],
+      "aria-labelledby": rest["aria-labelledby"],
+      "aria-describedby": rest["aria-describedby"],
+    },
+    ref
+  );
 
   useManageModalScroll(
     {
@@ -101,10 +114,12 @@ function ModalInternal(props: ModalInternalProps) {
         ref={ref}
         data-placement={isCentered ? "center" : "top"}
         {...rest}
-        {...modalProps}
+        {...mergeProps(modalProps, dialogProps)}
         {...renderProps}
       >
-        {typeof children === "function" ? children(state.close) : children}
+        <ModalTitleContext.Provider value={titleProps}>
+          {typeof children === "function" ? children(state.close) : children}
+        </ModalTitleContext.Provider>
       </ModalWrapper>
     </ModalOverlay>
   );
