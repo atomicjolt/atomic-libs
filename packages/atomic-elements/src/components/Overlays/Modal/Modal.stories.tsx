@@ -5,6 +5,9 @@ import { Button } from "../../Buttons/Button";
 import { MaterialIcon } from "../../Icons/MaterialIcon";
 import { OverlayTrigger } from "../OverlayTrigger";
 import { Text } from "@components/Typography/Text";
+import { Heading } from "@components/Typography/Heading";
+import { Flex } from "@components/Layout/Flex";
+import { View } from "@components/Layout/View";
 import {
   DimensionsArgTypes,
   OverflowArgTypes,
@@ -18,6 +21,7 @@ const meta: Meta<typeof Modal> = {
   title: "Overlays/Modals/Modal",
   component: Modal,
   parameters: {
+    layout: "centered",
     docs: {
       story: {
         inline: false,
@@ -208,31 +212,40 @@ export const PopupModal: Story = {
   },
 };
 
-/** The parts are optional: a modal can hold any content. */
+/** The parts are optional: a modal can hold any content. This one lays out
+ * its own content with `Flex`, and sets `$width` to keep it compact. */
 export const WithCustomContent: Story = {
   args: {
     ...Primary.args,
+    $width: "420px",
     children: (
-      <Text $size="20px">
-        You are able to put whatever content you'd like into the modal, the
-        helper components are there for the common use cases.
-      </Text>
+      <Flex $direction="column" $align="center" $gap="3">
+        <View
+          $bg="accent-clr-subtle"
+          style={{
+            color: "var(--accent-clr)",
+            borderRadius: "50%",
+            width: "64px",
+            height: "64px",
+            display: "grid",
+            placeItems: "center",
+          }}
+        >
+          <MaterialIcon icon="rocket_launch" size="large" />
+        </View>
+        <Heading $size="5" $align="center">
+          Welcome to your new workspace
+        </Heading>
+        <Text $size="3" $align="center" $color="text-clr-secondary">
+          Everything is set up. Take a quick tour to see where things are, or
+          jump straight in.
+        </Text>
+        <Flex $gap="2" $mt="2">
+          <Button variant="secondary">Maybe later</Button>
+          <Button variant="primary">Take the tour</Button>
+        </Flex>
+      </Flex>
     ),
-  },
-  parameters: {
-    docs: {
-      source: {
-        language: "jsx",
-        code: `
-<Modal isOpen>
-  <Text $size="20px">
-    You are able to put whatever content you'd like into the modal, the
-    helper components are there for the common use cases.
-  </Text>
-</Modal>
-        `,
-      },
-    },
   },
 };
 
