@@ -41,7 +41,7 @@ export const Primary: Story = {
   args: {
     isLoading: true,
     loadingMessage: "Loading...",
-    children: "This is the content",
+    children: <Text $size="4">This is the content</Text>,
   },
 };
 
@@ -50,7 +50,7 @@ export const Primary: Story = {
 export const Error: Story = {
   args: {
     error: "An error occurred",
-    children: "This is the content",
+    children: <Text $size="4">This is the content</Text>,
   },
 };
 
@@ -114,7 +114,7 @@ export const NoDataFallback: Story = {
 export const CustomizeLoadingState: Story = {
   args: {
     isLoading: true,
-    children: "This is the content",
+    children: <Text $size="4">This is the content</Text>,
     renderLoading: <SpinnerLoader aria-label="Loading" />,
   },
 };
@@ -124,7 +124,7 @@ export const CustomizeLoadingState: Story = {
 export const CustomizeErrorState: Story = {
   args: {
     error: "An error occurred",
-    children: "This is the content",
+    children: <Text $size="4">This is the content</Text>,
     renderError: (
       <Text $size="4" $color="error-clr" $weight="bold">
         Error!
