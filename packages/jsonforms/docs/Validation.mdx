@@ -109,6 +109,35 @@ Things to know:
   allow `null` in the `type`.
 - **It depends on `useDefaults`.** A custom AJV instance without `useDefaults: true` leaves cleared
   keys out.
+- **Your data isn't changed.** `useJsonForm` applies defaults to a copy of `data`. `isDirty` and
+  `reset()` use that copy, so a key filled from `default` doesn't count as a change.
+
+## Nullable fields
+
+If your API sends `null` for a field, the schema has to allow it, or the form is invalid before the
+user touches anything. For most fields, add `"null"` to the `type`:
+
+```json
+{ "type": ["string", "null"] }
+```
+
+A field with an `enum` or `oneOf` also needs `null` among its choices, because `null` has to match
+one of them. Use `oneOf` with a titled `null` option, so the select, radio or combobox shows a label
+for it:
+
+```json
+{
+  "type": ["string", "null"],
+  "oneOf": [
+    { "const": "us", "title": "United States" },
+    { "const": "eu", "title": "Europe" },
+    { "const": null, "title": "None" }
+  ]
+}
+```
+
+A `null` in an `enum` (`"enum": ["us", "eu", null]`) also validates, but its option is labelled
+"null".
 
 ## Values that aren't valid yet
 

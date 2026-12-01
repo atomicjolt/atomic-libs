@@ -39,8 +39,9 @@ Shared behavior:
   "Clearing a field" in [Validation](./Validation.mdx).
 - **Read-only:** a read-only form, or a `DISABLE` rule, renders inputs read-only rather than greyed
   out. ToggleSwitch has no read-only state, so it's disabled.
-- **Labels:** the label comes from the UI schema `label`, then the schema `title`. The schema
-  `description` shows under the field.
+- **Labels:** the label comes from `options.props.label`, then the UI schema `label`, then the
+  schema `title`. The help text under the field comes from `options.props.message`, then the schema
+  `description`.
 - **Width:** every control and cell with a width defaults to `size: "full"`, so the layout
   decides how wide it is: equal columns in a `HorizontalLayout`, the panel in a `Card`, the
   cell in a table. `options.trim: true` sets `"medium"`, and `options.props.size` sets any
