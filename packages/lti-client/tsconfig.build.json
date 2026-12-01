@@ -1,9 +1,17 @@
 {
   "extends": "../../tsconfig.json",
-  "exclude": ["**/*.test.ts"],
-  "include": ["src"],
+  "exclude": [
+    "**/*.test.ts",
+    "**/__mocks__"
+  ],
+  "include": [
+    "src"
+  ],
   "compilerOptions": {
-    "lib": ["ESNext", "dom"],
+    "lib": [
+      "ESNext",
+      "dom"
+    ],
     "rootDir": "./src",
     "outDir": "dist",
     "declarationDir": "dist/types"

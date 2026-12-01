@@ -5,17 +5,33 @@
   "module": "dist/esm/index.js",
   "main": "dist/cjs/index.cjs",
   "type": "module",
-  "types": "dist/types/index.d.ts",
+  "types": "dist/esm/types/index.d.ts",
   "files": [
     "dist",
-    "src"
+    "src",
+    "!src/**/*.spec.*",
+    "!src/**/*.stories.*",
+    "!src/**/__snapshots__",
+    "!src/**/__tests__",
+    "!src/**/*.mdx"
   ],
   "exports": {
-    "types": "./dist/types/index.d.ts",
-    "import": "./dist/esm/index.js",
-    "require": "./dist/cjs/index.cjs"
+    ".": {
+      "import": {
+        "types": "./dist/esm/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/types/index.d.ts",
+        "default": "./dist/cjs/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "dependencies": {
     "@internationalized/date": "^3.5.2",
     "@react-aria/button": "^3.9.5",
@@ -88,8 +104,9 @@
     "vite-plugin-dts": "^4.5.3"
   },
   "scripts": {
-    "build": "vite build && node scripts/add-dts-extensions.mjs",
+    "build": "vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
