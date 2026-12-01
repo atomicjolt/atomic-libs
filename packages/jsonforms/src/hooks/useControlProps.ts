@@ -28,12 +28,17 @@ export function useControlProps(
   props: ControlProps,
   { sized = true }: FieldPropsOptions = {},
 ) {
-  const { label, description, errors, required, enabled, uischema, config } =
-    props;
+  const { errors, required, enabled, uischema, config } = props;
 
   const options = { ...config, ...uischema.options };
   const { props: passthrough = {} } = options;
   const isInvalid = errors.length > 0;
+
+  // `options.props.label` / `options.props.message` override the schema's
+  // title / description, including for controls that render the label as
+  // children (CheckBox, ToggleSwitch).
+  const label = passthrough.label ?? props.label;
+  const description = passthrough.message ?? props.description;
 
   return {
     options,

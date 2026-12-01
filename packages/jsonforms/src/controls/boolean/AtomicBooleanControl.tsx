@@ -17,6 +17,11 @@ export function AtomicCheckBoxControl(props: ControlProps) {
   // A checkbox has no width, so it takes no size.
   const { label, helpText, fieldProps } = useControlProps(props, { sized: false });
   if (!visible) return null;
+  // CheckBox takes its label as children, so the resolved label goes there.
+  const { label: _label, message: _message, ...checkBoxProps } = fieldProps as typeof fieldProps & {
+    label?: unknown;
+    message?: unknown;
+  };
 
   return (
     <CheckBox
@@ -25,7 +30,7 @@ export function AtomicCheckBoxControl(props: ControlProps) {
       onChange={(value: boolean) => handleChange(path, value)}
       message={helpText.message}
       error={helpText.error}
-      {...fieldProps}
+      {...checkBoxProps}
     >
       {label}
     </CheckBox>
@@ -41,6 +46,8 @@ export function AtomicToggleControl(props: ControlProps) {
   const { data, path, handleChange, visible, enabled, id } = props;
   const { label, description, errorMessage, isInvalid, options } = useControlProps(props);
   if (!visible) return null;
+  // The resolved label renders as children and the description below.
+  const { label: _label, message: _message, ...toggleProps } = options.props ?? {};
 
   return (
     <div>
@@ -50,7 +57,7 @@ export function AtomicToggleControl(props: ControlProps) {
         onChange={(value: boolean) => handleChange(path, value)}
         isDisabled={!enabled}
         isInvalid={isInvalid}
-        {...options.props}
+        {...toggleProps}
       >
         {label}
       </ToggleSwitch>

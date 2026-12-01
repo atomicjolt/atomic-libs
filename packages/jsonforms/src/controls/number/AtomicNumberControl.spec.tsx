@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import type { JsonSchema } from "@jsonforms/core";
 import { controlFor, renderForm } from "../../testing/renderForm.js";
 import { renderCell } from "../../testing/renderCell.js";
 
@@ -39,6 +40,32 @@ describe("AtomicNumberControl", () => {
   it("shows a stored non-integer rounded for integer fields", () => {
     renderForm(schema, { uischema: controlFor("count"), data: { count: 3.7 } });
     expect(screen.getByRole("textbox", { name: "Count" })).toHaveValue("4");
+  });
+
+  describe('a nullable integer (type: ["integer", "null"])', () => {
+    const nullableSchema: JsonSchema = {
+      type: "object",
+      properties: { count: { type: ["integer", "null"], title: "Count" } },
+    };
+
+    it("doesn't accept a decimal point", async () => {
+      const form = renderForm(nullableSchema, { uischema: controlFor("count") });
+
+      await userEvent.type(screen.getByRole("textbox", { name: "Count" }), "3.7");
+      await userEvent.tab();
+
+      await waitFor(() => expect(form.latestData()).toEqual({ count: 37 }));
+    });
+
+    it("shows a stored non-integer rounded", () => {
+      renderForm(nullableSchema, { uischema: controlFor("count"), data: { count: 3.7 } });
+      expect(screen.getByRole("textbox", { name: "Count" })).toHaveValue("4");
+    });
+
+    it("renders as a cell with integer formatting", () => {
+      renderCell(nullableSchema, "count", { data: { count: 3.7 } });
+      expect(screen.getByRole("textbox", { name: "Count" })).toHaveValue("4");
+    });
   });
 
   it("stores undefined when cleared", async () => {
