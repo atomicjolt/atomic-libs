@@ -72,6 +72,44 @@ const form = useJsonForm({
 });
 ```
 
+## Clearing a field
+
+Clearing a field (emptying a text, number or date field, or deselecting every multi-select option)
+removes its key from the data, as JSON Forms' own renderers do. `JSON.stringify` then leaves the key
+out of the request body. For an API that treats a missing key as "unchanged" (a PATCH-style update),
+the field doesn't clear on the server.
+
+To send something else, give the property a `default`. `createAtomicAjv` turns on AJV's
+`useDefaults`, so a removed key is filled back in from `default` as soon as the form validates:
+
+| Schema | A cleared field sends |
+|---|---|
+| no `default` | nothing (the key is left out) |
+| `"type": "string", "default": ""` | `""` |
+| `"type": ["string", "null"], "default": null` | `null` |
+| `"type": "array", "default": []` | `[]` |
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "subtitle": { "type": "string", "default": "" },
+    "maxAttempts": { "type": ["integer", "null"], "default": null }
+  }
+}
+```
+
+Things to know:
+
+- **`default` is also the initial value.** A new form with no data for the field starts with it.
+- **A non-empty `default` can't be cleared.** With `"default": "draft"`, emptying the field puts
+  `"draft"` straight back.
+- **`required` can't fail.** The key is always present, so a `required` field with a `default`
+  never shows "Required". If the field must have a value, use `minLength: 1` for strings, and don't
+  allow `null` in the `type`.
+- **It depends on `useDefaults`.** A custom AJV instance without `useDefaults: true` leaves cleared
+  keys out.
+
 ## Values that aren't valid yet
 
 A field that can't hold a valid value, such as JSON text that doesn't parse, writes what the user
