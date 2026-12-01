@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";function t(e){if(e)return n.includes(e)?`var(--space-${e})`:e}var n;function r(){return(r=e((()=>{n=[`0`,`1`,`2`,`3`,`4`,`5`,`6`,`7`,`8`,`9`]})))()}export{t as n,r,n as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{kt as t}from"./iframe-CBLuKBTp.js";function n(e={}){let t=(0,r.useContext)(i);return{isLoading:e.isLoading??t?.isLoading,loadingLabel:e.loadingLabel??t?.loadingLabel}}var r,i;function a(){return(a=e((()=>{r=t(),i=(0,r.createContext)(void 0)})))()}export{a as n,n as r,i as t};

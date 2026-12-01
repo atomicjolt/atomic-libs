@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";function t(e,t){let n=n=>{let{[t]:r,theme:i}=n;return r&&i?.isToken?.(r)?{[e]:`var(--${r})`}:{[e]:r}};return n.defaults=e=>t=>n({...e,...t}),n}var n,r,i,a;function o(){return(o=e((()=>{n=t(`color`,`$color`),r=t(`background`,`$bg`),i=t(`stroke`,`$stroke`),a=t(`fill`,`$fill`)})))()}export{n as a,i,a as n,o as r,r as t};

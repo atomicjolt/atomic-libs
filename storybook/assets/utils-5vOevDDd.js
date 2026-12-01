@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";function t(e){return typeof e==`number`?`${e}px`:e}function n({ltr:e,rtl:t}){return({$rtl:n})=>n?t:e}function r(e){return t=>n=>e({...t,...n})}function i(e){return Object.fromEntries(Object.entries(e).filter(([e])=>e.startsWith(`$`)))}function a(){return(a=e((()=>{})))()}export{t as a,r as i,i as n,a as r,n as t};

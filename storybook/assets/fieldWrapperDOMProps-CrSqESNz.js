@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t,t as n}from"./filterDOMProps-PICRmxyX.js";function r(e){let{id:t,...r}=n(e);return r}function i(){return(i=e((()=>{t()})))()}export{i as n,r as t};
