@@ -1,12 +1,14 @@
 {
   "name": "@atomicjolt/lti-client",
   "version": "2.7.1",
+  "type": "commonjs",
   "description": "Client Javascript libraries to handle LTI.",
   "main": "dist/index.js",
   "typings": "dist/types/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack .",
     "pretest": "npm run build",
     "test": "vitest run",
     "prepublishOnly": "npm run build"
@@ -16,6 +18,9 @@
   ],
   "author": "Atomic Jolt",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "devDependencies": {
     "@atomicjolt/lti-types": "^1.2.8",
     "i18next": "^26.3.4",
@@ -29,6 +34,8 @@
   "files": [
     "dist",
     "src",
+    "!src/**/*.test.ts",
+    "!src/**/__mocks__",
     "README.md"
   ]
 }

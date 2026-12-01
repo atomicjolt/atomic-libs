@@ -29,6 +29,12 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      # Checks each package as it would be published: package.json fields and
+      # files (publint), and that its types resolve under every module setting
+      # (arethetypeswrong).
+      - name: Lint packages
+        run: npm run lint:packages
+
       - name: Run tests
         run: npm run test --workspaces --if-present
 
