@@ -143,7 +143,9 @@ The default text font is [Lato](https://fonts.google.com/specimen/Lato), and ico
 [Material Icons](https://fonts.google.com/icons). Your app has to load both; see
 [Installation](../Installation.mdx#2-load-the-fonts).
 
-The font family and the four weights `$weight` maps to are theme tokens. Token values are strings:
+The font family and the four weights `$weight` maps to are theme tokens. By default they use the
+weights Lato has: light is 300, regular 400, and bold 700. Lato has no 500, so medium is also 400.
+If you switch to a font with a medium weight, set it too. Token values are strings:
 
 ```ts
 import { createTheme, defaultTheme } from "@atomicjolt/atomic-elements";

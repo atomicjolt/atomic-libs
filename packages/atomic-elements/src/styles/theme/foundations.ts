@@ -12,9 +12,11 @@ export const border = {
 
 export const font = {
   "font-family": '"Lato", sans-serif',
-  "font-weight-light": "200",
+  // Weights Lato has (it has no 500, so medium is 400, the weight browsers
+  // fell back to anyway). With a font that has 500, set medium to 500.
+  "font-weight-light": "300",
   "font-weight-regular": "400",
-  "font-weight-medium": "500",
+  "font-weight-medium": "400",
   "font-weight-bold": "700",
 };
 
