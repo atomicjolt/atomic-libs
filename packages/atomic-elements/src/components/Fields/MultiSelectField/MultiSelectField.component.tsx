@@ -1,4 +1,5 @@
 import { forwardRef, useRef } from "react";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { PressResponder } from "@react-aria/interactions";
 
 import { ListBoxContext, ListStateContext } from "../../Dropdowns/ListBox";
@@ -89,7 +90,7 @@ function MultiSelectFieldInner<T extends object>(
   });
 
   return (
-    <MultiSelectFieldWrapper {...renderProps}>
+    <MultiSelectFieldWrapper {...renderProps} {...fieldWrapperDOMProps(props)}>
       <Provider
         values={[
           [MultiSelectStateContext.Provider, state],

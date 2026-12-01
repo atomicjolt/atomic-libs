@@ -2,7 +2,7 @@ import { setDisplayName } from "@utils/displayName";
 import React, { forwardRef, RefAttributes, useContext, type JSX } from "react";
 import { useSelectState } from "react-stately";
 import { HiddenSelect, useSelect } from "@react-aria/select";
-import { filterDOMProps } from "@react-aria/utils";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { PressResponder } from "@react-aria/interactions";
 import { CollectionBuilder } from "@react-aria/collections";
 
@@ -98,7 +98,7 @@ function SelectFieldInner<T extends object>(
   });
 
   return (
-    <SelectFieldWrapper {...renderProps} {...filterDOMProps(props)}>
+    <SelectFieldWrapper {...renderProps} {...fieldWrapperDOMProps(props)}>
       <HiddenSelect
         isDisabled={isDisabled}
         state={state}

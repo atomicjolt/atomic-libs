@@ -6,7 +6,7 @@ import { FieldProps } from "../Field";
 import { StyledField } from "../Field.styles";
 import { Provider } from "../../Internal/Provider";
 import { useRenderProps } from "@hooks";
-import { filterDOMProps } from "@react-aria/utils";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import {
   FieldErrorContext,
   FieldInputContext,
@@ -86,7 +86,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
     };
 
     return (
-      <StyledField ref={ref} {...renderProps} {...filterDOMProps(props)}>
+      <StyledField ref={ref} {...renderProps} {...fieldWrapperDOMProps(props)}>
         <Provider
           values={[
             [FieldLabelContext.Provider, labelProps],

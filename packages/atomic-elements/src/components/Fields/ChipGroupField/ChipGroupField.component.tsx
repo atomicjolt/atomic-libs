@@ -1,4 +1,5 @@
 import { setDisplayName } from "@utils/displayName";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import React, {
   DOMAttributes,
   forwardRef,
@@ -131,7 +132,7 @@ function ChipGroupFieldInner<T extends object>(
   });
 
   return (
-    <ChipGroupWrapper {...renderProps}>
+    <ChipGroupWrapper {...renderProps} {...fieldWrapperDOMProps(props)}>
       <Provider
         values={[
           [FieldLabelContext.Provider, labelProps],

@@ -1,4 +1,5 @@
 import React, { useRef } from "react";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { AriaFieldProps, useField } from "@react-aria/label";
 import {
   AriaProps,
@@ -76,7 +77,7 @@ export function Field(props: FieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <StyledField {...renderProps}>
+    <StyledField {...renderProps} {...fieldWrapperDOMProps(props)}>
       <Provider
         values={[
           [FieldLabelContext.Provider, labelProps],

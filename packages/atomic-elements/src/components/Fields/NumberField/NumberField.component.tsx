@@ -1,4 +1,5 @@
 import { setDisplayName } from "@utils/displayName";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { useRef } from "react";
 import { AriaNumberFieldProps, useNumberField } from "@react-aria/numberfield";
 import { useLocale } from "@react-aria/i18n";
@@ -71,7 +72,7 @@ export function NumberField(props: NumberFieldProps) {
   });
 
   return (
-    <StyledField {...renderProps}>
+    <StyledField {...renderProps} {...fieldWrapperDOMProps(props)}>
       <Provider
         values={[
           [FieldLabelContext.Provider, labelProps],
