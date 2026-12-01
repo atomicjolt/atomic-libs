@@ -23,6 +23,7 @@ import {
 export const atomicRenderers: JsonFormsRendererRegistryEntry[] = [
   // controls
   { tester: C.atomicTextControlTester, renderer: C.AtomicTextControl },
+  { tester: C.atomicSuggestControlTester, renderer: C.AtomicSuggestControl },
   { tester: C.atomicNumberControlTester, renderer: C.AtomicNumberControl },
   { tester: C.atomicCheckBoxControlTester, renderer: C.AtomicCheckBoxControl },
   { tester: C.atomicToggleControlTester, renderer: C.AtomicToggleControl },

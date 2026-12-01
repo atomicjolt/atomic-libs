@@ -1,4 +1,5 @@
 import { AtomicTextControl } from "./text/AtomicTextControl.js";
+import { AtomicSuggestControl } from "./text/AtomicSuggestControl.js";
 import { AtomicTextCell } from "./text/AtomicTextCell.js";
 import { AtomicNumberCell, AtomicNumberControl } from "./number/AtomicNumberControl.js";
 import {
@@ -24,6 +25,7 @@ import {
 
 export const UnwrappedControls = {
   AtomicTextControl,
+  AtomicSuggestControl,
   AtomicNumberControl,
   AtomicCheckBoxControl,
   AtomicToggleControl,

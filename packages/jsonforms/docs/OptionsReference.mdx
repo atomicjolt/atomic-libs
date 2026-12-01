@@ -13,6 +13,7 @@ they overlap, so existing UI schemas carry over.
 |---|---|---|---|
 | `type: "string"` | | TextInput | string |
 | `type: "string"` | `multi: true` | TextAreaInput | string |
+| `type: "string"`, no `enum` / `oneOf` | `suggest: ["…"]` | ComboBox offering the suggestions; any text allowed | string |
 | `type: "number"` / `"integer"` | | NumberInput (integers have no decimals) | number |
 | `type: "boolean"` | | CheckBox | boolean |
 | `type: "boolean"` | `toggle: true` | ToggleSwitch | boolean |
@@ -34,7 +35,8 @@ they overlap, so existing UI schemas carry over.
 Shared behavior:
 
 - **Empty values:** clearing a field stores `undefined`, never `""`. A multi-select with nothing
-  selected stores `undefined`.
+  selected stores `undefined`. A schema `default` changes what a cleared field holds; see
+  "Clearing a field" in [Validation](./Validation.mdx).
 - **Read-only:** a read-only form, or a `DISABLE` rule, renders inputs read-only rather than greyed
   out. ToggleSwitch has no read-only state, so it's disabled.
 - **Labels:** the label comes from the UI schema `label`, then the schema `title`. The schema
@@ -49,6 +51,24 @@ Shared behavior:
   ```
 
   CheckBox, ToggleSwitch and RadioGroup have no width and take no size.
+
+## Suggestions
+
+`options.suggest` is a list of strings to offer on a plain `string` field. The field still stores
+whatever is typed, so the list only helps the user; it doesn't limit the value. To allow only listed
+values, use an `enum` or `oneOf` with `autocomplete: true` instead.
+
+```json
+{
+  "type": "Control",
+  "scope": "#/properties/iss",
+  "options": { "suggest": ["https://canvas.instructure.com", "https://schoology.schoology.com"] }
+}
+```
+
+The list is static. If it comes from your API, build the uischema from the loaded data and memoize
+it on that data (`useJsonForm` needs a stable uischema). Fields with an `enum` / `oneOf`, or a
+`date`, `time` or `date-time` format, ignore `suggest`.
 
 ## Group
 

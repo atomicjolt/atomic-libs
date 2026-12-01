@@ -99,6 +99,17 @@ export const ComboBox: Story = {
   parameters: describe("`options.autocomplete: true` renders an `enum` or `oneOf` as a filterable ComboBox."),
 };
 
+export const Suggest: Story = {
+  args: field(
+    { type: "string", title: "Issuer" },
+    { suggest: ["https://canvas.instructure.com", "https://schoology.schoology.com"] },
+  ),
+  parameters: describe(
+    "`options.suggest` on a plain `string` renders a ComboBox that offers the listed values but " +
+      "stores whatever is typed. Unlike `autocomplete`, the value doesn't have to be in the list.",
+  ),
+};
+
 export const MultiSelect: Story = {
   args: field({
     type: "array",
