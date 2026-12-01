@@ -45,6 +45,7 @@ function sizeClasses(container: HTMLElement) {
 const sizedControls: [string, string, Record<string, any>?][] = [
   ["text", "text"],
   ["textarea", "text", { multi: true }],
+  ["suggest", "text", { suggest: ["a", "b"] }],
   ["number", "number"],
   ["integer", "integer"],
   ["enum select", "color"],
