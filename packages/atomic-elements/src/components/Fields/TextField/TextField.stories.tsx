@@ -19,6 +19,9 @@ export default {
   argTypes: {
     ...FieldStateControls,
     ...LoadingArgTypes,
+    size: {
+      table: { defaultValue: { summary: '"medium"' } },
+    },
     type: {
       control: "select",
       options: ["text", "email", "password", "search", "tel", "url"],

@@ -3,7 +3,7 @@
 exports[`DateField > matches snapshots > basic composition 1`] = `
 <DocumentFragment>
   <div
-    class="sc-bdDsCe ihCTRg aje-datefield"
+    class="sc-bdDsCe ihCTRg aje-datefield is-medium"
   >
     <label
       class="sc-fuztkK dZgNGq"
@@ -105,7 +105,7 @@ exports[`DateField > matches snapshots > basic composition 1`] = `
 exports[`DateField > matches snapshots > disabled state 1`] = `
 <DocumentFragment>
   <div
-    class="sc-bdDsCe ihCTRg aje-datefield"
+    class="sc-bdDsCe ihCTRg aje-datefield is-medium"
     data-disabled="true"
   >
     <label
@@ -197,7 +197,7 @@ exports[`DateField > matches snapshots > disabled state 1`] = `
 exports[`DateField > matches snapshots > required state 1`] = `
 <DocumentFragment>
   <div
-    class="sc-bdDsCe ihCTRg aje-datefield"
+    class="sc-bdDsCe ihCTRg aje-datefield is-medium"
     data-required="true"
   >
     <label
@@ -303,7 +303,7 @@ exports[`DateField > matches snapshots > required state 1`] = `
 exports[`DateField > matches snapshots > with granularity hour 1`] = `
 <DocumentFragment>
   <div
-    class="sc-bdDsCe ihCTRg aje-datefield"
+    class="sc-bdDsCe ihCTRg aje-datefield is-medium"
   >
     <label
       class="sc-fuztkK dZgNGq"
@@ -470,7 +470,7 @@ exports[`DateField > matches snapshots > with granularity hour 1`] = `
 exports[`DateField > matches snapshots > with message and error 1`] = `
 <DocumentFragment>
   <div
-    class="sc-bdDsCe ihCTRg aje-datefield"
+    class="sc-bdDsCe ihCTRg aje-datefield is-medium"
     data-invalid="true"
   >
     <label
@@ -592,7 +592,7 @@ exports[`DateField > matches snapshots > with message and error 1`] = `
 exports[`DateField > matches snapshots > with value 1`] = `
 <DocumentFragment>
   <div
-    class="sc-bdDsCe ihCTRg aje-datefield"
+    class="sc-bdDsCe ihCTRg aje-datefield is-medium"
   >
     <label
       class="sc-fuztkK dZgNGq"

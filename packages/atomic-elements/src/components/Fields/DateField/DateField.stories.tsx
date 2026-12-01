@@ -46,6 +46,9 @@ export default {
   },
   argTypes: {
     ...FieldStateControls,
+    size: {
+      table: { defaultValue: { summary: '"medium"' } },
+    },
     value: {
       control: false,
       description:

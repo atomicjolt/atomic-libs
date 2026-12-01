@@ -109,4 +109,29 @@ describe("DateField", () => {
     );
     expect(container.querySelectorAll("#start")).toHaveLength(1);
   });
+
+  describe("size", () => {
+    const renderDateField = (size?: "full" | "large") =>
+      render(
+        <DateField size={size}>
+          <Label>Date</Label>
+          <ComboInput>
+            <DateField.Segments>
+              {(_, index) => <DateField.Segment key={index} index={index} />}
+            </DateField.Segments>
+          </ComboInput>
+        </DateField>
+      );
+
+    test("defaults to medium", () => {
+      const { container } = renderDateField();
+      expect(container.firstElementChild).toHaveClass("is-medium");
+    });
+
+    test.each(["full", "large"] as const)("size=%s overrides it", (size) => {
+      const { container } = renderDateField(size);
+      expect(container.firstElementChild).toHaveClass(`is-${size}`);
+      expect(container.firstElementChild).not.toHaveClass("is-medium");
+    });
+  });
 });

@@ -26,8 +26,15 @@ export interface NumberFieldProps
 
 /** Provides the accessibility implementation for a number field and its associated label, error message, and description. */
 export function NumberField(props: NumberFieldProps) {
-  const { isDisabled, isRequired, isReadOnly, name, isLoading, loadingLabel } =
-    props;
+  const {
+    isDisabled,
+    isRequired,
+    isReadOnly,
+    name,
+    isLoading,
+    loadingLabel,
+    size = "medium",
+  } = props;
 
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -52,6 +59,7 @@ export function NumberField(props: NumberFieldProps) {
 
   const renderProps = useRenderProps({
     ...props,
+    size,
     componentClassName: "aje-input__number",
     values: { isInvalid, isDisabled, isReadOnly, isRequired },
     selectors: {

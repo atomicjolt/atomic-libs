@@ -11,6 +11,9 @@ export default {
   component: Field,
   argTypes: {
     ...FieldStateControls,
+    size: {
+      table: { defaultValue: { summary: '"medium"' } },
+    },
   },
 } as Meta<typeof Field>;
 

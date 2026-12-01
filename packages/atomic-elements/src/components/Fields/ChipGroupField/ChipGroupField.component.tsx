@@ -1,6 +1,12 @@
 import { setDisplayName } from "@utils/displayName";
 import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
-import React, { DOMAttributes, forwardRef, RefAttributes, useContext, type JSX } from "react";
+import React, {
+  DOMAttributes,
+  forwardRef,
+  RefAttributes,
+  useContext,
+  type JSX,
+} from "react";
 import { useTagGroup } from "@react-aria/tag";
 import { useListState } from "react-stately";
 import {
@@ -54,7 +60,9 @@ export interface ChipGroupFieldProps
   onRemove?: (removed: Set<Key>) => void;
   /** How multiple selection should behave in the collection. */
   selectionBehavior?: SelectionBehavior;
-  /** Size of the chip group */
+  /** Size of the chip group
+   * @default "medium"
+   */
   size?: ExtendedSize;
 }
 
@@ -96,7 +104,13 @@ interface ChipGroupFieldInnerProps<T extends object>
 function ChipGroupFieldInner<T extends object>(
   props: ChipGroupFieldInnerProps<T>
 ) {
-  const { isInvalid, isDisabled, isRequired, chipGroupRef } = props;
+  const {
+    isInvalid,
+    isDisabled,
+    isRequired,
+    chipGroupRef,
+    size = "medium",
+  } = props;
 
   const state = useListState({
     ...props,
@@ -109,6 +123,7 @@ function ChipGroupFieldInner<T extends object>(
   const renderProps = useRenderProps({
     componentClassName: "aje-chip-group",
     ...props,
+    size,
     selectors: {
       "data-disabled": isDisabled,
       "data-invalid": isInvalid,

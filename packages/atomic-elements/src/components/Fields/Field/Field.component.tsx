@@ -30,7 +30,9 @@ export interface FieldProps<R extends FieldRenderProps = FieldRenderProps>
     DomProps,
     AriaProps<AriaFieldProps>,
     FieldDomProps {
-  /** Size of the field and its input. */
+  /** Size of the field and its input.
+   * @default "medium"
+   */
   size?: ExtendedSize;
 }
 
@@ -41,10 +43,18 @@ export interface FieldProps<R extends FieldRenderProps = FieldRenderProps>
  * You may opt to use one of the other more specific field components if they suit your needs.
  */
 export function Field(props: FieldProps) {
-  const { isInvalid, isDisabled, isReadOnly, isRequired, name } = props;
+  const {
+    isInvalid,
+    isDisabled,
+    isReadOnly,
+    isRequired,
+    name,
+    size = "medium",
+  } = props;
 
   const renderProps = useRenderProps({
     ...props,
+    size,
     componentClassName: "aje-field",
     values: { isInvalid, isDisabled, isReadOnly, isRequired },
     selectors: {

@@ -49,6 +49,7 @@ export function DateField<T extends DateValue>(props: DateFieldProps<T>) {
     isRequired,
     isReadOnly,
     isInvalid: propIsInvalid,
+    size = "medium",
   } = props;
 
   const { locale } = useLocale();
@@ -76,6 +77,7 @@ export function DateField<T extends DateValue>(props: DateFieldProps<T>) {
 
   const renderProps = useRenderProps({
     ...props,
+    size,
     componentClassName: "aje-datefield",
     values: {
       isInvalid: isInvalid || propIsInvalid,

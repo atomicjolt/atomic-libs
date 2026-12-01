@@ -38,7 +38,9 @@ const renderers = [
 
 `useControlProps` turns JSON Forms' control props into atomic-elements field props:
 - `helpText`: `label`, `message` (the description) and `error`.
-- `fieldProps`: `isRequired`, `isReadOnly`, `isInvalid`, plus `options.props`.
+- `fieldProps`: `isRequired`, `isReadOnly`, `isInvalid`, `size` (`"full"`, or `"medium"` with
+  `options.trim`), plus `options.props`. For a component with no width `size` (like a checkbox),
+  call `useControlProps(props, { sized: false })` to leave `size` out.
 
 Store `undefined` when the field is cleared, so it behaves like the built-in controls.
 
