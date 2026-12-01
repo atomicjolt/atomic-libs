@@ -1,7 +1,7 @@
 import { RadioGroup } from "@atomicjolt/atomic-elements";
 import type { RadioGroupsProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormRadioGroupProps
   extends FormInputProps<RadioGroupsProps, RadioGroupsProps["value"]> {}

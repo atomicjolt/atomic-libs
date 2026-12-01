@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createAtomicAjv, LARGE_ONEOF_THRESHOLD } from "./createAtomicAjv";
+import { createAtomicAjv, LARGE_ONEOF_THRESHOLD } from "./createAtomicAjv.js";
 
 const options = (count: number) =>
   Array.from({ length: count }, (_, i) => ({ const: `v${i}`, title: `V${i}` }));

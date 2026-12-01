@@ -1,18 +1,18 @@
-import { AtomicTextControl } from "./text/AtomicTextControl";
-import { AtomicTextCell } from "./text/AtomicTextCell";
-import { AtomicNumberCell, AtomicNumberControl } from "./number/AtomicNumberControl";
+import { AtomicTextControl } from "./text/AtomicTextControl.js";
+import { AtomicTextCell } from "./text/AtomicTextCell.js";
+import { AtomicNumberCell, AtomicNumberControl } from "./number/AtomicNumberControl.js";
 import {
   AtomicCheckBoxCell,
   AtomicCheckBoxControl,
   AtomicToggleControl,
-} from "./boolean/AtomicBooleanControl";
+} from "./boolean/AtomicBooleanControl.js";
 import {
   AtomicComboBoxControl,
   AtomicRadioControl,
   AtomicSelectCell,
   AtomicSelectControl,
-} from "./enum/AtomicSelectControl";
-import { AtomicMultiSelectControl } from "./enum/AtomicMultiSelectControl";
+} from "./enum/AtomicSelectControl.js";
+import { AtomicMultiSelectControl } from "./enum/AtomicMultiSelectControl.js";
 import {
   AtomicDateCell,
   AtomicDateControl,
@@ -20,7 +20,7 @@ import {
   AtomicDateTimeControl,
   AtomicTimeCell,
   AtomicTimeControl,
-} from "./date/AtomicDateControls";
+} from "./date/AtomicDateControls.js";
 
 export const UnwrappedControls = {
   AtomicTextControl,

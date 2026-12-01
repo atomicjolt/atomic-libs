@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { resolveValue } from '../utils';
-import { StateDispatch, UpdateStateAction } from '../types';
+import { resolveValue } from '../utils.js';
+import { StateDispatch, UpdateStateAction } from '../types.js';
 
 type UseValidatedStateReturn<T, E> = [state: T, error: E | null, setState: StateDispatch<T>];
 

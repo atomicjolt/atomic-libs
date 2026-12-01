@@ -7,7 +7,10 @@
   "types": "dist/types/index.d.ts",
   "files": [
     "dist",
-    "src"
+    "lib",
+    "!lib/**/*.spec.*",
+    "!lib/stories",
+    "!lib/testing"
   ],
   "scripts": {
     "dev": "vite",

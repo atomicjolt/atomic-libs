@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { act, render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { JsonForms } from "@jsonforms/react";
 import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
 import type { ErrorObject } from "ajv";
-import { useJsonForm, UseJsonFormOptions, UseJsonFormResult } from "./useJsonForm";
-import { fieldError } from "../validation/fieldError";
+import { useJsonForm, UseJsonFormOptions, UseJsonFormResult } from "./useJsonForm.js";
+import { fieldError } from "../validation/fieldError.js";
 
 interface Data {
   name?: string;

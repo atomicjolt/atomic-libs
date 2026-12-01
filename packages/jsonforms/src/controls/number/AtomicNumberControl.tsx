@@ -9,7 +9,7 @@ import {
 } from "@jsonforms/core";
 import { withJsonFormsCellProps, withJsonFormsControlProps } from "@jsonforms/react";
 import { NumberInput } from "@atomicjolt/atomic-elements";
-import { useCellProps, useControlProps } from "../../hooks/useControlProps";
+import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
 
 const tester = or(isNumberControl, isIntegerControl);
 

@@ -14,8 +14,8 @@ import {
 } from "@jsonforms/core";
 import { withJsonFormsMultiEnumProps } from "@jsonforms/react";
 import { Item, Key, MultiSelect } from "@atomicjolt/atomic-elements";
-import { useControlProps } from "../../hooks/useControlProps";
-import { keysOf, valueOf } from "../../util/enumKeys";
+import { useControlProps } from "../../hooks/useControlProps.js";
+import { keysOf, valueOf } from "../../util/enumKeys.js";
 
 type MultiEnumProps = ControlProps & OwnPropsOfEnum & DispatchPropsOfMultiEnumControl;
 

@@ -16,8 +16,8 @@ import {
   withJsonFormsOneOfEnumProps,
 } from "@jsonforms/react";
 import { ComboBox, CustomSelect, Item, Key, Radio, RadioGroup } from "@atomicjolt/atomic-elements";
-import { useCellProps, useControlProps } from "../../hooks/useControlProps";
-import { keyOf, valueOf } from "../../util/enumKeys";
+import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
+import { keyOf, valueOf } from "../../util/enumKeys.js";
 
 type EnumControlProps = ControlProps & OwnPropsOfEnum;
 

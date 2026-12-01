@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef } from "react";
-import { useResizeHandler } from "../hooks/useResizeHandler";
+import { useResizeHandler } from "../hooks/useResizeHandler.js";
 import { ResizeIframe as ResizeIframeClient } from "@atomicjolt/lti-client";
 
 const resizer = new ResizeIframeClient();

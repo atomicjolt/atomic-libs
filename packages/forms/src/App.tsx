@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { Form, FormProvider } from "../lib";
+import { Form, FormProvider } from "../lib/index.js";
 import "./App.css";
 
 interface Fields {

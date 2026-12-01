@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { AllInputsExample } from "./examples/AllInputsExample";
+import { AllInputsExample } from "./examples/AllInputsExample.js";
 import source from "./examples/AllInputsExample.tsx?raw";
-import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory";
+import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
 
 const meta: Meta = {
   title: "All Inputs",

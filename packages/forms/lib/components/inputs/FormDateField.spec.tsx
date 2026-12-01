@@ -2,8 +2,8 @@ import { describe, expect, test } from "vitest";
 import { screen, within } from "@testing-library/react";
 import { CalendarDate } from "@internationalized/date";
 import { ComboInput, DateField } from "@atomicjolt/atomic-elements";
-import { Form } from "../Form";
-import { renderForm } from "../../testing/renderForm";
+import { Form } from "../Form.js";
+import { renderForm } from "../../testing/renderForm.js";
 
 function Segments() {
   return (

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { Form } from "../components/Form";
-import { DOCS_URL, describe, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory";
+import { Form } from "../components/Form.js";
+import { DOCS_URL, describe, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
 
 type Mode = "onSubmit" | "onBlur" | "onChange" | "onTouched" | "all";
 

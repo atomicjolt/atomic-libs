@@ -3,8 +3,8 @@ import {
   FormInputProps,
   LengthValdiators,
   PatternValidators,
-} from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+} from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormTextAreaInputProps
   extends FormInputProps<TextAreaInputProps, TextAreaInputProps["value"]>,

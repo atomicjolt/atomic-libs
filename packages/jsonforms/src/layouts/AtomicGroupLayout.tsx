@@ -7,8 +7,8 @@ import {
 } from "@jsonforms/core";
 import { withJsonFormsLayoutProps } from "@jsonforms/react";
 import { Heading, View } from "@atomicjolt/atomic-elements";
-import { AtomicLayoutRenderer } from "./AtomicLayoutRenderer";
-import { headingLevel, HeadingLevel } from "./heading";
+import { AtomicLayoutRenderer } from "./AtomicLayoutRenderer.js";
+import { headingLevel, HeadingLevel } from "./heading.js";
 
 export interface AtomicGroupLayoutOptions {
   /** Font size of the label: an atomic-elements scale step. @default "5" */

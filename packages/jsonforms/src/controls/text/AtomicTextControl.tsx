@@ -13,8 +13,8 @@ import {
   FieldTextArea,
   TextField,
 } from "@atomicjolt/atomic-elements";
-import { useControlProps } from "../../hooks/useControlProps";
-import { fromText, toText } from "./textValue";
+import { useControlProps } from "../../hooks/useControlProps.js";
+import { fromText, toText } from "./textValue.js";
 
 /** A string field. `options.multi` renders a textarea. */
 export function AtomicTextControl(props: ControlProps) {

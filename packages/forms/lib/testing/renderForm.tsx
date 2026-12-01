@@ -1,8 +1,8 @@
 import React from "react";
 import { render, screen, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { userEvent } from "@testing-library/user-event";
 import { expect, vi, type Mock } from "vitest";
-import { Form } from "../components/Form";
+import { Form } from "../components/Form.js";
 
 /** Renders `children` inside a `<Form>` with a submit button, and returns
  * helpers to submit it and read back the submitted values. */

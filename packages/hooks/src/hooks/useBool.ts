@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { InitialState } from '../types';
+import { InitialState } from '../types.js';
 
 type UseBooleanReturn = [value: boolean, toggle: () => void, set: (newState: boolean) => void];
 

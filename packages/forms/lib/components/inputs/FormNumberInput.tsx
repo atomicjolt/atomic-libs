@@ -1,7 +1,7 @@
 import { NumberInput } from "@atomicjolt/atomic-elements";
 import type { NumberInputProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps, PatternValidators, SizeValidators } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { FormInputProps, PatternValidators, SizeValidators } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormNumberInputProps
   extends FormInputProps<NumberInputProps, NumberInputProps["value"]>,

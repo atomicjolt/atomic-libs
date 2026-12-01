@@ -1,8 +1,8 @@
 import type { JsonSchema } from "@jsonforms/core";
 import { describe, expect, it } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { controlFor, renderForm } from "../../testing/renderForm";
+import { userEvent } from "@testing-library/user-event";
+import { controlFor, renderForm } from "../../testing/renderForm.js";
 
 const schema: JsonSchema = {
   type: "object",

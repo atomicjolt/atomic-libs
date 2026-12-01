@@ -1,7 +1,7 @@
 import { DatePicker } from "@atomicjolt/atomic-elements";
 import type { DatePickerProps } from "@atomicjolt/atomic-elements";
-import { DateValue, FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { DateValue, FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormDatePickerProps
   extends FormInputProps<DatePickerProps<DateValue>, DatePickerProps<DateValue>["value"]> {}

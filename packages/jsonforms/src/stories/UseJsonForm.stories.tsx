@@ -4,10 +4,10 @@ import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
 import type { ErrorObject } from "ajv";
 import { JsonForms } from "@jsonforms/react";
 import { Button, Flex, Text } from "@atomicjolt/atomic-elements";
-import { useJsonForm } from "../hooks/useJsonForm";
-import { fieldError } from "../validation/fieldError";
-import { atomicRenderers, devAtomicRenderers } from "../registry";
-import { control } from "./JsonFormsStory";
+import { useJsonForm } from "../hooks/useJsonForm.js";
+import { fieldError } from "../validation/fieldError.js";
+import { atomicRenderers, devAtomicRenderers } from "../registry.js";
+import { control } from "./JsonFormsStory.js";
 
 interface Profile {
   name?: string;

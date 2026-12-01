@@ -1,9 +1,9 @@
 import { MultiSelectField } from "@atomicjolt/atomic-elements";
 import type { MultiSelectFieldProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
-import { withFieldError } from "../FormErrorMessage";
-import { selectionToValue } from "./selection";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
+import { withFieldError } from "../FormErrorMessage.js";
+import { selectionToValue } from "./selection.js";
 
 export interface FormMultiSelectFieldProps<T extends object>
   extends FormInputProps<

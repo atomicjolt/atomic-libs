@@ -1,7 +1,7 @@
 import { ComboBox } from "@atomicjolt/atomic-elements";
 import type { Key, ComboBoxProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 import { useMemo } from "react";
 
 export interface FormComboBoxProps<T extends object>

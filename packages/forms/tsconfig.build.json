@@ -6,7 +6,7 @@
     "rootDir": "./lib",
     "outDir": "./dist",
     "declarationDir": "./dist/types",
-    "module": "esnext",
-    "moduleResolution": "bundler"
+    "module": "nodenext",
+    "moduleResolution": "nodenext"
   }
 }
