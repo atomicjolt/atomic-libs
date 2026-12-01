@@ -40,7 +40,16 @@ export interface PopoverProps
   id?: string;
 }
 
-/** A popover is an overlay element positioned relative to a target. */
+/**
+ * An overlay positioned next to a target, such as a panel that opens from a
+ * button. Put it in an `OverlayTrigger` after its trigger, or position it
+ * yourself with `triggerRef` and `isOpen`. Clicking outside it or pressing
+ * Escape closes it.
+ *
+ * It has no visual style of its own: give it a surface with its `--popover-*`
+ * CSS variables and a background. Menus, selects and date pickers style it
+ * through `variant`.
+ */
 export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
   (props: PopoverProps, ref) => {
     [props, ref] = useContextProps(PopoverContext, props, ref);
