@@ -3,10 +3,13 @@
 //
 // Matches the Rollup build (rollup.config.js): ESM with one file per source
 // module, a single CommonJS bundle, every bare import left external, and
-// source maps that point at the shipped `src/`. Output goes to `dist-vite/`
-// for now so the two builds can be compared side by side.
-import { isAbsolute, relative, resolve } from "node:path";
+// source maps that point at the shipped `src/`. Type declarations come from
+// vite-plugin-dts (the TypeScript compiler), and type errors fail the build.
+// Output goes to `dist-vite/` for now so the two builds can be compared side
+// by side.
+import { isAbsolute, resolve } from "node:path";
 import { defineConfig } from "vite";
+import dts from "vite-plugin-dts";
 
 const root = import.meta.dirname;
 const outDir = "dist-vite";
@@ -28,12 +31,24 @@ const isAlias = (id: string) =>
 const isExternal = (id: string) =>
   !id.startsWith(".") && !isAbsolute(id) && !id.startsWith("\0") && !isAlias(id);
 
-// Source map `sources` relative to the emitted file, pointing at `src/`.
-const sourcemapPathTransform = (source: string, mapPath: string) =>
-  relative(resolve(mapPath, ".."), resolve(resolve(mapPath, ".."), source));
-
 export default defineConfig({
   resolve: { alias },
+  plugins: [
+    dts({
+      tsconfigPath: "./tsconfig.build.json",
+      entryRoot: "src",
+      outDir: `${outDir}/types`,
+      // Rewrite the path aliases (`@components/...`) to relative imports.
+      pathsToAliases: true,
+      // The plugin only logs type errors; fail the build on them, as the
+      // Rollup TypeScript plugin did.
+      afterDiagnostic(diagnostics) {
+        if (diagnostics.length) {
+          throw new Error(`Type errors: ${diagnostics.length} (see above).`);
+        }
+      },
+    }),
+  ],
   oxc: {
     jsx: { runtime: "automatic" },
   },
@@ -56,7 +71,6 @@ export default defineConfig({
           preserveModules: true,
           preserveModulesRoot: "src",
           entryFileNames: "[name].js",
-          sourcemapPathTransform,
         },
         {
           format: "cjs",
@@ -65,7 +79,6 @@ export default defineConfig({
           // CommonJS .js file as ESM.
           entryFileNames: "index.cjs",
           exports: "named",
-          sourcemapPathTransform,
         },
       ],
     },

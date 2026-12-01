@@ -5,7 +5,8 @@
 //
 // Reports differences in: the files emitted, the names each entry exports
 // (ESM and CommonJS), the bare imports left external, and the type
-// declarations. Exits 1 if exports or external imports differ.
+// declarations. Exits 1 if exports, external imports or declarations
+// (beyond import lines) differ.
 
 import { copyFileSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -19,6 +20,7 @@ const builds = {
 };
 const require = createRequire(import.meta.url);
 let failed = false;
+const LIST_LIMIT = 20;
 
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -35,8 +37,10 @@ function report(title, a, b, { fatal = false } = {}) {
   const onlyVite = minus(b, a);
   const same = !onlyRollup.length && !onlyVite.length;
   console.log(`\n${same ? "✓" : fatal ? "✗" : "~"} ${title}: rollup ${a.length}, vite ${b.length}`);
-  for (const x of onlyRollup) console.log(`    only rollup: ${x}`);
-  for (const x of onlyVite) console.log(`    only vite:   ${x}`);
+  for (const x of onlyRollup.slice(0, LIST_LIMIT)) console.log(`    only rollup: ${x}`);
+  for (const x of onlyVite.slice(0, LIST_LIMIT)) console.log(`    only vite:   ${x}`);
+  const hidden = Math.max(0, onlyRollup.length - LIST_LIMIT) + Math.max(0, onlyVite.length - LIST_LIMIT);
+  if (hidden) console.log(`    … and ${hidden} more`);
   if (!same && fatal) failed = true;
 }
 
@@ -121,14 +125,26 @@ for (const sub of ["esm", "cjs"]) {
 // 4. Type declarations present in both builds but with different contents.
 const rollupTypes = files(join(builds.rollup.dir, "types"));
 const viteTypes = new Set(files(join(builds.vite.dir, "types")));
-const changed = rollupTypes.filter(
-  (f) =>
-    viteTypes.has(f) &&
-    readFileSync(join(builds.rollup.dir, "types", f), "utf8") !==
-      readFileSync(join(builds.vite.dir, "types", f), "utf8")
-);
-console.log(`\n${changed.length ? "~" : "✓"} type declarations with different contents: ${changed.length}`);
-for (const f of changed) console.log(`    ${f}`);
+// Quote style is ignored (vite-plugin-dts writes single quotes, tsc double),
+// and import lines are compared separately: the plugin rewrites
+// `import React from "react"` as `import { default as React } from "react"`
+// and drops inline `type` modifiers, which mean the same in a .d.ts.
+const read = (build, f) => readFileSync(join(builds[build].dir, "types", f), "utf8").replaceAll("'", '"');
+const body = (code) => code.split("\n").filter((line) => !line.startsWith("import ")).join("\n");
+const importsOnly = [];
+const changed = [];
+for (const f of rollupTypes) {
+  if (!viteTypes.has(f)) continue;
+  const a = read("rollup", f);
+  const b = read("vite", f);
+  if (a === b) continue;
+  (body(a) === body(b) ? importsOnly : changed).push(f);
+}
+console.log(`\n~ type declarations that differ only in import lines: ${importsOnly.length}`);
+console.log(`${changed.length ? "✗" : "✓"} type declarations that differ beyond imports: ${changed.length}`);
+for (const f of changed.slice(0, LIST_LIMIT)) console.log(`    ${f}`);
+if (changed.length > LIST_LIMIT) console.log(`    … and ${changed.length - LIST_LIMIT} more`);
+if (changed.length) failed = true;
 
-console.log(failed ? "\nExports or external imports differ." : "\nExports and external imports match.");
+console.log(failed ? "\nThe builds differ (see ✗ above)." : "\nExports, external imports and declarations match.");
 process.exit(failed ? 1 : 0);
