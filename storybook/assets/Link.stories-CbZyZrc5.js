@@ -1,0 +1,8 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{f as t,m as n}from"./iframe-CiBAhhf8.js";import{n as r,t as i}from"./Link.component-Dqwjn0yn.js";import{C as a,d as o,r as s,w as c,y as l}from"./helpers-D6SWD13x.js";var u,d,f;function p(){return(p=e((()=>{r(),t(),c(),u={title:`Typography/Link`,component:i,parameters:{layout:`centered`,cssprops:{link:n}},argTypes:{...o,...l,...a,...s,$decoration:{...a.$decoration,table:{...a.$decoration?.table,defaultValue:{summary:`"var(--link-text-decoration)"`}}},$color:{...s.$color,table:{...s.$color?.table,defaultValue:{summary:`"var(--link-text-clr)"`}}},as:{control:`select`,options:[`a`,`span`]},href:{control:`text`,description:`URL the link points to.`},target:{control:`select`,options:[`_blank`,`_self`,`_parent`,`_top`],description:"Where to open the linked URL, e.g. `_blank` for a new tab or window."},isDisabled:{control:`boolean`,description:"Whether the link is disabled. A disabled link can't be pressed and is marked `aria-disabled`.",table:{category:`State`}}}},d={args:{children:`Link`,href:`https://atomicjolt.com`,target:`_blank`,$size:`4`}},f=[`Default`],d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`{
+  args: {
+    children: "Link",
+    href: "https://atomicjolt.com",
+    target: "_blank",
+    $size: "4"
+  }
+}`,...d.parameters?.docs?.source}}}})))()}p();export{d as Default,f as __namedExportsOrder,u as default};
