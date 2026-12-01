@@ -69,7 +69,8 @@ values, use an `enum` or `oneOf` with `autocomplete: true` instead.
 
 The list is static. If it comes from your API, build the uischema from the loaded data and memoize
 it on that data (`useJsonForm` needs a stable uischema). Fields with an `enum` / `oneOf`, or a
-`date`, `time` or `date-time` format, ignore `suggest`.
+`date`, `time` or `date-time` format, ignore `suggest`, and so does `multi: true`, which renders a
+textarea.
 
 ## Group
 
