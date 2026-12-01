@@ -33,7 +33,9 @@ export function DateInput<T extends DateValue>(props: DateInputProps<T>) {
   const renderProps = useRenderProps({
     componentClassName: "aje-input__date",
     ...props,
-    size,
+    // DateField adds the size class itself; adding it here too would put two
+    // size classes on the same element.
+    size: undefined,
     selectors: fieldStatusSelectors(props),
   });
 
@@ -41,6 +43,7 @@ export function DateInput<T extends DateValue>(props: DateInputProps<T>) {
     <DateField
       {...renderProps}
       {...dateFieldProps}
+      size={size}
       style={{
         // The props of DateInput can affect the width due to number of segments shown,
         // so we shrink-to-fit the content but keep the default size as a floor.

@@ -11,8 +11,8 @@ they overlap, so existing UI schemas carry over.
 
 | Schema | UI schema options | Renders | Stores |
 |---|---|---|---|
-| `type: "string"` | | TextField | string |
-| `type: "string"` | `multi: true` | TextField with a textarea | string |
+| `type: "string"` | | TextInput | string |
+| `type: "string"` | `multi: true` | TextAreaInput | string |
 | `type: "number"` / `"integer"` | | NumberInput (integers have no decimals) | number |
 | `type: "boolean"` | | CheckBox | boolean |
 | `type: "boolean"` | `toggle: true` | ToggleSwitch | boolean |
@@ -28,7 +28,8 @@ they overlap, so existing UI schemas carry over.
 
 | Option | |
 |---|---|
-| `props` | Any props for the underlying atomic-elements component, e.g. `{ "placeholder": "e.g. Ada" }`. Applied last. |
+| `trim` | `true` gives the field its compact width (`size: "medium"`) instead of filling its layout. The width depends on the component: 200px for most inputs, 300px for a textarea, 230px for a time input. As in the material renderers. |
+| `props` | Any props for the underlying atomic-elements component, e.g. `{ "placeholder": "e.g. Ada" }`. Applied last, so they win over the defaults and `trim`. |
 
 Shared behavior:
 
@@ -38,6 +39,16 @@ Shared behavior:
   out. ToggleSwitch has no read-only state, so it's disabled.
 - **Labels:** the label comes from the UI schema `label`, then the schema `title`. The schema
   `description` shows under the field.
+- **Width:** every control and cell with a width defaults to `size: "full"`, so the layout
+  decides how wide it is: equal columns in a `HorizontalLayout`, the panel in a `Card`, the
+  cell in a table. `options.trim: true` sets `"medium"`, and `options.props.size` sets any
+  size (`"small"`, `"medium"`, `"large"`, `"full"` or `"auto"`) for one field:
+
+  ```json
+  { "type": "Control", "scope": "#/properties/zip", "options": { "props": { "size": "small" } } }
+  ```
+
+  CheckBox, ToggleSwitch and RadioGroup have no width and take no size.
 
 ## Group
 

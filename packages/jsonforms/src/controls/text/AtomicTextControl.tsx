@@ -5,37 +5,27 @@ import {
   rankWith,
 } from "@jsonforms/core";
 import { withJsonFormsControlProps } from "@jsonforms/react";
-import {
-  FieldErrorMessage,
-  FieldInput,
-  FieldLabel,
-  FieldMessage,
-  FieldTextArea,
-  TextField,
-} from "@atomicjolt/atomic-elements";
+import { TextAreaInput, TextInput } from "@atomicjolt/atomic-elements";
 import { useControlProps } from "../../hooks/useControlProps.js";
 import { fromText, toText } from "./textValue.js";
 
 /** A string field. `options.multi` renders a textarea. */
 export function AtomicTextControl(props: ControlProps) {
   const { data, path, handleChange, visible, id } = props;
-  const { options, label, description, errorMessage, fieldProps } =
-    useControlProps(props);
+  const { options, helpText, fieldProps } = useControlProps(props);
 
   if (!visible) return null;
 
+  const Input = options.multi ? TextAreaInput : TextInput;
+
   return (
-    <TextField
+    <Input
       id={id}
       value={toText(data)}
       onChange={(value: string) => handleChange(path, fromText(value))}
+      {...helpText}
       {...fieldProps}
-    >
-      <FieldLabel>{label}</FieldLabel>
-      {options.multi ? <FieldTextArea /> : <FieldInput />}
-      {description && <FieldMessage>{description}</FieldMessage>}
-      <FieldErrorMessage>{errorMessage}</FieldErrorMessage>
-    </TextField>
+    />
   );
 }
 

@@ -39,12 +39,12 @@ const describe = (text: string) => ({ docs: { description: { story: text } } });
 
 export const Vertical: Story = {
   args: { uischema: ui({ type: "VerticalLayout", elements: [control("first"), control("last"), control("email")] }) },
-  parameters: describe("`VerticalLayout` stacks its elements."),
+  parameters: describe("`VerticalLayout` stacks its elements. Each field fills the layout's width."),
 };
 
 export const Horizontal: Story = {
   args: { uischema: ui({ type: "HorizontalLayout", elements: [control("first"), control("last")] }) },
-  parameters: describe("`HorizontalLayout` puts its elements side by side at equal widths."),
+  parameters: describe("`HorizontalLayout` puts its elements side by side at equal widths. Each field fills its column."),
 };
 
 export const Group: Story = {

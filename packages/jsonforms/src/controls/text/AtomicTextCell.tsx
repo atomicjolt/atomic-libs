@@ -6,23 +6,24 @@ import {
 } from "@jsonforms/core";
 import { withJsonFormsCellProps } from "@jsonforms/react";
 import { FieldInput, FieldTextArea, TextField } from "@atomicjolt/atomic-elements";
+import { useCellProps } from "../../hooks/useControlProps.js";
 import { fromText, toText } from "./textValue.js";
 
-/** A string input with no label, description or error message. */
+/**
+ * A string input with no label, description or error message. Composed from
+ * `TextField` so it renders only the input (or textarea); `useCellProps`
+ * names it with `aria-label` and gives it the default width.
+ */
 export function AtomicTextCell(props: CellProps) {
-  const { data, path, handleChange, enabled, isValid, schema, uischema, id } =
-    props;
-  const options = { ...props.config, ...uischema.options };
+  const { data, path, handleChange, id } = props;
+  const { options, fieldProps } = useCellProps(props);
 
   return (
     <TextField
       id={id}
-      aria-label={schema.title ?? path}
       value={toText(data)}
       onChange={(value: string) => handleChange(path, fromText(value))}
-      isReadOnly={!enabled}
-      isInvalid={!isValid}
-      {...options.props}
+      {...fieldProps}
     >
       {options.multi ? <FieldTextArea /> : <FieldInput />}
     </TextField>

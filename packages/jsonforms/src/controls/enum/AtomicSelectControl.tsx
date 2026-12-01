@@ -47,7 +47,8 @@ export function AtomicSelectControl(props: EnumControlProps) {
 /** An `enum` / `oneOf` field as radio buttons (`options.format: "radio"`). */
 export function AtomicRadioControl(props: EnumControlProps) {
   const { data, path, handleChange, visible, id, options = [] } = props;
-  const { helpText, fieldProps } = useControlProps(props);
+  // A radio group has no width, so it takes no size.
+  const { helpText, fieldProps } = useControlProps(props, { sized: false });
   if (!visible) return null;
 
   return (

@@ -16,6 +16,9 @@ export default {
   argTypes: {
     // Options match the chip ids used in the stories below.
     ...MultiSelectionArgTypes,
+    size: {
+      table: { defaultValue: { summary: '"medium"' } },
+    },
     onRemove: {
       action: "onRemove",
       description: "Handler called when a user deletes a chip",

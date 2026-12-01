@@ -6,7 +6,7 @@ import { FieldProps } from "../Field";
 import { StyledField } from "../Field.styles";
 import { Provider } from "../../Internal/Provider";
 import { useRenderProps } from "@hooks";
-import { filterDOMProps } from "@react-aria/utils";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import {
   FieldErrorContext,
   FieldInputContext,
@@ -39,6 +39,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
       name,
       isLoading,
       loadingLabel,
+      size = "medium",
     } = props;
 
     const inputRef = useRef<HTMLInputElement>(null);
@@ -63,6 +64,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
 
     const renderProps = useRenderProps({
       ...props,
+      size,
       componentClassName: "aje-field__search",
       values: { isInvalid, isDisabled, isReadOnly, isRequired },
       selectors: {
@@ -84,7 +86,7 @@ export const SearchField = React.forwardRef<HTMLDivElement, SearchFieldProps>(
     };
 
     return (
-      <StyledField ref={ref} {...renderProps} {...filterDOMProps(props)}>
+      <StyledField ref={ref} {...renderProps} {...fieldWrapperDOMProps(props)}>
         <Provider
           values={[
             [FieldLabelContext.Provider, labelProps],

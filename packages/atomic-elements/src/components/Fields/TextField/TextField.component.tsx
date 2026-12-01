@@ -11,7 +11,7 @@ import {
   FieldMessageContext,
 } from "../contexts";
 import { useRenderProps } from "@hooks";
-import { filterDOMProps } from "@react-aria/utils";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { ComboInputContext } from "../ComboInput";
 import { TextAreaContext } from "../Atoms/TextArea";
 
@@ -32,6 +32,7 @@ export function TextField(props: TextFieldProps) {
     name,
     isLoading,
     loadingLabel,
+    size = "medium",
   } = props;
 
   const [inputElementType, setInputElementType] = useState<
@@ -75,6 +76,7 @@ export function TextField(props: TextFieldProps) {
 
   const renderProps = useRenderProps({
     ...props,
+    size,
     componentClassName: `aje-input__${type}`,
     values: { isInvalid, isDisabled, isReadOnly, isRequired },
     selectors: {
@@ -97,7 +99,7 @@ export function TextField(props: TextFieldProps) {
   };
 
   return (
-    <StyledField {...renderProps} {...filterDOMProps(props)}>
+    <StyledField {...renderProps} {...fieldWrapperDOMProps(props)}>
       <Provider
         values={[
           [FieldLabelContext.Provider, labelProps],

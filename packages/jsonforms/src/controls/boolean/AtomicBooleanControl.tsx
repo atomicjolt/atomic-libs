@@ -14,7 +14,8 @@ import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
 /** A `boolean` field as a checkbox. The label sits beside the box. */
 export function AtomicCheckBoxControl(props: ControlProps) {
   const { data, path, handleChange, visible, id } = props;
-  const { label, helpText, fieldProps } = useControlProps(props);
+  // A checkbox has no width, so it takes no size.
+  const { label, helpText, fieldProps } = useControlProps(props, { sized: false });
   if (!visible) return null;
 
   return (
@@ -62,7 +63,7 @@ export function AtomicToggleControl(props: ControlProps) {
 /** A `boolean` checkbox with no visible label. */
 export function AtomicCheckBoxCell(props: CellProps) {
   const { data, path, handleChange, id } = props;
-  const { fieldProps } = useCellProps(props);
+  const { fieldProps } = useCellProps(props, { sized: false });
 
   return (
     <CheckBox

@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef } from "react";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { useContextProps } from "@hooks/useContextProps";
 import { PressResponder } from "@react-aria/interactions";
 import { CollectionBuilder } from "@react-aria/collections";
@@ -113,7 +114,11 @@ function ComboBoxFieldInner<T extends object>(
   });
 
   return (
-    <ComboBoxFieldWrapper {...renderProps} ref={ref}>
+    <ComboBoxFieldWrapper
+      {...renderProps}
+      {...fieldWrapperDOMProps(props)}
+      ref={ref}
+    >
       <Provider
         values={[
           [ComboBoxFieldStateContext.Provider, state],

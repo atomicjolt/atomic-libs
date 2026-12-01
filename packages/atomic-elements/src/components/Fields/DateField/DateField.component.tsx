@@ -4,7 +4,7 @@ import {
   DateSegment as ReactStatelyDateSegment,
   useDateFieldState,
 } from "react-stately";
-import { filterDOMProps } from "@react-aria/utils";
+import { fieldWrapperDOMProps } from "@utils/fieldWrapperDOMProps";
 import { createContext } from "react";
 import { DOMAttributes } from "@react-types/shared";
 import {
@@ -49,6 +49,7 @@ export function DateField<T extends DateValue>(props: DateFieldProps<T>) {
     isRequired,
     isReadOnly,
     isInvalid: propIsInvalid,
+    size = "medium",
   } = props;
 
   const { locale } = useLocale();
@@ -76,6 +77,7 @@ export function DateField<T extends DateValue>(props: DateFieldProps<T>) {
 
   const renderProps = useRenderProps({
     ...props,
+    size,
     componentClassName: "aje-datefield",
     values: {
       isInvalid: isInvalid || propIsInvalid,
@@ -97,12 +99,8 @@ export function DateField<T extends DateValue>(props: DateFieldProps<T>) {
     fieldProps,
   };
 
-  // `id` belongs to the segments element (it arrives there through
-  // fieldProps), so keep it off the wrapper to avoid a duplicate id.
-  const { id: _id, ...domProps } = filterDOMProps(props);
-
   return (
-    <StyledField {...renderProps} {...domProps} ref={ref}>
+    <StyledField {...renderProps} {...fieldWrapperDOMProps(props)} ref={ref}>
       <Provider
         values={[
           [FieldLabelContext.Provider, labelProps],
