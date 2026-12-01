@@ -1,6 +1,7 @@
 import {
   CellProps,
   ControlProps,
+  hasType,
   isIntegerControl,
   isNumberControl,
   or,
@@ -16,7 +17,8 @@ const tester = or(isNumberControl, isIntegerControl);
 /** Number props shared by the control and the cell. */
 function numberProps(props: ControlProps | CellProps) {
   const { data, path, handleChange, schema, id } = props;
-  const isInteger = schema.type === "integer";
+  // hasType also matches a type array such as ["integer", "null"].
+  const isInteger = hasType(schema, "integer");
 
   return {
     id,
