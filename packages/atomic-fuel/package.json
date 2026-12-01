@@ -1,6 +1,7 @@
 {
   "name": "@atomicjolt/atomic-fuel",
   "version": "7.0.5",
+  "type": "commonjs",
   "description": "Atomic Jolt's front-end library code",
   "scripts": {
     "test": "vitest run",
@@ -16,7 +17,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/atomicjolt/atomic-libs.git"
+    "url": "git+https://github.com/atomicjolt/atomic-libs.git"
   },
   "keywords": [
     "react",
@@ -25,6 +26,9 @@
   ],
   "author": "atomicjolt (http://github.com/atomicjolt)",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "bugs": {
     "url": "https://github.com/atomicjolt/atomic-libs/issues"
   },

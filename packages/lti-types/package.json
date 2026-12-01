@@ -1,6 +1,7 @@
 {
   "name": "@atomicjolt/lti-types",
   "version": "1.2.8",
+  "type": "commonjs",
   "description": "LTI Typescript definitions.",
   "main": "dist/index.js",
   "typings": "dist/types/index.d.ts",
@@ -16,6 +17,9 @@
   ],
   "author": "Atomic Jolt",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "files": [
     "dist",
     "src",
