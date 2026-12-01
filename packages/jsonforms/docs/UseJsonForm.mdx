@@ -91,5 +91,8 @@ const onSave = () => {
 
 - Errors are hidden (`ValidateAndHide`) until the first failed submit, then shown
   (`ValidateAndShow`). `reset()` hides them again. `showErrors` reflects which.
+- Clearing a field removes its key from `data`, so `onSubmit` receives no key for it. Give the
+  property a schema `default` (such as `""` or `null`) to send that instead. See "Clearing a field"
+  in [Validation](./Validation.mdx).
 - JSON Forms reports changes with a 10ms delay, so `data` and `errors` trail keystrokes slightly.
   The hook validates the initial data itself, so a fresh form isn't treated as valid.
