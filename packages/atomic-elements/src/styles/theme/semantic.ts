@@ -119,6 +119,7 @@ export const deprecatedColors = {
 /** Shadows. Defined per color scheme because dark surfaces need heavier ones. */
 // prettier-ignore
 export const effects = {
+  "shadow-xs": "0 1px 2px hsla(0, 0%, 0%, 0.06)",
   "shadow-sm": "0 1px 3px hsla(0, 0%, 0%, 0.5)",
   "shadow-md": "0 2px 4px 0 hsla(0, 0%, 0%, 0.1)",
   "shadow-lg": "0 10px 40px hsla(0, 0%, 0%, 0.25)",
@@ -217,6 +218,7 @@ export const darkColors = {
 /** Dark surfaces need heavier shadows to read. */
 // prettier-ignore
 export const darkEffects = {
+  "shadow-xs": "0 1px 2px hsla(0, 0%, 0%, 0.4)",
   "shadow-sm": "0 1px 3px hsla(0, 0%, 0%, 0.8)",
   "shadow-md": "0 2px 6px 0 hsla(0, 0%, 0%, 0.5)",
   "shadow-lg": "0 10px 40px hsla(0, 0%, 0%, 0.7)",

@@ -185,12 +185,18 @@ export const calendar = {
 export const card = {
   "card-bg-clr": "{background-clr-subtle}",
   "card-text-clr": "{text-clr}",
-  "card-radius": "{radius}",
-  "card-border": "none",
-  "card-padding": "10px",
+  // Concentric with the panels: outer radius = panel radius + inset
+  "card-radius": "calc({card-panel-radius} + {card-padding})",
+  "card-border": "1px solid {border-clr}",
+  "card-shadow": "none",
+  "card-padding": "{space-2}",
+  "card-header-padding": "{space-1} {card-panel-padding}",
   "card-panel-bg-clr": "{background-clr}",
   "card-panel-text-clr": "{text-clr}",
-  "card-panel-padding": "10px",
+  "card-panel-radius": "{radius}",
+  "card-panel-border": "1px solid {border-clr}",
+  "card-panel-shadow": "{shadow-xs}",
+  "card-panel-padding": "{space-4}",
   "card-divider-border": "1px solid {border-clr}",
   "card-divider-margin": "10px",
 };

@@ -72,7 +72,15 @@ function CardTitle(props: TextProps) {
 
 /** Card Header. Wraps Card.Title and optionally some actions. Handles padding */
 function CardHeader(props: FlexProps) {
-  return <Flex $gap="2" $mb="var(--card-padding)" $align="center" {...props} />;
+  return (
+    <Flex
+      $gap="2"
+      $p="var(--card-header-padding)"
+      $mb="var(--card-padding)"
+      $align="center"
+      {...props}
+    />
+  );
 }
 
 /** Card Grid. Wraps a set of Card.Panel components in a grid container */
