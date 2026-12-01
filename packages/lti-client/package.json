@@ -5,8 +5,9 @@
   "main": "dist/index.js",
   "typings": "dist/types/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack .",
     "pretest": "npm run build",
     "test": "vitest run",
     "prepublishOnly": "npm run build"
@@ -29,6 +30,8 @@
   "files": [
     "dist",
     "src",
+    "!src/**/*.test.ts",
+    "!src/**/__mocks__",
     "README.md"
   ]
 }

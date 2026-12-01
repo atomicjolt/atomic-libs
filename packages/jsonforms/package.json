@@ -13,8 +13,9 @@
     "!src/testing"
   ],
   "scripts": {
-    "build": "tsc -p ./tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p ./tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack . --profile esm-only",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepublishOnly": "npm run build"

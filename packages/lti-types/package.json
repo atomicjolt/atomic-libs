@@ -5,8 +5,9 @@
   "main": "dist/index.js",
   "typings": "dist/types/index.d.ts",
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.build.json",
+    "lint:package": "publint --strict --pack npm && attw --pack .",
     "pretest": "npm run build",
     "prepublishOnly": "npm run build"
   },

@@ -31,8 +31,9 @@
   },
   "scripts": {
     "clean": "rm -rf dist",
-    "build": "npm run clean && tsc",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack . --profile esm-only",
     "pretest": "npm run build",
     "test": "vitest run",
     "prepublishOnly": "npm run build"

@@ -21,8 +21,9 @@
     "ts-node": "^10.7.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack . --profile esm-only",
     "fmt": "prettier --write \"src/**/*.ts\"",
     "test": "vitest run",
     "prepublishOnly": "npm run build"
