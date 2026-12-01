@@ -47,7 +47,9 @@ export function AtomicSuggestControl(props: ControlProps) {
   );
 }
 
-const hasSuggest: Tester = (uischema) => Array.isArray(uischema.options?.suggest);
+// `options.multi` asks for a textarea, which wins over suggestions.
+const hasSuggest: Tester = (uischema) =>
+  Array.isArray(uischema.options?.suggest) && uischema.options?.multi !== true;
 
 // A plain string: enum / oneOf fields use the select controls, and date-like
 // formats the date controls, even with `options.suggest`.
