@@ -19,10 +19,11 @@ export function Loading(props: LoadingProviderProps) {
   const { isLoading, loadingLabel } = props;
 
   const t = useTranslations();
+  const label = loadingLabel ?? t("loading");
 
   const value = useMemo<LoadingProps>(
-    () => ({ isLoading, loadingLabel: t("loading") }),
-    [isLoading, loadingLabel]
+    () => ({ isLoading, loadingLabel: label }),
+    [isLoading, label]
   );
 
   const renderProps = useRenderProps<LoadingProps>({
@@ -39,7 +40,7 @@ export function Loading(props: LoadingProviderProps) {
         aria-busy={isLoading ? "true" : undefined}
       >
         <VisuallyHidden role="status" aria-live="polite">
-          {isLoading ? loadingLabel : ""}
+          {isLoading ? label : ""}
         </VisuallyHidden>
         {renderProps.children}
       </div>
