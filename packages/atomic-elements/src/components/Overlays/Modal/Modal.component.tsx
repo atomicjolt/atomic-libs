@@ -26,7 +26,11 @@ export interface ModalProps extends BaseModalProps {
  * `Modal.Body` and `Modal.Footer`, or any content of your own.
  *
  * Open and close it with `isOpen` / `onOpenChange`, or put it in an
- * `OverlayTrigger` with the element that opens it.
+ * `OverlayTrigger` with the element that opens it. Escape closes it; clicking
+ * outside it doesn't.
+ *
+ * For confirmations and errors, `ConfirmationModal` and `ErrorModal` are
+ * ready-made versions.
  */
 export function Modal(props: ModalProps) {
   let ref = useRef(null);
