@@ -1,38 +1,11 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
+// The demo app (`npm run dev`) and tests. The package itself is built with
+// tsc (`npm run build`).
 import { defineConfig } from "vite";
-import { resolve } from "path";
 import react from "@vitejs/plugin-react-swc";
-import dts from "vite-plugin-dts";
 
 export default defineConfig({
-  plugins: [react(), dts({ include: ["lib"], copyDtsFiles: true })],
-  build: {
-    copyPublicDir: false,
-    lib: {
-      entry: resolve(import.meta.dirname, "lib/index.ts"),
-      formats: ["es"],
-    },
-    rollupOptions: {
-      external: [
-        "react",
-        "react-dom",
-        "react/jsx-runtime",
-        "react-hook-form",
-        "@atomicjolt/atomic-elements",
-        "@hookform/error-message",
-      ],
-      output: {
-        globals: {
-          react: "React",
-          jsx: "React",
-          "react/jsx-runtime": "React",
-          "react-dom": "ReactDOM",
-        },
-        assetFileNames: "assets/[name][extname]",
-        entryFileNames: "[name].js",
-      },
-    },
-  },
+  plugins: [react()],
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],

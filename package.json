@@ -56,7 +56,6 @@
     "tsx": "^4.19.2",
     "typescript": "^6.0.0",
     "vite": "^8.4.0",
-    "vite-plugin-dts": "4.5.3",
     "vitest": "^5.0.0",
     "wouter": "^3.13.0"
   },
