@@ -8,7 +8,6 @@ import { LoadingArgTypes } from "@sb/helpers";
 const meta: Meta<typeof LoadingStatus> = {
   title: "Feedback/LoadingStatus",
   component: LoadingStatus,
-  tags: ["!autodocs"],
   parameters: {
     cssprops: { loader },
   },
@@ -36,6 +35,8 @@ export default meta;
 
 type Story = StoryObj<typeof LoadingStatus>;
 
+/** While `isLoading` is true, a loader shows instead of the children, with
+ * `loadingMessage` beneath it. Turn off `isLoading` to see the children. */
 export const Primary: Story = {
   args: {
     isLoading: true,
@@ -44,6 +45,8 @@ export const Primary: Story = {
   },
 };
 
+/** When `error` is set, an `ErrorBanner` containing it shows instead of the
+ * children. `error` is checked first, so it shows even while `isLoading`. */
 export const Error: Story = {
   args: {
     error: "An error occurred",
@@ -51,26 +54,9 @@ export const Error: Story = {
   },
 };
 
-export const CustomizeLoadingState: Story = {
-  args: {
-    isLoading: true,
-    children: "This is the content",
-    renderLoading: <SpinnerLoader aria-label="Loading" />,
-  },
-};
-
-export const CustomizeErrorState: Story = {
-  args: {
-    error: "An error occurred",
-    children: "This is the content",
-    renderError: (
-      <Text $size="4" $color="error-clr" $weight="bold">
-        Error!
-      </Text>
-    ),
-  },
-};
-
+/** To render something that depends on loaded data, pass the data as `data`
+ * and `children` as a function. The function receives the data, and is only
+ * called once loading has finished, so it never sees missing data. */
 export const WithData: Story = {
   args: {
     children: (data: any) => <Text $size="4">{data}</Text>,
@@ -89,6 +75,8 @@ export const WithData: Story = {
   },
 };
 
+/** When `data` is `null`, `fallback` renders instead of the children, for
+ * example when a request finished but found nothing. */
 export const NoDataFallback: Story = {
   args: {
     data: null,
@@ -116,5 +104,31 @@ export const NoDataFallback: Story = {
 `,
       },
     },
+  },
+};
+
+/** `renderLoading` replaces the loader. An element, like this one, renders as
+ * is. A component receives the loading props (`aria-label`, `message`,
+ * `placement`, `orientation`), so `loadingMessage` and `loadingLabel` only
+ * apply to a component. */
+export const CustomizeLoadingState: Story = {
+  args: {
+    isLoading: true,
+    children: "This is the content",
+    renderLoading: <SpinnerLoader aria-label="Loading" />,
+  },
+};
+
+/** `renderError` replaces the error banner. An element, like this one, renders
+ * as is. A component receives `{ error }`. */
+export const CustomizeErrorState: Story = {
+  args: {
+    error: "An error occurred",
+    children: "This is the content",
+    renderError: (
+      <Text $size="4" $color="error-clr" $weight="bold">
+        Error!
+      </Text>
+    ),
   },
 };

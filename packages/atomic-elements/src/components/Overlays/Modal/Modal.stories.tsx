@@ -60,11 +60,15 @@ export default meta;
 
 type Story = StoryObj<typeof Modal>;
 
-// NOTE: rendering these stories inline causes the code display to break, so we
-// provide the source manually. Ideally this would be fixed in the future. In the meantime
-// we can use the `parameters.docs.source` to provide the source code manually. Make sure
-// to update the source code if the component changes.
+// The stories render in iframes on the docs page (`inline: false` above), so a
+// fixed-position modal doesn't cover the page. Storybook's generated "Show
+// code" snippets break for these stories, so most set `parameters.docs.source`
+// by hand: keep it in sync when you change a story.
 
+/** A modal built from its parts: `Modal.Header` (a row; `Modal.Title` grows
+ * to push the close button to the end), `Modal.Body` (adds space above and
+ * below) and `Modal.Footer` (right-aligns its buttons). Each part is
+ * optional. `isOpen` keeps this one open. */
 export const Primary: Story = {
   args: {
     isOpen: true,
@@ -84,6 +88,11 @@ export const Primary: Story = {
   },
 };
 
+/** [`OverlayTrigger`](?path=/docs/elements-overlays-overlaytrigger--overview)
+ * manages the open state: its first child (here a `Button`) opens the modal.
+ * Pass the modal's children as a function to get a `close` function, and call
+ * it from the modal's buttons. Without a trigger, control the modal with
+ * `isOpen` and `onOpenChange`. */
 export const WithOverlayTrigger: Story = {
   render: (args) => {
     return (
@@ -144,6 +153,8 @@ export const WithOverlayTrigger: Story = {
   },
 };
 
+/** The same parts work for small, single-purpose modals. Size the modal with
+ * style props, here `$width`. */
 export const PopupModal: Story = {
   args: {
     ...Primary.args,
@@ -197,6 +208,7 @@ export const PopupModal: Story = {
   },
 };
 
+/** The parts are optional: a modal can hold any content. */
 export const WithCustomContent: Story = {
   args: {
     ...Primary.args,
@@ -224,6 +236,8 @@ export const WithCustomContent: Story = {
   },
 };
 
+/** A modal sits near the top of the viewport by default. `isCentered` centers
+ * it vertically. */
 export const Centered: Story = {
   args: {
     ...Primary.args,
