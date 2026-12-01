@@ -20,7 +20,6 @@ const meta: Meta<ToolTipStoryArgs> = {
   title: "Overlays/ToolTip",
   component: ToolTip,
   subcomponents: { ToolTipTrigger, ToolTipTarget },
-  tags: ["!autodocs"],
   parameters: {
     layout: "centered",
     cssprops: { tooltip },
@@ -89,6 +88,9 @@ export default meta;
 
 type Story = StoryObj<ToolTipStoryArgs>;
 
+/** Hover or focus the button. A `ToolTipTrigger` takes two children: the
+ * target, then the `ToolTip`. Controls marked "Set on `ToolTipTrigger`" are
+ * the trigger's props. */
 export const Primary: Story = {
   render: (args) => {
     const {
@@ -125,6 +127,8 @@ export const Primary: Story = {
   },
 };
 
+/** `defaultOpen` on `ToolTipTrigger` opens the tooltip on the first render.
+ * After that it opens and closes as usual. */
 export const DefaultOpen: Story = {
   render: Primary.render,
   args: {
@@ -133,6 +137,8 @@ export const DefaultOpen: Story = {
   },
 };
 
+/** Inputs work as targets too: the tooltip opens when the field is hovered or
+ * focused. `placement="bottom"` keeps it clear of the label. */
 export const InputTarget: Story = {
   ...Primary,
   args: {
@@ -142,6 +148,9 @@ export const InputTarget: Story = {
   },
 };
 
+/** To use an element that isn't focusable, like this heading, wrap it in
+ * `ToolTipTarget`. It makes the element focusable, so keyboard users can open
+ * the tooltip too. */
 export const WithCustomTarget: Story = {
   ...Primary,
   args: {
@@ -154,6 +163,8 @@ export const WithCustomTarget: Story = {
   },
 };
 
+/** An icon on its own isn't focusable. Set `isFocusable` on `MaterialIcon` so
+ * keyboard users can reach its tooltip. */
 export const IconWithTooltip: Story = {
   ...Primary,
   args: {
@@ -161,5 +172,32 @@ export const IconWithTooltip: Story = {
     target: (
       <MaterialIcon icon="info" size="large" variant="outlined" isFocusable />
     ),
+  },
+};
+
+/** With a `delay`, the first tooltip waits before opening. Once one has
+ * opened, tooltips are "warmed up": hover another target and its tooltip
+ * opens immediately. They stay warm until 500ms (or `closeDelay`, if longer)
+ * after the last one closes. Here, hover the first button, wait for its
+ * tooltip, then move to the second.
+ *
+ * `delay` and `closeDelay` are 0 by default, so this only applies when you set
+ * a delay. Keyboard focus always opens a tooltip immediately. */
+export const WarmupAndCooldown: Story = {
+  render: ({ delay, closeDelay }) => (
+    <div style={{ display: "flex", gap: "12px" }}>
+      <ToolTipTrigger delay={delay} closeDelay={closeDelay}>
+        <Button>Hover me first</Button>
+        <ToolTip>I wait for the delay.</ToolTip>
+      </ToolTipTrigger>
+      <ToolTipTrigger delay={delay} closeDelay={closeDelay}>
+        <Button>Then me</Button>
+        <ToolTip>I open right away while tooltips are warm.</ToolTip>
+      </ToolTipTrigger>
+    </div>
+  ),
+  args: {
+    delay: 1000,
+    closeDelay: 500,
   },
 };

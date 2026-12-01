@@ -42,7 +42,21 @@ export interface ToolTipProps
   transitionDuration?: number;
 }
 
-/** A ToolTip component displays a popup with additional information when a user hovers over or focuses on an element. */
+/**
+ * A popup with more information about an element, shown when the element is
+ * hovered or focused.
+ *
+ * Put it in a `ToolTipTrigger` after its target: the trigger connects the two
+ * and opens the tooltip. Focusable atomic-elements components (`Button`,
+ * `TextInput`, …) work as targets as they are; wrap anything else in
+ * `ToolTipTarget`.
+ *
+ * @example
+ * <ToolTipTrigger>
+ *   <Button>Save</Button>
+ *   <ToolTip>Saves your changes</ToolTip>
+ * </ToolTipTrigger>
+ */
 export function ToolTip(props: ToolTipProps) {
   let ref = useRef<HTMLDivElement>(null);
   [props, ref] = useContextProps(TooltipContext, props, ref);
