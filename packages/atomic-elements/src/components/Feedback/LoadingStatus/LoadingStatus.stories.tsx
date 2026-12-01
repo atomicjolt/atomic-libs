@@ -10,6 +10,7 @@ const meta: Meta<typeof LoadingStatus> = {
   component: LoadingStatus,
   parameters: {
     cssprops: { loader },
+    layout: "centered",
   },
   argTypes: {
     ...LoadingArgTypes,
