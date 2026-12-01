@@ -6,7 +6,11 @@
   "main": "dist/index.js",
   "types": "dist/types/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "src",
+    "!src/**/*.spec.*",
+    "!src/stories",
+    "!src/testing"
   ],
   "scripts": {
     "build": "tsc -p ./tsconfig.build.json",

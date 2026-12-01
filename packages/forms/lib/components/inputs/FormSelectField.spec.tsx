@@ -6,8 +6,8 @@ import {
   Popover,
   SelectField,
 } from "@atomicjolt/atomic-elements";
-import { Form } from "../Form";
-import { renderForm } from "../../testing/renderForm";
+import { Form } from "../Form.js";
+import { renderForm } from "../../testing/renderForm.js";
 
 function Color(props: { isRequired?: string }) {
   return (

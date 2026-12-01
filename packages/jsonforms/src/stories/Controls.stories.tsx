@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { JsonSchema } from "@jsonforms/core";
-import { control, JsonFormsDocsPage, JsonFormsStory, jsonFormsArgTypes } from "./JsonFormsStory";
+import { control, JsonFormsDocsPage, JsonFormsStory, jsonFormsArgTypes } from "./JsonFormsStory.js";
 
 const meta: Meta<typeof JsonFormsStory> = {
   title: "Controls",

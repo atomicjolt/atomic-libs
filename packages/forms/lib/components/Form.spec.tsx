@@ -1,8 +1,8 @@
 import { Item as AtomicItem, Label as AtomicLabel } from "@atomicjolt/atomic-elements";
 import { describe, expect, test } from "vitest";
 import { screen } from "@testing-library/react";
-import { Form } from "./Form";
-import { renderForm } from "../testing/renderForm";
+import { Form } from "./Form.js";
+import { renderForm } from "../testing/renderForm.js";
 
 describe("Form", () => {
   test("renders the existing wrappers and submits their default values", async () => {

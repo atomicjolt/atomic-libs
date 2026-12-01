@@ -1,7 +1,7 @@
 import { CheckBox } from "@atomicjolt/atomic-elements";
 import type { CheckBoxProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export type FormCheckBoxProps = FormInputProps<
   CheckBoxProps,

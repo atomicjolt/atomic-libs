@@ -4,9 +4,9 @@ import {
   FormInputProps,
   LengthValdiators,
   PatternValidators,
-} from "../../types";
-import { useFormField } from "../../hooks/useFormField";
-import { withFieldError } from "../FormErrorMessage";
+} from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
+import { withFieldError } from "../FormErrorMessage.js";
 
 export interface FormSearchFieldProps
   extends FormInputProps<SearchFieldProps, SearchFieldProps["value"]>,

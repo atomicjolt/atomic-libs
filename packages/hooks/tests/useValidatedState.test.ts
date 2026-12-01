@@ -1,6 +1,6 @@
 import { expect, test, describe } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useValidatedState } from '../src';
+import { useValidatedState } from '../src/index.js';
 
 const isEven = (next: number) => {
   if (next % 2 !== 0) {

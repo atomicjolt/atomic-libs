@@ -1,7 +1,7 @@
 import { ToggleSwitch } from "@atomicjolt/atomic-elements";
 import type { ToggleSwitchProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormToggleSwitchProps
   extends FormInputProps<ToggleSwitchProps, ToggleSwitchProps["isSelected"]> {}

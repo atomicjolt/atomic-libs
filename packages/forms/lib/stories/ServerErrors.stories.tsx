@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ServerErrorsExample } from "./examples/ServerErrorsExample";
+import { ServerErrorsExample } from "./examples/ServerErrorsExample.js";
 import source from "./examples/ServerErrorsExample.tsx?raw";
-import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory";
+import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
 
 const meta: Meta = {
   title: "Server Errors",

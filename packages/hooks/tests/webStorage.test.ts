@@ -1,6 +1,6 @@
 import { expect, test, describe, afterEach, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { makeStorageHook } from "../src";
+import { makeStorageHook } from "../src/index.js";
 
 class MockedStorage {
   data: Record<string, string>;

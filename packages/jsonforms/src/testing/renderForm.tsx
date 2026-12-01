@@ -3,9 +3,9 @@ import { JsonForms } from "@jsonforms/react";
 import type { JsonFormsInitStateProps } from "@jsonforms/react";
 import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
 import { vi, type Mock } from "vitest";
-import { atomicCells, atomicRenderers } from "../registry";
-import { createAtomicAjv } from "../validation/createAtomicAjv";
-import { atomicTranslateError } from "../validation/translateError";
+import { atomicCells, atomicRenderers } from "../registry.js";
+import { createAtomicAjv } from "../validation/createAtomicAjv.js";
+import { atomicTranslateError } from "../validation/translateError.js";
 
 const ajv = createAtomicAjv();
 

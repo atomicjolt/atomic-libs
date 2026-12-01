@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { expect, it, describe, vi } from "vitest";
-import { CanvasAuthenticationForm } from "./CanvasAuthenticationForm";
+import { CanvasAuthenticationForm } from "./CanvasAuthenticationForm.js";
 
 describe("CanvasAuthenticationForm", () => {
   it("renders form with action and children", () => {

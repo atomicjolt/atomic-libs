@@ -2,7 +2,7 @@ import type {
   JsonFormsCellRendererRegistryEntry,
   JsonFormsRendererRegistryEntry,
 } from "@jsonforms/core";
-import * as C from "./controls";
+import * as C from "./controls/index.js";
 import {
   AtomicCardLayout,
   atomicCardLayoutTester,
@@ -14,11 +14,11 @@ import {
   atomicLabelRendererTester,
   AtomicVerticalLayout,
   atomicVerticalLayoutTester,
-} from "./layouts";
+} from "./layouts/index.js";
 import {
   AtomicFallbackRenderer,
   atomicFallbackTester,
-} from "./dev/AtomicFallbackRenderer";
+} from "./dev/AtomicFallbackRenderer.js";
 
 export const atomicRenderers: JsonFormsRendererRegistryEntry[] = [
   // controls

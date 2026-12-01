@@ -1,8 +1,8 @@
 import { ChipGroup } from "@atomicjolt/atomic-elements";
 import type { ChipGroupProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
-import { selectionToValue } from "./selection";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
+import { selectionToValue } from "./selection.js";
 
 export interface FormChipGroupProps<T extends object>
   extends FormInputProps<ChipGroupProps<T>, ChipGroupProps<T>["selectedKeys"]> {}

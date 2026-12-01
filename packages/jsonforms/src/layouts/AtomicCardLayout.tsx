@@ -7,8 +7,8 @@ import {
 } from "@jsonforms/core";
 import { JsonFormsDispatch, withJsonFormsLayoutProps } from "@jsonforms/react";
 import { Card, Heading } from "@atomicjolt/atomic-elements";
-import { AtomicLayoutRenderer } from "./AtomicLayoutRenderer";
-import { headingLevel, HeadingLevel } from "./heading";
+import { AtomicLayoutRenderer } from "./AtomicLayoutRenderer.js";
+import { headingLevel, HeadingLevel } from "./heading.js";
 
 /** A UI schema `Card` element: `{ type: "Card", label?, elements, options? }`. */
 export interface CardLayout extends Layout {

@@ -1,8 +1,8 @@
 import { NumberField } from "@atomicjolt/atomic-elements";
 import type { NumberFieldProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps, PatternValidators, SizeValidators } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
-import { withFieldError } from "../FormErrorMessage";
+import { FormInputProps, PatternValidators, SizeValidators } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
+import { withFieldError } from "../FormErrorMessage.js";
 
 export interface FormNumberFieldProps
   extends FormInputProps<NumberFieldProps, NumberFieldProps["value"]>,

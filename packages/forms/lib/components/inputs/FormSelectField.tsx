@@ -1,8 +1,8 @@
 import { SelectField } from "@atomicjolt/atomic-elements";
 import type { SelectFieldProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
-import { withFieldError } from "../FormErrorMessage";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
+import { withFieldError } from "../FormErrorMessage.js";
 
 export interface FormSelectFieldProps<T extends object>
   extends FormInputProps<

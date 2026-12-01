@@ -1,19 +1,19 @@
-export { default as AtomicVerticalLayout, atomicVerticalLayoutTester } from "./AtomicVerticalLayout";
-export { default as AtomicHorizontalLayout, atomicHorizontalLayoutTester } from "./AtomicHorizontalLayout";
+export { default as AtomicVerticalLayout, atomicVerticalLayoutTester } from "./AtomicVerticalLayout.js";
+export { default as AtomicHorizontalLayout, atomicHorizontalLayoutTester } from "./AtomicHorizontalLayout.js";
 export {
   default as AtomicGroupLayout,
   atomicGroupLayoutTester,
   type AtomicGroupLayoutOptions,
-} from "./AtomicGroupLayout";
+} from "./AtomicGroupLayout.js";
 export {
   default as AtomicLabelRenderer,
   atomicLabelRendererTester,
   type AtomicLabelOptions,
-} from "./AtomicLabelRenderer";
+} from "./AtomicLabelRenderer.js";
 export {
   default as AtomicCardLayout,
   atomicCardLayoutTester,
   type AtomicCardLayoutOptions,
   type CardLayout,
-} from "./AtomicCardLayout";
-export { AtomicLayoutRenderer, type AtomicLayoutRendererProps } from "./AtomicLayoutRenderer";
+} from "./AtomicCardLayout.js";
+export { AtomicLayoutRenderer, type AtomicLayoutRendererProps } from "./AtomicLayoutRenderer.js";

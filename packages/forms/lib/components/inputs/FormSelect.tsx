@@ -4,8 +4,8 @@ import {
   FormInputProps,
   LengthValdiators,
   PatternValidators,
-} from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+} from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormSelectProps<T extends SelectValue>
   extends FormInputProps<SelectProps<T>, SelectProps<T>["value"]>,

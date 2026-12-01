@@ -1,13 +1,13 @@
 // Public names are the JSON Forms-wrapped renderers; the bare components are
 // in `Unwrapped`.
-export * from "./text";
+export * from "./text/index.js";
 
 export {
   AtomicNumberControlRenderer as AtomicNumberControl,
   AtomicNumberCellRenderer as AtomicNumberCell,
   atomicNumberControlTester,
   atomicNumberCellTester,
-} from "./number/AtomicNumberControl";
+} from "./number/AtomicNumberControl.js";
 
 export {
   AtomicCheckBoxControlRenderer as AtomicCheckBoxControl,
@@ -16,7 +16,7 @@ export {
   atomicCheckBoxControlTester,
   atomicToggleControlTester,
   atomicCheckBoxCellTester,
-} from "./boolean/AtomicBooleanControl";
+} from "./boolean/AtomicBooleanControl.js";
 
 export {
   AtomicEnumSelectControlRenderer as AtomicEnumSelectControl,
@@ -35,12 +35,12 @@ export {
   atomicOneOfComboBoxControlTester,
   atomicEnumSelectCellTester,
   atomicOneOfSelectCellTester,
-} from "./enum/AtomicSelectControl";
+} from "./enum/AtomicSelectControl.js";
 
 export {
   AtomicMultiSelectControlRenderer as AtomicMultiSelectControl,
   atomicMultiSelectControlTester,
-} from "./enum/AtomicMultiSelectControl";
+} from "./enum/AtomicMultiSelectControl.js";
 
 export {
   AtomicDateControlRenderer as AtomicDateControl,
@@ -55,4 +55,4 @@ export {
   atomicDateCellTester,
   atomicTimeCellTester,
   atomicDateTimeCellTester,
-} from "./date/AtomicDateControls";
+} from "./date/AtomicDateControls.js";

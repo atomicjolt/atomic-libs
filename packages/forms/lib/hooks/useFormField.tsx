@@ -5,7 +5,7 @@ import {
   LengthValdiators,
   PatternValidators,
   SizeValidators,
-} from "../types";
+} from "../types.js";
 
 type useFormFieldProps<P, V> = FormInputProps<P, V> &
   LengthValdiators &

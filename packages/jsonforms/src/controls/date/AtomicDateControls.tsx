@@ -10,7 +10,7 @@ import {
 import { withJsonFormsCellProps, withJsonFormsControlProps } from "@jsonforms/react";
 import { DatePicker, TimeInput } from "@atomicjolt/atomic-elements";
 import { getLocalTimeZone, now, type DateValue } from "@internationalized/date";
-import { useCellProps, useControlProps } from "../../hooks/useControlProps";
+import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
 import {
   fromDateTimeValue,
   fromDateValue,
@@ -19,7 +19,7 @@ import {
   toDateValue,
   toTimeValue,
   type TimeValue,
-} from "../../util/dates";
+} from "../../util/dates.js";
 
 function dateProps({ data, path, handleChange, id }: ControlProps | CellProps) {
   return {

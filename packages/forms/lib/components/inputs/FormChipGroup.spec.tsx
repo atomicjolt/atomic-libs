@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { screen } from "@testing-library/react";
-import { Form } from "../Form";
-import { renderForm } from "../../testing/renderForm";
+import { Form } from "../Form.js";
+import { renderForm } from "../../testing/renderForm.js";
 
 function Interests(props: {
   isRequired?: string;

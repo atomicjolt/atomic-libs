@@ -1,7 +1,7 @@
 import { FileInput } from "@atomicjolt/atomic-elements";
 import type { FileInputProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormFileInputProps
   extends FormInputProps<Omit<FileInputProps, "file">, FileInputProps["file"]> {

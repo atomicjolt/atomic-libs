@@ -10,9 +10,9 @@ import {
   Subtitle,
   Title,
 } from "@storybook/addon-docs/blocks";
-import { atomicCells, atomicRenderers, devAtomicRenderers } from "../registry";
-import { createAtomicAjv } from "../validation/createAtomicAjv";
-import { atomicTranslateError } from "../validation/translateError";
+import { atomicCells, atomicRenderers, devAtomicRenderers } from "../registry.js";
+import { createAtomicAjv } from "../validation/createAtomicAjv.js";
+import { atomicTranslateError } from "../validation/translateError.js";
 
 const ajv = createAtomicAjv();
 const renderers = [...atomicRenderers, ...devAtomicRenderers];

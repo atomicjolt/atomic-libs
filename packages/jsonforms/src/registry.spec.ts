@@ -4,17 +4,17 @@ import type {
   JsonSchema,
   UISchemaElement,
 } from "@jsonforms/core";
-import { atomicRenderers, devAtomicRenderers } from "./registry";
-import * as C from "./controls";
-import { AtomicTextControl } from "./controls";
+import { atomicRenderers, devAtomicRenderers } from "./registry.js";
+import * as C from "./controls/index.js";
+import { AtomicTextControl } from "./controls/index.js";
 import {
   AtomicCardLayout,
   AtomicGroupLayout,
   AtomicHorizontalLayout,
   AtomicLabelRenderer,
   AtomicVerticalLayout,
-} from "./layouts";
-import { AtomicFallbackRenderer } from "./dev/AtomicFallbackRenderer";
+} from "./layouts/index.js";
+import { AtomicFallbackRenderer } from "./dev/AtomicFallbackRenderer.js";
 
 /** The renderer JSON Forms would pick: the highest-ranked applicable entry. */
 function winner(
