@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { defineConfig } from "vite";
 import { resolve } from "path";
 import react from "@vitejs/plugin-react-swc";
@@ -8,7 +9,7 @@ export default defineConfig({
   build: {
     copyPublicDir: false,
     lib: {
-      entry: resolve(__dirname, "lib/index.ts"),
+      entry: resolve(import.meta.dirname, "lib/index.ts"),
       formats: ["es"],
     },
     rollupOptions: {
@@ -31,5 +32,10 @@ export default defineConfig({
         entryFileNames: "[name].js",
       },
     },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./vitest.setup.ts"],
+    include: ["lib/**/*.spec.{ts,tsx}"],
   },
 });
