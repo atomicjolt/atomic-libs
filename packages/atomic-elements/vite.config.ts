@@ -5,7 +5,7 @@
 // (dist/cjs/index.cjs), every bare import left external, and source maps that
 // point at the shipped `src/`. Type declarations come from vite-plugin-dts
 // (the TypeScript compiler), and type errors fail the build.
-import { existsSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import dts from "vite-plugin-dts";
@@ -14,10 +14,11 @@ const root = import.meta.dirname;
 const outDir = "dist";
 const src = resolve(root, "src");
 
-// Declarations are written twice: dist/types for `import`, and dist/cjs/types
-// for `require`. Under dist/cjs, package.json says "type": "commonjs" (see
-// cjsPackageJson), so TypeScript reads that copy as CommonJS instead of ESM.
-const typesDirs = [`${outDir}/types`, `${outDir}/cjs/types`];
+// Declarations are written twice: dist/esm/types for `import`, and
+// dist/cjs/types for `require`. Under dist/cjs, package.json says
+// "type": "commonjs" (see cjsPackageJson), so TypeScript reads that copy as
+// CommonJS instead of ESM.
+const typesDirs = [`${outDir}/esm/types`, `${outDir}/cjs/types`];
 
 // Aliases from tsconfig.json `paths`. They look like scoped npm packages, so
 // `external` has to recognise them, or they'd be left as bare imports.
@@ -64,6 +65,21 @@ function addDeclarationExtensions(filePath: string, content: string) {
   });
 }
 
+// Clears all of dist before building. Vite's emptyOutDir only empties the
+// directories it writes to (dist/esm, dist/cjs), so anything else left in dist
+// by an older build would otherwise be published. Vite runs one pass per
+// output (ESM, then CJS) and buildStart fires for each, so clear only once.
+let distCleared = false;
+const cleanDist: Plugin = {
+  name: "clean-dist",
+  apply: "build",
+  buildStart() {
+    if (distCleared) return;
+    distCleared = true;
+    rmSync(resolve(root, outDir), { recursive: true, force: true });
+  },
+};
+
 // Writes dist/cjs/package.json, which makes Node and TypeScript treat
 // everything under dist/cjs as CommonJS.
 const cjsPackageJson: Plugin = {
@@ -81,6 +97,7 @@ const cjsPackageJson: Plugin = {
 export default defineConfig({
   resolve: { alias },
   plugins: [
+    cleanDist,
     dts({
       tsconfigPath: "./tsconfig.build.json",
       entryRoot: "src",
