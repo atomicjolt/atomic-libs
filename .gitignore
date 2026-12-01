@@ -13,6 +13,7 @@ docs/build
 .DS_Store
 
 dist
+dist-vite
 node_modules
 packages/atomic-fuel/libs
 .vscode

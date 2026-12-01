@@ -9,7 +9,10 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const typesDir = fileURLToPath(new URL("../dist/types", import.meta.url));
+// The declarations directory: dist/types unless another is given.
+const typesDir = process.argv[2]
+  ? resolve(process.argv[2])
+  : fileURLToPath(new URL("../dist/types", import.meta.url));
 
 const isFile = (path) => statSync(path, { throwIfNoEntry: false })?.isFile();
 
