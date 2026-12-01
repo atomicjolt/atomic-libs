@@ -29,7 +29,8 @@
     "docs:publish": "gh-pages -d docs/build -f",
     "scaffold:component": "simple-scaffold -k component -c scaffold.config.js",
     "scaffold:package": "simple-scaffold -k package -c scaffold.config.js",
-    "test:consumers": "node consumer-tests/scripts/run-tarball.mjs"
+    "test:consumers": "node consumer-tests/scripts/run-tarball.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
     "@changesets/cli": "^2.29.8",
