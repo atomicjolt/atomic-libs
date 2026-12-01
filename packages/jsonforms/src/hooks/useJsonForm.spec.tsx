@@ -97,6 +97,45 @@ describe("useJsonForm", () => {
     expect(screen.queryByText("Required")).not.toBeInTheDocument();
   });
 
+  describe("showErrors", () => {
+    it("is false until a submit is blocked", async () => {
+      const { form } = setup();
+      expect(form().showErrors).toBe(false);
+
+      act(() => form().submit());
+
+      expect(form().showErrors).toBe(true);
+    });
+
+    it("stays false after a valid submit", async () => {
+      const { form, onSubmit } = setup({ data: { name: "Ada" } });
+
+      act(() => form().submit());
+
+      expect(onSubmit).toHaveBeenCalled();
+      expect(form().showErrors).toBe(false);
+    });
+
+    it("stays true once the errors are fixed", async () => {
+      const { form } = setup();
+      act(() => form().submit());
+
+      await userEvent.type(nameInput(), "Ada");
+      await waitFor(() => expect(form().isValid).toBe(true));
+
+      expect(form().showErrors).toBe(true);
+    });
+
+    it("is false again after reset", () => {
+      const { form } = setup();
+      act(() => form().submit());
+
+      act(() => form().reset());
+
+      expect(form().showErrors).toBe(false);
+    });
+  });
+
   it("includes errors from validate", async () => {
     const validate = (data: Data) =>
       data.email && !data.email.includes("@") ? [fieldError("email", "Not an email")] : [];

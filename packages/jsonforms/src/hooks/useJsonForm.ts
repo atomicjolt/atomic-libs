@@ -46,6 +46,12 @@ export interface UseJsonFormResult<T> {
   errors: ErrorObject[];
   isValid: boolean;
   isDirty: boolean;
+  /**
+   * Whether errors are shown: false until a submit is blocked, then true until
+   * `reset()`. Use it to show errors no control displays, e.g.
+   * `showErrors && !isValid && <ErrorSummary errors={errors} />`.
+   */
+  showErrors: boolean;
   /** Calls `onSubmit` if valid; otherwise shows all errors. */
   submit: () => void;
   /** Restores the initial data and hides errors again. */
@@ -137,6 +143,7 @@ export function useJsonForm<T>(options: UseJsonFormOptions<T>): UseJsonFormResul
     errors,
     isValid,
     isDirty: !equal(data, initialData),
+    showErrors: validationMode === "ValidateAndShow",
     submit,
     reset,
     props: {

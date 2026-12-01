@@ -45,12 +45,51 @@ const form = useJsonForm({
 | `data` | The current data. While a field holds something invalid, it can briefly differ from your type. `onSubmit` never receives invalid data. |
 | `errors` | Schema, `validate` and server errors together. |
 | `isValid`, `isDirty` | `isDirty` compares to the initial data. |
+| `showErrors` | Whether errors are shown: `false` until a submit is blocked, then `true` until `reset()`. |
 | `submit()` | Calls `onSubmit` if valid; otherwise shows every error. |
 | `reset()` | Restores the initial data and hides errors again. |
+
+## Errors no control shows
+
+A blocked submit only shows errors on rendered controls. An error can belong to a field that has
+no control: one hidden by a rule, one left out of the uischema, or an error at the form's root
+(such as a cross-field rule). Without something else on the page, the user clicks Save and
+nothing visible happens.
+
+Render a summary from `form.errors` once errors are shown:
+
+```tsx
+function ErrorSummary({ errors }: { errors: ErrorObject[] }) {
+  return (
+    <div role="alert">
+      <p>Please fix the following before saving:</p>
+      <ul>
+        {errors.map((error) => (
+          <li key={`${error.instancePath}:${error.keyword}:${error.message}`}>
+            {error.instancePath || "Form"}: {error.message}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+{form.showErrors && !form.isValid && <ErrorSummary errors={form.errors} />}
+```
+
+To react when a submit is blocked (for example, scrolling to the summary), check `isValid` in your
+own save handler:
+
+```tsx
+const onSave = () => {
+  if (!form.isValid) summaryRef.current?.scrollIntoView();
+  form.submit();
+};
+```
 
 ## Behavior to know
 
 - Errors are hidden (`ValidateAndHide`) until the first failed submit, then shown
-  (`ValidateAndShow`). `reset()` hides them again.
+  (`ValidateAndShow`). `reset()` hides them again. `showErrors` reflects which.
 - JSON Forms reports changes with a 10ms delay, so `data` and `errors` trail keystrokes slightly.
   The hook validates the initial data itself, so a fresh form isn't treated as valid.
