@@ -117,6 +117,7 @@ export { ChipGroupField } from "./Fields/ChipGroupField";
 
 export { FormatDate } from "./Format/FormatDate";
 export { FormatNumber } from "./Format/FormatNumber";
+export { FormatList } from "./Format/FormatList";
 export { FormatTable } from "./Format/FormatTable";
 export { FormatDuration } from "./Format/FormatDuration";
 export { FormatOptional } from "./Format/FormatOptional";
@@ -220,6 +221,7 @@ export type { FormatterProps } from "./Format/Format.types";
 export type { FormatOptionalProps } from "./Format/FormatOptional";
 export type { FormatDateProps } from "./Format/FormatDate";
 export type { FormatNumberProps } from "./Format/FormatNumber";
+export type { FormatListProps } from "./Format/FormatList";
 export type { FormatTableProps } from "./Format/FormatTable";
 export type { FormatDurationProps } from "./Format/FormatDuration";
 export type { DropZoneProps } from "./DragAndDrop/DropZone";
