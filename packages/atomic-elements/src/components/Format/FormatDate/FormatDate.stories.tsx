@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { FormatDate } from ".";
 
 export default {
-  title: "Format/FormatDate",
+  title: "Formatting/FormatDate",
   component: FormatDate,
   parameters: {
     layout: "centered",

@@ -7,7 +7,7 @@ import {
 } from "@sb/helpers";
 
 export default {
-  title: "Layouts/View",
+  title: "Layout/View",
   component: View,
   parameters: {
     layout: "centered",

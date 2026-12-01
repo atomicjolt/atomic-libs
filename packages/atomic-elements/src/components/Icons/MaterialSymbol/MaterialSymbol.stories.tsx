@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { MaterialSymbol } from ".";
 
 const meta: Meta<typeof MaterialSymbol> = {
-  title: "Icons/MaterialSymbol",
+  title: "Content/Icons/MaterialSymbol",
   component: MaterialSymbol,
   parameters: {
     layout: "centered",

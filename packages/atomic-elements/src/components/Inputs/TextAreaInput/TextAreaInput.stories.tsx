@@ -4,7 +4,7 @@ import { TextInputControls, LoadingArgTypes } from "@sb/helpers";
 import { input, textarea } from "@styles/theme/component";
 
 const meta: Meta<typeof TextAreaInput> = {
-  title: "Inputs/User Input/TextAreaInput",
+  title: "Inputs/Text/TextAreaInput",
   component: TextAreaInput,
   parameters: {
     cssprops: { input, textarea },

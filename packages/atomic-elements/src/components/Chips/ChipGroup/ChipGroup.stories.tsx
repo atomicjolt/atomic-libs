@@ -10,7 +10,7 @@ import { Chip } from "../Chip";
 import { fn } from "storybook/test";
 
 export default {
-  title: "Chips/ChipGroup",
+  title: "Content/Chips/ChipGroup",
   component: ChipGroup,
   parameters: {
     layout: "centered",

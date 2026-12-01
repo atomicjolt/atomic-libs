@@ -8,7 +8,7 @@ import { radio } from "@styles/theme/component";
 import { Radio, RadioGroup } from ".";
 
 const meta: Meta<typeof RadioGroup> = {
-  title: "Inputs/Choose State/RadioGroup",
+  title: "Inputs/Selection/RadioGroup",
   parameters: {
     layout: "centered",
     cssprops: { radio },

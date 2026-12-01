@@ -3,7 +3,7 @@ import { LoadingArgTypes } from "@sb/helpers";
 import { Input } from ".";
 
 export default {
-  title: "Fields/Atoms/Input",
+  title: "Fields/Parts/Input",
   component: Input,
   parameters: {
     layout: "centered",

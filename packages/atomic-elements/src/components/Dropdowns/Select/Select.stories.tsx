@@ -11,7 +11,7 @@ const {
 } = InputControls;
 
 const meta: Meta<typeof Select> = {
-  title: "Dropdowns/Selection/Select",
+  title: "Inputs/Selection/Select",
   component: Select,
   parameters: {
     layout: "centered",

@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { FormatOptional } from ".";
 
 export default {
-  title: "Format/FormatOptional",
+  title: "Formatting/FormatOptional",
   component: FormatOptional,
   parameters: {
     layout: "centered",

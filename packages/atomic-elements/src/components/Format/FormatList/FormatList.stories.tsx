@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { FormatList } from ".";
 
 export default {
-  title: "Format/FormatList",
+  title: "Formatting/FormatList",
   component: FormatList,
   parameters: {
     layout: "centered",

@@ -3,7 +3,7 @@ import { Divider } from ".";
 import { divider } from "@styles/theme/component";
 
 export default {
-  title: "Content/Divider",
+  title: "Layout/Divider",
   component: Divider,
   parameters: {
     cssprops: { divider },

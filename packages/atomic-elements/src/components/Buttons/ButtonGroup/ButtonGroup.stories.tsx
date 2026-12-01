@@ -13,7 +13,7 @@ import {
 } from "@sb/helpers";
 
 const meta: Meta<typeof ButtonGroup> = {
-  title: "Buttons/ButtonGroup",
+  title: "Actions/ButtonGroup",
   component: ButtonGroup,
   parameters: {
     layout: "centered",

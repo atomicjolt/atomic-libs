@@ -6,7 +6,7 @@ import { Text } from "@components/Typography/Text";
 import { Tabs } from ".";
 
 const meta: Meta<typeof Tabs> = {
-  title: "Content/Tabs",
+  title: "Navigation/Tabs",
   component: Tabs,
   parameters: {
     cssprops: { tab },

@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { ErrorMessage } from ".";
 
 export default {
-  title: "Fields/Atoms/ErrorMessage",
+  title: "Fields/Parts/ErrorMessage",
   component: ErrorMessage,
   parameters: {
     layout: "centered",

@@ -11,7 +11,7 @@ import { Flex } from "@components/Layout/Flex";
 import { button } from "@styles/theme/component";
 
 const meta: Meta<typeof Button> = {
-  title: "Buttons/Button",
+  title: "Actions/Button",
   component: Button,
   parameters: {
     layout: "centered",

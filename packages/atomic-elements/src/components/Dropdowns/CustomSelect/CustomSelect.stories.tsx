@@ -7,7 +7,7 @@ import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { Flex } from "@components/Layout/Flex";
 
 const meta: Meta<typeof CustomSelect> = {
-  title: "Dropdowns/Selection/CustomSelect",
+  title: "Inputs/Selection/CustomSelect",
   component: CustomSelect,
   parameters: {
     layout: "centered",

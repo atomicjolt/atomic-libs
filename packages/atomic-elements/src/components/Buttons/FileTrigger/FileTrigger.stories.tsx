@@ -8,7 +8,7 @@ import { DropZone } from "@components/DragAndDrop/DropZone";
 import { FileDropItem } from "@react-aria/dnd";
 
 export default {
-  title: "Buttons/FileTrigger",
+  title: "Actions/FileTrigger",
   component: FileTrigger,
   parameters: {
     layout: "centered",

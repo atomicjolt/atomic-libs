@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { Message } from ".";
 
 export default {
-  title: "Fields/Atoms/Message",
+  title: "Fields/Parts/Message",
   component: Message,
   parameters: {
     layout: "centered",

@@ -4,7 +4,7 @@ import { Item, Section } from "@components/Collection";
 import { AriaLabelArgTypes } from "@sb/helpers";
 
 export default {
-  title: "Dropdowns/Menu/Menu",
+  title: "Actions/Menus/Menu",
   component: Menu,
   decorators: [
     (Story) => (

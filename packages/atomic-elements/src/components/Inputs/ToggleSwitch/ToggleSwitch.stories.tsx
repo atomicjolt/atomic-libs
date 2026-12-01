@@ -4,7 +4,7 @@ import { ToggleSwitch } from ".";
 import { toggle } from "@styles/theme/component";
 
 const meta: Meta<typeof ToggleSwitch> = {
-  title: "Inputs/Choose State/ToggleSwitch",
+  title: "Inputs/Selection/ToggleSwitch",
   component: ToggleSwitch,
   parameters: {
     layout: "centered",

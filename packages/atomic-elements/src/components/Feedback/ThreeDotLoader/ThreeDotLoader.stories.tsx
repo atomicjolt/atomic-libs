@@ -4,7 +4,7 @@ import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 import { ThreeDotLoader } from ".";
 
 const meta: Meta<typeof ThreeDotLoader> = {
-  title: "Feedback/ThreeDotLoader",
+  title: "Feedback/Loading/ThreeDotLoader",
   component: ThreeDotLoader,
   parameters: {
     cssprops: { loader },

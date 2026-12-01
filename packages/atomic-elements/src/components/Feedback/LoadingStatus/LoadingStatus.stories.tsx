@@ -10,7 +10,7 @@ import { Text } from "@components/Typography/Text";
 import { LoadingArgTypes } from "@sb/helpers";
 
 const meta: Meta<typeof LoadingStatus> = {
-  title: "Feedback/LoadingStatus",
+  title: "Feedback/Loading/LoadingStatus",
   component: LoadingStatus,
   parameters: {
     cssprops: { loader },
