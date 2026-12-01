@@ -70,10 +70,13 @@ const ErrorDefault = (props: ErrorStateProps) => {
   return <ErrorBanner>{error}</ErrorBanner>;
 };
 
-/** Component to render the status of a loading resource.
- * - When `isLoading` is true, a loading animation is displayed.
- * - When `error` is present, an error banner is displayed.
- * - Otherwise, the `children` are rendered
+/** Renders the state of a loading resource, checked in this order:
+ * - When `error` is set, an error state (an `ErrorBanner` by default), even
+ *   while loading.
+ * - When `isLoading` is true, a loading state (a `ThreeDotLoader` by
+ *   default). Without `isLoading`, it follows the nearest `<Loading>`.
+ * - Otherwise, the `children`. With `data`, `children` is a function that
+ *   receives it, and `fallback` renders while `data` is `null`.
  */
 export function LoadingStatus<T>(
   props: LoadingStatusProps<T>

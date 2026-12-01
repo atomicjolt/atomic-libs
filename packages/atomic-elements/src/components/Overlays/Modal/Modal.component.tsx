@@ -21,7 +21,16 @@ export interface ModalProps extends BaseModalProps {
 }
 
 /**
- * Modal Component to render content overlayed on top of the page content.
+ * A dialog shown over the page, which blocks interaction with the page until
+ * it closes. Build its content from `Modal.Header`, `Modal.Title`,
+ * `Modal.Body` and `Modal.Footer`, or any content of your own.
+ *
+ * Open and close it with `isOpen` / `onOpenChange`, or put it in an
+ * `OverlayTrigger` with the element that opens it. Escape closes it; clicking
+ * outside it doesn't.
+ *
+ * For confirmations and errors, `ConfirmationModal` and `ErrorModal` are
+ * ready-made versions.
  */
 export function Modal(props: ModalProps) {
   let ref = useRef(null);
@@ -101,14 +110,16 @@ function ModalInternal(props: ModalInternalProps) {
   );
 }
 
-/** Wrapper around Flex to provide some sensible defaults for Modals */
+/** A `Flex` row for the top of a modal: items centered vertically, with a gap. */
 Modal.Header = ModalHeader;
 
-/** Wrapper around Heading to provide some sensible defaults for Modals */
+/** A `Heading` (size 5) that grows to fill the header, pushing anything after
+ * it, like a close button, to the end. */
 Modal.Title = ModalTitle;
 
-/** Wrapper around View to provide some sensible defaults for Modals */
+/** A `View` for the modal's content, with space above and below. */
 Modal.Body = ModalBody;
 
-/** Wrapper around Flex to provide some sensible defaults for Modals */
+/** A `Flex` row for the bottom of a modal, with its items (usually buttons)
+ * aligned to the end. */
 Modal.Footer = ModalFooter;
