@@ -5,7 +5,7 @@ import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 
 export default {
-  title: "Banners/ActionBanner",
+  title: "Feedback/Messages/ActionBanner",
   component: ActionBanner,
   parameters: {
     cssprops: { banner },

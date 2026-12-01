@@ -9,7 +9,7 @@ import {
 import { input } from "@styles/theme/component";
 
 const meta: Meta<typeof SearchInput> = {
-  title: "Inputs/User Input/SearchInput",
+  title: "Inputs/Text/SearchInput",
   component: SearchInput,
   parameters: {
     layout: "centered",

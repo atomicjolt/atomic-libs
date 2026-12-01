@@ -133,8 +133,13 @@ export const tab = {
 };
 
 export const popover = {
-  "popover-animation": "transform 200ms ease, opacity 200ms",
-  "popover-distance": "5px",
+  // The `popup` variant. Named popup-* rather than popover-*: as global CSS
+  // variables, popover-* would apply to every popover, not just this variant.
+  "popup-bg-clr": "{background-clr-raised}",
+  "popup-border": "{border}",
+  "popup-radius": "{radius}",
+  "popup-shadow": "{shadow-md}",
+  "popup-padding": "{space-4}",
 };
 
 export const checkbox = {

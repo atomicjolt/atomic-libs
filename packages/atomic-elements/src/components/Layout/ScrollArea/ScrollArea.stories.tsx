@@ -6,7 +6,7 @@ import { scrollArea } from "@styles/theme/component";
 import { RenderPropsArgTypes } from "@sb/helpers";
 
 export default {
-  title: "Layouts/ScrollArea",
+  title: "Layout/ScrollArea",
   component: ScrollArea,
   subcomponents: {
     "ScrollArea.Viewport": ScrollArea.Viewport,

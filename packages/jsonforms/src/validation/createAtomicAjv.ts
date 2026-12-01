@@ -1,6 +1,6 @@
 import { createAjv } from "@jsonforms/core";
 import equal from "fast-deep-equal";
-import type Ajv from "ajv";
+import type { Ajv } from "ajv";
 import type { Format, KeywordDefinition, Options } from "ajv";
 
 /** Above this many options, `oneOf` is not validated. */

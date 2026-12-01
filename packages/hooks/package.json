@@ -3,10 +3,21 @@
   "version": "0.3.4",
   "author": "Sean Collings <sean.collings@atomicjolt.com>",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "main": "dist/index.js",
   "module": "dist/index.js",
   "type": "module",
   "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
   "files": [
     "dist",
     "src"
@@ -21,7 +32,9 @@
     "ts-node": "^10.7.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack . --profile esm-only",
     "fmt": "prettier --write \"src/**/*.ts\"",
     "test": "vitest run",
     "prepublishOnly": "npm run build"

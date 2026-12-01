@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { JsonSchema } from "@jsonforms/core";
-import { controlFor, renderForm } from "../testing/renderForm";
-import { renderCell } from "../testing/renderCell";
+import { controlFor, renderForm } from "../testing/renderForm.js";
+import { renderCell } from "../testing/renderCell.js";
 
 const schema: JsonSchema = {
   type: "object",

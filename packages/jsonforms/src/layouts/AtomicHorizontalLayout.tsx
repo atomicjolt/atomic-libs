@@ -6,7 +6,7 @@ import {
   uiTypeIs,
 } from "@jsonforms/core";
 import { withJsonFormsLayoutProps } from "@jsonforms/react";
-import { AtomicLayoutRenderer } from "./AtomicLayoutRenderer";
+import { AtomicLayoutRenderer } from "./AtomicLayoutRenderer.js";
 
 export function AtomicHorizontalLayout(props: LayoutProps) {
   const { uischema, ...rest } = props;

@@ -1,7 +1,7 @@
 import { TimeInput } from "@atomicjolt/atomic-elements";
 import type { TimeInputProps } from "@atomicjolt/atomic-elements";
-import { TimeValue, FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { TimeValue, FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormTimeInputProps
   extends FormInputProps<TimeInputProps<TimeValue>, TimeInputProps<TimeValue>["value"]> {}

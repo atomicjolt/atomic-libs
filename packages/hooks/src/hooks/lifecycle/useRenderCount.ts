@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useRender } from './useRender';
+import { useRender } from './useRender.js';
 
 /** Returns the number of times the component has been rendered
  * @example

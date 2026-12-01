@@ -24,9 +24,9 @@ import {
   FormComboBoxField,
   FormChipGroup,
   FormChipGroupField,
-} from "./inputs";
-import { FormErrorMessage } from "./FormErrorMessage";
-import { FormProvider } from "./FormProvider";
+} from "./inputs/index.js";
+import { FormErrorMessage } from "./FormErrorMessage.js";
+import { FormProvider } from "./FormProvider.js";
 import {
   FormInput,
   FormItem,
@@ -34,8 +34,8 @@ import {
   FormMessage,
   FormRadio,
   FormSection,
-} from "./aliases";
-import { SubmitButton } from "./SubmitButton";
+} from "./aliases.js";
+import { SubmitButton } from "./SubmitButton.js";
 
 /** Form Component Props */
 export interface FormProps<TFieldValues extends FieldValues>

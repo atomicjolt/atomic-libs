@@ -1,6 +1,6 @@
 import { describe, expect, beforeEach, afterEach, it, vi } from 'vitest';
 import { getCapabilities, getCapability } from './capabilities';
-import { LTIStorageParams, LtiCapability } from '../types';
+import { LTIStorageParams, Capability } from '../types';
 import { STATE_KEY_PREFIX } from './constants';
 
 interface EventError {
@@ -13,8 +13,8 @@ interface LtiCapabilitiesEvent {
     message_id: string;
     error?: EventError;
     errormessage?: string;
-    value: string;
-    supported_messages: LtiCapability[];
+    value?: string;
+    supported_messages: Capability[];
   };
   origin: string;
 }

@@ -1,9 +1,8 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import LtiLaunchCheck from './lti_launch_check';
-import type { LaunchSettings } from '@atomicjolt/lti-client/types';
-import { idToken } from '../tests/helper';
+import LtiLaunchCheck from './lti_launch_check.js';
+import type { LaunchSettings } from '@atomicjolt/lti-client';
 
 
 describe('LtiLaunchCheck initial state', () => {
@@ -32,7 +31,6 @@ describe('LtiLaunchCheck initial state', () => {
   it('renders children immediately when stateVerified is true', async () => {
 
     const mockStateValidation: LaunchSettings = {
-      idToken: idToken,
       state: 'validState',
       stateVerified: true,
       ltiStorageParams: {

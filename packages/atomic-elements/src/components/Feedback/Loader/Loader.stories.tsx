@@ -4,7 +4,7 @@ import { AriaLabelArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { Spinner } from "@components/Animations/Spinner";
 
 export default {
-  title: "Feedback/Loader",
+  title: "Feedback/Loading/Loader",
   component: Loader,
   argTypes: {
     ...AriaLabelArgTypes,

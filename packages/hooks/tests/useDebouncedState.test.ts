@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react';
-import { useDebouncedState } from '../src';
+import { useDebouncedState } from '../src/index.js';
 import { describe, it, expect, vi } from 'vitest';
 
 describe('useDebouncedState', () => {

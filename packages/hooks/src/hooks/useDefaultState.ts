@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
-import { InitialState, StateDispatch } from '../types';
-import { resolveValue } from '../utils';
+import { InitialState, StateDispatch } from '../types.js';
+import { resolveValue } from '../utils.js';
 
 type DefaultReturn<T> = [state: T, setState: StateDispatch<T>, revert: () => void];
 

@@ -9,7 +9,7 @@ import { OverlayTriggerArgTypes } from "@sb/helpers";
 import { Item } from "@components/Collection";
 
 export default {
-  title: "Dropdowns/Menu/MenuTrigger",
+  title: "Actions/Menus/MenuTrigger",
   component: MenuTrigger,
   parameters: {
     layout: "centered",

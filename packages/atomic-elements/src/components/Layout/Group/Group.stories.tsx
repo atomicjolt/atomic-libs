@@ -5,7 +5,7 @@ import { TextInput } from "../../Inputs/TextInput";
 import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 
 export default {
-  title: "Layouts/Group",
+  title: "Layout/Group",
   component: Group,
   parameters: {
     layout: "centered",

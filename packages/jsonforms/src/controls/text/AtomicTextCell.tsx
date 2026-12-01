@@ -6,8 +6,8 @@ import {
 } from "@jsonforms/core";
 import { withJsonFormsCellProps } from "@jsonforms/react";
 import { FieldInput, FieldTextArea, TextField } from "@atomicjolt/atomic-elements";
-import { useCellProps } from "../../hooks/useControlProps";
-import { fromText, toText } from "./textValue";
+import { useCellProps } from "../../hooks/useControlProps.js";
+import { fromText, toText } from "./textValue.js";
 
 /**
  * A string input with no label, description or error message. Composed from

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import { Time } from "@internationalized/date";
-import { Form } from "../Form";
-import { renderForm } from "../../testing/renderForm";
+import { Form } from "../Form.js";
+import { renderForm } from "../../testing/renderForm.js";
 
 describe("Form.TimeInput", () => {
   test("submits the typed time as a Time", async () => {

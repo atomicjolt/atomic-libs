@@ -1,5 +1,5 @@
 import mixins from "@styles/mixins";
-import styled from "styled-components";
+import { styled } from "styled-components";
 
 export const ToolTipArrow = styled.div`
   position: absolute;
@@ -21,7 +21,6 @@ export const ToolTipOverlay = styled.div<{ $transitionDuration: number }>`
   font-weight: var(--tooltip-font-weight, normal);
   line-height: 1.4;
   max-width: 300px;
-  opacity: 0;
   z-index: 1000;
 
   &[data-placement="top"] {
@@ -60,23 +59,22 @@ export const ToolTipOverlay = styled.div<{ $transitionDuration: number }>`
     }
   }
 
-  &[data-entering],
-  &[data-entered] {
-    opacity: 1;
-    translate: var(--translateX, 0) var(--translateY, 0);
-    transition:
-      translate ${(props) => props.$transitionDuration}ms,
-      opacity ${(props) => props.$transitionDuration}ms;
-  }
+  /* Open. [data-entering] (on mount) and [data-exiting] (while closing) hold
+     the hidden styles; the transition runs between them and this. */
+  opacity: 1;
+  translate: var(--translateX, 0) var(--translateY, 0);
+  transition:
+    translate ${(props) => props.$transitionDuration}ms,
+    opacity ${(props) => props.$transitionDuration}ms;
 
-  &[data-exiting],
-  &[data-exited] {
+  &[data-entering],
+  &[data-exiting] {
     opacity: 0;
     translate: 0 0;
+  }
+
+  &[data-exiting] {
     pointer-events: none;
-    transition:
-      translate ${(props) => props.$transitionDuration}ms,
-      opacity ${(props) => props.$transitionDuration}ms;
   }
 `;
 

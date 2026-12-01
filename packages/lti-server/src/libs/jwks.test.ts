@@ -1,8 +1,8 @@
 import { expect, it, describe } from 'vitest';
 import {
   verifyJwtUsingJwks, generateKeySet, keySetsToJwks
-} from './jwks';
-import { genJwt } from '../tests/helper';
+} from './jwks.js';
+import { genJwt } from '../tests/helper.js';
 
 
 describe('jwks', () => {

@@ -1,5 +1,7 @@
 import React, { useContext, useRef } from "react";
 import { AriaModalOverlayProps, useModalOverlay } from "@react-aria/overlays";
+import { useDialog } from "@react-aria/dialog";
+import { mergeProps } from "@react-aria/utils";
 import { OverlayTriggerState, useOverlayTriggerState } from "react-stately";
 
 import { useContextProps } from "@hooks/useContextProps";
@@ -7,7 +9,7 @@ import { useRenderProps } from "@hooks/useRenderProps";
 import { OverlayTriggerStateContext } from "../OverlayTrigger/context";
 
 import { BaseModalProps, ModalChildren } from "./Modal.types";
-import { ModalContext } from "./Modal.context";
+import { ModalContext, ModalTitleContext } from "./Modal.context";
 import { ModalWrapper } from "./Modal.styles";
 import { ModalOverlay } from "./components/ModalOverlay";
 import { ModalHeader } from "./components/ModalHeader";
@@ -21,7 +23,16 @@ export interface ModalProps extends BaseModalProps {
 }
 
 /**
- * Modal Component to render content overlayed on top of the page content.
+ * A dialog shown over the page, which blocks interaction with the page until
+ * it closes. Build its content from `Modal.Header`, `Modal.Title`,
+ * `Modal.Body` and `Modal.Footer`, or any content of your own.
+ *
+ * Open and close it with `isOpen` / `onOpenChange`, or put it in an
+ * `OverlayTrigger` with the element that opens it. Escape closes it; clicking
+ * outside it doesn't.
+ *
+ * For confirmations and errors, `ConfirmationModal` and `ErrorModal` are
+ * ready-made versions.
  */
 export function Modal(props: ModalProps) {
   let ref = useRef(null);
@@ -64,6 +75,17 @@ function ModalInternal(props: ModalInternalProps) {
   } = props;
   const ref = useRef<HTMLDivElement | null>(null);
   const { modalProps, underlayProps } = useModalOverlay(props, state, ref);
+  // role="dialog", labelled by Modal.Title (or by aria-label /
+  // aria-labelledby when there's no title).
+  const { dialogProps, titleProps } = useDialog(
+    {
+      id: rest.id,
+      "aria-label": rest["aria-label"],
+      "aria-labelledby": rest["aria-labelledby"],
+      "aria-describedby": rest["aria-describedby"],
+    },
+    ref
+  );
 
   useManageModalScroll(
     {
@@ -92,23 +114,27 @@ function ModalInternal(props: ModalInternalProps) {
         ref={ref}
         data-placement={isCentered ? "center" : "top"}
         {...rest}
-        {...modalProps}
+        {...mergeProps(modalProps, dialogProps)}
         {...renderProps}
       >
-        {typeof children === "function" ? children(state.close) : children}
+        <ModalTitleContext.Provider value={titleProps}>
+          {typeof children === "function" ? children(state.close) : children}
+        </ModalTitleContext.Provider>
       </ModalWrapper>
     </ModalOverlay>
   );
 }
 
-/** Wrapper around Flex to provide some sensible defaults for Modals */
+/** A `Flex` row for the top of a modal: items centered vertically, with a gap. */
 Modal.Header = ModalHeader;
 
-/** Wrapper around Heading to provide some sensible defaults for Modals */
+/** A `Heading` (size 5) that grows to fill the header, pushing anything after
+ * it, like a close button, to the end. */
 Modal.Title = ModalTitle;
 
-/** Wrapper around View to provide some sensible defaults for Modals */
+/** A `View` for the modal's content, with space above and below. */
 Modal.Body = ModalBody;
 
-/** Wrapper around Flex to provide some sensible defaults for Modals */
+/** A `Flex` row for the bottom of a modal, with its items (usually buttons)
+ * aligned to the end. */
 Modal.Footer = ModalFooter;

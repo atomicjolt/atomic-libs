@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldError, toInstancePath } from "./fieldError";
+import { fieldError, toInstancePath } from "./fieldError.js";
 
 describe("toInstancePath", () => {
   it.each([

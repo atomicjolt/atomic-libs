@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { screen } from "@testing-library/react";
-import { Form } from "./Form";
-import { renderForm } from "../testing/renderForm";
+import { Form } from "./Form.js";
+import { renderForm } from "../testing/renderForm.js";
 
 describe("Form.ErrorMessage", () => {
   test("shows the field's validation message in a composed TextField", async () => {

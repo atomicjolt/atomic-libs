@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import { styled } from "styled-components";
 import { FloatingDropdown } from "../Dropdowns.styles";
 import { ComboBoxField } from "@components/Fields/ComboBoxField";
 import { SkeletonLoader } from "@components/Feedback/SkeletonLoader";

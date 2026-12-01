@@ -25,8 +25,41 @@ jobs:
       - name: Build
         run: npm run build --workspaces
 
+      # After the build: packages typecheck against each other's built types.
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Checks each package as it would be published: package.json fields and
+      # files (publint), and that its types resolve under every module setting
+      # (arethetypeswrong).
+      - name: Lint packages
+        run: npm run lint:packages
+
       - name: Run tests
         run: npm run test --workspaces --if-present
+
+  # Installs every package from `npm pack` tarballs into a separate test app
+  # and uses them the way an app does, under Vitest and Jest
+  # (consumer-tests/), to check the packages as they'd be published.
+  consumer-tarballs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version-file: ".tool-versions"
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build --workspaces
+
+      - name: Consumer tests against packed tarballs
+        run: npm run test:consumers
 
   docs:
     runs-on: ubuntu-latest

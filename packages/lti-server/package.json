@@ -2,10 +2,21 @@
   "name": "@atomicjolt/lti-server",
   "version": "3.3.3",
   "description": "Server side Javascript libraries to handle LTI",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "author": "Atomic Jolt",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "files": [
     "dist",
     "README.md",
@@ -15,14 +26,17 @@
     "LTI"
   ],
   "dependencies": {
-    "@atomicjolt/lti-client": "@atomicjolt/lti-client",
+    "@atomicjolt/lti-client": "^2.7.1",
+    "@atomicjolt/lti-types": "^1.2.8",
     "i18next": "^26.3",
     "i18next-browser-languagedetector": "^8.0",
     "jose": "^6.0"
   },
   "scripts": {
     "clean": "rm -rf dist",
-    "build": "npm run clean && tsc",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint:package": "publint --strict --pack npm && attw --pack . --profile esm-only",
     "pretest": "npm run build",
     "test": "vitest run",
     "prepublishOnly": "npm run build"

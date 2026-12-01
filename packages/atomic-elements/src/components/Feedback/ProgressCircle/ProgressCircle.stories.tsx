@@ -4,7 +4,7 @@ import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 import { progressCircle } from "@styles/theme/component";
 
 export default {
-  title: "Feedback/ProgressCircle",
+  title: "Feedback/Loading/ProgressCircle",
   component: ProgressCircle,
   parameters: {
     layout: "centered",

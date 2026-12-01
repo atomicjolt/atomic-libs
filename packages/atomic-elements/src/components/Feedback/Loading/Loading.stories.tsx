@@ -7,7 +7,7 @@ import { SearchInput } from "@components/Inputs/SearchInput";
 import { TextInput } from "@components/Inputs/TextInput";
 
 const meta: Meta<typeof Loading> = {
-  title: "Feedback/Loading",
+  title: "Feedback/Loading/Loading",
   component: Loading,
   argTypes: {
     isLoading: {

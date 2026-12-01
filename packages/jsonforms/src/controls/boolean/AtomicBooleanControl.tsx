@@ -9,7 +9,7 @@ import {
 } from "@jsonforms/core";
 import { withJsonFormsCellProps, withJsonFormsControlProps } from "@jsonforms/react";
 import { CheckBox, ErrorMessage, Message, ToggleSwitch } from "@atomicjolt/atomic-elements";
-import { useCellProps, useControlProps } from "../../hooks/useControlProps";
+import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
 
 /** A `boolean` field as a checkbox. The label sits beside the box. */
 export function AtomicCheckBoxControl(props: ControlProps) {

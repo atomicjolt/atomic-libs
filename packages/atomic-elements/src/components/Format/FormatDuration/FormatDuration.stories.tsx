@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { FormatDuration } from ".";
 
 export default {
-  title: "Format/FormatDuration",
+  title: "Formatting/FormatDuration",
   component: FormatDuration,
   parameters: {
     layout: "centered",

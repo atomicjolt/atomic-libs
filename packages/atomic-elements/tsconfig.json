@@ -5,8 +5,6 @@
     "rootDir": ".",
     "moduleResolution": "bundler",
     "module": "preserve",
-    "outDir": "dist/esm",
-    "declarationDir": "dist/esm/types",
     "paths": {
       "@hooks": ["./src/hooks"],
       "@styles/*": ["./src/styles/*"],

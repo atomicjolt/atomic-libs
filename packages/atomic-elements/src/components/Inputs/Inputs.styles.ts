@@ -1,4 +1,4 @@
-import styled, { css } from "styled-components";
+import { styled, css } from "styled-components";
 import mixins from "../../styles/mixins";
 import { NumberField, TextField } from "../Fields";
 import { StyledComboInput } from "../Fields/ComboInput";

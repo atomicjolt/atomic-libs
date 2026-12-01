@@ -1,6 +1,8 @@
 {
   "extends": "../../tsconfig.json",
-  "include": ["src/**/*"],
+  "include": [
+    "src/**/*"
+  ],
   "exclude": [
     "src/**/*.stories.ts",
     "src/**/*.stories.tsx",
@@ -9,13 +11,18 @@
     "src/**/*.stories.js",
     "src/**/*.stories.jsx",
     "src/**/*.spec.js",
-    "src/**/*.spec.jsx"
+    "src/**/*.spec.jsx",
+    "src/specs_support"
   ],
   "compilerOptions": {
-    "lib": ["es6", "dom"],
+    "lib": [
+      "es6",
+      "dom"
+    ],
     "allowJs": true,
     "rootDir": "./src",
     "outDir": "./libs",
-    "declaration": true
+    "declaration": true,
+    "inlineSources": true
   }
 }

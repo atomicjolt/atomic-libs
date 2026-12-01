@@ -4,7 +4,7 @@ import { DropZone } from ".";
 import { Flex } from "@components/Layout/Flex";
 
 export default {
-  title: "Drag & Drop / DropZone",
+  title: "Inputs/Files/DropZone",
   component: DropZone,
   parameters: {
     layout: "centered",

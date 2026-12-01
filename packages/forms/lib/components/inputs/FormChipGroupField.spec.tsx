@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { screen } from "@testing-library/react";
 import { ChipGroupField } from "@atomicjolt/atomic-elements";
-import { Form } from "../Form";
-import { renderForm } from "../../testing/renderForm";
+import { Form } from "../Form.js";
+import { renderForm } from "../../testing/renderForm.js";
 
 function Tags(props: { isRequired?: string }) {
   return (

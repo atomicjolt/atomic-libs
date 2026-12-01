@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { Label } from ".";
 
 export default {
-  title: "Fields/Atoms/Label",
+  title: "Fields/Parts/Label",
   component: Label,
   parameters: {
     layout: "centered",

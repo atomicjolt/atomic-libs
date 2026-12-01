@@ -6,7 +6,7 @@ import { InputControls, LoadingArgTypes } from "@sb/helpers";
 const { isReadOnly: _isReadOnly, ...inputControls } = InputControls;
 
 const meta: Meta<typeof FileInput> = {
-  title: "Inputs/Choose State/FileInput",
+  title: "Inputs/Files/FileInput",
   component: FileInput,
   parameters: {
     layout: "centered",

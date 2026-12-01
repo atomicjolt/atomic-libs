@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import type { UISchemaElement } from "@jsonforms/core";
-import { controlFor, renderForm } from "../testing/renderForm";
+import { controlFor, renderForm } from "../testing/renderForm.js";
 
 const schema = {
   type: "object",

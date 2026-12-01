@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { screen } from "@testing-library/react";
 import type { UISchemaElement } from "@jsonforms/core";
-import { renderForm } from "../testing/renderForm";
-import { atomicRenderers, devAtomicRenderers } from "../registry";
+import { renderForm } from "../testing/renderForm.js";
+import { atomicRenderers, devAtomicRenderers } from "../registry.js";
 
 describe("AtomicFallbackRenderer", () => {
   it("describes the element no renderer matched", () => {

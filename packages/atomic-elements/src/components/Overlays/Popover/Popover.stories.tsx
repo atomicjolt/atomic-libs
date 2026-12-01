@@ -1,17 +1,23 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
 import { PlacementArgType } from "@sb/helpers";
+import { popover } from "@styles/theme/component";
 import { MenuTrigger } from "../../Dropdowns/Menu/MenuTrigger";
 import { Popover } from ".";
+import { OverlayTrigger } from "../OverlayTrigger";
 import { Menu } from "../../Dropdowns/Menu";
 import { Button } from "../../Buttons/Button";
 import { Item } from "@components/Collection";
+import { Flex } from "@components/Layout/Flex";
+import { Text } from "@components/Typography/Text";
+import { ToggleSwitch } from "@components/Inputs/ToggleSwitch";
 
 export default {
   title: "Overlays/Popover",
   component: Popover,
   parameters: {
     layout: "centered",
+    cssprops: { popover },
   },
   argTypes: {
     offset: {
@@ -22,7 +28,7 @@ export default {
     },
     variant: {
       control: "select",
-      options: ["listbox", "menu", "datepicker"],
+      options: ["popup", "listbox", "menu", "datepicker"],
     },
     isOpen: {
       control: "boolean",
@@ -44,22 +50,84 @@ export default {
 
 type Story = StoryObj<typeof Popover>;
 
+/** Press the button. Inside an `OverlayTrigger`, the trigger opens the
+ * popover, and clicking outside it or pressing Escape closes it.
+ *
+ * `variant="popup"` gives it a padded surface with a border and shadow, for
+ * content of your own. Restyle it with the `popup-*` theme tokens. Without a
+ * variant, a `Popover` has no visual style: it only positions its content. */
 export const Default: Story = {
-  render: (args) => {
-    return (
-      <MenuTrigger>
-        <Button>Press Me</Button>
-        <Popover {...args}>
-          <Menu>
-            <Item>Item 1</Item>
-            <Item>Item 2</Item>
-            <Item>Item 3</Item>
-          </Menu>
-        </Popover>
-      </MenuTrigger>
-    );
-  },
-  args: {},
+  render: (args) => (
+    <OverlayTrigger>
+      <Button variant="secondary">Notifications</Button>
+      <Popover variant="popup" {...args} style={{ width: "280px" }}>
+        <Flex $direction="column" $gap="3">
+          <Text $size="4" $weight="bold">
+            Notifications
+          </Text>
+          <ToggleSwitch defaultSelected>Email me about comments</ToggleSwitch>
+          <ToggleSwitch>Email me weekly summaries</ToggleSwitch>
+        </Flex>
+      </Popover>
+    </OverlayTrigger>
+  ),
+};
+
+/** `placement` sets the side the popover prefers. If there isn't room there,
+ * it flips to the other side. `offset` sets the gap between the popover and
+ * its trigger. */
+export const Placement: Story = {
+  render: (args) => (
+    <Flex $gap="2">
+      {(["top", "bottom", "left", "right"] as const).map((placement) => (
+        <OverlayTrigger key={placement}>
+          <Button variant="secondary">{placement}</Button>
+          <Popover variant="popup" {...args} placement={placement}>
+            <Text $size="3">Placed {placement}</Text>
+          </Popover>
+        </OverlayTrigger>
+      ))}
+    </Flex>
+  ),
+};
+
+/** The popover sets `--trigger-width` to the trigger's width, so it can match
+ * it, as here. A function child receives the same value as `triggerWidth`. */
+export const MatchTriggerWidth: Story = {
+  render: (args) => (
+    <OverlayTrigger>
+      <Button variant="secondary" style={{ width: "320px" }}>
+        Choose a workspace
+      </Button>
+      <Popover
+        variant="popup"
+        {...args}
+        style={{ width: "var(--trigger-width)" }}
+      >
+        <Text $size="3">
+          This popover is exactly as wide as the button that opened it.
+        </Text>
+      </Popover>
+    </OverlayTrigger>
+  ),
+};
+
+/** Menus, selects and date pickers open in a `Popover` too. Their trigger
+ * components set its `variant` (`"menu"`, `"listbox"`, `"datepicker"`), which
+ * styles it to match. */
+export const WithMenu: Story = {
+  render: (args) => (
+    <MenuTrigger>
+      <Button>Actions</Button>
+      <Popover {...args}>
+        <Menu>
+          <Item>Edit</Item>
+          <Item>Duplicate</Item>
+          <Item>Delete</Item>
+        </Menu>
+      </Popover>
+    </MenuTrigger>
+  ),
 };
 
 /** Without a trigger wrapper, pass a `triggerRef` to position the popover and
@@ -67,11 +135,24 @@ export const Default: Story = {
 export const Standalone: Story = {
   render: function StandalonePopover(args) {
     const triggerRef = useRef<HTMLButtonElement>(null);
+    const [isOpen, setIsOpen] = useState(args.isOpen ?? false);
     return (
       <>
-        <Button ref={triggerRef}>Trigger</Button>
-        <Popover {...args} triggerRef={triggerRef}>
-          <div style={{ padding: "8px 12px" }}>Popover content</div>
+        <Button
+          ref={triggerRef}
+          variant="secondary"
+          onPress={() => setIsOpen(!isOpen)}
+        >
+          Trigger
+        </Button>
+        <Popover
+          variant="popup"
+          {...args}
+          triggerRef={triggerRef}
+          isOpen={isOpen}
+          onOpenChange={setIsOpen}
+        >
+          <Text $size="3">Positioned next to the trigger.</Text>
         </Popover>
       </>
     );
@@ -87,10 +168,11 @@ export const Standalone: Story = {
         language: "jsx",
         code: `
 const triggerRef = useRef(null);
+const [isOpen, setIsOpen] = useState(true);
 
-<Button ref={triggerRef}>Trigger</Button>
-<Popover triggerRef={triggerRef} isOpen={isOpen} onOpenChange={setIsOpen}>
-  <div style={{ padding: "8px 12px" }}>Popover content</div>
+<Button ref={triggerRef} onPress={() => setIsOpen(!isOpen)}>Trigger</Button>
+<Popover variant="popup" triggerRef={triggerRef} isOpen={isOpen} onOpenChange={setIsOpen}>
+  <Text $size="3">Positioned next to the trigger.</Text>
 </Popover>
         `,
       },

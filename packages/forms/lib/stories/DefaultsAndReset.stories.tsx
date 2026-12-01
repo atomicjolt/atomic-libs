@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { DefaultsAndResetExample } from "./examples/DefaultsAndResetExample";
+import { DefaultsAndResetExample } from "./examples/DefaultsAndResetExample.js";
 import source from "./examples/DefaultsAndResetExample.tsx?raw";
-import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory";
+import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
 
 const meta: Meta = {
   title: "Defaults And Reset",

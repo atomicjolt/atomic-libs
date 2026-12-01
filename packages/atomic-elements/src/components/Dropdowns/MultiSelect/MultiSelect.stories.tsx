@@ -6,7 +6,7 @@ import { Item } from "../../Collection";
 import { dropdown, listbox } from "@styles/theme/component";
 
 export default {
-  title: "Dropdowns/Selection/MultiSelect",
+  title: "Inputs/Selection/MultiSelect",
   component: MultiSelect,
   parameters: {
     layout: "centered",

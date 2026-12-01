@@ -3,7 +3,7 @@ import { FormatTable } from ".";
 import { AriaLabelArgTypes } from "@sb/helpers";
 
 export default {
-  title: "Format/FormatTable",
+  title: "Formatting/FormatTable",
   component: FormatTable,
   argTypes: {
     ...AriaLabelArgTypes,

@@ -1,7 +1,7 @@
 import { CustomSelect } from "@atomicjolt/atomic-elements";
 import type { CustomSelectProps } from "@atomicjolt/atomic-elements";
-import { FormInputProps } from "../../types";
-import { useFormField } from "../../hooks/useFormField";
+import { FormInputProps } from "../../types.js";
+import { useFormField } from "../../hooks/useFormField.js";
 
 export interface FormCustomSelectProps<T extends object>
   extends FormInputProps<

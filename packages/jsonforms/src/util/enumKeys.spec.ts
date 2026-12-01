@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keyOf, keysOf, valueOf } from "./enumKeys";
+import { keyOf, keysOf, valueOf } from "./enumKeys.js";
 
 const options = [
   { label: "None", value: null },

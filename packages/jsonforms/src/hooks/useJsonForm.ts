@@ -9,12 +9,12 @@ import type {
   ValidationMode,
 } from "@jsonforms/core";
 import type { JsonFormsInitStateProps, JsonFormsReactProps } from "@jsonforms/react";
-import type Ajv from "ajv";
+import type { Ajv } from "ajv";
 import type { ErrorObject } from "ajv";
 import equal from "fast-deep-equal";
-import { createAtomicAjv } from "../validation/createAtomicAjv";
-import { atomicTranslateError } from "../validation/translateError";
-import { atomicCells, atomicRenderers } from "../registry";
+import { createAtomicAjv } from "../validation/createAtomicAjv.js";
+import { atomicTranslateError } from "../validation/translateError.js";
+import { atomicCells, atomicRenderers } from "../registry.js";
 
 const defaultAjv = createAtomicAjv();
 

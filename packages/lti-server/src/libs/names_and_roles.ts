@@ -1,5 +1,5 @@
 import { MembershipContainer, Member, MemberStatus } from "@atomicjolt/lti-types";
-import { parseLinkHeader } from "./link_header";
+import { parseLinkHeader } from "./link_header.js";
 
 export interface NamesAndRolesResponse {
   result: MembershipContainer;

@@ -6,7 +6,7 @@ import { Flex } from "@components/Layout/Flex";
 import { Item } from "@components/Collection";
 
 export default {
-  title: "Pagination/Pagination",
+  title: "Navigation/Pagination",
   component: Pagination,
   subcomponents: {
     "Pagination.FirstPage": Pagination.FirstPage,

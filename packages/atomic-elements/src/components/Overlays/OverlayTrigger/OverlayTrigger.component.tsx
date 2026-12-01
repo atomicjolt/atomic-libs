@@ -22,9 +22,14 @@ export interface OverlayTriggerProps
 }
 
 /**
- * OverlayTrigger wraps a trigger target & a overlay element.
- * When the target is clicked, the overlay will be opened.
- * */
+ * Connects a trigger to the overlay it opens. Its children are the trigger
+ * (any pressable component, like `Button`, or an element wrapped in
+ * `Pressable`), then the overlay (a `Popover` or `Modal`). Pressing the trigger
+ * opens the overlay.
+ *
+ * It keeps the open state itself, or pass `isOpen` / `onOpenChange` to control
+ * it.
+ */
 export function OverlayTrigger(props: OverlayTriggerProps) {
   const state = useOverlayTriggerState(props);
   const parentModalContext = useContext(ModalContext);

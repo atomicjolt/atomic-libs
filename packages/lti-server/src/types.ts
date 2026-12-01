@@ -1,5 +1,5 @@
 import type { DeepLinkingClaim, IdToken, PlatformConfiguration } from '@atomicjolt/lti-types';
-import { ActivityProgress, GradingProgress } from './libs/scores';
+import { ActivityProgress, GradingProgress } from './libs/scores.js';
 
 export type { IdToken } from '@atomicjolt/lti-types';
 

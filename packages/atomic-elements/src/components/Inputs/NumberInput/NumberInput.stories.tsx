@@ -5,7 +5,7 @@ import { input } from "@styles/theme/component";
 import { fn } from "storybook/test";
 
 const meta: Meta<typeof NumberInput> = {
-  title: "Inputs/User Input/NumberInput",
+  title: "Inputs/Text/NumberInput",
   component: NumberInput,
   parameters: {
     layout: "centered",

@@ -31,14 +31,14 @@ The components expect these fonts on the page. The library does not load them fo
 | Font | Needed for |
 | --- | --- |
 | [Lato](https://fonts.google.com/specimen/Lato) | All text (the default `font-family` token) |
-| [Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons) | [`MaterialIcon`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-icons-materialicon--overview), `IconButton`, and every component that draws an icon (selects, date pickers, banners, ...) |
-| [Material Symbols](https://fonts.google.com/icons) | Only the [`MaterialSymbol`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-icons-materialsymbol--overview) component |
+| [Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons) | [`MaterialIcon`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-content-icons-materialicon--overview), `IconButton`, and every component that draws an icon (selects, date pickers, banners, ...) |
+| [Material Symbols](https://fonts.google.com/icons) | Only the [`MaterialSymbol`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-content-icons-materialsymbol--overview) component |
 
 Loading them from Google Fonts in your HTML `<head>`:
 
 ```html
-<!-- Lato: light, regular and bold. The browser picks the nearest loaded
-     weight for the theme's font-weight tokens (200/400/500/700). -->
+<!-- Lato: light (300), regular (400) and bold (700), the weights the
+     theme's font-weight tokens use. -->
 <link
   href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"
   rel="stylesheet"

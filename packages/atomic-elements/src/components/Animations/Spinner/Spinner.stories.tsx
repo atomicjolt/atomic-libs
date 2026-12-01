@@ -3,7 +3,7 @@ import { Spinner } from ".";
 import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 
 const meta: Meta<typeof Spinner> = {
-  title: "Animations/Spinner",
+  title: "Feedback/Animations/Spinner",
   component: Spinner,
   parameters: {
     layout: "centered",

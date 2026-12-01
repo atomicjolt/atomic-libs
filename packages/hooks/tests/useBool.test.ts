@@ -1,6 +1,6 @@
 import { expect, test, describe } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { useBool } from '../src';
+import { useBool } from '../src/index.js';
 
 describe('useBool', () => {
   test('uses false as a default', () => {

@@ -7,7 +7,7 @@ import {
   toDateTimeValue,
   toDateValue,
   toTimeValue,
-} from "./dates";
+} from "./dates.js";
 
 describe("date conversions", () => {
   it("round-trips a date", () => {

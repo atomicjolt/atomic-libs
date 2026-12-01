@@ -1,2 +1,2 @@
-export { default as AtomicTextControl, atomicTextControlTester } from "./AtomicTextControl";
-export { default as AtomicTextCell, atomicTextCellTester } from "./AtomicTextCell";
+export { default as AtomicTextControl, atomicTextControlTester } from "./AtomicTextControl.js";
+export { default as AtomicTextCell, atomicTextCellTester } from "./AtomicTextCell.js";

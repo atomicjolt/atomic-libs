@@ -2,8 +2,8 @@ import type { ControlElement, JsonSchema, RankedTester } from "@jsonforms/core";
 import { rankWith, uiTypeIs } from "@jsonforms/core";
 import { DispatchCell, useJsonForms, withJsonFormsControlProps } from "@jsonforms/react";
 import type { ControlProps } from "@jsonforms/core";
-import { atomicRenderers } from "../registry";
-import { controlFor, renderForm, RenderFormOptions } from "./renderForm";
+import { atomicRenderers } from "../registry.js";
+import { controlFor, renderForm, RenderFormOptions } from "./renderForm.js";
 
 /** Renders the cell JSON Forms picks for a control, the way a table would. */
 function CellHarness(props: ControlProps) {
