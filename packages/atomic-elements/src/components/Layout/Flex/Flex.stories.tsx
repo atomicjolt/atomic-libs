@@ -4,7 +4,7 @@ import { View } from "@components/Layout/View";
 import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 
 export default {
-  title: "Layouts/Flex",
+  title: "Layout/Flex",
   component: Flex,
   parameters: {
     primaryStyleProps: [

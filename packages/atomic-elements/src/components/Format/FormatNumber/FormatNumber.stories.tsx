@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-vite";
 import { FormatNumber } from ".";
 
 export default {
-  title: "Format/FormatNumber",
+  title: "Formatting/FormatNumber",
   component: FormatNumber,
   parameters: {
     layout: "centered",

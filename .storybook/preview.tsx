@@ -102,7 +102,7 @@ const preview: Preview = {
           "Elements",
           [
             "Introduction",
-            "Layouts",
+            "Layout",
             ["View", "Flex", "Grid", "Group", "ScrollArea", "Divider"],
             "Typography",
             ["Text", "Heading", "Strong", "Em", "Link"],
@@ -136,7 +136,7 @@ const preview: Preview = {
             ["Popover", "OverlayTrigger", "ToolTip", "Modals"],
             "Feedback",
             ["Loading", "Messages", "Animations", "ErrorBoundary"],
-            "Format",
+            "Formatting",
           ],
           "JSON Forms",
           ["Introduction", "useJsonForm", "Controls", "Layouts", "Rules"],

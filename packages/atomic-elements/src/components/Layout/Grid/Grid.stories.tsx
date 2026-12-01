@@ -5,7 +5,7 @@ import { SpacingSteps } from "@styles/spacing";
 import { View } from "../View";
 
 export default {
-  title: "Layouts/Grid",
+  title: "Layout/Grid",
   component: Grid,
   parameters: {
     primaryStyleProps: [
