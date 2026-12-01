@@ -104,7 +104,7 @@
     "vite-plugin-dts": "^4.5.3"
   },
   "scripts": {
-    "build": "vite build && node scripts/add-dts-extensions.mjs && node scripts/cjs-types.mjs",
+    "build": "vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "lint:package": "publint --strict --pack npm && attw --pack .",
     "test": "vitest run",
