@@ -5,7 +5,7 @@
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">Customizing | Atomic Libs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://atomicjolt.github.io/atomic-libs/jsonforms/Customizing"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-jsonforms-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-jsonforms-current"><meta data-rh="true" property="og:title" content="Customizing | Atomic Libs"><meta data-rh="true" name="description" content="Override or add a renderer"><meta data-rh="true" property="og:description" content="Override or add a renderer"><link data-rh="true" rel="icon" href="/atomic-libs/favicon.svg"><link data-rh="true" rel="canonical" href="https://atomicjolt.github.io/atomic-libs/jsonforms/Customizing"><link data-rh="true" rel="alternate" href="https://atomicjolt.github.io/atomic-libs/jsonforms/Customizing" hreflang="en"><link data-rh="true" rel="alternate" href="https://atomicjolt.github.io/atomic-libs/jsonforms/Customizing" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Customizing","item":"https://atomicjolt.github.io/atomic-libs/jsonforms/Customizing"}]}</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons"><link rel="stylesheet" href="/atomic-libs/assets/css/styles.52ca95fa.css">
-<script src="/atomic-libs/assets/js/runtime~main.4f0273df.js" defer="defer"></script>
+<script src="/atomic-libs/assets/js/runtime~main.1adac505.js" defer="defer"></script>
 <script src="/atomic-libs/assets/js/main.14cb0bb8.js" defer="defer"></script>
 </head>
 <body>
@@ -35,7 +35,9 @@ ranks (1 to 5), so yours wins with a higher one:</p>
 <p><code>useControlProps</code> turns JSON Forms&#x27; control props into atomic-elements field props:</p>
 <ul>
 <li class=""><code>helpText</code>: <code>label</code>, <code>message</code> (the description) and <code>error</code>.</li>
-<li class=""><code>fieldProps</code>: <code>isRequired</code>, <code>isReadOnly</code>, <code>isInvalid</code>, plus <code>options.props</code>.</li>
+<li class=""><code>fieldProps</code>: <code>isRequired</code>, <code>isReadOnly</code>, <code>isInvalid</code>, <code>size</code> (<code>&quot;full&quot;</code>, or <code>&quot;medium&quot;</code> with
+<code>options.trim</code>), plus <code>options.props</code>. For a component with no width <code>size</code> (like a checkbox),
+call <code>useControlProps(props, { sized: false })</code> to leave <code>size</code> out.</li>
 </ul>
 <p>Store <code>undefined</code> when the field is cleared, so it behaves like the built-in controls.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="reuse-the-built-in-components">Reuse the built-in components<a href="#reuse-the-built-in-components" class="hash-link" aria-label="Direct link to Reuse the built-in components" title="Direct link to Reuse the built-in components" translate="no">​</a></h2>
