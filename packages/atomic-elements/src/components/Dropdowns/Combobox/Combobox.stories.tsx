@@ -6,7 +6,7 @@ import { Item } from "../../Collection";
 import { dropdown, input, listbox } from "@styles/theme/component";
 
 const meta: Meta<typeof ComboBox> = {
-  title: "Dropdowns/Selection/ComboBox",
+  title: "Inputs/Selection/ComboBox",
   component: ComboBox,
   parameters: {
     layout: "centered",

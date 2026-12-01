@@ -5,7 +5,7 @@ import { IconMenu } from ".";
 import { Item, MaterialIcon, Section } from "../../";
 
 const meta: Meta<typeof IconMenu> = {
-  title: "Dropdowns/Menu/IconMenu",
+  title: "Actions/Menus/IconMenu",
   component: IconMenu,
   parameters: {
     layout: "centered",

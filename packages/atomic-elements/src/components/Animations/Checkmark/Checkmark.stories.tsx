@@ -4,7 +4,7 @@ import { RenderStylePropsArgTypes } from "@sb/helpers";
 import { animation } from "@styles/theme/component";
 
 export default {
-  title: "Animations/Checkmark",
+  title: "Feedback/Animations/Checkmark",
   component: Checkmark,
   parameters: {
     layout: "centered",

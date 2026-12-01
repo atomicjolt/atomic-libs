@@ -4,7 +4,7 @@ import { banner } from "@styles/theme/component";
 import { RenderPropsArgTypes } from "@sb/helpers";
 
 export default {
-  title: "Banners/Banner",
+  title: "Feedback/Messages/Banner",
   component: Banner,
   subcomponents: {
     "Banner.Content": Banner.Content,

@@ -4,7 +4,7 @@ import { SkeletonLoader } from ".";
 import { skeleton } from "@styles/theme/component";
 
 export default {
-  title: "Feedback/SkeletonLoader",
+  title: "Feedback/Loading/SkeletonLoader",
   component: SkeletonLoader,
   parameters: {
     cssprops: { skeleton },

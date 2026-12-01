@@ -3,7 +3,7 @@ import { LoadingArgTypes } from "@sb/helpers";
 import { TextArea } from ".";
 
 export default {
-  title: "Fields/Atoms/TextArea",
+  title: "Fields/Parts/TextArea",
   component: TextArea,
   parameters: {
     layout: "centered",

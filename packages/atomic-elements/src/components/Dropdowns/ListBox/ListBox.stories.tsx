@@ -11,7 +11,7 @@ import { ListBox } from ".";
 import { Section, Item } from "@components/Collection";
 
 const meta: Meta<typeof ListBox> = {
-  title: "Dropdowns/Selection/ListBox",
+  title: "Inputs/Selection/ListBox",
   component: ListBox,
   parameters: {
     cssprops: { listbox },

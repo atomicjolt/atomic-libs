@@ -6,7 +6,7 @@ import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { Navbar } from ".";
 
 export default {
-  title: "Layouts/Navbar",
+  title: "Navigation/Navbar",
   component: Navbar,
   argTypes: {
     ...RenderPropsArgTypes,

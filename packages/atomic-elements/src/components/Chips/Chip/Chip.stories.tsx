@@ -4,7 +4,7 @@ import { fn } from "storybook/test";
 import { PressableArgTypes } from "@sb/helpers";
 
 export default {
-  title: "Chips/Chip",
+  title: "Content/Chips/Chip",
   component: Chip,
   parameters: {
     layout: "centered",

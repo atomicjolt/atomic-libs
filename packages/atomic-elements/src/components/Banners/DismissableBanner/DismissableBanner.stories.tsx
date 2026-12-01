@@ -6,7 +6,7 @@ import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 
 export default {
-  title: "Banners/DismissableBanner",
+  title: "Feedback/Messages/DismissableBanner",
   component: DismissableBanner,
   parameters: {
     cssprops: { banner },

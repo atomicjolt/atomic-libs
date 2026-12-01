@@ -4,7 +4,7 @@ import { RenderStylePropsArgTypes, AriaLabelArgTypes } from "@sb/helpers";
 import { animation } from "@styles/theme/component";
 
 export default {
-  title: "Animations/BouncingDots",
+  title: "Feedback/Animations/BouncingDots",
   component: BouncingDots,
   parameters: {
     layout: "centered",

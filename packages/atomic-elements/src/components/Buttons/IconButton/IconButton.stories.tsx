@@ -8,7 +8,7 @@ import { button } from "@styles/theme/component";
 const { children: _children, ...buttonArgTypes } = buttonMeta.argTypes ?? {};
 
 const meta: Meta<typeof IconButton> = {
-  title: "Buttons/IconButton",
+  title: "Actions/IconButton",
   component: IconButton,
   parameters: {
     layout: "centered",
