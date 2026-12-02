@@ -4,6 +4,18 @@ import { Card } from "./Card.component";
 import { Text } from "@components/Typography/Text";
 
 describe("Card", () => {
+  describe("variant", () => {
+    it("adds the variant class", () => {
+      const { container } = render(<Card variant="raised" />);
+      expect(container.firstChild).toHaveClass("aje-card--raised");
+    });
+
+    it("defaults to the default variant", () => {
+      const { container } = render(<Card />);
+      expect(container.firstChild).toHaveClass("aje-card--default");
+    });
+  });
+
   describe("Snapshots", () => {
     it("should match snapshot", () => {
       const res = render(

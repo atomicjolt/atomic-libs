@@ -120,6 +120,23 @@ export const WithDivider: Story = {
   },
 };
 
+/** `variant="raised"` gives the card a raised background and a shadow, for a
+ * card floating above the page. It doesn't change the padding: set `$p` for
+ * roomier padding when the content sits directly in the card, without panels. */
+export const Raised: Story = {
+  args: {
+    variant: "raised",
+    $p: "4",
+    $width: "320px",
+    children: [
+      <Card.Title key="title">Card Title</Card.Title>,
+      <Text key="text" $size="2" $color="text-clr-secondary" $mt="1">
+        Content sits directly in a raised card, with no panels.
+      </Text>,
+    ],
+  },
+};
+
 export const WithActions: Story = {
   args: {
     ...Primary.args,

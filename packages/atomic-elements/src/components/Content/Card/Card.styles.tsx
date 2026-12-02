@@ -28,6 +28,11 @@ export const CardWrapper = styled.div<StyleProps>`
   border: var(--card-border);
   box-shadow: var(--card-shadow);
 
+  &.aje-card--raised {
+    --card-bg-clr: var(--card-raised-bg-clr);
+    --card-shadow: var(--card-raised-shadow);
+  }
+
   /* Dividers between panels span the card's full width */
   --divider-margin-secondary: calc(var(--card-padding) * -1);
 `;

@@ -3,24 +3,32 @@ import { useRenderProps } from "@hooks/useRenderProps";
 import { Text, TextProps } from "@components/Typography/Text";
 import { ViewProps } from "@components/Layout/View";
 import { Grid, GridProps } from "@components/Layout/Grid";
-import { ElementWrapper, RenderBaseProps } from "../../../types";
+import {
+  CanHaveVariant,
+  ElementWrapper,
+  RenderBaseProps,
+} from "../../../types";
 import { Flex, FlexProps } from "../../Layout/Flex";
 import { StyledCardPanel, CardWrapper, StyleProps } from "./Card.styles";
 
 export interface CardProps
   extends RenderBaseProps<never>,
     ElementWrapper<HTMLDivElement>,
+    CanHaveVariant<"default" | "raised">,
     StyleProps {}
 
-/** Card component groups a set of related pieces of content and actions */
+/** Card component groups a set of related pieces of content and actions.
+ * `variant="raised"` gives it a raised background and a shadow, for a card
+ * floating above the page, such as inside a `Popover`. */
 export function Card(props: CardProps) {
-  const { children, className, style, ...rest } = props;
+  const { children, className, style, variant = "default", ...rest } = props;
 
   const renderProps = useRenderProps({
     componentClassName: "aje-card",
     children,
     className,
     style,
+    variant,
   });
 
   return (

@@ -189,6 +189,9 @@ export const card = {
   "card-radius": "calc({card-panel-radius} + {card-padding})",
   "card-border": "1px solid {border-clr}",
   "card-shadow": "none",
+  // variant="raised": a card floating above the page (popovers, overlays)
+  "card-raised-bg-clr": "{background-clr-raised}",
+  "card-raised-shadow": "{shadow-md}",
   "card-padding": "{space-2}",
   "card-header-padding": "{space-1} {card-panel-padding}",
   "card-panel-bg-clr": "{background-clr}",

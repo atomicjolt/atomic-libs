@@ -11,6 +11,7 @@ import { Item } from "@components/Collection";
 import { Flex } from "@components/Layout/Flex";
 import { Text } from "@components/Typography/Text";
 import { ToggleSwitch } from "@components/Inputs/ToggleSwitch";
+import { Card } from "@components/Content/Card";
 
 export default {
   title: "Overlays/Popover",
@@ -107,6 +108,35 @@ export const MatchTriggerWidth: Story = {
         <Text $size="3">
           This popover is exactly as wide as the button that opened it.
         </Text>
+      </Popover>
+    </OverlayTrigger>
+  ),
+};
+
+/** A `Popover` without a `variant` has no surface of its own, so a `Card`
+ * can be the surface. `variant="raised"` gives the card a raised background
+ * and a shadow. For a short popup, skip `Card.Panel` and put the content in
+ * the card directly, with roomier padding. */
+export const WithCard: Story = {
+  render: (args) => (
+    <OverlayTrigger>
+      <Button variant="secondary">Course details</Button>
+      <Popover {...args}>
+        <Card variant="raised" $p="4" $width="320px">
+          <Flex $direction="column" $gap="1">
+            <Text $size="1" $weight="bold" $color="accent-clr">
+              ASSIGNMENT · 20 POINTS
+            </Text>
+            <Card.Title>Lab Report: Cell Respiration</Card.Title>
+            <Text $size="2" $color="text-clr-secondary">
+              Due Friday at 11:59pm. Submit your write-up as a PDF.
+            </Text>
+          </Flex>
+          <Flex $gap="2" $justify="end" $mt="4">
+            <Button variant="secondary">Dismiss</Button>
+            <Button>Open assignment</Button>
+          </Flex>
+        </Card>
       </Popover>
     </OverlayTrigger>
   ),
