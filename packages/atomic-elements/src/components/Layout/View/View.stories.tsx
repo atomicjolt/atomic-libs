@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { View } from ".";
 import {
   BackgroundArgTypes,
@@ -6,7 +6,7 @@ import {
   RenderPropsArgTypes,
 } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Layout/View",
   component: View,
   parameters: {
@@ -22,13 +22,11 @@ export default {
       description: "CSS display value of the element.",
     },
   },
-} as Meta<typeof View>;
+});
 
-type Story = StoryObj<typeof View>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     style: { fontSize: "25px" },
     children: "Hello, World!",
   },
-};
+});

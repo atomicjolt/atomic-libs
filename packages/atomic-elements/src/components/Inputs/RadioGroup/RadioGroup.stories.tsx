@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import {
   FieldStateControls,
   RenderPropsArgTypes,
@@ -7,7 +7,7 @@ import {
 import { radio } from "@styles/theme/component";
 import { Radio, RadioGroup } from ".";
 
-const meta: Meta<typeof RadioGroup> = {
+const meta = preview.meta({
   title: "Inputs/Selection/RadioGroup",
   parameters: {
     layout: "centered",
@@ -74,65 +74,68 @@ const meta: Meta<typeof RadioGroup> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof RadioGroup>;
-
-export const Primary: Story = {
-  args: {
-    label: "Radio Group Label",
-    children: [
+export const Primary = meta.story({
+  render: (args) => (
+    <RadioGroup {...args}>
       <Radio key="1" value="opt1">
         Option 1
-      </Radio>,
+      </Radio>
       <Radio key="2" value="opt2">
         Option 2
-      </Radio>,
+      </Radio>
       <Radio key="3" value="opt3">
         Option 3
-      </Radio>,
-    ],
-  },
-};
-
-export const WithDisabledOptions: Story = {
+      </Radio>
+    </RadioGroup>
+  ),
   args: {
     label: "Radio Group Label",
-    children: [
+  },
+});
+
+export const WithDisabledOptions = meta.story({
+  render: (args) => (
+    <RadioGroup {...args}>
       <Radio key="1" value="opt1">
         Option 1
-      </Radio>,
+      </Radio>
       <Radio key="2" value="opt2" isDisabled>
         Option 2
-      </Radio>,
+      </Radio>
       <Radio key="3" value="opt3">
         Option 3
-      </Radio>,
-    ],
-  },
-};
-
-export const WithDefaultValue: Story = {
+      </Radio>
+    </RadioGroup>
+  ),
   args: {
-    ...Primary.args,
+    label: "Radio Group Label",
+  },
+});
+
+export const WithDefaultValue = meta.story({
+  ...Primary.input,
+  args: {
+    ...Primary.input.args,
     defaultValue: "opt2",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Please choose an option",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

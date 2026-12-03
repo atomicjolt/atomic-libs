@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import {
   FieldStateControls,
@@ -16,12 +16,16 @@ import { Item, Section } from "@components/Collection";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { SelectField as SelectField } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Fields/SelectField",
   component: SelectField,
   parameters: {
     layout: "centered",
     cssprops: { dropdown, listbox, button },
+  },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
   },
   argTypes: {
     ...FieldStateControls,
@@ -69,57 +73,57 @@ export default {
       },
     },
   },
-} as Meta<typeof SelectField>;
+});
 
-type Story = StoryObj<typeof SelectField>;
-
-export const Primary: Story = {
-  args: {
-    onSelectionChange: fn(),
-    onOpenChange: fn(),
-    children: [
-      <Label key="label">Select an item</Label>,
-      <Message key="message">Choose an item from the list</Message>,
-      <Button key="button" variant="dropdown">
+export const Primary = meta.story({
+  render: (args) => (
+    <SelectField {...args}>
+      <Label>Select an item</Label>
+      <Message>Choose an item from the list</Message>
+      <Button variant="dropdown">
         <SelectField.Value placeholder="Select an option" />
         <MaterialIcon icon="arrow_drop_down" style={{ marginLeft: "auto" }} />
-      </Button>,
-      <Popover key="popover">
+      </Button>
+      <Popover>
         <ListBox>
           <Item id="1">Item 1</Item>
           <Item id="2">Item 2</Item>
           <Item id="3">Item 3</Item>
         </ListBox>
-      </Popover>,
-      <ErrorMessage key="error">Something went wrong</ErrorMessage>,
-    ],
-  },
-};
-
-export const WithSections: Story = {
+      </Popover>
+      <ErrorMessage>Something went wrong</ErrorMessage>
+    </SelectField>
+  ),
   args: {
-    ...Primary.args,
-    children: [
-      <Label key="label">Select an item</Label>,
+    onSelectionChange: fn(),
+    onOpenChange: fn(),
+  },
+});
 
-      <Message key="message">Choose an item from the list</Message>,
-      <Button key="button" variant="dropdown">
+export const WithSections = meta.story({
+  render: (args) => (
+    <SelectField {...args}>
+      <Label>Select an item</Label>
+      <Message>Choose an item from the list</Message>
+      <Button variant="dropdown">
         <SelectField.Value placeholder="Select an option" />
         <MaterialIcon icon="arrow_drop_down" style={{ marginLeft: "auto" }} />
-      </Button>,
-      <Popover key="popover">
+      </Button>
+      <Popover>
         <ListBox>
           <Section title="Section 1">
             <Item id="1">Item 1</Item>
             <Item id="2">Item 2</Item>
           </Section>
-
           <Section title="Section 2">
             <Item id="3">Item 3</Item>
             <Item id="4">Item 4</Item>
           </Section>
         </ListBox>
-      </Popover>,
-    ],
+      </Popover>
+    </SelectField>
+  ),
+  args: {
+    ...Primary.input.args,
   },
-};
+});

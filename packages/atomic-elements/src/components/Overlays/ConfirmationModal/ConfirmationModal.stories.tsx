@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { OverlayTriggerArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 import { ConfirmationModal } from ".";
 
-const meta: Meta<typeof ConfirmationModal> = {
+const meta = preview.meta({
   title: "Overlays/Modals/ConfirmationModal",
   component: ConfirmationModal,
   parameters: {
@@ -20,13 +20,9 @@ const meta: Meta<typeof ConfirmationModal> = {
       table: { defaultValue: { summary: '"400px"' } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ConfirmationModal>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     isOpen: true,
     title: "Delete Post?",
@@ -35,4 +31,4 @@ export const Primary: Story = {
     confirmText: "Delete",
     isCentered: true,
   },
-};
+});

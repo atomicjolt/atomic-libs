@@ -1,13 +1,13 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { IconButton } from ".";
-import buttonMeta from "../Button/Button.stories";
+import { meta as buttonMeta } from "../Button/Button.stories";
 import { button } from "@styles/theme/component";
 
 // IconButtonProps omits children (the icon is the content), so leave
 // Button's children argType out.
-const { children: _children, ...buttonArgTypes } = buttonMeta.argTypes ?? {};
+const { children: _children, ...buttonArgTypes } = buttonMeta.input.argTypes ?? {};
 
-const meta: Meta<typeof IconButton> = {
+const meta = preview.meta({
   title: "Actions/IconButton",
   component: IconButton,
   parameters: {
@@ -23,18 +23,18 @@ const meta: Meta<typeof IconButton> = {
       description: "Name of the Material Icon to render, e.g. `more_vert`",
     },
     variant: {
-      ...buttonMeta.argTypes?.variant,
+      ...buttonMeta.input.argTypes?.variant,
       table: {
-        ...buttonMeta.argTypes?.variant?.table,
+        ...buttonMeta.input.argTypes?.variant?.table,
         defaultValue: { summary: '"border"' },
       },
     },
     size: {
-      ...buttonMeta.argTypes?.size,
+      ...buttonMeta.input.argTypes?.size,
       options: ["small", "medium", "large"],
       description: "Size of the button and its icon.",
       table: {
-        ...buttonMeta.argTypes?.size?.table,
+        ...buttonMeta.input.argTypes?.size?.table,
         defaultValue: { summary: '"medium"' },
       },
     },
@@ -47,23 +47,19 @@ const meta: Meta<typeof IconButton> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof IconButton>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     icon: "more_vert",
     "aria-label": "More options",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading...",
   },
-};
+});

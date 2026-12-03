@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Loader } from ".";
 import { AriaLabelArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { Spinner } from "@components/Animations/Spinner";
 
-export default {
+const meta = preview.meta({
   title: "Feedback/Loading/Loader",
   component: Loader,
   argTypes: {
@@ -19,11 +19,9 @@ export default {
         "The loading animation, shown while `isLoading` is true. When loading finishes a `Checkmark` replaces it, unless `children` is a function: it's called with `{ isLoading }` and its result is rendered in both states.",
     },
   },
-} as Meta<typeof Loader>;
+});
 
-type Story = StoryObj<typeof Loader>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     message: "Loading...",
     children: (
@@ -81,19 +79,19 @@ export const Primary: Story = {
       </svg>
     ),
   },
-};
+});
 
-export const SpinnerLoaderExample: Story = {
+export const SpinnerLoaderExample = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     orientation: "horizontal",
     children: <Spinner $size="2em" aria-label="Loading" />,
   },
-};
+});
 
 /** When `isLoading` is false, the loading animation is replaced with a checkmark. */
-export const Complete: Story = {
+export const Complete = meta.story({
   args: {
     isLoading: false,
   },
-};
+});

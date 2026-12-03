@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { CustomSelect } from ".";
 import { Item, Section } from "../../Collection";
@@ -6,12 +6,16 @@ import { button, dropdown, listbox } from "@styles/theme/component";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { Flex } from "@components/Layout/Flex";
 
-const meta: Meta<typeof CustomSelect> = {
+const meta = preview.meta({
   title: "Inputs/Selection/CustomSelect",
   component: CustomSelect,
   parameters: {
     layout: "centered",
     cssprops: { dropdown, listbox, button },
+  },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
   },
   argTypes: {
     ...InputControls,
@@ -76,82 +80,87 @@ const meta: Meta<typeof CustomSelect> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CustomSelect>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Custom Select Label",
-    children: [
-      <Item id="val1">Item 1</Item>,
-      <Item id="val2">Item 2</Item>,
-      <Item id="val3">Item 3</Item>,
-    ],
   },
-};
+  render: (args) => (
+    <CustomSelect {...args}>
+      <Item id="val1">Item 1</Item>
+      <Item id="val2">Item 2</Item>
+      <Item id="val3">Item 3</Item>
+    </CustomSelect>
+  ),
+});
 
-export const WithSections: Story = {
+export const WithSections = meta.story({
   args: {
-    ...Primary.args,
-    children: [
-      <Item id="val1">Item 1</Item>,
-      <Item id="val2">Item 2</Item>,
-      <Item id="val3">Item 3</Item>,
+    ...Primary.input.args,
+  },
+  render: (args) => (
+    <CustomSelect {...args}>
+      <Item id="val1">Item 1</Item>
+      <Item id="val2">Item 2</Item>
+      <Item id="val3">Item 3</Item>
       <Section title="Section Title">
         <Item id="val4">Item 4</Item>
         <Item id="val5">Item 5</Item>
-      </Section>,
-    ],
-  },
-};
+      </Section>
+    </CustomSelect>
+  ),
+});
 
-export const Floating: Story = {
+export const Floating = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "floating",
   },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "ghost",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});
 
-export const WithCustomContent: Story = {
+export const WithCustomContent = meta.story({
   args: {
-    ...Primary.args,
-    children: [
+    ...Primary.input.args,
+  },
+  render: (args) => (
+    <CustomSelect {...args}>
       <Item key="1" textValue="Home">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="home" />
           Home
         </Flex>
-      </Item>,
+      </Item>
       <Item key="2" textValue="Settings">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="settings" />
           Settings
         </Flex>
-      </Item>,
+      </Item>
       <Item key="3" textValue="Profile">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="account_circle" />
           Profile
         </Flex>
-      </Item>,
-    ],
-  },
-};
+      </Item>
+    </CustomSelect>
+  ),
+});

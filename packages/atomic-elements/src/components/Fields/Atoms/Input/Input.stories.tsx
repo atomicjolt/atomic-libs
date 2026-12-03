@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { LoadingArgTypes } from "@sb/helpers";
 import { Input } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Fields/Parts/Input",
   component: Input,
   parameters: {
@@ -11,21 +11,19 @@ export default {
   argTypes: {
     ...LoadingArgTypes,
   },
-} as Meta<typeof Input>;
+});
 
-type Story = StoryObj<typeof Input>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     placeholder: "Type something...",
     type: "text",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

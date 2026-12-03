@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { LoadingArgTypes } from "@sb/helpers";
 import { ToggleSwitch } from ".";
 import { toggle } from "@styles/theme/component";
 
-const meta: Meta<typeof ToggleSwitch> = {
+const meta = preview.meta({
   title: "Inputs/Selection/ToggleSwitch",
   component: ToggleSwitch,
   parameters: {
@@ -34,43 +34,39 @@ const meta: Meta<typeof ToggleSwitch> = {
       description: "Whether the switch is checked for a controlled component",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ToggleSwitch>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Toggle switch",
   },
-};
+});
 
-export const Selected: Story = {
+export const Selected = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultSelected: true,
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isDisabled: true,
   },
-};
+});
 
-export const ChildrenOnRight: Story = {
+export const ChildrenOnRight = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     childrenPosition: "right",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

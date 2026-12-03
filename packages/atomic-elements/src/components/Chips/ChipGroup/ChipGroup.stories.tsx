@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ChipGroup } from ".";
 import {
   InputControls,
@@ -9,25 +9,34 @@ import { chip } from "@styles/theme/component";
 import { Chip } from "../Chip";
 import { fn } from "storybook/test";
 
-export default {
+// ChipGroup's props don't include isReadOnly or placeholder, so leave those
+// controls out.
+const {
+  isReadOnly: _isReadOnly,
+  placeholder: _placeholder,
+  ...inputControls
+} = InputControls;
+
+const meta = preview.meta({
   title: "Content/Chips/ChipGroup",
   component: ChipGroup,
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   parameters: {
     layout: "centered",
     cssprops: { chip },
   },
   argTypes: {
-    ...InputControls,
+    ...inputControls,
     ...MultiSelectionArgTypes,
     ...LoadingArgTypes,
     children: {
       control: false,
       description: "`Chip` elements to render",
     },
-    // Not supported by ChipGroup: isReadOnly and placeholder aren't in its
-    // props, and name is accepted but ignored.
-    isReadOnly: { table: { disable: true } },
-    placeholder: { table: { disable: true } },
+    // Accepted but ignored by ChipGroup.
     name: { table: { disable: true } },
     onRemove: {
       description: "Function to call when a chip is removed",
@@ -36,70 +45,68 @@ export default {
       },
     },
   },
-} as Meta<typeof ChipGroup>;
+});
 
-type Story = StoryObj<typeof ChipGroup>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
+  render: (args) => (
+    <ChipGroup {...args}>
+      <Chip id="news">News</Chip>
+      <Chip id="travel">Travel</Chip>
+      <Chip id="gaming">Gaming</Chip>
+      <Chip id="shopping">Shopping</Chip>
+    </ChipGroup>
+  ),
   args: {
     label: "Chip Group",
-    children: [
-      <Chip key="news" id="news">
-        News
-      </Chip>,
-      <Chip key="travel" id="travel">
-        Travel
-      </Chip>,
-      <Chip key="gaming" id="gaming">
-        Gaming
-      </Chip>,
-      <Chip key="shopping" id="shopping">
-        Shopping
-      </Chip>,
-    ],
   },
-};
+});
 
-export const RemoveChip: Story = {
+export const RemoveChip = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onRemove: fn(),
   },
-};
+});
 
-export const MultipleSelection: Story = {
+export const MultipleSelection = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     selectionMode: "multiple",
     defaultSelectedKeys: ["news", "shopping"],
   },
-};
+});
 
-export const DisabledChips: Story = {
+export const DisabledChips = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabledKeys: ["shopping"],
   },
-};
+});
 
-export const InlineLabel: Story = {
+export const InlineLabel = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     labelPlacement: "inline",
   },
-};
+});
 
-export const WithMessage: Story = {
+export const WithMessage = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     message: "Pick the topics you're interested in",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Pick at least one topic",
   },
-};
+});

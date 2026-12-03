@@ -1,13 +1,17 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { tab } from "@styles/theme/component";
 import { fn } from "storybook/test";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { Text } from "@components/Typography/Text";
 import { Tabs } from ".";
 
-const meta: Meta<typeof Tabs> = {
+const meta = preview.meta({
   title: "Navigation/Tabs",
   component: Tabs,
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   parameters: {
     cssprops: { tab },
   },
@@ -61,51 +65,52 @@ const meta: Meta<typeof Tabs> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Tabs>;
-
-export const Primary: Story = {
-  args: {
-    onSelectionChange: fn(),
-    children: [
-      <Tabs.List key="tab-list">
+export const Primary = meta.story({
+  render: (args) => (
+    <Tabs {...args}>
+      <Tabs.List>
         <Tabs.Tab id="tab1">Tab One</Tabs.Tab>
         <Tabs.Tab id="tab2">Tab Two</Tabs.Tab>
         <Tabs.Tab id="tab3">Tab Three</Tabs.Tab>
-      </Tabs.List>,
-      <Tabs.Panel id="tab1" key="tab1">
+      </Tabs.List>
+      <Tabs.Panel id="tab1">
         <Text $size="3">Tab One Content</Text>
-      </Tabs.Panel>,
-      <Tabs.Panel id="tab2" key="tab2">
+      </Tabs.Panel>
+      <Tabs.Panel id="tab2">
         <Text $size="3">Tab Two Content</Text>
-      </Tabs.Panel>,
-      <Tabs.Panel id="tab3" key="tab3">
+      </Tabs.Panel>
+      <Tabs.Panel id="tab3">
         <Text $size="3">Tab Three Content</Text>
-      </Tabs.Panel>,
-    ],
-  },
-};
-
-export const Cards: Story = {
+      </Tabs.Panel>
+    </Tabs>
+  ),
   args: {
-    ...Primary.args,
+    onSelectionChange: fn(),
+  },
+});
+
+export const Cards = meta.story({
+  ...Primary.input,
+  args: {
+    ...Primary.input.args,
     variant: "card",
   },
-};
+});
 
-export const Toggle: Story = {
+export const Toggle = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "toggle",
   },
-};
+});
 
-export const DisabledTab: Story = {
+export const DisabledTab = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabledKeys: ["tab2"],
   },
-};
+});

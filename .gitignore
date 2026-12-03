@@ -20,4 +20,8 @@ packages/atomic-fuel/libs
 
 *.map
 
-.claude
+# Local Claude settings stay untracked; the project's agent skills are shared.
+# `!.claude/` re-includes the folder in case a global gitignore excludes it.
+!.claude/
+.claude/*
+!.claude/skills/

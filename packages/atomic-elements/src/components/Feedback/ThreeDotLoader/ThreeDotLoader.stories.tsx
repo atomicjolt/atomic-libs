@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { loader } from "@styles/theme/component";
 import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 import { ThreeDotLoader } from ".";
 
-const meta: Meta<typeof ThreeDotLoader> = {
+const meta = preview.meta({
   title: "Feedback/Loading/ThreeDotLoader",
   component: ThreeDotLoader,
   parameters: {
@@ -20,14 +20,10 @@ const meta: Meta<typeof ThreeDotLoader> = {
       control: "text",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ThreeDotLoader>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     message: "Spinning up the engines...",
   },
-};
+});

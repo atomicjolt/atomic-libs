@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ComboBoxField } from ".";
 import { Label } from "../Atoms/Label";
 import { Input } from "../Atoms/Input";
@@ -16,7 +16,7 @@ import {
 } from "@sb/helpers";
 import { fn } from "storybook/test";
 
-export default {
+const meta = preview.meta({
   title: "Fields/ComboBoxField",
   component: ComboBoxField,
   parameters: {
@@ -46,45 +46,43 @@ export default {
       options: ["input", "focus", "manual"],
     },
   },
-} as Meta<typeof ComboBoxField>;
+});
 
-type Story = StoryObj<typeof ComboBoxField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
+  render: (args) => (
+    <ComboBoxField {...args}>
+      <Label>Label</Label>
+      <Message>Message</Message>
+      <Input />
+      <ErrorMessage>Error</ErrorMessage>
+      <Popover>
+        <ListBox>
+          <Item key="item1">Item 1</Item>
+          <Item key="item2">Item 2</Item>
+          <Item key="item3">Item 3</Item>
+          <Item key="item4">Item 4</Item>
+          <Item key="item5">Item 5</Item>
+        </ListBox>
+      </Popover>
+    </ComboBoxField>
+  ),
   args: {
     onInputChange: fn(),
     onOpenChange: fn(),
     onSelectionChange: fn(),
     menuTrigger: "focus",
-    children: [
-      <Label key="label">Label</Label>,
-      <Message key="message">Message</Message>,
-      <Input key="input" />,
-      <ErrorMessage key="error">Error</ErrorMessage>,
-      <Popover key="popover">
-        <ListBox>
-          <Item key="item1">Item 1</Item>
-          <Item key="item2">Item 2</Item>
-          <Item key="item3">Item 3</Item>
-          <Item key="item4">Item 4</Item>
-          <Item key="item5">Item 5</Item>
-        </ListBox>
-      </Popover>,
-    ],
   },
-};
+});
 
-export const WithTriggerButton: Story = {
-  args: {
-    ...Primary.args,
-    menuTrigger: "input",
-    children: [
-      <Label key="label">Label</Label>,
-      <ComboInput key="input">
+export const WithTriggerButton = meta.story({
+  render: (args) => (
+    <ComboBoxField {...args}>
+      <Label>Label</Label>
+      <ComboInput>
         <Input />
         <IconButton icon="arrow_drop_down" variant="ghost" />
-      </ComboInput>,
-      <Popover key="popover">
+      </ComboInput>
+      <Popover>
         <ListBox>
           <Item key="item1">Item 1</Item>
           <Item key="item2">Item 2</Item>
@@ -92,7 +90,11 @@ export const WithTriggerButton: Story = {
           <Item key="item4">Item 4</Item>
           <Item key="item5">Item 5</Item>
         </ListBox>
-      </Popover>,
-    ],
+      </Popover>
+    </ComboBoxField>
+  ),
+  args: {
+    ...Primary.input.args,
+    menuTrigger: "input",
   },
-};
+});

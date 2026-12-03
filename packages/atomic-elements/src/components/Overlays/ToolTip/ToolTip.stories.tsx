@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import {
   ToolTip,
   ToolTipProps,
@@ -13,11 +13,17 @@ import { MaterialIcon } from "../../Icons/MaterialIcon";
 import { tooltip } from "@styles/theme/component";
 
 // `target` is a story-only arg: the element rendered as the tooltip's target.
+// `children` is the tooltip's content; the stories build the trigger's own
+// children (target, then tooltip), so its props come without them.
 type ToolTipStoryArgs = ToolTipProps &
-  ToolTipTriggerProps & { target: React.ReactElement<any> };
+  Omit<ToolTipTriggerProps, "children"> & { target: React.ReactElement<any> };
 
-const meta: Meta<ToolTipStoryArgs> = {
+const meta = preview.type<{ args: ToolTipStoryArgs }>().meta({
   title: "Overlays/ToolTip",
+  args: {
+    target: <Button>Hover Me</Button>,
+    children: "This is the tooltip content",
+  },
   component: ToolTip,
   subcomponents: { ToolTipTrigger, ToolTipTarget },
   parameters: {
@@ -82,16 +88,12 @@ const meta: Meta<ToolTipStoryArgs> = {
       table: { defaultValue: { summary: "2" } },
     },
   },
-};
-
-export default meta;
-
-type Story = StoryObj<ToolTipStoryArgs>;
+});
 
 /** Hover or focus the button. A `ToolTipTrigger` takes two children: the
  * target, then the `ToolTip`. Controls marked "Set on `ToolTipTrigger`" are
  * the trigger's props. */
-export const Primary: Story = {
+export const Primary = meta.story({
   render: (args) => {
     const {
       isOpen,
@@ -120,60 +122,51 @@ export const Primary: Story = {
       </ToolTipTrigger>
     );
   },
-  args: {
-    target: <Button>Hover Me</Button>,
-    // @ts-ignore
-    children: "This is the tooltip content",
-  },
-};
+});
 
 /** `defaultOpen` on `ToolTipTrigger` opens the tooltip on the first render.
  * After that it opens and closes as usual. */
-export const DefaultOpen: Story = {
-  render: Primary.render,
+export const DefaultOpen = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
     defaultOpen: true,
   },
-};
+});
 
 /** Inputs work as targets too: the tooltip opens when the field is hovered or
  * focused. `placement="bottom"` keeps it clear of the label. */
-export const InputTarget: Story = {
-  ...Primary,
+export const InputTarget = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
     target: <TextInput label="Label" />,
     placement: "bottom",
   },
-};
+});
 
 /** To use an element that isn't focusable, like this heading, wrap it in
  * `ToolTipTarget`. It makes the element focusable, so keyboard users can open
  * the tooltip too. */
-export const WithCustomTarget: Story = {
-  ...Primary,
+export const WithCustomTarget = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
     target: (
       <ToolTipTarget>
         <h1>Hover Me</h1>
       </ToolTipTarget>
     ),
   },
-};
+});
 
 /** An icon on its own isn't focusable. Set `isFocusable` on `MaterialIcon` so
  * keyboard users can reach its tooltip. */
-export const IconWithTooltip: Story = {
-  ...Primary,
+export const IconWithTooltip = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
     target: (
       <MaterialIcon icon="info" size="large" variant="outlined" isFocusable />
     ),
   },
-};
+});
 
 /** With a `delay`, the first tooltip waits before opening. Once one has
  * opened, tooltips are "warmed up": hover another target and its tooltip
@@ -183,7 +176,7 @@ export const IconWithTooltip: Story = {
  *
  * `delay` and `closeDelay` are 0 by default, so this only applies when you set
  * a delay. Keyboard focus always opens a tooltip immediately. */
-export const WarmupAndCooldown: Story = {
+export const WarmupAndCooldown = meta.story({
   render: ({ delay, closeDelay }) => (
     <div style={{ display: "flex", gap: "12px" }}>
       <ToolTipTrigger delay={delay} closeDelay={closeDelay}>
@@ -200,4 +193,8 @@ export const WarmupAndCooldown: Story = {
     delay: 1000,
     closeDelay: 500,
   },
-};
+  // The tooltips' content is fixed here, so hide the content control.
+  argTypes: {
+    children: { table: { disable: true } },
+  },
+});

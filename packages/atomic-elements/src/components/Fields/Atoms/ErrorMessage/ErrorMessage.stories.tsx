@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ErrorMessage } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Fields/Parts/ErrorMessage",
   component: ErrorMessage,
   parameters: {
@@ -13,13 +13,11 @@ export default {
       table: { defaultValue: { summary: '"medium"' } },
     },
   },
-} as Meta<typeof ErrorMessage>;
+});
 
-type Story = StoryObj<typeof ErrorMessage>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Error Message",
     isInvalid: true,
   },
-};
+});

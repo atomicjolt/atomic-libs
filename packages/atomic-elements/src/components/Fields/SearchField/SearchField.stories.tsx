@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { SearchField } from ".";
 import { Label } from "../Atoms/Label";
@@ -13,7 +13,7 @@ import {
   LoadingArgTypes,
 } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Fields/SearchField",
   component: SearchField,
   parameters: {
@@ -58,68 +58,65 @@ export default {
       },
     },
   },
-} as Meta<typeof SearchField>;
+});
 
-type Story = StoryObj<typeof SearchField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
+  render: (args) => (
+    <SearchField {...args}>
+      <Label>Search</Label>
+      <Message>Enter your search terms</Message>
+      <Input />
+      <ErrorMessage>Error Message</ErrorMessage>
+    </SearchField>
+  ),
   args: {
     size: "large",
     onChange: fn(),
     onSubmit: fn(),
-    children: [
-      <Label key="label">Search</Label>,
-      <Message key="message">Enter your search terms</Message>,
-      <Input key="input" />,
-      <ErrorMessage key="error">Error Message</ErrorMessage>,
-    ],
   },
-};
+});
 
-export const WithSubmitButton: Story = {
-  args: {
-    ...Primary.args,
-    children: [
-      <Label key="label">Search</Label>,
-      <Message key="message">Enter your search terms</Message>,
-      <ComboInput key="combo" padding="both">
-        <Input key="input" />
+export const WithSubmitButton = meta.story({
+  render: (args) => (
+    <SearchField {...args}>
+      <Label>Search</Label>
+      <Message>Enter your search terms</Message>
+      <ComboInput padding="both">
+        <Input />
         <IconButton
           slot="submit"
-          key="button"
           icon="search"
           variant="content"
           aria-label="search"
         />
-      </ComboInput>,
-      <ErrorMessage key="error">Error Message</ErrorMessage>,
-    ],
-  },
-};
-
-export const WithAdditionalAction: Story = {
+      </ComboInput>
+      <ErrorMessage>Error Message</ErrorMessage>
+    </SearchField>
+  ),
   args: {
-    ...Primary.args,
-    children: [
-      <Label key="label">Search</Label>,
-      <Message key="message">Enter your search terms</Message>,
-      <ComboInput key="combo" padding="both">
-        <Input key="input" />
-        <IconButton
-          slot="clear"
-          key="clear-button"
-          icon="close"
-          variant="content"
-        />
+    ...Primary.input.args,
+  },
+});
+
+export const WithAdditionalAction = meta.story({
+  render: (args) => (
+    <SearchField {...args}>
+      <Label>Search</Label>
+      <Message>Enter your search terms</Message>
+      <ComboInput padding="both">
+        <Input />
+        <IconButton slot="clear" icon="close" variant="content" />
         <IconButton
           slot="submit"
-          key="button"
           icon="search"
           variant="content"
           aria-label="search"
         />
-      </ComboInput>,
-      <ErrorMessage key="error">Error Message</ErrorMessage>,
-    ],
+      </ComboInput>
+      <ErrorMessage>Error Message</ErrorMessage>
+    </SearchField>
+  ),
+  args: {
+    ...Primary.input.args,
   },
-};
+});

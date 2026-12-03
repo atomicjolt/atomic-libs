@@ -82,8 +82,7 @@ export const FileTrigger = React.forwardRef(function FileTrigger(
         multiple={allowsMultiple}
         capture={captureMode}
         onChange={(e) => props.onSelect?.(e.target.files!)}
-        // @ts-expect-error - webkitdirectory is not a standard attribute
-        // But it is supported by most modern browsers
+        // Not a standard attribute, but supported by most modern browsers.
         webkitdirectory={accept === "directories" ? "true" : undefined}
       />
     </>

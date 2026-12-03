@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Menu } from ".";
 import { MenuTrigger } from "./MenuTrigger";
 import { Button } from "../../Buttons/Button";
@@ -8,11 +8,15 @@ import { Popover } from "../../Overlays/Popover";
 import { OverlayTriggerArgTypes } from "@sb/helpers";
 import { Item } from "@components/Collection";
 
-export default {
+const meta = preview.meta({
   title: "Actions/Menus/MenuTrigger",
   component: MenuTrigger,
   parameters: {
     layout: "centered",
+  },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
   },
   argTypes: {
     ...OverlayTriggerArgTypes,
@@ -28,39 +32,37 @@ export default {
       table: { defaultValue: { summary: '"press"' } },
     },
   },
-} as Meta<typeof MenuTrigger>;
+});
 
-type Story = StoryObj<typeof MenuTrigger>;
-
-export const Primary: Story = {
-  args: {
-    children: [
+export const Primary = meta.story({
+  render: (args) => (
+    <MenuTrigger {...args}>
       <Button key="button">
         Open Me
         <MaterialIcon icon="arrow_drop_down" />
-      </Button>,
+      </Button>
       <Popover placement="bottom left" key="popover">
         <Menu>
           <Item onAction={() => alert("Item 1")}>Item 1</Item>
           <Item onAction={() => alert("Item 2")}>Item 2</Item>
           <Item onAction={() => alert("Item 3")}>Item 3</Item>
         </Menu>
-      </Popover>,
-    ],
-  },
-};
+      </Popover>
+    </MenuTrigger>
+  ),
+});
 
-export const IconButtonTrigger: Story = {
-  args: {
-    children: [
-      <IconButton key="button" icon="arrow_drop_down" aria-label="Open menu" />,
+export const IconButtonTrigger = meta.story({
+  render: (args) => (
+    <MenuTrigger {...args}>
+      <IconButton key="button" icon="arrow_drop_down" aria-label="Open menu" />
       <Popover placement="bottom left" key="popover">
         <Menu>
           <Item onAction={() => alert("Item 1")}>Item 1</Item>
           <Item onAction={() => alert("Item 2")}>Item 2</Item>
           <Item onAction={() => alert("Item 3")}>Item 3</Item>
         </Menu>
-      </Popover>,
-    ],
-  },
-};
+      </Popover>
+    </MenuTrigger>
+  ),
+});

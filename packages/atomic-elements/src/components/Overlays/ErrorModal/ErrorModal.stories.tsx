@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { OverlayTriggerArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 import { ErrorModal } from ".";
 
-const meta: Meta<typeof ErrorModal> = {
+const meta = preview.meta({
   title: "Overlays/Modals/ErrorModal",
   component: ErrorModal,
   parameters: {
@@ -20,13 +20,9 @@ const meta: Meta<typeof ErrorModal> = {
       table: { defaultValue: { summary: '"400px"' } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ErrorModal>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     isOpen: true,
     title: "Error",
@@ -34,4 +30,4 @@ export const Primary: Story = {
     buttonText: "Close",
     isCentered: true,
   },
-};
+});

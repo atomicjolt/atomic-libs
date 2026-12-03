@@ -1,7 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { FormatDuration } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Formatting/FormatDuration",
   component: FormatDuration,
   parameters: {
@@ -35,26 +36,26 @@ export default {
       table: { defaultValue: { summary: '"long"' } },
     },
   },
-} as Meta<typeof FormatDuration>;
+});
 
 type Story = StoryObj<typeof FormatDuration>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     value: 3892,
   },
-};
+});
 
-export const NoDuration: Story = {
+export const NoDuration = meta.story({
   args: {
     value: null,
     fallback: "No duration",
   },
-};
+});
 
-export const CustomizeRender: Story = {
+export const CustomizeRender = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: (value) => <strong>Duration: {value}</strong>,
   },
   parameters: {
@@ -68,4 +69,4 @@ export const CustomizeRender: Story = {
       },
     },
   },
-};
+});

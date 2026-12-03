@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { now, today, getLocalTimeZone } from "@internationalized/date";
 import { DateField } from ".";
 import { Label } from "../Atoms/Label";
@@ -34,7 +34,7 @@ function transformSource(
     );
 }
 
-export default {
+const meta = preview.meta({
   title: "Fields/DateField",
   component: DateField,
   parameters: {
@@ -101,127 +101,137 @@ export default {
       },
     },
   },
-} as Meta<typeof DateField>;
-
-type Story = StoryObj<typeof DateField>;
+});
 
 const date = now(getLocalTimeZone());
 
-export const Primary: Story = {
+export const Primary = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>Date</Label>
+      <Message>Select a date</Message>
+      <ComboInput padding="both">
+        <DateField.Segments>
+          {(_, index) => <DateField.Segment key={index} index={index} />}
+        </DateField.Segments>
+      </ComboInput>
+      <ErrorMessage>Please enter a valid date</ErrorMessage>
+    </DateField>
+  ),
   args: {
     defaultValue: date,
     granularity: "day",
     hideTimeZone: true,
-    children: [
-      <Label key="label">Date</Label>,
-      <Message key="message">Select a date</Message>,
-      <ComboInput key="input" padding="both">
+  },
+});
+
+export const HourGranularity = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>Meeting Date & Time</Label>
+      <ComboInput padding="both">
         <DateField.Segments>
           {(_, index) => <DateField.Segment key={index} index={index} />}
         </DateField.Segments>
-      </ComboInput>,
-      <ErrorMessage key="error">Please enter a valid date</ErrorMessage>,
-    ],
-  },
-};
-
-export const HourGranularity: Story = {
+      </ComboInput>
+    </DateField>
+  ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     granularity: "hour",
-    children: [
-      <Label key="label">Meeting Date & Time</Label>,
-      <ComboInput key="input" padding="both">
+  },
+});
+
+export const MinuteGranularity = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>Appointment Time</Label>
+      <ComboInput padding="both">
         <DateField.Segments>
           {(_, index) => <DateField.Segment key={index} index={index} />}
         </DateField.Segments>
-      </ComboInput>,
-    ],
-  },
-};
-
-export const MinuteGranularity: Story = {
+      </ComboInput>
+    </DateField>
+  ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     granularity: "minute",
-    children: [
-      <Label key="label">Appointment Time</Label>,
-      <ComboInput key="input" padding="both">
+  },
+});
+
+export const WithError = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>Event Date</Label>
+      <Message>Choose when your event will happen</Message>
+      <ComboInput padding="both">
         <DateField.Segments>
           {(_, index) => <DateField.Segment key={index} index={index} />}
         </DateField.Segments>
-      </ComboInput>,
-    ],
-  },
-};
-
-export const WithError: Story = {
+      </ComboInput>
+      <ErrorMessage>Please select a future date</ErrorMessage>
+    </DateField>
+  ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
-    children: [
-      <Label key="label">Event Date</Label>,
-      <Message key="message">Choose when your event will happen</Message>,
-      <ComboInput key="input" padding="both">
+  },
+});
+
+export const Disabled = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>System Date</Label>
+      <ComboInput padding="both">
         <DateField.Segments>
           {(_, index) => <DateField.Segment key={index} index={index} />}
         </DateField.Segments>
-      </ComboInput>,
-      <ErrorMessage key="error">Please select a future date</ErrorMessage>,
-    ],
-  },
-};
-
-export const Disabled: Story = {
+      </ComboInput>
+    </DateField>
+  ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isDisabled: true,
-    children: [
-      <Label key="label">System Date</Label>,
-      <ComboInput key="input" padding="both">
+  },
+});
+
+export const Required = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>Due Date</Label>
+      <Message>This field is required</Message>
+      <ComboInput padding="both">
         <DateField.Segments>
           {(_, index) => <DateField.Segment key={index} index={index} />}
         </DateField.Segments>
-      </ComboInput>,
-    ],
-  },
-};
-
-export const Required: Story = {
+      </ComboInput>
+    </DateField>
+  ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isRequired: true,
-    children: [
-      <Label key="label">Due Date</Label>,
-      <Message key="message">This field is required</Message>,
-      <ComboInput key="input" padding="both">
+  },
+});
+
+export const MinAndMaxValue = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>Start Date</Label>
+      <Message>Pick a date in the next 30 days</Message>
+      <ComboInput padding="both">
         <DateField.Segments>
           {(_, index) => <DateField.Segment key={index} index={index} />}
         </DateField.Segments>
-      </ComboInput>,
-    ],
-  },
-};
-
-export const MinAndMaxValue: Story = {
+      </ComboInput>
+      <ErrorMessage>The date must be within the next 30 days</ErrorMessage>
+    </DateField>
+  ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     granularity: "day",
     minValue: today(getLocalTimeZone()),
     maxValue: today(getLocalTimeZone()).add({ days: 30 }),
     defaultValue: today(getLocalTimeZone()).subtract({ days: 1 }),
-    children: [
-      <Label key="label">Start Date</Label>,
-      <Message key="message">Pick a date in the next 30 days</Message>,
-      <ComboInput key="input" padding="both">
-        <DateField.Segments>
-          {(_, index) => <DateField.Segment key={index} index={index} />}
-        </DateField.Segments>
-      </ComboInput>,
-      <ErrorMessage key="error">
-        The date must be within the next 30 days
-      </ErrorMessage>,
-    ],
   },
   parameters: {
     dateSource: {
@@ -230,19 +240,21 @@ export const MinAndMaxValue: Story = {
       maxValue: "today(getLocalTimeZone()).add({ days: 30 })",
     },
   },
-};
+});
 
-export const ReadOnly: Story = {
-  args: {
-    ...Primary.args,
-    isReadOnly: true,
-    children: [
-      <Label key="label">Created On</Label>,
-      <ComboInput key="input" padding="both">
+export const ReadOnly = meta.story({
+  render: (args) => (
+    <DateField {...args}>
+      <Label>Created On</Label>
+      <ComboInput padding="both">
         <DateField.Segments>
           {(_, index) => <DateField.Segment key={index} index={index} />}
         </DateField.Segments>
-      </ComboInput>,
-    ],
+      </ComboInput>
+    </DateField>
+  ),
+  args: {
+    ...Primary.input.args,
+    isReadOnly: true,
   },
-};
+});

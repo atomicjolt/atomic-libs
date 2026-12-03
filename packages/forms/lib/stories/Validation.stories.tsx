@@ -1,23 +1,31 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "#.storybook/preview";
+import type { StoryObj } from "@storybook/react";
 import { Form } from "../components/Form.js";
-import { DOCS_URL, describe, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
+import {
+  DOCS_URL,
+  describe,
+  FormsDocsPage,
+  useStorySubmit,
+  withSubmittedValues,
+} from "./FormStory.js";
 
 type Mode = "onSubmit" | "onBlur" | "onChange" | "onTouched" | "all";
 
-const meta: Meta<{ mode: Mode }> = {
+const meta = preview.type<{ args: { mode: Mode } }>().meta({
   title: "Validation",
   args: { mode: "onSubmit" },
   argTypes: {
     mode: {
       control: "select",
       options: ["onSubmit", "onBlur", "onChange", "onTouched", "all"],
-      description: "react-hook-form's `mode`: when fields are validated (and errors appear).",
+      description:
+        "react-hook-form's `mode`: when fields are validated (and errors appear).",
     },
   },
   decorators: [
     withSubmittedValues,
     // `mode` is read once, when the form is created; remount when it changes.
-    (Story, { args }) => <Story key={args.mode} />,
+    (Story, { args }) => <Story key={args.mode as Mode} />,
   ],
   parameters: {
     docs: {
@@ -30,17 +38,24 @@ const meta: Meta<{ mode: Mode }> = {
       },
     },
   },
-};
-
-export default meta;
+});
 type Story = StoryObj<{ mode: Mode }>;
 
-export const Required: Story = {
+export const Required = meta.story({
   render: function Render({ mode }) {
     return (
       <Form mode={mode} onSubmit={useStorySubmit()}>
-        <Form.TextInput name="name" label="Name" isRequired="Name is required" />
-        <Form.CustomSelect name="role" label="Role" placeholder="Choose a role" isRequired="Pick a role">
+        <Form.TextInput
+          name="name"
+          label="Name"
+          isRequired="Name is required"
+        />
+        <Form.CustomSelect
+          name="role"
+          label="Role"
+          placeholder="Choose a role"
+          isRequired="Pick a role"
+        >
           <Form.Item id="teacher">Teacher</Form.Item>
           <Form.Item id="student">Student</Form.Item>
         </Form.CustomSelect>
@@ -51,10 +66,14 @@ export const Required: Story = {
       </Form>
     );
   },
-  parameters: { docs: describe("`isRequired` with a message. Submit empty to see the errors.") },
-};
+  parameters: {
+    docs: describe(
+      "`isRequired` with a message. Submit empty to see the errors."
+    ),
+  },
+});
 
-export const Rules: Story = {
+export const Rules = meta.story({
   render: function Render({ mode }) {
     return (
       <Form mode={mode} onSubmit={useStorySubmit()}>
@@ -64,7 +83,10 @@ export const Rules: Story = {
           message="3–16 lowercase letters or numbers"
           minLength={{ value: 3, message: "At least 3 characters" }}
           maxLength={{ value: 16, message: "At most 16 characters" }}
-          pattern={{ value: /^[a-z0-9]*$/, message: "Only lowercase letters and numbers" }}
+          pattern={{
+            value: /^[a-z0-9]*$/,
+            message: "Only lowercase letters and numbers",
+          }}
         />
         <Form.NumberInput
           name="age"
@@ -76,7 +98,9 @@ export const Rules: Story = {
           name="email"
           label="Email"
           validate={(value?: string) =>
-            !value || value.endsWith(".edu") || "Use your school email (ending in .edu)"
+            !value ||
+            value.endsWith(".edu") ||
+            "Use your school email (ending in .edu)"
           }
         />
         <Form.SubmitButton>Submit</Form.SubmitButton>
@@ -87,12 +111,12 @@ export const Rules: Story = {
     // Print `validate` functions in the snippet instead of a placeholder.
     jsx: { showFunctions: true },
     docs: describe(
-      "`minLength`, `maxLength`, `pattern`, `minValue` and `maxValue` take a value and a message. `validate` takes a function that returns `true` or an error message.",
+      "`minLength`, `maxLength`, `pattern`, `minValue` and `maxValue` take a value and a message. `validate` takes a function that returns `true` or an error message."
     ),
   },
-};
+});
 
-export const CrossField: Story = {
+export const CrossField = meta.story({
   render: function Render({ mode }) {
     return (
       <Form mode={mode} onSubmit={useStorySubmit()}>
@@ -118,7 +142,7 @@ export const CrossField: Story = {
   parameters: {
     jsx: { showFunctions: true },
     docs: describe(
-      "`validate` receives every form value as its second argument. `deps` on the password re-validates the confirmation when the password changes.",
+      "`validate` receives every form value as its second argument. `deps` on the password re-validates the confirmation when the password changes."
     ),
   },
-};
+});

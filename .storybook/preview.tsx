@@ -1,5 +1,5 @@
 import React from "react";
-import { Preview } from "@storybook/react-vite";
+import { definePreview } from "@storybook/react-vite";
 import {
   Title,
   Subtitle,
@@ -18,8 +18,10 @@ import {
   ElementsDocsContainer,
   PublishDocsColorScheme,
 } from "./utils/ElementsDocsContainer";
+import addonLinks from "@storybook/addon-links";
+import addonDocs from "@storybook/addon-docs";
 
-const preview: Preview = {
+export default definePreview({
   argTypesEnhancers: [fixInferredArgTypes],
 
   globalTypes: {
@@ -89,69 +91,6 @@ const preview: Preview = {
         value !== undefined &&
         !(typeof value === "function" && /^on[A-Z]/.test(key)),
     },
-    controls: {
-      matchers: {
-        date: /date/,
-        text: /className/,
-      },
-    },
-    options: {
-      storySort: {
-        order: [
-          "Welcome",
-          "Elements",
-          [
-            "Introduction",
-            "Layout",
-            ["View", "Flex", "Grid", "Group", "ScrollArea", "Divider"],
-            "Typography",
-            ["Text", "Heading", "Strong", "Em", "Link"],
-            "Content",
-            ["Card", "List", "Table", "Disclosure", "Chips", "Icons"],
-            "Navigation",
-            ["Navbar", "Tabs", "Pagination"],
-            "Actions",
-            ["Button", "IconButton", "ButtonGroup", "FileTrigger", "Menus"],
-            "Inputs",
-            [
-              "Text",
-              ["TextInput", "TextAreaInput", "NumberInput", "SearchInput"],
-              "Selection",
-              [
-                "CheckBox",
-                "RadioGroup",
-                "ToggleSwitch",
-                "Select",
-                "CustomSelect",
-                "ComboBox",
-                "MultiSelect",
-                "ListBox",
-              ],
-              "Date & Time",
-              "Files",
-            ],
-            "Fields",
-            ["Field", "TextField", "*", "Parts"],
-            "Overlays",
-            ["Popover", "OverlayTrigger", "ToolTip", "Modals"],
-            "Feedback",
-            ["Loading", "Messages", "Animations", "ErrorBoundary"],
-            "Formatting",
-          ],
-          "JSON Forms",
-          ["Introduction", "useJsonForm", "Controls", "Layouts", "Rules"],
-          "Forms",
-          [
-            "Introduction",
-            "Validation",
-            "Composed Fields",
-            "All Inputs",
-            "Defaults And Reset",
-            "Server Errors",
-          ],
-        ],
-      },
-    },
     docs: {
       container: ElementsDocsContainer,
       page: () => (
@@ -170,6 +109,5 @@ const preview: Preview = {
   },
 
   tags: ["autodocs"],
-};
-
-export default preview;
+  addons: [addonLinks(), addonDocs()],
+});

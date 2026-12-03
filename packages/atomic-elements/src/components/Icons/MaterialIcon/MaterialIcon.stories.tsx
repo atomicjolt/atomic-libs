@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { MaterialIcon } from ".";
 
-const meta: Meta<typeof MaterialIcon> = {
+const meta = preview.meta({
   title: "Content/Icons/MaterialIcon",
   component: MaterialIcon,
   parameters: {
@@ -21,15 +21,11 @@ const meta: Meta<typeof MaterialIcon> = {
       table: { defaultValue: { summary: "false" } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof MaterialIcon>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     icon: "house",
     size: "large",
   },
-};
+});

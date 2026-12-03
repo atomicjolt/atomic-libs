@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { TimeInput } from ".";
 import { now, getLocalTimeZone, Time } from "@internationalized/date";
 import { LoadingArgTypes, TextInputControls } from "@sb/helpers";
@@ -31,7 +31,10 @@ const timeControl = {
   mapping: timePresets,
 } as const;
 
-export default {
+// The component has no placeholder prop, so leave that control out.
+const { placeholder: _placeholder, ...textInputControls } = TextInputControls;
+
+const meta = preview.meta({
   title: "Inputs/Date & Time/TimeInput",
   component: TimeInput,
   parameters: {
@@ -43,10 +46,7 @@ export default {
   },
   argTypes: {
     ...LoadingArgTypes,
-    ...TextInputControls,
-    placeholder: {
-      table: { disable: true },
-    },
+    ...textInputControls,
     defaultValue: {
       ...timeControl,
       description:
@@ -104,38 +104,36 @@ export default {
       },
     },
   },
-} as Meta<typeof TimeInput>;
+});
 
-type Story = StoryObj<typeof TimeInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     defaultValue: date,
     label: "Time input",
     hideTimeZone: true,
   },
-};
+});
 
-export const SecondGranularity: Story = {
+export const SecondGranularity = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     granularity: "second",
   },
-};
+});
 
-export const HourCycle24: Story = {
+export const HourCycle24 = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "24-Hour Format",
     hourCycle: 24,
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Start Time",
     isInvalid: true,
     error: "Please enter a valid time",
   },
-};
+});

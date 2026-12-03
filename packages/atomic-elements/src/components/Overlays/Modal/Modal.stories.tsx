@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import { useState } from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { Modal } from ".";
 import { IconButton } from "../../Buttons/IconButton";
 import { Button } from "../../Buttons/Button";
@@ -20,7 +20,7 @@ import {
   SpacingArgTypes,
 } from "@sb/helpers";
 
-const meta: Meta<typeof Modal> = {
+const meta = preview.meta({
   title: "Overlays/Modals/Modal",
   component: Modal,
   parameters: {
@@ -61,11 +61,7 @@ const meta: Meta<typeof Modal> = {
       },
     },
   },
-};
-
-export default meta;
-
-type Story = StoryObj<typeof Modal>;
+});
 
 // The stories render in iframes on the docs page (`inline: false` above), so a
 // fixed-position modal doesn't cover the page. Storybook's generated "Show
@@ -76,31 +72,33 @@ type Story = StoryObj<typeof Modal>;
  * to push the close button to the end), `Modal.Body` (adds space above and
  * below) and `Modal.Footer` (right-aligns its buttons). Each part is
  * optional. `isOpen` keeps this one open. */
-export const Primary: Story = {
-  args: {
-    isOpen: true,
-    children: [
-      <Modal.Header key="header">
+export const Primary = meta.story({
+  render: (args) => (
+    <Modal {...args}>
+      <Modal.Header>
         <Modal.Title>Title</Modal.Title>
         <IconButton icon="close" variant="ghost" />
-      </Modal.Header>,
-      <Modal.Body key="body">
+      </Modal.Header>
+      <Modal.Body>
         <Text $size="3">This is the content of the modal</Text>
-      </Modal.Body>,
-      <Modal.Footer key="footer">
+      </Modal.Body>
+      <Modal.Footer>
         <Button variant="secondary">Cancel</Button>
         <Button variant="primary">Save</Button>
-      </Modal.Footer>,
-    ],
+      </Modal.Footer>
+    </Modal>
+  ),
+  args: {
+    isOpen: true,
   },
-};
+});
 
 /** [`OverlayTrigger`](?path=/docs/elements-overlays-overlaytrigger--overview)
  * manages the open state: its first child (here a `Button`) opens the modal.
  * Pass the modal's children as a function to get a `close` function, and call
  * it from the modal's buttons. Without a trigger, control the modal with
  * `isOpen` and `onOpenChange`. */
-export const WithOverlayTrigger: Story = {
+export const WithOverlayTrigger = meta.story({
   render: (args) => {
     return (
       <OverlayTrigger>
@@ -158,12 +156,12 @@ export const WithOverlayTrigger: Story = {
       },
     },
   },
-};
+});
 
 /** Without `OverlayTrigger`, keep the open state yourself: pass it as
  * `isOpen`, and update it from `onOpenChange` (called when the user presses
  * Escape) and from your own buttons. */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function ControlledModal(args) {
     const [isOpen, setIsOpen] = useState(false);
     return (
@@ -221,12 +219,12 @@ const [isOpen, setIsOpen] = useState(false);
       },
     },
   },
-};
+});
 
 /** A form in a modal. When it opens, focus moves into the modal (here, to the
  * first field), and stays inside it until the modal closes. Then it returns to
  * the button that opened it. */
-export const WithForm: Story = {
+export const WithForm = meta.story({
   render: (args) => (
     <OverlayTrigger>
       <Button>Edit profile</Button>
@@ -300,37 +298,39 @@ export const WithForm: Story = {
       },
     },
   },
-};
+});
 
 /** A modal grows with its content. When it's taller than the window, the
  * whole modal scrolls, header and footer included. To keep them in view, cap
  * the modal's height and let only `Modal.Body` scroll, as here. */
-export const LongContent: Story = {
-  args: {
-    isOpen: true,
-    $maxHeight: "80vh",
-    style: { display: "flex", flexDirection: "column" },
-    children: [
-      <Modal.Header key="header">
+export const LongContent = meta.story({
+  render: (args) => (
+    <Modal {...args}>
+      <Modal.Header>
         <Modal.Title>Terms of service</Modal.Title>
-      </Modal.Header>,
-      <Modal.Body key="body" style={{ overflowY: "auto" }}>
+      </Modal.Header>
+      <Modal.Body style={{ overflowY: "auto" }}>
         <Flex $direction="column" $gap="3">
           {Array.from({ length: 12 }, (_, i) => (
             <Text key={i} $size="3">
               {i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Sed do eiusmod tempor incididunt ut labore et dolore magna
-              aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-              ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+              nisi ut aliquip ex ea commodo consequat.
             </Text>
           ))}
         </Flex>
-      </Modal.Body>,
-      <Modal.Footer key="footer">
+      </Modal.Body>
+      <Modal.Footer>
         <Button variant="secondary">Decline</Button>
         <Button variant="primary">Accept</Button>
-      </Modal.Footer>,
-    ],
+      </Modal.Footer>
+    </Modal>
+  ),
+  args: {
+    isOpen: true,
+    $maxHeight: "80vh",
+    style: { display: "flex", flexDirection: "column" },
   },
   parameters: {
     docs: {
@@ -354,13 +354,13 @@ export const LongContent: Story = {
       },
     },
   },
-};
+});
 
 /** The same parts work for small, single-purpose modals. Size the modal with
  * style props, here `$width`. */
-export const PopupModal: Story = {
+export const PopupModal = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     $width: "400px",
     children: (
       <>
@@ -409,13 +409,13 @@ export const PopupModal: Story = {
       },
     },
   },
-};
+});
 
 /** The parts are optional: a modal can hold any content. This one lays out
  * its own content with `Flex`, and sets `$width` to keep it compact. */
-export const WithCustomContent: Story = {
+export const WithCustomContent = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     $width: "420px",
     children: (
       <Flex $direction="column" $align="center" $gap="3">
@@ -446,13 +446,14 @@ export const WithCustomContent: Story = {
       </Flex>
     ),
   },
-};
+});
 
 /** A modal sits near the top of the viewport by default. `isCentered` centers
  * it vertically. */
-export const Centered: Story = {
+export const Centered = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isCentered: true,
   },
   parameters: {
@@ -477,4 +478,4 @@ export const Centered: Story = {
       },
     },
   },
-};
+});

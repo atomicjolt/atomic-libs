@@ -1,8 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "#.storybook/preview";
 import type { JsonSchema } from "@jsonforms/core";
-import { control, JsonFormsDocsPage, JsonFormsStory, jsonFormsArgTypes } from "./JsonFormsStory.js";
+import {
+  control,
+  JsonFormsDocsPage,
+  JsonFormsStory,
+  jsonFormsArgTypes,
+} from "./JsonFormsStory.js";
 
-const meta: Meta<typeof JsonFormsStory> = {
+const meta = preview.meta({
   title: "Controls",
   component: JsonFormsStory,
   argTypes: jsonFormsArgTypes,
@@ -19,13 +24,14 @@ const meta: Meta<typeof JsonFormsStory> = {
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof JsonFormsStory>;
+});
 
 /** One-field form: `field` in the schema, one Control for it. */
-const field = (schema: JsonSchema, options?: Record<string, unknown>, data?: unknown) => ({
+const field = (
+  schema: JsonSchema,
+  options?: Record<string, unknown>,
+  data?: unknown
+) => ({
   schema: { type: "object", properties: { field: schema } } as JsonSchema,
   uischema: control("field", options ? { options } : {}),
   ...(data !== undefined && { data: { field: data } }),
@@ -33,42 +39,59 @@ const field = (schema: JsonSchema, options?: Record<string, unknown>, data?: unk
 
 const describe = (text: string) => ({ docs: { description: { story: text } } });
 
-export const Text: Story = {
-  args: field({ type: "string", title: "Name", description: "As it appears on your ID" }),
-  parameters: describe("`type: \"string\"` renders a TextInput. The schema `description` shows under the input."),
-};
+export const Text = meta.story({
+  args: field({
+    type: "string",
+    title: "Name",
+    description: "As it appears on your ID",
+  }),
+  parameters: describe(
+    '`type: "string"` renders a TextInput. The schema `description` shows under the input.'
+  ),
+});
 
-export const TextArea: Story = {
+export const TextArea = meta.story({
   args: field({ type: "string", title: "Bio" }, { multi: true }),
   parameters: describe("`options.multi: true` renders a TextAreaInput."),
-};
+});
 
-export const Number: Story = {
+export const Number = meta.story({
   args: field({ type: "number", title: "Price", minimum: 0 }),
-  parameters: describe("`type: \"number\"` renders a NumberInput. `minimum` / `maximum` / `multipleOf` set its limits and step."),
-};
+  parameters: describe(
+    '`type: "number"` renders a NumberInput. `minimum` / `maximum` / `multipleOf` set its limits and step.'
+  ),
+});
 
-export const Integer: Story = {
+export const Integer = meta.story({
   args: field({ type: "integer", title: "Quantity", minimum: 1 }),
-  parameters: describe("`type: \"integer\"` renders a NumberInput with no decimals."),
-};
+  parameters: describe(
+    '`type: "integer"` renders a NumberInput with no decimals.'
+  ),
+});
 
-export const CheckBox: Story = {
+export const CheckBox = meta.story({
   args: field({ type: "boolean", title: "I agree to the terms" }),
-  parameters: describe("`type: \"boolean\"` renders a CheckBox."),
-};
+  parameters: describe('`type: "boolean"` renders a CheckBox.'),
+});
 
-export const Toggle: Story = {
-  args: field({ type: "boolean", title: "Email notifications" }, { toggle: true }),
+export const Toggle = meta.story({
+  args: field(
+    { type: "boolean", title: "Email notifications" },
+    { toggle: true }
+  ),
   parameters: describe("`options.toggle: true` renders a ToggleSwitch."),
-};
+});
 
-export const Select: Story = {
-  args: field({ type: "string", title: "Color", enum: ["Red", "Green", "Blue"] }),
+export const Select = meta.story({
+  args: field({
+    type: "string",
+    title: "Color",
+    enum: ["Red", "Green", "Blue"],
+  }),
   parameters: describe("An `enum` renders a CustomSelect."),
-};
+});
 
-export const SelectWithTitles: Story = {
+export const SelectWithTitles = meta.story({
   args: field(
     {
       title: "Plan",
@@ -79,38 +102,54 @@ export const SelectWithTitles: Story = {
       ],
     },
     undefined,
-    "pro",
+    "pro"
   ),
   parameters: describe(
-    "A `oneOf` of `const`s shows each option's `title` and stores its `const`. Any value works, including `null`.",
+    "A `oneOf` of `const`s shows each option's `title` and stores its `const`. Any value works, including `null`."
   ),
-};
+});
 
-export const Radio: Story = {
-  args: field({ type: "string", title: "Size", enum: ["Small", "Medium", "Large"] }, { format: "radio" }),
-  parameters: describe("`options.format: \"radio\"` renders an `enum` or `oneOf` as a RadioGroup."),
-};
-
-export const ComboBox: Story = {
+export const Radio = meta.story({
   args: field(
-    { type: "string", title: "Country", enum: ["Canada", "Mexico", "United Kingdom", "United States"] },
-    { autocomplete: true },
+    { type: "string", title: "Size", enum: ["Small", "Medium", "Large"] },
+    { format: "radio" }
   ),
-  parameters: describe("`options.autocomplete: true` renders an `enum` or `oneOf` as a filterable ComboBox."),
-};
+  parameters: describe(
+    '`options.format: "radio"` renders an `enum` or `oneOf` as a RadioGroup.'
+  ),
+});
 
-export const Suggest: Story = {
+export const ComboBox = meta.story({
+  args: field(
+    {
+      type: "string",
+      title: "Country",
+      enum: ["Canada", "Mexico", "United Kingdom", "United States"],
+    },
+    { autocomplete: true }
+  ),
+  parameters: describe(
+    "`options.autocomplete: true` renders an `enum` or `oneOf` as a filterable ComboBox."
+  ),
+});
+
+export const Suggest = meta.story({
   args: field(
     { type: "string", title: "Issuer" },
-    { suggest: ["https://canvas.instructure.com", "https://schoology.schoology.com"] },
+    {
+      suggest: [
+        "https://canvas.instructure.com",
+        "https://schoology.schoology.com",
+      ],
+    }
   ),
   parameters: describe(
     "`options.suggest` on a plain `string` renders a ComboBox that offers the listed values but " +
-      "stores whatever is typed. Unlike `autocomplete`, the value doesn't have to be in the list.",
+      "stores whatever is typed. Unlike `autocomplete`, the value doesn't have to be in the list."
   ),
-};
+});
 
-export const MultiSelect: Story = {
+export const MultiSelect = meta.story({
   args: field({
     type: "array",
     title: "Topics",
@@ -118,28 +157,44 @@ export const MultiSelect: Story = {
     items: { type: "string", enum: ["News", "Sports", "Travel"] },
   }),
   parameters: describe(
-    "An array with `uniqueItems: true` whose items are an `enum` (or `oneOf` of `const`s) renders a MultiSelect.",
+    "An array with `uniqueItems: true` whose items are an `enum` (or `oneOf` of `const`s) renders a MultiSelect."
   ),
-};
+});
 
-export const Date: Story = {
-  args: field({ type: "string", format: "date", title: "Due date" }, undefined, "2026-11-25"),
-  parameters: describe("`format: \"date\"` renders a DatePicker and stores `YYYY-MM-DD`."),
-};
-
-export const Time: Story = {
-  args: field({ type: "string", format: "time", title: "Start time" }, undefined, "09:30:00"),
-  parameters: describe("`format: \"time\"` renders a TimeInput and stores `HH:mm:ss`."),
-};
-
-export const DateTime: Story = {
-  args: field({ type: "string", format: "date-time", title: "Meeting" }, undefined, "2026-11-25T16:30:00.000Z"),
+export const Date = meta.story({
+  args: field(
+    { type: "string", format: "date", title: "Due date" },
+    undefined,
+    "2026-11-25"
+  ),
   parameters: describe(
-    "`format: \"date-time\"` renders a DatePicker to the minute, in local time, and stores an ISO instant (UTC).",
+    '`format: "date"` renders a DatePicker and stores `YYYY-MM-DD`.'
   ),
-};
+});
 
-export const Width: Story = {
+export const Time = meta.story({
+  args: field(
+    { type: "string", format: "time", title: "Start time" },
+    undefined,
+    "09:30:00"
+  ),
+  parameters: describe(
+    '`format: "time"` renders a TimeInput and stores `HH:mm:ss`.'
+  ),
+});
+
+export const DateTime = meta.story({
+  args: field(
+    { type: "string", format: "date-time", title: "Meeting" },
+    undefined,
+    "2026-11-25T16:30:00.000Z"
+  ),
+  parameters: describe(
+    '`format: "date-time"` renders a DatePicker to the minute, in local time, and stores an ISO instant (UTC).'
+  ),
+});
+
+export const Width = meta.story({
   args: {
     schema: {
       type: "object",
@@ -161,13 +216,13 @@ export const Width: Story = {
     } as never,
   },
   parameters: describe(
-    "Every control fills its layout by default (`size: \"full\"`). `options.trim: true` gives a " +
-      "compact `\"medium\"` width (Zip code), and `options.props.size` sets any size for one field " +
-      "(Due is `\"large\"`).",
+    'Every control fills its layout by default (`size: "full"`). `options.trim: true` gives a ' +
+      'compact `"medium"` width (Zip code), and `options.props.size` sets any size for one field ' +
+      '(Due is `"large"`).'
   ),
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: {
     schema: {
       type: "object",
@@ -185,11 +240,11 @@ export const ReadOnly: Story = {
     readonly: true,
   },
   parameters: describe(
-    "A read-only form (or a `DISABLE` rule) renders inputs read-only, so values stay readable and selectable.",
+    "A read-only form (or a `DISABLE` rule) renders inputs read-only, so values stay readable and selectable."
   ),
-};
+});
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: {
     schema: {
       type: "object",
@@ -199,8 +254,13 @@ export const Invalid: Story = {
         age: { type: "integer", title: "Age", minimum: 18 },
       },
     },
-    uischema: { type: "VerticalLayout", elements: [control("email"), control("age")] } as never,
+    uischema: {
+      type: "VerticalLayout",
+      elements: [control("email"), control("age")],
+    } as never,
     data: { age: 12 },
   },
-  parameters: describe("Validation errors show under each field, using the default error translator."),
-};
+  parameters: describe(
+    "Validation errors show under each field, using the default error translator."
+  ),
+});

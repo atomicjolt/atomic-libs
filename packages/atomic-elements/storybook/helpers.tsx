@@ -116,7 +116,7 @@ export const TextInputControls: ArgTypes = {
   },
 };
 
-export const PlacementArgType = {
+export const PlacementArgType: ArgTypes = {
   placement: {
     control: "select",
     // Every value of react-aria's Placement type.

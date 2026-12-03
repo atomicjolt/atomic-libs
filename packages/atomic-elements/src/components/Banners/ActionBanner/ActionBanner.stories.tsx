@@ -1,10 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ActionBanner } from ".";
 import { banner } from "@styles/theme/component";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 
-export default {
+const meta = preview.meta({
   title: "Feedback/Messages/ActionBanner",
   component: ActionBanner,
   parameters: {
@@ -44,11 +44,9 @@ export default {
       },
     },
   },
-} as Meta<typeof ActionBanner>;
+});
 
-type Story = StoryObj<typeof ActionBanner>;
-
-export const Info: Story = {
+export const Info = meta.story({
   args: {
     variant: "info",
     children:
@@ -57,9 +55,9 @@ export const Info: Story = {
     buttonText: "Go to Post",
     onPress: fn(),
   },
-};
+});
 
-export const Upgrade: Story = {
+export const Upgrade = meta.story({
   args: {
     variant: "info",
     children:
@@ -68,4 +66,4 @@ export const Upgrade: Story = {
     buttonText: "Upgrade Now",
     onPress: fn(),
   },
-};
+});

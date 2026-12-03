@@ -1,16 +1,20 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { MultiSelect } from ".";
 import { Item } from "../../Collection";
 import { dropdown, listbox } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Inputs/Selection/MultiSelect",
   component: MultiSelect,
   parameters: {
     layout: "centered",
     cssprops: { dropdown, listbox },
+  },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
   },
   argTypes: {
     ...InputControls,
@@ -70,32 +74,34 @@ export default {
       },
     },
   },
-} as Meta<typeof MultiSelect>;
+});
 
-type Story = StoryObj<typeof MultiSelect>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Multiselect Label",
-    children: [
-      <Item key="val1">Option 1</Item>,
-      <Item key="val2">Option 2</Item>,
-      <Item key="val3">Option 3</Item>,
-    ],
   },
-};
+  render: (args) => (
+    <MultiSelect {...args}>
+      <Item key="val1">Option 1</Item>
+      <Item key="val2">Option 2</Item>
+      <Item key="val3">Option 3</Item>
+    </MultiSelect>
+  ),
+});
 
-export const Floating: Story = {
+export const Floating = meta.story({
+  ...Default.input,
   args: {
-    ...Default.args,
+    ...Default.input.args,
     variant: "floating",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
+  ...Default.input,
   args: {
-    ...Default.args,
+    ...Default.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

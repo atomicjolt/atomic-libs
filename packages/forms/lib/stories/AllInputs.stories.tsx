@@ -1,9 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "#.storybook/preview";
 import { AllInputsExample } from "./examples/AllInputsExample.js";
 import source from "./examples/AllInputsExample.tsx?raw";
-import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
+import {
+  DOCS_URL,
+  exampleSource,
+  FormsDocsPage,
+  useStorySubmit,
+  withSubmittedValues,
+} from "./FormStory.js";
 
-const meta: Meta = {
+const meta = preview.meta({
   title: "All Inputs",
   decorators: [withSubmittedValues],
   parameters: {
@@ -18,13 +24,11 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-export const AllInputs: StoryObj = {
+export const AllInputs = meta.story({
   render: function Render() {
     return <AllInputsExample onSubmit={useStorySubmit()} />;
   },
   parameters: { docs: exampleSource(source) },
-};
+});
