@@ -169,13 +169,13 @@ A few conventions to know up front:
 The component reference is also available as a
 [Storybook MCP server](https://storybook.js.org/docs/ai/mcp/overview). Add it to your AI coding agent
 (Claude Code, Cursor, Copilot, etc.) and the agent can look up the components, their props and usage
-examples while it writes code, instead of guessing them. It's hosted on Chromatic and reflects the latest
-Chromatic build of `main`.
+examples while it writes code, instead of guessing them. It reads the Storybook published from `main`, so
+it's always up to date.
 
 Run this in your app's project:
 
 ```bash
-npx mcp-add --name atomic-storybook --type http --url "https://main--6b11aa132efafd0e86d01edc.chromatic.com/mcp" --scope project
+npx mcp-add --name atomic-storybook --type http --url "https://atomic-storybook-mcp.ACCOUNT_SUBDOMAIN.workers.dev/mcp" --scope project
 ```
 
 - [`mcp-add`](https://www.npmjs.com/package/mcp-add) asks which agents to configure. To skip the
