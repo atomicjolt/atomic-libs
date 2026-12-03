@@ -1,6 +1,6 @@
 {
   "name": "@atomicjolt/jsonforms",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "engines": {
     "node": ">=20.19.0"
@@ -37,7 +37,7 @@
     "react": "^18 || ^19"
   },
   "devDependencies": {
-    "@atomicjolt/atomic-elements": "^3.13.1",
+    "@atomicjolt/atomic-elements": "^3.14.0",
     "@jsonforms/core": "3.8.0",
     "@jsonforms/react": "3.8.0",
     "@types/react": "^19.0.8",
