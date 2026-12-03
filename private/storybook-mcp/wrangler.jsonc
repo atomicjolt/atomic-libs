@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "atomic-storybook-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // @storybook/mcp uses AsyncLocalStorage from node:async_hooks.
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Served at https://atomic-storybook-mcp.<account-subdomain>.workers.dev.
+  "workers_dev": true,
+  // To add a custom domain later (its DNS must be on Cloudflare):
+  // "routes": [{ "pattern": "mcp.example.com", "custom_domain": true }],
+
+  "vars": {
+    // The Storybook that docs.yml publishes to GitHub Pages on every push to
+    // main. The server reads its manifests, so it stays current without a
+    // redeploy.
+    "STORYBOOK_URL": "https://atomicjolt.github.io/atomic-libs/storybook/",
+  },
+
+  "observability": { "enabled": true },
+}

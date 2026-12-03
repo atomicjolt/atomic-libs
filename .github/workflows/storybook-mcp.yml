@@ -1,0 +1,39 @@
+name: Deploy Storybook MCP
+
+# Deploys the Storybook MCP server (private/storybook-mcp) to Cloudflare
+# Workers. The server reads the Storybook that docs.yml publishes, so it only
+# needs redeploying when its own code or dependencies change.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "private/storybook-mcp/**"
+      - "package-lock.json"
+      - ".github/workflows/storybook-mcp.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Cloudflare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version-file: ".tool-versions"
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm run test --workspace @atomicjolt/storybook-mcp
+
+      - name: Deploy
+        run: npm run deploy --workspace @atomicjolt/storybook-mcp
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
