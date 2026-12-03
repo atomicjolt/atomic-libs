@@ -108,7 +108,9 @@ type Story = StoryObj<typeof FormatDate>;
 
 export const Primary = meta.story({
   args: {
-    value: new Date(),
+    // A fixed date and time zone, so visual tests stay the same from day to day.
+    value: new Date("2025-06-11T16:30:00Z"),
+    timeZone: "America/Denver",
     dateStyle: "long",
     timeStyle: "long",
   },

@@ -1,27 +1,23 @@
 import preview from "#.storybook/preview";
-import {
-  today,
-  getLocalTimeZone,
-  isWeekend,
-  DateValue,
-} from "@internationalized/date";
+import { parseDate, isWeekend, DateValue } from "@internationalized/date";
 import { Calendar } from ".";
 import { IconButton } from "@components/Buttons/IconButton";
 import { Flex } from "@components/Layout/Flex";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { ErrorMessage } from "@components/Fields";
 
-const date = today(getLocalTimeZone());
+// A fixed date, so visual tests stay the same from day to day.
+const date = parseDate("2025-06-11");
 const minValue = date.set({ month: date.month - 1 });
 const maxValue = date.set({ month: date.month + 1 });
 
 // Preset dates for the date props' select controls.
 const datePresets = {
-  Today: date,
-  "One week ago": date.subtract({ weeks: 1 }),
-  "In one week": date.add({ weeks: 1 }),
-  "One month ago": date.subtract({ months: 1 }),
-  "In one month": date.add({ months: 1 }),
+  Default: date,
+  "One week earlier": date.subtract({ weeks: 1 }),
+  "One week later": date.add({ weeks: 1 }),
+  "One month earlier": date.subtract({ months: 1 }),
+  "One month later": date.add({ months: 1 }),
 };
 
 const dateControl = {
@@ -136,7 +132,7 @@ export const Primary = meta.story({
       source: {
         language: "jsx",
         code: `
-<Calendar defaultValue={today(getLocalTimeZone())}>
+<Calendar defaultValue={parseDate("2025-06-11")}>
 ${header}
 </Calendar>
         `,
@@ -158,7 +154,7 @@ export const WithMaxAndMinValues = meta.story({
       source: {
         language: "jsx",
         code: `
-const date = today(getLocalTimeZone());
+const date = parseDate("2025-06-11");
 
 <Calendar
   defaultValue={date}
@@ -195,7 +191,7 @@ export const WithErrorMessage = meta.story({
       source: {
         language: "jsx",
         code: `
-<Calendar defaultValue={today(getLocalTimeZone())} isInvalid>
+<Calendar defaultValue={parseDate("2025-06-11")} isInvalid>
 ${header}
   <ErrorMessage>The Selected Date is Invalid</ErrorMessage>
 </Calendar>
@@ -216,7 +212,7 @@ export const Disabled = meta.story({
       source: {
         language: "jsx",
         code: `
-<Calendar defaultValue={today(getLocalTimeZone())} isDisabled>
+<Calendar defaultValue={parseDate("2025-06-11")} isDisabled>
 ${header}
 </Calendar>
         `,
@@ -245,7 +241,7 @@ export const UnavailableDates = meta.story({
 import { isWeekend } from "@internationalized/date";
 
 <Calendar
-  defaultValue={today(getLocalTimeZone())}
+  defaultValue={parseDate("2025-06-11")}
   isDateUnavailable={(date) => isWeekend(date, "en-US")}
 >
 ${header}

@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { TimeInput } from ".";
-import { now, getLocalTimeZone, Time } from "@internationalized/date";
+import { parseZonedDateTime, Time } from "@internationalized/date";
 import { LoadingArgTypes, TextInputControls } from "@sb/helpers";
 
 // Snippets print @internationalized/date values with toString(), which isn't
@@ -15,14 +15,15 @@ const transformDateSource = (code: string) =>
     .replace(/=\{(\d{4}-\d{2}-\d{2})\}/g, '={parseDate("$1")}')
     .replace(/=\{(\d{2}:\d{2}:\d{2}(?:\.\d+)?)\}/g, '={parseTime("$1")}');
 
-const date = now(getLocalTimeZone());
+// A fixed date, so visual tests stay the same from day to day.
+const date = parseZonedDateTime("2025-06-11T10:30:00[America/Denver]");
 
 // Preset values for the time props' select controls.
 const timePresets = {
   "9:00 AM": new Time(9),
   "12:00 PM": new Time(12),
   "5:00 PM": new Time(17),
-  Now: date,
+  "10:30 AM MDT": date,
 };
 
 const timeControl = {

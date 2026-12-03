@@ -85,6 +85,9 @@ This is a monorepo containing multiple NPM packages maintained by Atomic Jolt, b
 - `lti-types` - TypeScript types for LTI
 - `canvas-client` - Canvas API client utilities
 
+**Private packages** (in `private/`, `"private": true`, never published to npm, no changesets needed):
+- `storybook-mcp` - Cloudflare Worker that serves the published Storybook as an MCP server; deployed by `.github/workflows/storybook-mcp.yml`
+
 ### Key Directories
 
 - `packages/atomic-elements/src/components/` - All UI components organized by category (Buttons, Fields, Layout, etc.)
