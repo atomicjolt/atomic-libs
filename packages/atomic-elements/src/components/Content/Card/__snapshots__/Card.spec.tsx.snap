@@ -6,10 +6,10 @@ exports[`Card > Snapshots > should match snapshot 1`] = `
   "baseElement": <body>
     <div>
       <div
-        class="sc-eCQgVK RGXtW aje-card"
+        class="sc-eCQgVK ddvxZd aje-card"
       >
         <div
-          class="sc-dkXsAU kPyVkt aje-flex"
+          class="sc-dkXsAU eArhUe aje-flex"
         >
           <span
             class="sc-bdDsCe lpbvrZ aje-text"
@@ -18,7 +18,7 @@ exports[`Card > Snapshots > should match snapshot 1`] = `
           </span>
         </div>
         <div
-          class="sc-hKVpXn gmennM aje-card-panel"
+          class="sc-hKVpXn cMeMQu aje-card-panel"
         >
           <span
             class="sc-bdDsCe krzLWQ aje-text"
@@ -31,10 +31,10 @@ exports[`Card > Snapshots > should match snapshot 1`] = `
   </body>,
   "container": <div>
     <div
-      class="sc-eCQgVK RGXtW aje-card"
+      class="sc-eCQgVK ddvxZd aje-card"
     >
       <div
-        class="sc-dkXsAU kPyVkt aje-flex"
+        class="sc-dkXsAU eArhUe aje-flex"
       >
         <span
           class="sc-bdDsCe lpbvrZ aje-text"
@@ -43,7 +43,7 @@ exports[`Card > Snapshots > should match snapshot 1`] = `
         </span>
       </div>
       <div
-        class="sc-hKVpXn gmennM aje-card-panel"
+        class="sc-hKVpXn cMeMQu aje-card-panel"
       >
         <span
           class="sc-bdDsCe krzLWQ aje-text"

@@ -2,6 +2,7 @@ import preview from "#.storybook/preview";
 import { card } from "@styles/theme/component";
 import { Divider } from "../Divider";
 import { Text } from "../../Typography/Text";
+import { Button } from "@components/Buttons/Button";
 import { IconButton } from "@components/Buttons/IconButton";
 import { Flex } from "@components/Layout/Flex";
 import { Card } from ".";
@@ -13,6 +14,10 @@ const meta = preview.meta({
     cssprops: { card },
   },
   argTypes: {
+    variant: {
+      control: "select",
+      options: [undefined, "raised"],
+    },
     $bg: {
       table: { defaultValue: { summary: '"var(--card-bg-clr)"' } },
     },
@@ -24,6 +29,7 @@ const meta = preview.meta({
     "Card.Header": Card.Header,
     "Card.Title": Card.Title,
     "Card.Panel": Card.Panel,
+    "Card.Footer": Card.Footer,
     "Card.Columns": Card.Columns,
     "Card.Stack": Card.Stack,
     "Card.Grid": Card.Grid,
@@ -129,6 +135,44 @@ export const WithActions = meta.story({
       </Card.Header>
       <Card.Panel>
         <Text $size="3">Here is some content within a panel</Text>
+      </Card.Panel>
+    </Card>
+  ),
+});
+
+/** `Card.Footer` holds the card's actions, aligned to the end. */
+export const WithFooter = meta.story({
+  render: (args) => (
+    <Card {...args} style={{ maxWidth: "420px" }}>
+      <Card.Header>
+        <Card.Title>Archive course</Card.Title>
+      </Card.Header>
+      <Card.Panel>
+        <Text $size="3">
+          Students lose access to the course, but its grades and submissions
+          are kept.
+        </Text>
+      </Card.Panel>
+      <Card.Footer>
+        <Button variant="secondary">Cancel</Button>
+        <Button>Archive</Button>
+      </Card.Footer>
+    </Card>
+  ),
+});
+
+/** `variant="raised"` is for a card that floats above the page, such as the
+ * surface of a `Popover`: it gets a raised background and a shadow. Restyle
+ * it with the `card-raised-*` theme tokens. */
+export const Raised = meta.story({
+  args: { variant: "raised" },
+  render: (args) => (
+    <Card {...args} style={{ maxWidth: "320px" }}>
+      <Card.Header>
+        <Card.Title>Card Title</Card.Title>
+      </Card.Header>
+      <Card.Panel>
+        <Text $size="3">A raised card floats above the page.</Text>
       </Card.Panel>
     </Card>
   ),

@@ -183,16 +183,25 @@ export const calendar = {
 };
 
 export const card = {
-  "card-bg-clr": "{background-clr-subtle}",
+  "card-bg-clr": "{background-clr}",
   "card-text-clr": "{text-clr}",
-  "card-radius": "{radius}",
-  "card-border": "none",
-  "card-padding": "10px",
-  "card-panel-bg-clr": "{background-clr}",
+  "card-radius": "calc({radius} * 2)",
+  "card-border": "{border}",
+  "card-shadow": "none",
+  "card-padding": "{space-4}",
+  // Space between the header, panels and footer of a card
+  "card-gap": "{space-3}",
+  "card-panel-bg-clr": "{background-clr-subtle}",
   "card-panel-text-clr": "{text-clr}",
-  "card-panel-padding": "10px",
+  "card-panel-padding": "{space-3}",
+  "card-panel-radius": "{radius}",
   "card-divider-border": "1px solid {border-clr}",
-  "card-divider-margin": "10px",
+  "card-divider-margin": "{card-gap}",
+  // The `raised` variant: a floating surface, such as the content of a popover
+  "card-raised-bg-clr": "{background-clr-raised}",
+  "card-raised-border": "{border}",
+  "card-raised-shadow": "{shadow-lg}",
+  "card-raised-panel-bg-clr": "{background-clr-raised-subtle}",
 };
 
 export const tooltip = {
