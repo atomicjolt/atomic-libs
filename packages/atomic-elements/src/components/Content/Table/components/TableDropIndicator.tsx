@@ -1,3 +1,10 @@
+// Portions of this file are adapted from Table's drop indicators
+// (src/Table.tsx) and useRenderDropIndicator (src/DragAndDrop.tsx) in
+// react-aria-components (https://github.com/adobe/react-spectrum).
+// Copyright 2024 Adobe. All rights reserved.
+// Licensed under the Apache License, Version 2.0; see LICENSE-APACHE-2.0 in
+// this package. Modified by Atomic Jolt.
+
 import { useContext, useRef } from "react";
 import { useVisuallyHidden } from "@react-aria/visually-hidden";
 import type { ItemDropTarget } from "@react-types/shared";

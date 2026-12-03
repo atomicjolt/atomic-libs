@@ -1,3 +1,9 @@
+// Portions of this file are adapted from useContextProps (src/utils.tsx) in react-aria-components
+// (https://github.com/adobe/react-spectrum).
+// Copyright 2022 Adobe. All rights reserved.
+// Licensed under the Apache License, Version 2.0; see LICENSE-APACHE-2.0 in
+// this package. Modified by Atomic Jolt.
+
 import { mergeProps, mergeRefs, useObjectRef } from "@react-aria/utils";
 import { useMemo } from "react";
 import {
@@ -9,7 +15,6 @@ import {
 type WithRef<T, R> = T & { ref?: React.Ref<R> };
 export type ContextValue<T, R> = SlottedContextValue<WithRef<T, R>>;
 
-// from: https://github.com/adobe/react-spectrum/blob/c6bd2cb0808838a9f1f850b6c1ffe88465254222/packages/react-aria-components/src/utils.tsx#L180
 /** Consume a value from a context & merge it with the provided props */
 export function useContextProps<T extends object, R>(
   context: React.Context<ContextValue<T, R>>,

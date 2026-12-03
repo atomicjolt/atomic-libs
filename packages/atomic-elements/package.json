@@ -7,6 +7,7 @@
   "type": "module",
   "types": "dist/esm/types/index.d.ts",
   "files": [
+    "LICENSE-APACHE-2.0",
     "dist",
     "src",
     "!src/**/*.spec.*",

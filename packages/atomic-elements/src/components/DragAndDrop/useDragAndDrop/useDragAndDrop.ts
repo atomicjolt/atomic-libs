@@ -1,5 +1,9 @@
-// Adapted from react-aria-components' useDragAndDrop
-// (https://github.com/adobe/react-spectrum, Apache License 2.0).
+// Portions of this file are adapted from useDragAndDrop (src/useDragAndDrop.tsx) in react-aria-components
+// (https://github.com/adobe/react-spectrum).
+// Copyright 2022 Adobe. All rights reserved.
+// Licensed under the Apache License, Version 2.0; see LICENSE-APACHE-2.0 in
+// this package. Modified by Atomic Jolt.
+
 import { JSX, useMemo } from "react";
 import {
   DragPreview,

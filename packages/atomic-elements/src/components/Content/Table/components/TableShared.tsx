@@ -1,3 +1,9 @@
+// Portions of this file are adapted from Table's drag and drop setup (src/Table.tsx) in react-aria-components
+// (https://github.com/adobe/react-spectrum).
+// Copyright Adobe. All rights reserved.
+// Licensed under the Apache License, Version 2.0; see LICENSE-APACHE-2.0 in
+// this package. Modified by Atomic Jolt.
+
 import { useRef } from "react";
 import { useTable } from "@react-aria/table";
 import { ListKeyboardDelegate } from "@react-aria/selection";
