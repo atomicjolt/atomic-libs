@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Checkmark } from ".";
 import { RenderStylePropsArgTypes } from "@sb/helpers";
 import { animation } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Feedback/Animations/Checkmark",
   component: Checkmark,
   parameters: {
@@ -13,10 +13,8 @@ export default {
   argTypes: {
     ...RenderStylePropsArgTypes,
   },
-} as Meta<typeof Checkmark>;
+});
 
-type Story = StoryObj<typeof Checkmark>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {},
-};
+});

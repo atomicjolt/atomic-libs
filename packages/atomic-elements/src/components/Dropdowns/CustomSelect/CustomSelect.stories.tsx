@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { CustomSelect } from ".";
 import { Item, Section } from "../../Collection";
@@ -6,7 +6,7 @@ import { button, dropdown, listbox } from "@styles/theme/component";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { Flex } from "@components/Layout/Flex";
 
-const meta: Meta<typeof CustomSelect> = {
+const meta = preview.meta({
   title: "Inputs/Selection/CustomSelect",
   component: CustomSelect,
   parameters: {
@@ -76,13 +76,9 @@ const meta: Meta<typeof CustomSelect> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CustomSelect>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Custom Select Label",
     children: [
@@ -91,11 +87,11 @@ export const Primary: Story = {
       <Item id="val3">Item 3</Item>,
     ],
   },
-};
+});
 
-export const WithSections: Story = {
+export const WithSections = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Item id="val1">Item 1</Item>,
       <Item id="val2">Item 2</Item>,
@@ -106,33 +102,33 @@ export const WithSections: Story = {
       </Section>,
     ],
   },
-};
+});
 
-export const Floating: Story = {
+export const Floating = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "floating",
   },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "ghost",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});
 
-export const WithCustomContent: Story = {
+export const WithCustomContent = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Item key="1" textValue="Home">
         <Flex $gap="4px" $align="center">
@@ -154,4 +150,4 @@ export const WithCustomContent: Story = {
       </Item>,
     ],
   },
-};
+});

@@ -1,11 +1,11 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { FileInput } from ".";
 import { InputControls, LoadingArgTypes } from "@sb/helpers";
 
 // FileInputProps omits isReadOnly, so leave it out of the shared controls.
 const { isReadOnly: _isReadOnly, ...inputControls } = InputControls;
 
-const meta: Meta<typeof FileInput> = {
+const meta = preview.meta({
   title: "Inputs/Files/FileInput",
   component: FileInput,
   parameters: {
@@ -50,21 +50,17 @@ const meta: Meta<typeof FileInput> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof FileInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Choose a file...",
   },
-};
+});
 
-export const WithFile: Story = {
+export const WithFile = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     file: new File(["test"], "test.txt"),
   },
   parameters: {
@@ -77,27 +73,27 @@ export const WithFile: Story = {
       },
     },
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Please choose a file",
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isDisabled: true,
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

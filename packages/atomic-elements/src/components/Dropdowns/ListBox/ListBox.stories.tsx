@@ -1,4 +1,4 @@
-import { StoryObj, Meta } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import {
   AriaLabelArgTypes,
   MultiSelectItemChildren,
@@ -10,7 +10,7 @@ import { listbox } from "@styles/theme/component";
 import { ListBox } from ".";
 import { Section, Item } from "@components/Collection";
 
-const meta: Meta<typeof ListBox> = {
+const meta = preview.meta({
   title: "Inputs/Selection/ListBox",
   component: ListBox,
   parameters: {
@@ -37,13 +37,9 @@ const meta: Meta<typeof ListBox> = {
       control: false,
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ListBox>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "Categories",
     selectionMode: "single",
@@ -52,19 +48,19 @@ export const Primary: Story = {
     children: MultiSelectItemChildren,
     onSelectionChange: fn(),
   },
-};
+});
 
-export const MultipleSelection: Story = {
+export const MultipleSelection = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     selectionMode: "multiple",
     defaultSelectedKeys: ["news", "gaming"],
   },
-};
+});
 
-export const WithSections: Story = {
+export const WithSections = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       ...MultiSelectItemChildren,
       <Section title="Section Title">
@@ -73,4 +69,4 @@ export const WithSections: Story = {
       </Section>,
     ],
   },
-};
+});

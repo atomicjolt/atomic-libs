@@ -1,10 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Disclosure, DisclosureGroup } from ".";
 import { Flex } from "../../Layout/Flex";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 
-export default {
+const meta = preview.meta({
   title: "Content/Disclosure/DisclosureGroup",
   component: DisclosureGroup,
   argTypes: {
@@ -37,11 +37,9 @@ export default {
       description: "Disable all panels",
     },
   },
-} as Meta<typeof DisclosureGroup>;
+});
 
-type Story = StoryObj<typeof DisclosureGroup>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onExpandedChange: fn(),
     children: [
@@ -71,18 +69,18 @@ export const Primary: Story = {
       </Flex>,
     ],
   },
-};
+});
 
-export const AllowsMultipleExpanded: Story = {
+export const AllowsMultipleExpanded = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     allowsMultipleExpanded: true,
   },
-};
+});
 
-export const DefaultExpandedKeys: Story = {
+export const DefaultExpandedKeys = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultExpandedKeys: ["d2"],
   },
-};
+});

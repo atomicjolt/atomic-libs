@@ -1,11 +1,11 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Button } from "@components/Buttons/Button";
 import { IconButton } from "@components/Buttons/IconButton";
 import { Flex } from "@components/Layout/Flex";
 import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { Navbar } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Navigation/Navbar",
   component: Navbar,
   argTypes: {
@@ -17,11 +17,9 @@ export default {
       table: { defaultValue: { summary: '"1"' } },
     },
   },
-} as Meta<typeof Navbar>;
+});
 
-type Story = StoryObj<typeof Navbar>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: [
       <Navbar.Section side="left" key="left">
@@ -34,9 +32,9 @@ export const Primary: Story = {
       </Navbar.Section>,
     ],
   },
-};
+});
 
-export const WithSubtitle: Story = {
+export const WithSubtitle = meta.story({
   args: {
     children: [
       <Navbar.Section side="left" key="left">
@@ -51,9 +49,9 @@ export const WithSubtitle: Story = {
       </Navbar.Section>,
     ],
   },
-};
+});
 
-export const SimpleTitle: Story = {
+export const SimpleTitle = meta.story({
   args: {
     children: [
       <Navbar.Section side="left" key="left">
@@ -61,9 +59,9 @@ export const SimpleTitle: Story = {
       </Navbar.Section>,
     ],
   },
-};
+});
 
-export const WithMultipleActions: Story = {
+export const WithMultipleActions = meta.story({
   args: {
     children: [
       <Navbar.Section side="left" key="left">
@@ -78,9 +76,9 @@ export const WithMultipleActions: Story = {
       </Navbar.Section>,
     ],
   },
-};
+});
 
-export const CenteredTitle: Story = {
+export const CenteredTitle = meta.story({
   args: {
     children: [
       <Navbar.Section side="left" key="left">
@@ -94,9 +92,9 @@ export const CenteredTitle: Story = {
       </Navbar.Section>,
     ],
   },
-};
+});
 
-export const NavigationOnly: Story = {
+export const NavigationOnly = meta.story({
   args: {
     children: [
       <Navbar.Section side="left" key="left">
@@ -107,9 +105,9 @@ export const NavigationOnly: Story = {
       </Navbar.Section>,
     ],
   },
-};
+});
 
-export const WithCustomBackButton: Story = {
+export const WithCustomBackButton = meta.story({
   args: {
     children: [
       <Navbar.Section side="left" key="left">
@@ -121,4 +119,4 @@ export const WithCustomBackButton: Story = {
       </Navbar.Section>,
     ],
   },
-};
+});

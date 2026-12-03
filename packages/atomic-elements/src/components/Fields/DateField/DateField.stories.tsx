@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { now, today, getLocalTimeZone } from "@internationalized/date";
 import { DateField } from ".";
 import { Label } from "../Atoms/Label";
@@ -34,7 +34,7 @@ function transformSource(
     );
 }
 
-export default {
+const meta = preview.meta({
   title: "Fields/DateField",
   component: DateField,
   parameters: {
@@ -101,13 +101,11 @@ export default {
       },
     },
   },
-} as Meta<typeof DateField>;
-
-type Story = StoryObj<typeof DateField>;
+});
 
 const date = now(getLocalTimeZone());
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     defaultValue: date,
     granularity: "day",
@@ -123,11 +121,11 @@ export const Primary: Story = {
       <ErrorMessage key="error">Please enter a valid date</ErrorMessage>,
     ],
   },
-};
+});
 
-export const HourGranularity: Story = {
+export const HourGranularity = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     granularity: "hour",
     children: [
       <Label key="label">Meeting Date & Time</Label>,
@@ -138,11 +136,11 @@ export const HourGranularity: Story = {
       </ComboInput>,
     ],
   },
-};
+});
 
-export const MinuteGranularity: Story = {
+export const MinuteGranularity = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     granularity: "minute",
     children: [
       <Label key="label">Appointment Time</Label>,
@@ -153,11 +151,11 @@ export const MinuteGranularity: Story = {
       </ComboInput>,
     ],
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     children: [
       <Label key="label">Event Date</Label>,
@@ -170,11 +168,11 @@ export const WithError: Story = {
       <ErrorMessage key="error">Please select a future date</ErrorMessage>,
     ],
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isDisabled: true,
     children: [
       <Label key="label">System Date</Label>,
@@ -185,11 +183,11 @@ export const Disabled: Story = {
       </ComboInput>,
     ],
   },
-};
+});
 
-export const Required: Story = {
+export const Required = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isRequired: true,
     children: [
       <Label key="label">Due Date</Label>,
@@ -201,11 +199,11 @@ export const Required: Story = {
       </ComboInput>,
     ],
   },
-};
+});
 
-export const MinAndMaxValue: Story = {
+export const MinAndMaxValue = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     granularity: "day",
     minValue: today(getLocalTimeZone()),
     maxValue: today(getLocalTimeZone()).add({ days: 30 }),
@@ -230,11 +228,11 @@ export const MinAndMaxValue: Story = {
       maxValue: "today(getLocalTimeZone()).add({ days: 30 })",
     },
   },
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isReadOnly: true,
     children: [
       <Label key="label">Created On</Label>,
@@ -245,4 +243,4 @@ export const ReadOnly: Story = {
       </ComboInput>,
     ],
   },
-};
+});

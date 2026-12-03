@@ -1,11 +1,11 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Pagination } from ".";
 import { fn } from "storybook/test";
 import { AriaLabelArgTypes } from "@sb/helpers";
 import { Flex } from "@components/Layout/Flex";
 import { Item } from "@components/Collection";
 
-export default {
+const meta = preview.meta({
   title: "Navigation/Pagination",
   component: Pagination,
   subcomponents: {
@@ -57,11 +57,9 @@ export default {
       ],
     },
   },
-} as Meta<typeof Pagination>;
+});
 
-type Story = StoryObj<typeof Pagination>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onPageChange: fn(),
     defaultPage: 2,
@@ -76,11 +74,11 @@ export const Primary: Story = {
       </Flex>
     ),
   },
-};
+});
 
-export const WithPageNumbers: Story = {
+export const WithPageNumbers = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: (
       <Flex $align="center" $gap="1">
         <Pagination.FirstPage />
@@ -126,11 +124,11 @@ export const WithPageNumbers: Story = {
       },
     },
   },
-};
+});
 
-export const WithPageSize: Story = {
+export const WithPageSize = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onPageSizeChange: fn(),
     children: (
       <Flex $align="center" $gap="1">
@@ -148,4 +146,4 @@ export const WithPageSize: Story = {
       </Flex>
     ),
   },
-};
+});

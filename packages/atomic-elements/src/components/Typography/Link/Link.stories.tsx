@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Link } from ".";
 import { link } from "@styles/theme/component";
 import {
@@ -8,7 +8,7 @@ import {
   TypographyArgTypes,
 } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Typography/Link",
   component: Link,
   parameters: {
@@ -55,15 +55,13 @@ export default {
       table: { category: "State" },
     },
   },
-} as Meta<typeof Link>;
+});
 
-type Story = StoryObj<typeof Link>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: "Link",
     href: "https://atomicjolt.com",
     target: "_blank",
     $size: "4",
   },
-};
+});

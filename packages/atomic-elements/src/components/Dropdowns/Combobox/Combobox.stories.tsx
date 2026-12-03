@@ -1,11 +1,11 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { InputControls, TextInputControls, LoadingArgTypes } from "@sb/helpers";
 import { ComboBox } from ".";
 import { Item } from "../../Collection";
 import { dropdown, input, listbox } from "@styles/theme/component";
 
-const meta: Meta<typeof ComboBox> = {
+const meta = preview.meta({
   title: "Inputs/Selection/ComboBox",
   component: ComboBox,
   parameters: {
@@ -72,13 +72,9 @@ const meta: Meta<typeof ComboBox> = {
       table: { defaultValue: { summary: '"bottom start"' } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ComboBox>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Combobox label",
     menuTrigger: "focus",
@@ -94,35 +90,35 @@ export const Primary: Story = {
       </Item>,
     ],
   },
-};
+});
 
-export const Floating: Story = {
+export const Floating = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "floating",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});
 
-export const PrefixIcon: Story = {
+export const PrefixIcon = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     prefixIcon: "search",
     icon: "arrow_drop_down",
     size: "large",
   },
-};
+});
 
-export const ScrollingDropdown: Story = {
+export const ScrollingDropdown = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Item key="1" id="1">
         Option 1
@@ -186,7 +182,7 @@ export const ScrollingDropdown: Story = {
       </Item>,
     ],
   },
-};
+});
 
 const engineeringMajors = [
   { id: 1, name: "Aerospace" },
@@ -194,7 +190,7 @@ const engineeringMajors = [
   { id: 3, name: "Civil" },
 ];
 
-export const DynamicCollection: Story = {
+export const DynamicCollection = meta.story({
   render: (args) => (
     <ComboBox {...args} items={engineeringMajors}>
       {(item) => (
@@ -224,20 +220,20 @@ const options = [
       },
     },
   },
-};
+});
 
-export const AllowsCustomValue: Story = {
+export const AllowsCustomValue = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     allowsCustomValue: true,
     message: "Pick an option or type your own",
   },
-};
+});
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Please select an option",
   },
-};
+});

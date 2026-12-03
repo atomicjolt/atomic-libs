@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { SearchInput } from ".";
 import {
@@ -8,7 +8,7 @@ import {
 } from "@sb/helpers";
 import { input } from "@styles/theme/component";
 
-const meta: Meta<typeof SearchInput> = {
+const meta = preview.meta({
   title: "Inputs/Text/SearchInput",
   component: SearchInput,
   parameters: {
@@ -37,24 +37,20 @@ const meta: Meta<typeof SearchInput> = {
       table: { category: "Events" },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof SearchInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Search input label",
     onChange: fn(),
     onSubmit: fn(),
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

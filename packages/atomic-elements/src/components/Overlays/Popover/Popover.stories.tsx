@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import { useRef, useState } from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { PlacementArgType } from "@sb/helpers";
 import { popover } from "@styles/theme/component";
 import { MenuTrigger } from "../../Dropdowns/Menu/MenuTrigger";
@@ -12,7 +12,7 @@ import { Flex } from "@components/Layout/Flex";
 import { Text } from "@components/Typography/Text";
 import { ToggleSwitch } from "@components/Inputs/ToggleSwitch";
 
-export default {
+const meta = preview.meta({
   title: "Overlays/Popover",
   component: Popover,
   parameters: {
@@ -46,9 +46,7 @@ export default {
       table: { defaultValue: { summary: '"bottom"' } },
     },
   },
-} as Meta<typeof Popover>;
-
-type Story = StoryObj<typeof Popover>;
+});
 
 /** Press the button. Inside an `OverlayTrigger`, the trigger opens the
  * popover, and clicking outside it or pressing Escape closes it.
@@ -56,7 +54,7 @@ type Story = StoryObj<typeof Popover>;
  * `variant="popup"` gives it a padded surface with a border and shadow, for
  * content of your own. Restyle it with the `popup-*` theme tokens. Without a
  * variant, a `Popover` has no visual style: it only positions its content. */
-export const Default: Story = {
+export const Default = meta.story({
   render: (args) => (
     <OverlayTrigger>
       <Button variant="secondary">Notifications</Button>
@@ -71,12 +69,12 @@ export const Default: Story = {
       </Popover>
     </OverlayTrigger>
   ),
-};
+});
 
 /** `placement` sets the side the popover prefers. If there isn't room there,
  * it flips to the other side. `offset` sets the gap between the popover and
  * its trigger. */
-export const Placement: Story = {
+export const Placement = meta.story({
   render: (args) => (
     <Flex $gap="2">
       {(["top", "bottom", "left", "right"] as const).map((placement) => (
@@ -89,11 +87,11 @@ export const Placement: Story = {
       ))}
     </Flex>
   ),
-};
+});
 
 /** The popover sets `--trigger-width` to the trigger's width, so it can match
  * it, as here. A function child receives the same value as `triggerWidth`. */
-export const MatchTriggerWidth: Story = {
+export const MatchTriggerWidth = meta.story({
   render: (args) => (
     <OverlayTrigger>
       <Button variant="secondary" style={{ width: "320px" }}>
@@ -110,12 +108,12 @@ export const MatchTriggerWidth: Story = {
       </Popover>
     </OverlayTrigger>
   ),
-};
+});
 
 /** Menus, selects and date pickers open in a `Popover` too. Their trigger
  * components set its `variant` (`"menu"`, `"listbox"`, `"datepicker"`), which
  * styles it to match. */
-export const WithMenu: Story = {
+export const WithMenu = meta.story({
   render: (args) => (
     <MenuTrigger>
       <Button>Actions</Button>
@@ -128,11 +126,11 @@ export const WithMenu: Story = {
       </Popover>
     </MenuTrigger>
   ),
-};
+});
 
 /** Without a trigger wrapper, pass a `triggerRef` to position the popover and
  * control it with `isOpen` / `onOpenChange`. */
-export const Standalone: Story = {
+export const Standalone = meta.story({
   render: function StandalonePopover(args) {
     const triggerRef = useRef<HTMLButtonElement>(null);
     const [isOpen, setIsOpen] = useState(args.isOpen ?? false);
@@ -178,4 +176,4 @@ const [isOpen, setIsOpen] = useState(true);
       },
     },
   },
-};
+});

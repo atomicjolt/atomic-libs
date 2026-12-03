@@ -1,9 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { Menu } from ".";
 import { Item, Section } from "@components/Collection";
 import { AriaLabelArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Actions/Menus/Menu",
   component: Menu,
   decorators: [
@@ -64,11 +65,11 @@ export default {
         "Whether focus should wrap around the menu when using the keyboard.",
     },
   },
-} as Meta<typeof Menu>;
+});
 
 type Story = StoryObj<typeof Menu>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "Actions",
     children: [
@@ -83,10 +84,10 @@ export const Primary: Story = {
       </Item>,
     ],
   },
-};
+});
 
-export const WithSections: Story = {
-  ...Primary,
+export const WithSections = meta.story({
+  ...Primary.input,
   args: {
     "aria-label": "Actions",
     children: [
@@ -108,4 +109,4 @@ export const WithSections: Story = {
       </Section>,
     ],
   },
-};
+});

@@ -1,11 +1,11 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { MultiSelect } from ".";
 import { Item } from "../../Collection";
 import { dropdown, listbox } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Inputs/Selection/MultiSelect",
   component: MultiSelect,
   parameters: {
@@ -70,11 +70,9 @@ export default {
       },
     },
   },
-} as Meta<typeof MultiSelect>;
+});
 
-type Story = StoryObj<typeof MultiSelect>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     label: "Multiselect Label",
     children: [
@@ -83,19 +81,19 @@ export const Default: Story = {
       <Item key="val3">Option 3</Item>,
     ],
   },
-};
+});
 
-export const Floating: Story = {
+export const Floating = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     variant: "floating",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Default.args,
+    ...Default.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

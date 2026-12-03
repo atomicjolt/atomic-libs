@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Heading } from ".";
 import { Flex } from "@components/Layout/Flex";
 import {
@@ -9,7 +9,7 @@ import {
   TypographyArgTypes,
 } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Typography/Heading",
   component: Heading,
   parameters: {
@@ -65,17 +65,15 @@ export default {
         "The semantic element to use for the heading. Does not affect styling.",
     },
   },
-} as Meta<typeof Heading>;
+});
 
-type Story = StoryObj<typeof Heading>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Heading",
   },
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <Flex $direction="column" $gap="2">
       {(["9", "8", "7", "6", "5", "4", "3", "2", "1"] as const).map((size) => (
@@ -85,9 +83,9 @@ export const Sizes: Story = {
       ))}
     </Flex>
   ),
-};
+});
 
-export const Levels: Story = {
+export const Levels = meta.story({
   render: (args) => (
     <Flex $direction="column" $gap="2">
       {(["h1", "h2", "h3", "h4", "h5", "h6"] as const).map((level) => (
@@ -97,4 +95,4 @@ export const Levels: Story = {
       ))}
     </Flex>
   ),
-};
+});

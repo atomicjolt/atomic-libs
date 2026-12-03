@@ -1,9 +1,9 @@
+import { defineMain } from "@storybook/react-vite/node";
 import { fileURLToPath } from "node:url";
 import { mergeConfig } from "vite";
-import type { StorybookConfig } from "@storybook/react-vite";
 import { dirname } from "node:path";
 
-const config: StorybookConfig = {
+export default defineMain({
   // Each package gets its own section in the sidebar.
   stories: [
     // The landing page: what's in this Storybook and where the guides are.
@@ -35,6 +35,15 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       resolve: {
         alias: [
+          // CSF Factories stories import the preview as `#.storybook/preview`.
+          // Node resolves `#` imports from the nearest package.json, which
+          // for stories under packages/* is the package's, not the root's.
+          {
+            find: /^#\.storybook\/preview$/,
+            replacement: fileURLToPath(
+              new URL("./preview.tsx", import.meta.url)
+            ),
+          },
           // Forms stories show copyable examples that import from the
           // package by name; resolve that to its source.
           {
@@ -169,9 +178,7 @@ const config: StorybookConfig = {
       ],
     },
   ],
-};
-
-export default config;
+});
 
 /**
  * This function is used to resolve the absolute path of a package.

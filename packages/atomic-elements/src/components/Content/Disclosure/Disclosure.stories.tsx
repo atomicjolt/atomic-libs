@@ -1,10 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { Button } from "@components/Buttons/Button";
 import { Disclosure } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Content/Disclosure/Disclosure",
   component: Disclosure,
   argTypes: {
@@ -23,11 +23,9 @@ export default {
       },
     },
   },
-} as Meta<typeof Disclosure>;
+});
 
-type Story = StoryObj<typeof Disclosure>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onExpandedChange: fn(),
     children: [
@@ -47,11 +45,11 @@ export const Primary: Story = {
       </Disclosure.Panel>,
     ],
   },
-};
+});
 
-export const CustomTrigger: Story = {
+export const CustomTrigger = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Button slot="trigger" key="button" variant="secondary">
         Additional Information
@@ -69,11 +67,11 @@ export const CustomTrigger: Story = {
       </Disclosure.Panel>,
     ],
   },
-};
+});
 
-export const TriggerIcons: Story = {
+export const TriggerIcons = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Disclosure.Trigger
         key="trigger"
@@ -97,18 +95,18 @@ export const TriggerIcons: Story = {
       </Disclosure.Panel>,
     ],
   },
-};
+});
 
-export const DefaultExpanded: Story = {
+export const DefaultExpanded = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultExpanded: true,
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isDisabled: true,
   },
-};
+});

@@ -1,9 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "#.storybook/preview";
 import { DefaultsAndResetExample } from "./examples/DefaultsAndResetExample.js";
 import source from "./examples/DefaultsAndResetExample.tsx?raw";
-import { DOCS_URL, exampleSource, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
+import {
+  DOCS_URL,
+  exampleSource,
+  FormsDocsPage,
+  useStorySubmit,
+  withSubmittedValues,
+} from "./FormStory.js";
 
-const meta: Meta = {
+const meta = preview.meta({
   title: "Defaults And Reset",
   decorators: [withSubmittedValues],
   parameters: {
@@ -17,13 +23,11 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-export const DefaultsAndReset: StoryObj = {
+export const DefaultsAndReset = meta.story({
   render: function Render() {
     return <DefaultsAndResetExample onSubmit={useStorySubmit()} />;
   },
   parameters: { docs: exampleSource(source) },
-};
+});

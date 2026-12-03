@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Em } from ".";
 import { Text } from "../Text";
 import {
@@ -7,7 +7,7 @@ import {
   RenderPropsArgTypes,
 } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Typography/Em",
   component: Em,
   argTypes: {
@@ -15,11 +15,9 @@ export default {
     ...MarginArgTypes,
     ...ColorArgTypes,
   },
-} as Meta<typeof Em>;
+});
 
-type Story = StoryObj<typeof Em>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: (args) => (
     <Text $size="3">
       The most important step a man can take; it's not the first one, is it?{" "}
@@ -29,4 +27,4 @@ export const Primary: Story = {
   args: {
     children: "It's the next one.",
   },
-};
+});

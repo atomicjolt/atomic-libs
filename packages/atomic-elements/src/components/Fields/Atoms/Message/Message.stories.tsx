@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Message } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Fields/Parts/Message",
   component: Message,
   parameters: {
@@ -13,12 +13,10 @@ export default {
       table: { defaultValue: { summary: '"auto"' } },
     },
   },
-} as Meta<typeof Message>;
+});
 
-type Story = StoryObj<typeof Message>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Message",
   },
-};
+});

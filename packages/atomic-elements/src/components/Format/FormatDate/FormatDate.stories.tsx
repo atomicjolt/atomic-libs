@@ -1,7 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { FormatDate } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Formatting/FormatDate",
   component: FormatDate,
   parameters: {
@@ -101,14 +102,14 @@ export default {
       options: ["long", "short"],
     },
   },
-} as Meta<typeof FormatDate>;
+});
 
 type Story = StoryObj<typeof FormatDate>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     value: new Date(),
     dateStyle: "long",
     timeStyle: "long",
   },
-};
+});

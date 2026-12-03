@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Menu } from ".";
 import { MenuTrigger } from "./MenuTrigger";
 import { Button } from "../../Buttons/Button";
@@ -8,7 +8,7 @@ import { Popover } from "../../Overlays/Popover";
 import { OverlayTriggerArgTypes } from "@sb/helpers";
 import { Item } from "@components/Collection";
 
-export default {
+const meta = preview.meta({
   title: "Actions/Menus/MenuTrigger",
   component: MenuTrigger,
   parameters: {
@@ -28,11 +28,9 @@ export default {
       table: { defaultValue: { summary: '"press"' } },
     },
   },
-} as Meta<typeof MenuTrigger>;
+});
 
-type Story = StoryObj<typeof MenuTrigger>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: [
       <Button key="button">
@@ -48,9 +46,9 @@ export const Primary: Story = {
       </Popover>,
     ],
   },
-};
+});
 
-export const IconButtonTrigger: Story = {
+export const IconButtonTrigger = meta.story({
   args: {
     children: [
       <IconButton key="button" icon="arrow_drop_down" aria-label="Open menu" />,
@@ -63,4 +61,4 @@ export const IconButtonTrigger: Story = {
       </Popover>,
     ],
   },
-};
+});

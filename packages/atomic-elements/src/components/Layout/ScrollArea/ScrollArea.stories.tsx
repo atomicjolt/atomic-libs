@@ -1,11 +1,11 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ScrollArea } from ".";
 import { Flex } from "../Flex";
 import { View } from "../View";
 import { scrollArea } from "@styles/theme/component";
 import { RenderPropsArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Layout/ScrollArea",
   component: ScrollArea,
   subcomponents: {
@@ -18,14 +18,12 @@ export default {
   argTypes: {
     ...RenderPropsArgTypes,
   },
-} as Meta<typeof ScrollArea>;
-
-type Story = StoryObj<typeof ScrollArea>;
+});
 
 const gradient =
   "linear-gradient(135deg, #2a7b9b 0%, #57c785 50%, #eddd53 100%)";
 
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: {
     children: [
       <Flex
@@ -43,9 +41,9 @@ export const Vertical: Story = {
       </Flex>,
     ],
   },
-};
+});
 
-export const Horizontal: Story = {
+export const Horizontal = meta.story({
   args: {
     children: [
       <Flex
@@ -63,9 +61,9 @@ export const Horizontal: Story = {
       </Flex>,
     ],
   },
-};
+});
 
-export const HorizontalAbove: Story = {
+export const HorizontalAbove = meta.story({
   args: {
     children: [
       <Flex
@@ -82,9 +80,9 @@ export const HorizontalAbove: Story = {
       </Flex>,
     ],
   },
-};
+});
 
-export const AlwaysShowBar: Story = {
+export const AlwaysShowBar = meta.story({
   args: {
     children: [
       <Flex
@@ -101,9 +99,9 @@ export const AlwaysShowBar: Story = {
       </Flex>,
     ],
   },
-};
+});
 
-export const ReserveSpace: Story = {
+export const ReserveSpace = meta.story({
   args: {
     children: [
       <Flex
@@ -120,4 +118,4 @@ export const ReserveSpace: Story = {
       </Flex>,
     ],
   },
-};
+});

@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import {
   FieldStateControls,
@@ -16,7 +16,7 @@ import { Item, Section } from "@components/Collection";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { SelectField as SelectField } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Fields/SelectField",
   component: SelectField,
   parameters: {
@@ -69,11 +69,9 @@ export default {
       },
     },
   },
-} as Meta<typeof SelectField>;
+});
 
-type Story = StoryObj<typeof SelectField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onSelectionChange: fn(),
     onOpenChange: fn(),
@@ -94,11 +92,11 @@ export const Primary: Story = {
       <ErrorMessage key="error">Something went wrong</ErrorMessage>,
     ],
   },
-};
+});
 
-export const WithSections: Story = {
+export const WithSections = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Label key="label">Select an item</Label>,
 
@@ -122,4 +120,4 @@ export const WithSections: Story = {
       </Popover>,
     ],
   },
-};
+});

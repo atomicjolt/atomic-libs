@@ -1,9 +1,9 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { SkeletonLoader } from ".";
 import { skeleton } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Feedback/Loading/SkeletonLoader",
   component: SkeletonLoader,
   parameters: {
@@ -19,11 +19,9 @@ export default {
       control: "number",
     },
   },
-} as Meta<typeof SkeletonLoader>;
+});
 
-type Story = StoryObj<typeof SkeletonLoader>;
-
-export const List: Story = {
+export const List = meta.story({
   args: {
     duration: 2,
     width: 400,
@@ -37,9 +35,9 @@ export const List: Story = {
       <rect key="6" x="8" y="104" rx="4" ry="4" width="35" height="38" />,
     ],
   },
-};
+});
 
-export const Profile: Story = {
+export const Profile = meta.story({
   args: {
     width: 380,
     height: 70,
@@ -49,9 +47,9 @@ export const Profile: Story = {
       <rect key="3" x="80" y="40" rx="3" ry="3" width="250" height="10" />,
     ],
   },
-};
+});
 
-export const ResponsiveList: Story = {
+export const ResponsiveList = meta.story({
   args: {
     duration: 2,
     width: "100%",
@@ -70,4 +68,4 @@ export const ResponsiveList: Story = {
       defaultViewport: "responsive",
     },
   },
-};
+});

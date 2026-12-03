@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import type { CSSProperties } from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { action } from "storybook/actions";
 import { FileTrigger } from ".";
@@ -7,7 +7,7 @@ import { Button } from "../Button";
 import { DropZone } from "@components/DragAndDrop/DropZone";
 import { FileDropItem } from "@react-aria/dnd";
 
-export default {
+const meta = preview.meta({
   title: "Actions/FileTrigger",
   component: FileTrigger,
   parameters: {
@@ -18,23 +18,21 @@ export default {
       control: false,
     },
   },
-} as Meta<typeof FileTrigger>;
+});
 
-type Story = StoryObj<typeof FileTrigger>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onSelect: fn(),
     children: <Button>Upload File</Button>,
   },
-};
+});
 
-export const AllowMultipleFiles: Story = {
+export const AllowMultipleFiles = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     allowsMultiple: true,
   },
-};
+});
 
 const dropZoneStyle = (isDropTarget: boolean): CSSProperties => ({
   width: "200px",
@@ -51,7 +49,7 @@ const dropZoneStyle = (isDropTarget: boolean): CSSProperties => ({
 
 const logFiles = action("handleFiles");
 
-export const WithDragAndDrop: Story = {
+export const WithDragAndDrop = meta.story({
   render: (args) => {
     // Dropped and selected files go through the same handler.
     const handleFiles = (files: File[]) => logFiles(files);
@@ -80,7 +78,7 @@ export const WithDragAndDrop: Story = {
     );
   },
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: <Button>Drop Files Here</Button>,
   },
   parameters: {
@@ -111,20 +109,20 @@ const handleFiles = (files: File[]) => {
       },
     },
   },
-};
+});
 
-export const AcceptedFileTypes: Story = {
+export const AcceptedFileTypes = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     acceptedFileTypes: ["image/png", "image/jpeg"],
     children: <Button>Upload Image</Button>,
   },
-};
+});
 
-export const Directories: Story = {
+export const Directories = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     accept: "directories",
     children: <Button>Upload Folder</Button>,
   },
-};
+});

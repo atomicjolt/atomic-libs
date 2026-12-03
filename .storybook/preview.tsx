@@ -1,5 +1,5 @@
 import React from "react";
-import { Preview } from "@storybook/react-vite";
+import { definePreview } from "@storybook/react-vite";
 import {
   Title,
   Subtitle,
@@ -18,8 +18,10 @@ import {
   ElementsDocsContainer,
   PublishDocsColorScheme,
 } from "./utils/ElementsDocsContainer";
+import addonLinks from "@storybook/addon-links";
+import addonDocs from "@storybook/addon-docs";
 
-const preview: Preview = {
+export default definePreview({
   argTypesEnhancers: [fixInferredArgTypes],
 
   globalTypes: {
@@ -89,12 +91,6 @@ const preview: Preview = {
         value !== undefined &&
         !(typeof value === "function" && /^on[A-Z]/.test(key)),
     },
-    controls: {
-      matchers: {
-        date: /date/,
-        text: /className/,
-      },
-    },
     docs: {
       container: ElementsDocsContainer,
       page: () => (
@@ -113,6 +109,5 @@ const preview: Preview = {
   },
 
   tags: ["autodocs"],
-};
-
-export default preview;
+  addons: [addonLinks(), addonDocs()],
+});

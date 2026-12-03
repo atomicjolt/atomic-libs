@@ -1,11 +1,11 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { tab } from "@styles/theme/component";
 import { fn } from "storybook/test";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { Text } from "@components/Typography/Text";
 import { Tabs } from ".";
 
-const meta: Meta<typeof Tabs> = {
+const meta = preview.meta({
   title: "Navigation/Tabs",
   component: Tabs,
   parameters: {
@@ -61,13 +61,9 @@ const meta: Meta<typeof Tabs> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Tabs>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onSelectionChange: fn(),
     children: [
@@ -87,25 +83,25 @@ export const Primary: Story = {
       </Tabs.Panel>,
     ],
   },
-};
+});
 
-export const Cards: Story = {
+export const Cards = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "card",
   },
-};
+});
 
-export const Toggle: Story = {
+export const Toggle = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "toggle",
   },
-};
+});
 
-export const DisabledTab: Story = {
+export const DisabledTab = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabledKeys: ["tab2"],
   },
-};
+});

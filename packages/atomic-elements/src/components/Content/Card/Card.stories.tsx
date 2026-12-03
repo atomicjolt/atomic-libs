@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { card } from "@styles/theme/component";
 import { Divider } from "../Divider";
 import { Text } from "../../Typography/Text";
@@ -6,7 +6,7 @@ import { IconButton } from "@components/Buttons/IconButton";
 import { Flex } from "@components/Layout/Flex";
 import { Card } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Content/Card",
   component: Card,
   parameters: {
@@ -28,11 +28,9 @@ export default {
     "Card.Stack": Card.Stack,
     "Card.Grid": Card.Grid,
   },
-} as Meta<typeof Card>;
+});
 
-type Story = StoryObj<typeof Card>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: [
       <Card.Header key="header">
@@ -43,9 +41,9 @@ export const Primary: Story = {
       </Card.Panel>,
     ],
   },
-};
+});
 
-export const WithColumns: Story = {
+export const WithColumns = meta.story({
   args: {
     children: [
       <Card.Header key="header">
@@ -61,9 +59,9 @@ export const WithColumns: Story = {
       </Card.Columns>,
     ],
   },
-};
+});
 
-export const WithStack: Story = {
+export const WithStack = meta.story({
   args: {
     children: [
       <Card.Header key="header">
@@ -79,9 +77,9 @@ export const WithStack: Story = {
       </Card.Stack>,
     ],
   },
-};
+});
 
-export const WithGrid: Story = {
+export const WithGrid = meta.story({
   args: {
     children: [
       <Card.Header key="header">
@@ -103,11 +101,11 @@ export const WithGrid: Story = {
       </Card.Grid>,
     ],
   },
-};
+});
 
-export const WithDivider: Story = {
+export const WithDivider = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Card.Panel key="panel1">
         <Text $size="3">Here is some content within a panel</Text>
@@ -118,11 +116,11 @@ export const WithDivider: Story = {
       </Card.Panel>,
     ],
   },
-};
+});
 
-export const WithActions: Story = {
+export const WithActions = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Card.Header key="header" $justify="space-between">
         <Card.Title>Card Title</Card.Title>
@@ -136,4 +134,4 @@ export const WithActions: Story = {
       </Card.Panel>,
     ],
   },
-};
+});

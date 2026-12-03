@@ -1,5 +1,6 @@
+import preview from "#.storybook/preview";
 import { useState } from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
+import { StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { Table } from ".";
 import { SortDescriptor } from "react-stately";
@@ -13,7 +14,7 @@ import { MultiSelectionArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 // Row ids used by the stories, so the selection controls have real keys.
 const rowKeys = ["charizard", "blastoise", "venusaur", "pikachu"];
 
-const meta: Meta<typeof Table> = {
+const meta = preview.meta({
   title: "Content/Table",
   component: Table,
   subcomponents: {
@@ -96,13 +97,11 @@ const meta: Meta<typeof Table> = {
       options: ["always", "selected"],
     },
   },
-};
-
-export default meta;
+});
 
 type Story = StoryObj<typeof Table>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "Pokemon",
     onCellAction: fn(),
@@ -139,9 +138,9 @@ export const Primary: Story = {
       </Table.Body>,
     ],
   },
-};
+});
 
-export const NestedColumns: Story = {
+export const NestedColumns = meta.story({
   args: {
     "aria-label": "Pokemon stats",
     children: [
@@ -196,23 +195,23 @@ export const NestedColumns: Story = {
       </Table.Body>,
     ],
   },
-};
+});
 
-export const MultipleSelection: Story = {
+export const MultipleSelection = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     selectionMode: "multiple",
   },
-};
+});
 
-export const SingleSelection: Story = {
+export const SingleSelection = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     selectionMode: "single",
   },
-};
+});
 
-export const SortableHeaders: Story = {
+export const SortableHeaders = meta.story({
   render: (args) => {
     const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
       column: "name",
@@ -266,9 +265,9 @@ export const SortableHeaders: Story = {
   args: {
     "aria-label": "Sortable Pokemon",
   },
-};
+});
 
-export const SearchableColumns: Story = {
+export const SearchableColumns = meta.story({
   render: (props) => {
     const [searchDescriptor, setSearchDescriptor] = useState<SearchDescriptor>({
       column: "name",
@@ -338,9 +337,9 @@ export const SearchableColumns: Story = {
   args: {
     "aria-label": "Table with searching",
   },
-};
+});
 
-export const CustomizeIcons: Story = {
+export const CustomizeIcons = meta.story({
   args: {
     "aria-label": "Pokemon",
     sortDescriptor: {
@@ -391,11 +390,11 @@ export const CustomizeIcons: Story = {
       </Table.Body>,
     ],
   },
-};
+});
 
-export const LoadingState: Story = {
+export const LoadingState = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Table.Header key="header">
         <Table.Column isRowHeader>Name</Table.Column>
@@ -405,18 +404,18 @@ export const LoadingState: Story = {
       <Table.Body key="body" isLoading loadingRows={8} />,
     ],
   },
-};
+});
 
-export const TableSkeleton: StoryObj<typeof Table.Skeleton> = {
+export const TableSkeleton = meta.story({
   render: (args) => <Table.Skeleton {...args} />,
   args: {
     rows: 10,
     columns: 3,
   },
-};
+});
 
-export const RenderEmptyTable: Story = {
-  ...Primary,
+export const RenderEmptyTable = meta.story({
+  ...Primary.input,
   args: {
     "aria-label": "Empty table",
     children: [
@@ -433,10 +432,10 @@ export const RenderEmptyTable: Story = {
       />,
     ],
   },
-};
+});
 
-export const WithTableBottom: Story = {
-  ...Primary,
+export const WithTableBottom = meta.story({
+  ...Primary.input,
   render: (args) => (
     <>
       <Table {...args} />
@@ -451,13 +450,13 @@ export const WithTableBottom: Story = {
     </>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     hasBottom: true,
   },
-};
+});
 
-export const WithPagination: Story = {
-  ...Primary,
+export const WithPagination = meta.story({
+  ...Primary.input,
   render: (args) => (
     <>
       <Table {...args} />
@@ -482,13 +481,13 @@ export const WithPagination: Story = {
     </>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     hasBottom: true,
   },
-};
+});
 
-export const StickyRowHeader: Story = {
-  ...Primary,
+export const StickyRowHeader = meta.story({
+  ...Primary.input,
   decorators: [
     (Story) => (
       <div style={{ width: "800px", overflow: "auto" }}>
@@ -497,7 +496,7 @@ export const StickyRowHeader: Story = {
     ),
   ],
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Table.Header key="header">
         <Table.Column isRowHeader showDivider width={100}>
@@ -549,20 +548,20 @@ export const StickyRowHeader: Story = {
       width: "1000px",
     },
   },
-};
+});
 
-export const WithStripedRows: Story = {
-  ...Primary,
+export const WithStripedRows = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     striped: "odd",
   },
-};
+});
 
-export const WithRightAlignedColumns: Story = {
-  ...Primary,
+export const WithRightAlignedColumns = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Table.Header key="header">
         <Table.Column isRowHeader>Name</Table.Column>
@@ -593,12 +592,12 @@ export const WithRightAlignedColumns: Story = {
       </Table.Body>,
     ],
   },
-};
+});
 
-export const UpperCaseColumnHeaders: Story = {
-  ...Primary,
+export const UpperCaseColumnHeaders = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Table.Header key="header">
         <Table.Column isRowHeader>
@@ -635,4 +634,4 @@ export const UpperCaseColumnHeaders: Story = {
       </Table.Body>,
     ],
   },
-};
+});

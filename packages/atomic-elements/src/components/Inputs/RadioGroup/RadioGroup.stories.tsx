@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import {
   FieldStateControls,
   RenderPropsArgTypes,
@@ -7,7 +7,7 @@ import {
 import { radio } from "@styles/theme/component";
 import { Radio, RadioGroup } from ".";
 
-const meta: Meta<typeof RadioGroup> = {
+const meta = preview.meta({
   title: "Inputs/Selection/RadioGroup",
   parameters: {
     layout: "centered",
@@ -74,13 +74,9 @@ const meta: Meta<typeof RadioGroup> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof RadioGroup>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Radio Group Label",
     children: [
@@ -95,9 +91,9 @@ export const Primary: Story = {
       </Radio>,
     ],
   },
-};
+});
 
-export const WithDisabledOptions: Story = {
+export const WithDisabledOptions = meta.story({
   args: {
     label: "Radio Group Label",
     children: [
@@ -112,27 +108,27 @@ export const WithDisabledOptions: Story = {
       </Radio>,
     ],
   },
-};
+});
 
-export const WithDefaultValue: Story = {
+export const WithDefaultValue = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: "opt2",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Please choose an option",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

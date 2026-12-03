@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ComboBoxField } from ".";
 import { Label } from "../Atoms/Label";
 import { Input } from "../Atoms/Input";
@@ -16,7 +16,7 @@ import {
 } from "@sb/helpers";
 import { fn } from "storybook/test";
 
-export default {
+const meta = preview.meta({
   title: "Fields/ComboBoxField",
   component: ComboBoxField,
   parameters: {
@@ -46,11 +46,9 @@ export default {
       options: ["input", "focus", "manual"],
     },
   },
-} as Meta<typeof ComboBoxField>;
+});
 
-type Story = StoryObj<typeof ComboBoxField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onInputChange: fn(),
     onOpenChange: fn(),
@@ -72,11 +70,11 @@ export const Primary: Story = {
       </Popover>,
     ],
   },
-};
+});
 
-export const WithTriggerButton: Story = {
+export const WithTriggerButton = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     menuTrigger: "input",
     children: [
       <Label key="label">Label</Label>,
@@ -95,4 +93,4 @@ export const WithTriggerButton: Story = {
       </Popover>,
     ],
   },
-};
+});

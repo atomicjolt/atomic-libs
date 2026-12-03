@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import { useState } from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { loader } from "@styles/theme/component";
 import { SpinnerLoader } from "../SpinnerLoader";
 import { LoadingStatus } from ".";
@@ -9,7 +9,7 @@ import { Flex } from "@components/Layout/Flex";
 import { Text } from "@components/Typography/Text";
 import { LoadingArgTypes } from "@sb/helpers";
 
-const meta: Meta<typeof LoadingStatus> = {
+const meta = preview.meta({
   title: "Feedback/Loading/LoadingStatus",
   component: LoadingStatus,
   parameters: {
@@ -34,35 +34,31 @@ const meta: Meta<typeof LoadingStatus> = {
       control: false,
     },
   },
-};
-
-export default meta;
-
-type Story = StoryObj<typeof LoadingStatus>;
+});
 
 /** While `isLoading` is true, a loader shows instead of the children, with
  * `loadingMessage` beneath it. Turn off `isLoading` to see the children. */
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     isLoading: true,
     loadingMessage: "Loading...",
     children: <Text $size="4">This is the content</Text>,
   },
-};
+});
 
 /** When `error` is set, an `ErrorBanner` containing it shows instead of the
  * children. `error` is checked first, so it shows even while `isLoading`. */
-export const Error: Story = {
+export const Error = meta.story({
   args: {
     error: "An error occurred",
     children: <Text $size="4">This is the content</Text>,
   },
-};
+});
 
 /** To render something that depends on loaded data, pass the data as `data`
  * and `children` as a function. The function receives the data, and is only
  * called once loading has finished, so it never sees missing data. */
-export const WithData: Story = {
+export const WithData = meta.story({
   args: {
     children: (data: any) => <Text $size="4">{data}</Text>,
     data: "This is the data!",
@@ -78,11 +74,11 @@ export const WithData: Story = {
       },
     },
   },
-};
+});
 
 /** When `data` is `null`, `fallback` renders instead of the children, for
  * example when a request finished but found nothing. */
-export const NoDataFallback: Story = {
+export const NoDataFallback = meta.story({
   args: {
     data: null,
     children: (data: any) => <Text $size="4">{data}</Text>,
@@ -110,12 +106,12 @@ export const NoDataFallback: Story = {
       },
     },
   },
-};
+});
 
 /** Without `isLoading`, a `LoadingStatus` follows the nearest `<Loading>`, so
  * one provider can drive several sections. A `LoadingStatus` with its own
  * `isLoading` ignores the provider. */
-export const InsideLoading: Story = {
+export const InsideLoading = meta.story({
   render: function InsideLoadingStory() {
     const [isLoading, setIsLoading] = useState(true);
     return (
@@ -153,12 +149,12 @@ export const InsideLoading: Story = {
       },
     },
   },
-};
+});
 
 /** `loadingPlacement="inline"` keeps the loader in the flow of the content,
  * and `loadingOrientation="horizontal"` puts the message beside it: for a
  * small status next to other content rather than a centered block. */
-export const InlineLoading: Story = {
+export const InlineLoading = meta.story({
   args: {
     isLoading: true,
     loadingPlacement: "inline",
@@ -166,24 +162,24 @@ export const InlineLoading: Story = {
     loadingMessage: "Saving...",
     children: <Text $size="4">Saved</Text>,
   },
-};
+});
 
 /** `renderLoading` replaces the loader. An element, like this one, renders as
  * is. A component receives the loading props (`aria-label`, `message`,
  * `placement`, `orientation`), so `loadingMessage` and `loadingLabel` only
  * apply to a component. */
-export const CustomizeLoadingState: Story = {
+export const CustomizeLoadingState = meta.story({
   args: {
     isLoading: true,
     children: <Text $size="4">This is the content</Text>,
     renderLoading: <SpinnerLoader aria-label="Loading" />,
   },
-};
+});
 
 /** Pass a component to `renderLoading`, like `SpinnerLoader` here, and it
  * receives the loading props, so `loadingMessage` and the placement props
  * still apply. */
-export const CustomLoaderComponent: Story = {
+export const CustomLoaderComponent = meta.story({
   args: {
     isLoading: true,
     loadingMessage: "Fetching results...",
@@ -202,11 +198,11 @@ export const CustomLoaderComponent: Story = {
       },
     },
   },
-};
+});
 
 /** `renderError` replaces the error banner. An element, like this one, renders
  * as is. A component receives `{ error }`. */
-export const CustomizeErrorState: Story = {
+export const CustomizeErrorState = meta.story({
   args: {
     error: "An error occurred",
     children: <Text $size="4">This is the content</Text>,
@@ -216,4 +212,4 @@ export const CustomizeErrorState: Story = {
       </Text>
     ),
   },
-};
+});

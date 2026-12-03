@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ButtonGroup } from ".";
 import { Button } from "../Button";
 import { IconButton } from "../IconButton";
@@ -12,7 +12,7 @@ import {
   RenderPropsArgTypes,
 } from "@sb/helpers";
 
-const meta: Meta<typeof ButtonGroup> = {
+const meta = preview.meta({
   title: "Actions/ButtonGroup",
   component: ButtonGroup,
   parameters: {
@@ -85,13 +85,9 @@ const meta: Meta<typeof ButtonGroup> = {
         "Material icon set passed down to each IconButton in the group. Can be overridden by the individual buttons.",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof ButtonGroup>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   render: (args) => (
     <ButtonGroup {...args}>
       <Button>Primary</Button>
@@ -101,9 +97,9 @@ export const Primary: Story = {
   args: {
     $gap: "5",
   },
-};
+});
 
-export const MergedGroup: Story = {
+export const MergedGroup = meta.story({
   render: (args) => (
     <ButtonGroup {...args}>
       <Button>Primary</Button>
@@ -112,13 +108,13 @@ export const MergedGroup: Story = {
     </ButtonGroup>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "border",
     isMerged: true,
   },
-};
+});
 
-export const WithIconMenu: Story = {
+export const WithIconMenu = meta.story({
   render: (args) => (
     <ButtonGroup {...args}>
       <Button>New Item</Button>
@@ -130,8 +126,8 @@ export const WithIconMenu: Story = {
     </ButtonGroup>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "border",
     isMerged: true,
   },
-};
+});

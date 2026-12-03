@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { SearchField } from ".";
 import { Label } from "../Atoms/Label";
@@ -13,7 +13,7 @@ import {
   LoadingArgTypes,
 } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Fields/SearchField",
   component: SearchField,
   parameters: {
@@ -58,11 +58,9 @@ export default {
       },
     },
   },
-} as Meta<typeof SearchField>;
+});
 
-type Story = StoryObj<typeof SearchField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     size: "large",
     onChange: fn(),
@@ -74,11 +72,11 @@ export const Primary: Story = {
       <ErrorMessage key="error">Error Message</ErrorMessage>,
     ],
   },
-};
+});
 
-export const WithSubmitButton: Story = {
+export const WithSubmitButton = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Label key="label">Search</Label>,
       <Message key="message">Enter your search terms</Message>,
@@ -95,11 +93,11 @@ export const WithSubmitButton: Story = {
       <ErrorMessage key="error">Error Message</ErrorMessage>,
     ],
   },
-};
+});
 
-export const WithAdditionalAction: Story = {
+export const WithAdditionalAction = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Label key="label">Search</Label>,
       <Message key="message">Enter your search terms</Message>,
@@ -122,4 +120,4 @@ export const WithAdditionalAction: Story = {
       <ErrorMessage key="error">Error Message</ErrorMessage>,
     ],
   },
-};
+});

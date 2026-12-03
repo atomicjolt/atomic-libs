@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { MaterialSymbol } from ".";
 
-const meta: Meta<typeof MaterialSymbol> = {
+const meta = preview.meta({
   title: "Content/Icons/MaterialSymbol",
   component: MaterialSymbol,
   parameters: {
@@ -33,15 +33,11 @@ const meta: Meta<typeof MaterialSymbol> = {
       control: { type: "range", min: 20, max: 48, step: 1 },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof MaterialSymbol>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     symbol: "label",
     size: "large",
   },
-};
+});

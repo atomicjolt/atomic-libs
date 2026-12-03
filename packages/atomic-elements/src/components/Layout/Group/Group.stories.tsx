@@ -1,10 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Group } from ".";
 import { Button } from "../../Buttons/Button";
 import { TextInput } from "../../Inputs/TextInput";
 import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Layout/Group",
   component: Group,
   parameters: {
@@ -25,11 +25,9 @@ export default {
       },
     },
   },
-} as Meta<typeof Group>;
+});
 
-type Story = StoryObj<typeof Group>;
-
-export const Buttons: Story = {
+export const Buttons = meta.story({
   args: {
     isMerged: true,
     children: [
@@ -44,9 +42,9 @@ export const Buttons: Story = {
       </Button>,
     ],
   },
-};
+});
 
-export const InputsAndButton: Story = {
+export const InputsAndButton = meta.story({
   args: {
     isMerged: true,
     children: [
@@ -57,9 +55,9 @@ export const InputsAndButton: Story = {
       </Button>,
     ],
   },
-};
+});
 
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: {
     isMerged: true,
     $direction: "column",
@@ -75,4 +73,4 @@ export const Vertical: Story = {
       </Button>,
     ],
   },
-};
+});

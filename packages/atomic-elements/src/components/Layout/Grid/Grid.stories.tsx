@@ -1,10 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Grid } from ".";
 import { LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { SpacingSteps } from "@styles/spacing";
 import { View } from "../View";
 
-export default {
+const meta = preview.meta({
   title: "Layout/Grid",
   component: Grid,
   parameters: {
@@ -90,11 +90,9 @@ export default {
         "The vertical gap between the grid items. Can be a spacing step or any valid CSS value.",
     },
   },
-} as Meta<typeof Grid>;
+});
 
-type Story = StoryObj<typeof Grid>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     $columns: "3",
     $gap: "3",
@@ -112,4 +110,4 @@ export const Primary: Story = {
       <View key="9" $bg="primary900" />,
     ],
   },
-};
+});

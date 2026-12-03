@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ComboInput } from ".";
 import { MaterialIcon } from "../../Icons/MaterialIcon";
 import { IconButton } from "../../Buttons/IconButton";
@@ -8,7 +8,7 @@ import { Group } from "@components/Layout/Group";
 import { Text } from "@components/Typography/Text";
 import { LoadingArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Fields/ComboInput",
   component: ComboInput,
   parameters: {
@@ -22,11 +22,9 @@ export default {
     },
     ...LoadingArgTypes,
   },
-} as Meta<typeof ComboInput>;
+});
 
-type Story = StoryObj<typeof ComboInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: [
       <MaterialIcon icon="search" key="icon" />,
@@ -34,17 +32,17 @@ export const Primary: Story = {
     ],
     padding: "both",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});
 
-export const NumberInputWithSearch: Story = {
+export const NumberInputWithSearch = meta.story({
   render: (args) => <ComboInput {...args}></ComboInput>,
   args: {
     padding: "left",
@@ -56,9 +54,9 @@ export const NumberInputWithSearch: Story = {
       <IconButton icon="search" variant="ghost" key="icon" />,
     ],
   },
-};
+});
 
-export const NumberFieldWithButtons: Story = {
+export const NumberFieldWithButtons = meta.story({
   render: (args) => (
     <NumberField>
       <ComboInput {...args}>
@@ -73,4 +71,4 @@ export const NumberFieldWithButtons: Story = {
   args: {
     padding: "left",
   },
-};
+});

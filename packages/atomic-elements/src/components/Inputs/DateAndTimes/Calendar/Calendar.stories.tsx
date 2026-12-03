@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import {
   today,
   getLocalTimeZone,
@@ -39,7 +39,7 @@ const header = `  <Flex $gap="20px" $align="center" $justify="space-between">
     {(date) => <Calendar.Cell date={date} />}
   </Calendar.Grid>`;
 
-const meta: Meta<typeof Calendar> = {
+const meta = preview.meta({
   title: "Inputs/Date & Time/Calendar",
   component: Calendar,
   parameters: {
@@ -115,13 +115,9 @@ const meta: Meta<typeof Calendar> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Calendar>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     defaultValue: date,
     children: [
@@ -147,12 +143,12 @@ ${header}
       },
     },
   },
-};
+});
 
-export const WithMaxAndMinValues: Story = {
-  ...Primary,
+export const WithMaxAndMinValues = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: date,
     minValue,
     maxValue,
@@ -175,12 +171,12 @@ ${header}
       },
     },
   },
-};
+});
 
-export const WithErrorMessage: Story = {
-  ...Primary,
+export const WithErrorMessage = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     children: [
       <Flex key="header" $gap="20px" $align="center" $justify="space-between">
@@ -207,12 +203,12 @@ ${header}
       },
     },
   },
-};
+});
 
-export const Disabled: Story = {
-  ...Primary,
+export const Disabled = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isDisabled: true,
   },
   parameters: {
@@ -227,14 +223,14 @@ ${header}
       },
     },
   },
-};
+});
 
 const isWeekendInUS = (value: DateValue) => isWeekend(value, "en-US");
 
-export const UnavailableDates: Story = {
-  ...Primary,
+export const UnavailableDates = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isDateUnavailable: isWeekendInUS,
   },
   parameters: {
@@ -258,4 +254,4 @@ ${header}
       },
     },
   },
-};
+});

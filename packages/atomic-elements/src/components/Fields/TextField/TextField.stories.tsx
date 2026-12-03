@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { TextField } from ".";
 import { Label } from "../Atoms/Label";
 import { Message } from "../Atoms/Message";
@@ -10,7 +10,7 @@ import { Group } from "../../Layout/Group";
 import { IconButton } from "../../Buttons/IconButton";
 import { FieldStateControls, LoadingArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Fields/TextField",
   component: TextField,
   parameters: {
@@ -44,11 +44,9 @@ export default {
       },
     },
   },
-} as Meta<typeof TextField>;
+});
 
-type Story = StoryObj<typeof TextField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     size: "large",
     children: [
@@ -58,11 +56,11 @@ export const Primary: Story = {
       <ErrorMessage key="error">Error Message</ErrorMessage>,
     ],
   },
-};
+});
 
-export const ForTextArea: Story = {
+export const ForTextArea = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Label key="label">Label</Label>,
       <Message key="message">Message</Message>,
@@ -70,19 +68,19 @@ export const ForTextArea: Story = {
       <ErrorMessage key="error">Error Message</ErrorMessage>,
     ],
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});
 
-export const WithButton: Story = {
+export const WithButton = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Label key="label">Username</Label>,
       <Group isMerged key="group">
@@ -92,4 +90,4 @@ export const WithButton: Story = {
       <ErrorMessage key="error">Error Message</ErrorMessage>,
     ],
   },
-};
+});

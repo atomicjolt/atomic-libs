@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { List } from ".";
 import { MarginArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { Text } from "../../Typography/Text";
@@ -8,7 +8,7 @@ import { IconButton } from "@components/Buttons/IconButton";
 import { CheckBox } from "@components/Inputs/CheckBox";
 import { list } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Content/List",
   component: List,
   subcomponents: { "List.Item": List.Item },
@@ -19,11 +19,9 @@ export default {
     ...RenderPropsArgTypes,
     ...MarginArgTypes,
   },
-} as Meta<typeof List>;
+});
 
-type Story = StoryObj<typeof List>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: [
       <List.Item key="4">
@@ -55,9 +53,9 @@ export const Primary: Story = {
       </List.Item>,
     ],
   },
-};
+});
 
-export const WithActions: Story = {
+export const WithActions = meta.story({
   args: {
     children: [
       <List.Item key="4">
@@ -107,9 +105,9 @@ export const WithActions: Story = {
       </List.Item>,
     ],
   },
-};
+});
 
-export const WithSelection: Story = {
+export const WithSelection = meta.story({
   args: {
     children: [
       <List.Item key="4">
@@ -156,4 +154,4 @@ export const WithSelection: Story = {
       </List.Item>,
     ],
   },
-};
+});

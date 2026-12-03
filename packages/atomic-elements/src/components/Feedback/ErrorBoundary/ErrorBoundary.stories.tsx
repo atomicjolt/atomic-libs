@@ -1,11 +1,11 @@
+import preview from "#.storybook/preview";
 import { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ErrorBoundary } from "./ErrorBoundary.component";
 import { Button } from "../../Buttons/Button";
 import { ErrorBanner } from "@components/Banners/DismissableBanner";
 import { Text } from "@components/Typography/Text";
 
-const meta: Meta<typeof ErrorBoundary> = {
+const meta = preview.meta({
   title: "Feedback/ErrorBoundary",
   component: ErrorBoundary,
   parameters: {
@@ -36,10 +36,7 @@ const meta: Meta<typeof ErrorBoundary> = {
       description: `Callback function that is called when the error boundary is reset.`,
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 const BuggyComponent = ({ shouldThrow }: { shouldThrow: boolean }) => {
   if (shouldThrow) {
@@ -67,7 +64,7 @@ const BuggyCounter = () => {
   );
 };
 
-export const WithStaticFallback: Story = {
+export const WithStaticFallback = meta.story({
   render: function Render(args) {
     const [shouldThrow, setShouldThrow] = useState(false);
 
@@ -115,9 +112,9 @@ export const WithStaticFallback: Story = {
       },
     },
   },
-};
+});
 
-export const WithFunctionFallback: Story = {
+export const WithFunctionFallback = meta.story({
   argTypes: {
     fallback: { control: false },
   },
@@ -187,9 +184,9 @@ export const WithFunctionFallback: Story = {
       },
     },
   },
-};
+});
 
-export const WithResetKeys: Story = {
+export const WithResetKeys = meta.story({
   render: function Render(args) {
     const [resetKey, setResetKey] = useState(0);
     const [userId, setUserId] = useState("user1");
@@ -251,9 +248,9 @@ export const WithResetKeys: Story = {
       },
     },
   },
-};
+});
 
-export const NestedErrorBoundaries: Story = {
+export const NestedErrorBoundaries = meta.story({
   argTypes: {
     fallback: { control: false },
   },
@@ -339,4 +336,4 @@ export const NestedErrorBoundaries: Story = {
       },
     },
   },
-};
+});

@@ -1,7 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { FormatList } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Formatting/FormatList",
   component: FormatList,
   parameters: {
@@ -34,20 +35,20 @@ export default {
       control: "text",
     },
   },
-} as Meta<typeof FormatList>;
+});
 
 type Story = StoryObj<typeof FormatList>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     value: ["Motorcycle", "Bus", "Car"],
     type: "conjunction",
   },
-};
+});
 
-export const Fallback: Story = {
+export const Fallback = meta.story({
   args: {
     value: null,
     fallback: "No items",
   },
-};
+});

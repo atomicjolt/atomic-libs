@@ -1,10 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { AriaLabelArgTypes } from "@sb/helpers";
 import { button, dropdown, menu } from "@styles/theme/component";
 import { IconMenu } from ".";
 import { Item, MaterialIcon, Section } from "../../";
 
-const meta: Meta<typeof IconMenu> = {
+const meta = preview.meta({
   title: "Actions/Menus/IconMenu",
   component: IconMenu,
   parameters: {
@@ -79,13 +79,9 @@ const meta: Meta<typeof IconMenu> = {
       description: "Keys of items that should be disabled.",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof IconMenu>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "More options",
     children: [
@@ -100,11 +96,11 @@ export const Primary: Story = {
       </Item>,
     ],
   },
-};
+});
 
-export const WithSections: Story = {
+export const WithSections = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Item key="item1">Item 1</Item>,
       <Item key="item2">Item 2</Item>,
@@ -114,11 +110,11 @@ export const WithSections: Story = {
       </Section>,
     ],
   },
-};
+});
 
-export const WithIcons: Story = {
+export const WithIcons = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: [
       <Item key="item1">
         <MaterialIcon icon="edit" />
@@ -134,11 +130,11 @@ export const WithIcons: Story = {
       </Item>,
     ],
   },
-};
+});
 
-export const DisabledItems: Story = {
+export const DisabledItems = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabledKeys: ["item2"],
   },
-};
+});

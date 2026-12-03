@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { FieldStateControls } from "@sb/helpers";
 import { MultiSelectField } from ".";
 import { dropdown, listbox } from "@styles/theme/component";
@@ -11,7 +11,7 @@ import { Item } from "@components/Collection";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 
-export default {
+const meta = preview.meta({
   title: "Fields/MultiSelectField",
   component: MultiSelectField,
   parameters: {
@@ -64,11 +64,9 @@ export default {
       },
     },
   },
-} as Meta<typeof MultiSelectField>;
+});
 
-type Story = StoryObj<typeof MultiSelectField>;
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     children: [
       <Label key="label">Select an item</Label>,
@@ -87,4 +85,4 @@ export const Default: Story = {
       <ErrorMessage key="error">Something went wrong</ErrorMessage>,
     ],
   },
-};
+});

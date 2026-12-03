@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Flex } from ".";
 import { View } from "@components/Layout/View";
 import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Layout/Flex",
   component: Flex,
   parameters: {
@@ -61,11 +61,9 @@ export default {
         "Vertical gap between children (row-gap). A spacing step or a CSS length.",
     },
   },
-} as Meta<typeof Flex>;
+});
 
-type Story = StoryObj<typeof Flex>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     $direction: "row",
     $gap: "3",
@@ -76,9 +74,9 @@ export const Primary: Story = {
       <View key="3" $width="64px" $bg="accent-clr" />,
     ],
   },
-};
+});
 
-export const FlexWrap: Story = {
+export const FlexWrap = meta.story({
   args: {
     $direction: "row",
     $gap: "16px",
@@ -99,4 +97,4 @@ export const FlexWrap: Story = {
       <View key="12" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
     ],
   },
-};
+});

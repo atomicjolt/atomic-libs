@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Text } from ".";
 import {
   ColorArgTypes,
@@ -10,7 +10,7 @@ import {
 import { Link } from "../Link";
 import { View } from "../../Layout/View";
 
-export default {
+const meta = preview.meta({
   title: "Typography/Text",
   component: Text,
   parameters: {
@@ -50,19 +50,17 @@ export default {
       options: ["div", "span", "p", "label"],
     },
   },
-} as Meta<typeof Text>;
+});
 
-type Story = StoryObj<typeof Text>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     as: "div",
     $size: "3",
     children: "The quick brown fox jumps over the lazy dog",
   },
-};
+});
 
-export const WithLink: Story = {
+export const WithLink = meta.story({
   args: {
     as: "p",
     $size: "3",
@@ -73,9 +71,9 @@ export const WithLink: Story = {
       </Link>,
     ],
   },
-};
+});
 
-export const Truncated: Story = {
+export const Truncated = meta.story({
   render: (args) => {
     return (
       <View $maxWidth="250px">
@@ -84,16 +82,16 @@ export const Truncated: Story = {
     );
   },
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     $truncate: true,
   },
-};
+});
 
-export const Clamped: Story = {
+export const Clamped = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: `Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laudantium distinctio eius nesciunt eveniet sint ad dicta suscipit, quod ipsum facere laboriosam adipisci excepturi quia deserunt, aperiam maxime neque dignissimos atque!`,
     $clamp: "2",
     $maxWidth: "250px",
   },
-};
+});

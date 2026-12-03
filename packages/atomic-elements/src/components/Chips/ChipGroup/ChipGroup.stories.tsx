@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ChipGroup } from ".";
 import {
   InputControls,
@@ -9,7 +9,7 @@ import { chip } from "@styles/theme/component";
 import { Chip } from "../Chip";
 import { fn } from "storybook/test";
 
-export default {
+const meta = preview.meta({
   title: "Content/Chips/ChipGroup",
   component: ChipGroup,
   parameters: {
@@ -36,11 +36,9 @@ export default {
       },
     },
   },
-} as Meta<typeof ChipGroup>;
+});
 
-type Story = StoryObj<typeof ChipGroup>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Chip Group",
     children: [
@@ -58,48 +56,48 @@ export const Primary: Story = {
       </Chip>,
     ],
   },
-};
+});
 
-export const RemoveChip: Story = {
+export const RemoveChip = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onRemove: fn(),
   },
-};
+});
 
-export const MultipleSelection: Story = {
+export const MultipleSelection = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     selectionMode: "multiple",
     defaultSelectedKeys: ["news", "shopping"],
   },
-};
+});
 
-export const DisabledChips: Story = {
+export const DisabledChips = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     disabledKeys: ["shopping"],
   },
-};
+});
 
-export const InlineLabel: Story = {
+export const InlineLabel = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     labelPlacement: "inline",
   },
-};
+});
 
-export const WithMessage: Story = {
+export const WithMessage = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     message: "Pick the topics you're interested in",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Pick at least one topic",
   },
-};
+});

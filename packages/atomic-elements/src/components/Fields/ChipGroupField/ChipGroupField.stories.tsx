@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { MultiSelectionArgTypes } from "@sb/helpers";
 import { ChipGroupField } from ".";
@@ -7,7 +7,7 @@ import { Message } from "../Atoms/Message";
 import { ErrorMessage } from "../Atoms/ErrorMessage";
 import { Chip } from "@components/Chips/Chip";
 
-export default {
+const meta = preview.meta({
   title: "Fields/ChipGroupField",
   component: ChipGroupField,
   parameters: {
@@ -27,9 +27,7 @@ export default {
       },
     },
   },
-} as Meta<typeof ChipGroupField>;
-
-type Story = StoryObj<typeof ChipGroupField>;
+});
 
 const chips = (
   <ChipGroupField.List key="list">
@@ -40,20 +38,20 @@ const chips = (
   </ChipGroupField.List>
 );
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: [<Label key="label">Label</Label>, chips],
   },
-};
+});
 
-export const Removable: Story = {
+export const Removable = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onRemove: fn(),
   },
-};
+});
 
-export const Selectable: Story = {
+export const Selectable = meta.story({
   args: {
     selectionMode: "multiple",
     defaultSelectedKeys: ["news", "gaming"],
@@ -63,9 +61,9 @@ export const Selectable: Story = {
       chips,
     ],
   },
-};
+});
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
   args: {
     isInvalid: true,
     children: [
@@ -74,4 +72,4 @@ export const Invalid: Story = {
       <ErrorMessage key="error">Pick at least one topic</ErrorMessage>,
     ],
   },
-};
+});
