@@ -16,11 +16,7 @@
     // TODO: turn these on
     // "noUnusedLocals": true,
     // "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    // Stories import the Storybook preview through this alias.
-    "paths": {
-      "#.storybook/preview": ["./.storybook/preview.tsx"]
-    }
+    "noFallthroughCasesInSwitch": true
   },
   "include": ["packages/**/*.tsx", "packages/**/*.ts", "vite.config.mts"],
   "exclude": ["node_modules", "dist", ".storybook", "templates"]

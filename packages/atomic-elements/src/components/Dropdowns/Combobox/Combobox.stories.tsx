@@ -191,16 +191,13 @@ const engineeringMajors = [
 ];
 
 export const DynamicCollection = meta.story({
-  render: (args) => (
-    <ComboBox {...args} items={engineeringMajors}>
-      {(item) => (
-        <Item>{(item as (typeof engineeringMajors)[number]).name}</Item>
-      )}
-    </ComboBox>
-  ),
   args: {
     label: "Pick an engineering major",
     menuTrigger: "focus",
+    items: engineeringMajors,
+    children: (item) => (
+      <Item>{(item as (typeof engineeringMajors)[number]).name}</Item>
+    ),
   },
   parameters: {
     docs: {

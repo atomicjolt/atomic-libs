@@ -15,7 +15,8 @@ import { MultiSelectionArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 const rowKeys = ["charizard", "blastoise", "venusaur", "pikachu"];
 
 const meta = preview.meta({
-  title: "Content/Table",
+  // Table.Skeleton's stories sit next to these, under the "Table" group.
+  title: "Content/Table/Table",
   component: Table,
   subcomponents: {
     "Table.Column": Table.Column,
@@ -403,14 +404,6 @@ export const LoadingState = meta.story({
       </Table.Header>,
       <Table.Body key="body" isLoading loadingRows={8} />,
     ],
-  },
-});
-
-export const TableSkeleton = meta.story({
-  render: (args) => <Table.Skeleton {...args} />,
-  args: {
-    rows: 10,
-    columns: 3,
   },
 });
 

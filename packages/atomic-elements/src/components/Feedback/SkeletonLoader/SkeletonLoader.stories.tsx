@@ -63,9 +63,4 @@ export const ResponsiveList = meta.story({
       <rect key="6" x="8" y="104" rx="4" ry="4" width="35" height="38" />,
     ],
   },
-  parameters: {
-    viewport: {
-      defaultViewport: "responsive",
-    },
-  },
 });

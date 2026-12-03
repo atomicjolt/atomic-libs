@@ -32,6 +32,9 @@ const dateControl = {
   mapping: datePresets,
 } as const;
 
+// The component has no placeholder prop, so leave that control out.
+const { placeholder: _placeholder, ...textInputControls } = TextInputControls;
+
 const meta = preview.meta({
   title: "Inputs/Date & Time/DateInput",
   component: DateInput,
@@ -45,10 +48,7 @@ const meta = preview.meta({
   },
   argTypes: {
     ...LoadingArgTypes,
-    ...TextInputControls,
-    placeholder: {
-      table: { disable: true },
-    },
+    ...textInputControls,
     defaultValue: {
       ...dateControl,
       description:

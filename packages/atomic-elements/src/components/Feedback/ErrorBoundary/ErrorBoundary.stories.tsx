@@ -11,6 +11,12 @@ const meta = preview.meta({
   parameters: {
     layout: "centered",
   },
+  // Each story renders its own children, and its own fallback unless one is
+  // set in Controls.
+  args: {
+    children: undefined,
+    fallback: undefined,
+  },
   argTypes: {
     children: {
       control: false,

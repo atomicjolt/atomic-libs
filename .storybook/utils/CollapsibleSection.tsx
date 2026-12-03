@@ -1,5 +1,5 @@
 import React from "react";
-import { styled } from "storybook/theming";
+import { styled } from "storybook/theming/emotion";
 
 /*
  * A collapsed-by-default section for secondary reference tables on docs

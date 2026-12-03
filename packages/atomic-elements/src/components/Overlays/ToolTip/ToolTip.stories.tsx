@@ -13,11 +13,17 @@ import { MaterialIcon } from "../../Icons/MaterialIcon";
 import { tooltip } from "@styles/theme/component";
 
 // `target` is a story-only arg: the element rendered as the tooltip's target.
+// `children` is the tooltip's content; the stories build the trigger's own
+// children (target, then tooltip), so its props come without them.
 type ToolTipStoryArgs = ToolTipProps &
-  ToolTipTriggerProps & { target: React.ReactElement<any> };
+  Omit<ToolTipTriggerProps, "children"> & { target: React.ReactElement<any> };
 
 const meta = preview.type<{ args: ToolTipStoryArgs }>().meta({
   title: "Overlays/ToolTip",
+  args: {
+    target: <Button>Hover Me</Button>,
+    children: "This is the tooltip content",
+  },
   component: ToolTip,
   subcomponents: { ToolTipTrigger, ToolTipTarget },
   parameters: {
@@ -116,11 +122,6 @@ export const Primary = meta.story({
       </ToolTipTrigger>
     );
   },
-  args: {
-    target: <Button>Hover Me</Button>,
-    // @ts-ignore
-    children: "This is the tooltip content",
-  },
 });
 
 /** `defaultOpen` on `ToolTipTrigger` opens the tooltip on the first render.
@@ -128,7 +129,6 @@ export const Primary = meta.story({
 export const DefaultOpen = meta.story({
   render: Primary.input.render,
   args: {
-    ...Primary.input.args,
     defaultOpen: true,
   },
 });
@@ -138,7 +138,6 @@ export const DefaultOpen = meta.story({
 export const InputTarget = meta.story({
   ...Primary.input,
   args: {
-    ...Primary.input.args,
     target: <TextInput label="Label" />,
     placement: "bottom",
   },
@@ -150,7 +149,6 @@ export const InputTarget = meta.story({
 export const WithCustomTarget = meta.story({
   ...Primary.input,
   args: {
-    ...Primary.input.args,
     target: (
       <ToolTipTarget>
         <h1>Hover Me</h1>
@@ -164,7 +162,6 @@ export const WithCustomTarget = meta.story({
 export const IconWithTooltip = meta.story({
   ...Primary.input,
   args: {
-    ...Primary.input.args,
     target: (
       <MaterialIcon icon="info" size="large" variant="outlined" isFocusable />
     ),
@@ -195,5 +192,9 @@ export const WarmupAndCooldown = meta.story({
   args: {
     delay: 1000,
     closeDelay: 500,
+  },
+  // The tooltips' content is fixed here, so hide the content control.
+  argTypes: {
+    children: { table: { disable: true } },
   },
 });

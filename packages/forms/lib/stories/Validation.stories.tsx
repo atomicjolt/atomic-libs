@@ -25,7 +25,7 @@ const meta = preview.type<{ args: { mode: Mode } }>().meta({
   decorators: [
     withSubmittedValues,
     // `mode` is read once, when the form is created; remount when it changes.
-    (Story, { args }) => <Story key={args.mode} />,
+    (Story, { args }) => <Story key={args.mode as Mode} />,
   ],
   parameters: {
     docs: {

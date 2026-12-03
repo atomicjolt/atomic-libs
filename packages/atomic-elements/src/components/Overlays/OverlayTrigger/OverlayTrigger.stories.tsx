@@ -16,6 +16,10 @@ const meta = preview.meta({
   parameters: {
     layout: "centered",
   },
+  // Each story renders its own trigger and overlay.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     ...OverlayTriggerArgTypes,
     children: {

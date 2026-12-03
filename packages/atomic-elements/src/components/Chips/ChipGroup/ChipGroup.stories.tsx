@@ -9,6 +9,14 @@ import { chip } from "@styles/theme/component";
 import { Chip } from "../Chip";
 import { fn } from "storybook/test";
 
+// ChipGroup's props don't include isReadOnly or placeholder, so leave those
+// controls out.
+const {
+  isReadOnly: _isReadOnly,
+  placeholder: _placeholder,
+  ...inputControls
+} = InputControls;
+
 const meta = preview.meta({
   title: "Content/Chips/ChipGroup",
   component: ChipGroup,
@@ -17,17 +25,14 @@ const meta = preview.meta({
     cssprops: { chip },
   },
   argTypes: {
-    ...InputControls,
+    ...inputControls,
     ...MultiSelectionArgTypes,
     ...LoadingArgTypes,
     children: {
       control: false,
       description: "`Chip` elements to render",
     },
-    // Not supported by ChipGroup: isReadOnly and placeholder aren't in its
-    // props, and name is accepted but ignored.
-    isReadOnly: { table: { disable: true } },
-    placeholder: { table: { disable: true } },
+    // Accepted but ignored by ChipGroup.
     name: { table: { disable: true } },
     onRemove: {
       description: "Function to call when a chip is removed",

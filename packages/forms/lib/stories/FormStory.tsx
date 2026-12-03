@@ -107,5 +107,5 @@ export const describe = (story: string) => ({ description: { story } });
 
 /** Show this code as the story's snippet (for examples built on hooks). */
 export const exampleSource = (code: string) => ({
-  source: { code, language: "tsx", type: "code" as const },
+  source: { code, language: "tsx" as const, type: "code" as const },
 });

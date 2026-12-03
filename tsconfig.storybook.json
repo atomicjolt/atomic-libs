@@ -1,0 +1,19 @@
+// Settings for packages whose stories import the Storybook preview
+// (`#.storybook/preview`). Type-checking a story follows that import into
+// .storybook/, which imports atomic-elements' source, so these match how
+// Storybook's Vite build resolves those files.
+{
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "paths": {
+      "#.storybook/preview": ["./.storybook/preview.tsx"],
+      "@components/*": ["./packages/atomic-elements/src/components/*"],
+      "@hooks": ["./packages/atomic-elements/src/hooks"],
+      "@hooks/*": ["./packages/atomic-elements/src/hooks/*"],
+      "@styles/*": ["./packages/atomic-elements/src/styles/*"],
+      "@utils/*": ["./packages/atomic-elements/src/utils/*"],
+      "@sb/*": ["./packages/atomic-elements/storybook/*"]
+    }
+  }
+}

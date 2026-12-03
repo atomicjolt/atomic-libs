@@ -2,7 +2,11 @@
   "extends": "../../tsconfig.json",
   "include": ["src", "vitest.setup.ts"],
   "compilerOptions": {
-    "rootDir": ".",
+    // Stories reach into ../../.storybook through `#.storybook/preview`.
+    "rootDir": "../..",
+    // Type-checking only; tsconfig.build.json emits the declarations. Story
+    // exports have types that a .d.ts can't name, which is fine for them.
+    "declaration": false,
     "moduleResolution": "bundler",
     "module": "preserve",
     "paths": {
