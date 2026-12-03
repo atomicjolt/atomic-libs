@@ -1,5 +1,83 @@
 # @atomicjolt/atomic-elements
 
+## 3.14.0
+
+### Minor Changes
+
+- 454ec69: Card: refresh the look and add a `raised` variant. Cards are now an outlined surface (`background-clr` with a border, larger radius and 16px padding) holding subtle panels, and dividers span the card edge to edge. `variant="raised"` adds a raised background and shadow for use as the surface of a `Popover`. New `Card.Footer` for actions, and new `card-gap`, `card-shadow`, `card-panel-radius` and `card-raised-*` tokens, plus a `background-clr-raised-subtle` semantic token so panels in a raised card stand out from it in dark mode. A `Popover` whose child is a raised card no longer clips the card's shadow. The `card` variant of `Tabs` is now a full card surface (border, radius, shadow) with the tabs across the top and an accent underline on the selected tab.
+- eb32ba2: Composed fields (`TextField`, `NumberField`, `SearchField`, `DateField`, `ComboBoxField`, `MultiSelectField`, `ChipGroupField`, `Field`) now default to `size="medium"`, matching the input components and `SelectField`. Pass `size="full"` to keep the previous full width.
+
+  `ChipGroup` is built on `ChipGroupField`, so it now defaults to `size="medium"` (30rem) too.
+
+- 8381319: Export `FormatList` and `FormatListProps`. It formats a list of strings for the user's locale with `Intl.ListFormat`, for example "red, green, and blue".
+- 77fd1f4: Add a `popup` variant to `Popover`: a padded surface with a border, rounded corners and a shadow, for your own content (a settings panel, a profile card, and so on).
+
+  ```jsx
+  <OverlayTrigger>
+    <Button>Notifications</Button>
+    <Popover variant="popup">…</Popover>
+  </OverlayTrigger>
+  ```
+
+  Restyle it with these theme tokens: `popup-bg-clr`, `popup-border`, `popup-radius`, `popup-shadow` and `popup-padding`. A `Popover` without a variant is unchanged: it still has no visual style of its own.
+
+  Also removes the `popover-animation` and `popover-distance` theme tokens. Nothing used them; if your theme overrides them, you can delete those overrides.
+
+- dfb9886: Add drag and drop to `Table`, as in react-aria-components. Pass the hooks from the new `useDragAndDrop` to `Table`'s `dragAndDropHooks` and put an `<IconButton slot="drag" />` in each row. Rows then reorder by pointer or keyboard, and screen readers announce them. Drop indicators show between rows. `Table.Row` now forwards its ref to the `<tr>`.
+
+  The package now ships `LICENSE-APACHE-2.0`, with the Apache 2.0 notice for the files adapted from react-aria-components.
+
+### Patch Changes
+
+- 11f61f9: Drop unused dependencies, and replace `react-transition-group` in `ToolTip`.
+
+  - **Removed dependencies:** `react-transition-group`, `tslib` and `@react-aria/grid`, which apps no longer install with atomic-elements.
+  - **`ToolTip`** fades in and out with React Aria's enter/exit animation hooks. It stays mounted until its CSS transition actually finishes, instead of for a fixed `transitionDuration`, and handles reopening mid-fade. `transitionDuration` still sets the fade's length.
+  - **State attributes:** the tooltip element now has `data-entering` while appearing and `data-exiting` while closing, and no attribute while open. `data-entered` and `data-exited` are no longer set, so custom CSS that used them should target the element without an attribute (open) or `[data-exiting]` instead.
+
+- 5d05a15: Build with Vite (library mode) instead of Rollup, and fix `require()`.
+
+  The package is `"type": "module"`, so Node loaded the CommonJS build at `dist/cjs/index.js` as ESM, and `require("@atomicjolt/atomic-elements")` returned an empty object. The CommonJS build is now `dist/cjs/index.cjs`, and `main` and `exports.require` point to it. `import` and the ESM build (`dist/esm`) are unchanged.
+
+  The output is otherwise equivalent: the same exports in both formats, the same external dependencies, and the same type declarations. Bundlers may tree-shake slightly better, because the code now carries `/* @__PURE__ */` annotations.
+
+- dde692b: Make the ESM builds loadable by Node's ESM loader (Vitest, SSR, Node scripts): relative imports in `dist` now include `.js` extensions. The packages are built with `module`/`moduleResolution: "nodenext"`, so an extensionless relative import now fails the build.
+
+  Publish the source alongside `dist` so the source maps resolve (tests, stories and testing helpers excluded). `@atomicjolt/forms` now ships `lib` (its actual source) instead of the demo app in `src`.
+
+  `@atomicjolt/atomic-elements`: the emitted declaration files now use `.js` extensions on relative imports, so TypeScript projects using `moduleResolution: "node16"`/`"nodenext"` see the package's exports.
+
+- 8c9ad9e: Composed fields no longer duplicate a caller-supplied `id` onto their wrapper. The `id` stays on the field's control (the input, or `SelectField`'s trigger), where the label points. `data-*` attributes (such as `data-testid`) now reach the wrapper of every composed field, including `NumberField`, `ComboBoxField`, `MultiSelectField`, `ChipGroupField` and `Field`, which previously dropped them.
+
+  Behavior change: anything that found a field's wrapper by its `id` (CSS like `#email-field`, or `getElementById` in tests) now gets the control instead. Use a `data-*` attribute or `className` to target the wrapper.
+
+- fc861e9: The theme's font weights match Lato's: `font-weight-light` is 300 (was 200), and `font-weight-medium` is 400 (was 500; Lato has no 500). Text looks the same, since browsers already used those weights. If your theme uses a font with a 500 weight, set `font-weight-medium` to 500.
+- b2f50c5: `Loading` uses its `loadingLabel`. A custom label now reaches the components inside it (like `LoadingStatus`), and with no `loadingLabel` the hidden status region announces the default "Loading" instead of nothing.
+- d226d9d: `Modal` is announced as a dialog. It now has `role="dialog"` and is labelled by its `Modal.Title`, so screen readers say it's a dialog and read its title. A modal without a `Modal.Title` can be named with `aria-label`. `ConfirmationModal` and `ErrorModal` are labelled by their `title`.
+- f23afd5: Publish only what the package needs, and fix atomic-elements' types for `require()`.
+
+  - **atomic-elements:**
+    - `require()` now gets CommonJS type declarations (`dist/cjs/types`). Before, TypeScript read the types as ESM even for a `require()` of the CommonJS build ("masquerading as ESM" under `moduleResolution: node16` / `nodenext`).
+    - The ESM type declarations move from `dist/types` to `dist/esm/types`, next to the ESM build. `types` and `exports` point to the new location.
+    - The shipped `src/` no longer includes specs, stories, snapshots or Storybook pages.
+  - **atomic-fuel:** ships only `libs/`, with sources inlined in its source maps. It used to ship everything, including `src/`, `docs/`, test helpers and stale build output.
+  - **lti-client:** no longer ships tests, test mocks or stale build output (`dist/packages`, `dist/src`).
+  - **lti-server:** no longer compiles its tests into `dist/`.
+  - **lti-components:** no longer ships its test files.
+
+  Every package built with `tsc` now clears its output directory before building, so output left over from an earlier build can't be published.
+
+- 8e5c595: Package metadata fixes from publint.
+
+  - **hooks, jsonforms, forms, canvas-client:** add an `exports` map (the entry point and its types, plus `./package.json`), so Node resolves the ESM build through `exports`. Paths other than the package root and `./package.json` can no longer be imported, which is why these are minor releases.
+  - **atomic-elements:** also exports `./package.json`.
+  - **All packages:** declare `engines.node: ">=20.19.0"`. That is the first Node 20 release that can `require()` ESM-only packages.
+  - **atomic-fuel, lti-types, lti-client:** declare `"type": "commonjs"` explicitly.
+  - **hooks:** add `"sideEffects": false`, so bundlers can tree-shake unused hooks.
+  - **atomic-fuel:** use the `git+https` form of the repository URL.
+
+- bcbb31d: Use the named `styled` import from styled-components instead of the default import, so components work when Node (Jest, Vitest with externalized deps, SSR) loads styled-components' CJS build. Fixes "styled.div is not a function" in consumers.
+
 ## 3.13.1
 
 ### Patch Changes
