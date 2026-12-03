@@ -41,11 +41,11 @@
 
   The output is otherwise equivalent: the same exports in both formats, the same external dependencies, and the same type declarations. Bundlers may tree-shake slightly better, because the code now carries `/* @__PURE__ */` annotations.
 
-- dde692b: Make the ESM builds loadable by Node's ESM loader (Vitest, SSR, Node scripts): relative imports in `dist` now include `.js` extensions. The packages are built with `module`/`moduleResolution: "nodenext"`, so an extensionless relative import now fails the build.
+- dde692b: Make the ESM build loadable by Node's ESM loader (Vitest, SSR, Node scripts): relative imports in `dist` now include `.js` extensions. The package is built with `module`/`moduleResolution: "nodenext"`, so an extensionless relative import now fails the build.
 
-  Publish the source alongside `dist` so the source maps resolve (tests, stories and testing helpers excluded). `@atomicjolt/forms` now ships `lib` (its actual source) instead of the demo app in `src`.
+  Publish the source alongside `dist` so the source maps resolve (tests, stories and testing helpers excluded).
 
-  `@atomicjolt/atomic-elements`: the emitted declaration files now use `.js` extensions on relative imports, so TypeScript projects using `moduleResolution: "node16"`/`"nodenext"` see the package's exports.
+  The emitted declaration files now use `.js` extensions on relative imports, so TypeScript projects using `moduleResolution: "node16"`/`"nodenext"` see the package's exports.
 
 - 8c9ad9e: Composed fields no longer duplicate a caller-supplied `id` onto their wrapper. The `id` stays on the field's control (the input, or `SelectField`'s trigger), where the label points. `data-*` attributes (such as `data-testid`) now reach the wrapper of every composed field, including `NumberField`, `ComboBoxField`, `MultiSelectField`, `ChipGroupField` and `Field`, which previously dropped them.
 
@@ -54,27 +54,16 @@
 - fc861e9: The theme's font weights match Lato's: `font-weight-light` is 300 (was 200), and `font-weight-medium` is 400 (was 500; Lato has no 500). Text looks the same, since browsers already used those weights. If your theme uses a font with a 500 weight, set `font-weight-medium` to 500.
 - b2f50c5: `Loading` uses its `loadingLabel`. A custom label now reaches the components inside it (like `LoadingStatus`), and with no `loadingLabel` the hidden status region announces the default "Loading" instead of nothing.
 - d226d9d: `Modal` is announced as a dialog. It now has `role="dialog"` and is labelled by its `Modal.Title`, so screen readers say it's a dialog and read its title. A modal without a `Modal.Title` can be named with `aria-label`. `ConfirmationModal` and `ErrorModal` are labelled by their `title`.
-- f23afd5: Publish only what the package needs, and fix atomic-elements' types for `require()`.
+- f23afd5: Publish only what the package needs, and fix the types for `require()`.
 
-  - **atomic-elements:**
-    - `require()` now gets CommonJS type declarations (`dist/cjs/types`). Before, TypeScript read the types as ESM even for a `require()` of the CommonJS build ("masquerading as ESM" under `moduleResolution: node16` / `nodenext`).
-    - The ESM type declarations move from `dist/types` to `dist/esm/types`, next to the ESM build. `types` and `exports` point to the new location.
-    - The shipped `src/` no longer includes specs, stories, snapshots or Storybook pages.
-  - **atomic-fuel:** ships only `libs/`, with sources inlined in its source maps. It used to ship everything, including `src/`, `docs/`, test helpers and stale build output.
-  - **lti-client:** no longer ships tests, test mocks or stale build output (`dist/packages`, `dist/src`).
-  - **lti-server:** no longer compiles its tests into `dist/`.
-  - **lti-components:** no longer ships its test files.
-
-  Every package built with `tsc` now clears its output directory before building, so output left over from an earlier build can't be published.
+  - `require()` now gets CommonJS type declarations (`dist/cjs/types`). Before, TypeScript read the types as ESM even for a `require()` of the CommonJS build ("masquerading as ESM" under `moduleResolution: node16` / `nodenext`).
+  - The ESM type declarations move from `dist/types` to `dist/esm/types`, next to the ESM build. `types` and `exports` point to the new location.
+  - The shipped `src/` no longer includes specs, stories, snapshots or Storybook pages.
 
 - 8e5c595: Package metadata fixes from publint.
 
-  - **hooks, jsonforms, forms, canvas-client:** add an `exports` map (the entry point and its types, plus `./package.json`), so Node resolves the ESM build through `exports`. Paths other than the package root and `./package.json` can no longer be imported, which is why these are minor releases.
-  - **atomic-elements:** also exports `./package.json`.
-  - **All packages:** declare `engines.node: ">=20.19.0"`. That is the first Node 20 release that can `require()` ESM-only packages.
-  - **atomic-fuel, lti-types, lti-client:** declare `"type": "commonjs"` explicitly.
-  - **hooks:** add `"sideEffects": false`, so bundlers can tree-shake unused hooks.
-  - **atomic-fuel:** use the `git+https` form of the repository URL.
+  - Export `./package.json`.
+  - Declare `engines.node: ">=20.19.0"`. That is the first Node 20 release that can `require()` ESM-only packages.
 
 - bcbb31d: Use the named `styled` import from styled-components instead of the default import, so components work when Node (Jest, Vitest with externalized deps, SSR) loads styled-components' CJS build. Fixes "styled.div is not a function" in consumers.
 
