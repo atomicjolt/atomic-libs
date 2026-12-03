@@ -11,6 +11,11 @@ import { TableStateContext } from "../Table.context";
 import { useCollectionRenderer } from "@hooks/useCollectionRenderer";
 import { useLoading } from "@components/Feedback/Loading";
 import { useTranslations } from "@hooks/useTranslations";
+import { DragAndDropContext } from "../../../DragAndDrop/useDragAndDrop";
+import {
+  TableRootDropIndicator,
+  useRenderDropIndicator,
+} from "./TableDropIndicator";
 
 export interface TableBodyProps<T> extends LoadingProps {
   renderEmpty?: (() => React.ReactNode) | React.ReactNode;
@@ -31,16 +36,20 @@ export const TableBody = createBranchComponent(
     const { loadingRows = 10 } = props;
     const { isLoading, loadingLabel } = useLoading(props);
     const t = useTranslations();
+    const { dropState } = useContext(DragAndDropContext);
+    const isRootDropTarget = !!dropState?.isDropTarget({ type: "root" });
 
     const renderProps = useRenderProps({
       componentClassName: "aje-table__body",
       selectors: {
         "data-empty": !body.hasChildNodes,
         "data-loading": isLoading,
+        "data-drop-target": isRootDropTarget,
       },
     });
 
     const { CollectionBranchRenderer } = useCollectionRenderer();
+    const renderDropIndicator = useRenderDropIndicator();
 
     return (
       <TableRowGroup
@@ -49,6 +58,8 @@ export const TableBody = createBranchComponent(
         aria-busy={isLoading || undefined}
         {...renderProps}
       >
+        {renderDropIndicator && !isLoading && <TableRootDropIndicator />}
+
         {!body.hasChildNodes && !isLoading && (
           <EmptyTable state={state} renderEmpty={props.renderEmpty} />
         )}
@@ -61,17 +72,55 @@ export const TableBody = createBranchComponent(
           />
         )}
 
-        {!isLoading && (
+        {!isLoading && !renderDropIndicator && (
           <CollectionBranchRenderer
             collection={state.collection}
             parent={body}
           />
         )}
+
+        {!isLoading &&
+          renderDropIndicator &&
+          rowsWithDropIndicators(
+            [...state.collection.getChildren!(body.key)],
+            renderDropIndicator
+          )}
       </TableRowGroup>
     );
   },
   (props) => <Collection items={props.items}>{props.children}</Collection>
 );
+
+// Each row with the drop indicator before it, and one after the last row
+function rowsWithDropIndicators<T>(
+  rows: Node<T>[],
+  renderDropIndicator: NonNullable<ReturnType<typeof useRenderDropIndicator>>
+) {
+  const items = rows.filter((row) => row.type === "item");
+  const last = items[items.length - 1];
+
+  return (
+    <>
+      {rows.map((row) => (
+        <React.Fragment key={row.key}>
+          {row.type === "item" &&
+            renderDropIndicator({
+              type: "item",
+              key: row.key,
+              dropPosition: "before",
+            })}
+          {row.render!(row)}
+        </React.Fragment>
+      ))}
+      {last &&
+        renderDropIndicator({
+          type: "item",
+          key: last.key,
+          dropPosition: "after",
+        })}
+    </>
+  );
+}
 
 // @ts-expect-error Setting displayName on a generic component causes a TypeScript error
 TableBody.displayName = "Table.Body";

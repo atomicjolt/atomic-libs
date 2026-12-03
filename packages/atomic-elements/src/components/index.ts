@@ -123,6 +123,7 @@ export { FormatDuration } from "./Format/FormatDuration";
 export { FormatOptional } from "./Format/FormatOptional";
 
 export { DropZone } from "./DragAndDrop/DropZone";
+export { useDragAndDrop } from "./DragAndDrop/useDragAndDrop";
 export { FileTrigger } from "./Buttons/FileTrigger";
 
 export { Pagination } from "./Pagination/Pagination";
@@ -225,6 +226,11 @@ export type { FormatListProps } from "./Format/FormatList";
 export type { FormatTableProps } from "./Format/FormatTable";
 export type { FormatDurationProps } from "./Format/FormatDuration";
 export type { DropZoneProps } from "./DragAndDrop/DropZone";
+export type {
+  DragAndDrop,
+  DragAndDropHooks,
+  DragAndDropOptions,
+} from "./DragAndDrop/useDragAndDrop";
 export type { FileTriggerProps } from "./Buttons/FileTrigger";
 export type { PaginationProps } from "./Pagination/Pagination";
 export type { SpinnerProps } from "./Animations/Spinner";

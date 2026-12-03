@@ -1,3 +1,9 @@
+// Portions of this file are adapted from useSlottedContext (src/utils.tsx) in react-aria-components
+// (https://github.com/adobe/react-spectrum).
+// Copyright 2022 Adobe. All rights reserved.
+// Licensed under the Apache License, Version 2.0; see LICENSE-APACHE-2.0 in
+// this package. Modified by Atomic Jolt.
+
 import { useContext } from 'react';
 
 export type SlottedContextValue<T> = T | {
@@ -10,7 +16,6 @@ export interface SlotProps {
 
 export const DEFAULT_SLOT = Symbol("DEFAULT_SLOT");
 
-// from: https://github.com/adobe/react-spectrum/blob/c6bd2cb0808838a9f1f850b6c1ffe88465254222/packages/react-aria-components/src/utils.tsx#L157
 /** Consume a context OR consume a slotted context value */
 export function useSlottedContext<T>(
   context: React.Context<SlottedContextValue<T>>,

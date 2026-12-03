@@ -1,3 +1,9 @@
+// Portions of this file are adapted from TableCollection (src/Table.tsx) in react-aria-components
+// (https://github.com/adobe/react-spectrum).
+// Copyright Adobe. All rights reserved.
+// Licensed under the Apache License, Version 2.0; see LICENSE-APACHE-2.0 in
+// this package. Modified by Atomic Jolt.
+
 import { BaseCollection, CollectionNode } from "@react-aria/collections";
 import {
   TableCollection as ITableCollection,
@@ -5,8 +11,6 @@ import {
 } from "@react-stately/table";
 import { GridNode } from "@react-types/grid";
 import { Key, Node } from "react-stately";
-
-// From https://github.com/adobe/react-spectrum/blob/main/packages/react-aria-components/src/Table.tsx
 
 export class TableCollection<T>
   extends BaseCollection<T>
