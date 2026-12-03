@@ -13,6 +13,10 @@ const meta = preview.meta({
     layout: "centered",
     cssprops: { dropdown, listbox, button },
   },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     ...InputControls,
     ...LoadingArgTypes,
@@ -81,30 +85,35 @@ const meta = preview.meta({
 export const Primary = meta.story({
   args: {
     label: "Custom Select Label",
-    children: [
-      <Item id="val1">Item 1</Item>,
-      <Item id="val2">Item 2</Item>,
-      <Item id="val3">Item 3</Item>,
-    ],
   },
+  render: (args) => (
+    <CustomSelect {...args}>
+      <Item id="val1">Item 1</Item>
+      <Item id="val2">Item 2</Item>
+      <Item id="val3">Item 3</Item>
+    </CustomSelect>
+  ),
 });
 
 export const WithSections = meta.story({
   args: {
     ...Primary.input.args,
-    children: [
-      <Item id="val1">Item 1</Item>,
-      <Item id="val2">Item 2</Item>,
-      <Item id="val3">Item 3</Item>,
+  },
+  render: (args) => (
+    <CustomSelect {...args}>
+      <Item id="val1">Item 1</Item>
+      <Item id="val2">Item 2</Item>
+      <Item id="val3">Item 3</Item>
       <Section title="Section Title">
         <Item id="val4">Item 4</Item>
         <Item id="val5">Item 5</Item>
-      </Section>,
-    ],
-  },
+      </Section>
+    </CustomSelect>
+  ),
 });
 
 export const Floating = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     variant: "floating",
@@ -112,6 +121,7 @@ export const Floating = meta.story({
 });
 
 export const Ghost = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     variant: "ghost",
@@ -119,6 +129,7 @@ export const Ghost = meta.story({
 });
 
 export const Loading = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     isLoading: true,
@@ -129,25 +140,27 @@ export const Loading = meta.story({
 export const WithCustomContent = meta.story({
   args: {
     ...Primary.input.args,
-    children: [
+  },
+  render: (args) => (
+    <CustomSelect {...args}>
       <Item key="1" textValue="Home">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="home" />
           Home
         </Flex>
-      </Item>,
+      </Item>
       <Item key="2" textValue="Settings">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="settings" />
           Settings
         </Flex>
-      </Item>,
+      </Item>
       <Item key="3" textValue="Profile">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="account_circle" />
           Profile
         </Flex>
-      </Item>,
-    ],
-  },
+      </Item>
+    </CustomSelect>
+  ),
 });

@@ -118,18 +118,18 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    defaultValue: date,
-    children: [
-      <Flex key="header" $gap="20px" $align="center" $justify="space-between">
+  render: (args) => (
+    <Calendar {...args}>
+      <Flex $gap="20px" $align="center" $justify="space-between">
         <IconButton slot="previous-month" icon="chevron_left" variant="ghost" />
         <Calendar.Title />
         <IconButton slot="next-month" icon="chevron_right" variant="ghost" />
-      </Flex>,
-      <Calendar.Grid key="grid">
-        {(date) => <Calendar.Cell date={date} />}
-      </Calendar.Grid>,
-    ],
+      </Flex>
+      <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>
+    </Calendar>
+  ),
+  args: {
+    defaultValue: date,
   },
   parameters: {
     docs: {
@@ -175,20 +175,20 @@ ${header}
 
 export const WithErrorMessage = meta.story({
   ...Primary.input,
-  args: {
-    ...Primary.input.args,
-    isInvalid: true,
-    children: [
-      <Flex key="header" $gap="20px" $align="center" $justify="space-between">
+  render: (args) => (
+    <Calendar {...args}>
+      <Flex $gap="20px" $align="center" $justify="space-between">
         <IconButton slot="previous-month" icon="chevron_left" variant="ghost" />
         <Calendar.Title />
         <IconButton slot="next-month" icon="chevron_right" variant="ghost" />
-      </Flex>,
-      <Calendar.Grid key="grid">
-        {(date) => <Calendar.Cell date={date} />}
-      </Calendar.Grid>,
-      <ErrorMessage key="error">The Selected Date is Invalid</ErrorMessage>,
-    ],
+      </Flex>
+      <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>
+      <ErrorMessage>The Selected Date is Invalid</ErrorMessage>
+    </Calendar>
+  ),
+  args: {
+    ...Primary.input.args,
+    isInvalid: true,
   },
   parameters: {
     docs: {

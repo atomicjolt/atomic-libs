@@ -31,61 +31,61 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    children: [
-      <Card.Header key="header">
+  render: (args) => (
+    <Card {...args}>
+      <Card.Header>
         <Card.Title>Card Title</Card.Title>
-      </Card.Header>,
-      <Card.Panel key="panel">
+      </Card.Header>
+      <Card.Panel>
         <Text $size="3">Here is some content within a panel</Text>
-      </Card.Panel>,
-    ],
-  },
+      </Card.Panel>
+    </Card>
+  ),
 });
 
 export const WithColumns = meta.story({
-  args: {
-    children: [
-      <Card.Header key="header">
+  render: (args) => (
+    <Card {...args}>
+      <Card.Header>
         <Card.Title>Card Title</Card.Title>
-      </Card.Header>,
-      <Card.Columns key="columns">
+      </Card.Header>
+      <Card.Columns>
         <Card.Panel>
           <Text $size="3">Column 1</Text>
         </Card.Panel>
         <Card.Panel>
           <Text $size="3">Column 2</Text>
         </Card.Panel>
-      </Card.Columns>,
-    ],
-  },
+      </Card.Columns>
+    </Card>
+  ),
 });
 
 export const WithStack = meta.story({
-  args: {
-    children: [
-      <Card.Header key="header">
+  render: (args) => (
+    <Card {...args}>
+      <Card.Header>
         <Card.Title>Card Title</Card.Title>
-      </Card.Header>,
-      <Card.Stack key="stack">
+      </Card.Header>
+      <Card.Stack>
         <Card.Panel>
           <Text $size="3">Stack 1</Text>
         </Card.Panel>
         <Card.Panel>
           <Text $size="3">Stack 2</Text>
         </Card.Panel>
-      </Card.Stack>,
-    ],
-  },
+      </Card.Stack>
+    </Card>
+  ),
 });
 
 export const WithGrid = meta.story({
-  args: {
-    children: [
-      <Card.Header key="header">
+  render: (args) => (
+    <Card {...args}>
+      <Card.Header>
         <Card.Title>Card Title</Card.Title>
-      </Card.Header>,
-      <Card.Grid key="grid" $columns="2" $rows="2">
+      </Card.Header>
+      <Card.Grid $columns="2" $rows="2">
         <Card.Panel>
           <Text $size="3">Panel 1</Text>
         </Card.Panel>
@@ -98,40 +98,38 @@ export const WithGrid = meta.story({
         <Card.Panel>
           <Text $size="3">Panel 4</Text>
         </Card.Panel>
-      </Card.Grid>,
-    ],
-  },
+      </Card.Grid>
+    </Card>
+  ),
 });
 
 export const WithDivider = meta.story({
-  args: {
-    ...Primary.input.args,
-    children: [
-      <Card.Panel key="panel1">
+  render: (args) => (
+    <Card {...args}>
+      <Card.Panel>
         <Text $size="3">Here is some content within a panel</Text>
-      </Card.Panel>,
-      <Divider key="divider" />,
-      <Card.Panel key="panel2">
+      </Card.Panel>
+      <Divider />
+      <Card.Panel>
         <Text $size="3">Here is some content within a panel</Text>
-      </Card.Panel>,
-    ],
-  },
+      </Card.Panel>
+    </Card>
+  ),
 });
 
 export const WithActions = meta.story({
-  args: {
-    ...Primary.input.args,
-    children: [
-      <Card.Header key="header" $justify="space-between">
+  render: (args) => (
+    <Card {...args}>
+      <Card.Header $justify="space-between">
         <Card.Title>Card Title</Card.Title>
         <Flex $gap="2">
           <IconButton icon="add" aria-label="Add" />
           <IconButton icon="delete" aria-label="Delete" />
         </Flex>
-      </Card.Header>,
-      <Card.Panel key="panel">
+      </Card.Header>
+      <Card.Panel>
         <Text $size="3">Here is some content within a panel</Text>
-      </Card.Panel>,
-    ],
-  },
+      </Card.Panel>
+    </Card>
+  ),
 });

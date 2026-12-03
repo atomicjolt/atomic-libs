@@ -7,6 +7,10 @@ import { fn } from "storybook/test";
 const meta = preview.meta({
   title: "Content/Disclosure/DisclosureGroup",
   component: DisclosureGroup,
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     // DisclosureGroup renders no element of its own, so it takes no
     // className or style.
@@ -40,11 +44,10 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    onExpandedChange: fn(),
-    children: [
-      <Flex key="flex" $direction="column" $gap="10px">
-        <Disclosure key="d1" id="d1">
+  render: (args) => (
+    <DisclosureGroup {...args}>
+      <Flex $direction="column" $gap="10px">
+        <Disclosure id="d1">
           <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>
           <Disclosure.Panel>
             <p style={{ fontSize: "25px" }}>
@@ -55,7 +58,7 @@ export const Primary = meta.story({
             </p>
           </Disclosure.Panel>
         </Disclosure>
-        <Disclosure key="d2" id="d2">
+        <Disclosure id="d2">
           <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>
           <Disclosure.Panel>
             <p style={{ fontSize: "25px" }}>
@@ -66,12 +69,16 @@ export const Primary = meta.story({
             </p>
           </Disclosure.Panel>
         </Disclosure>
-      </Flex>,
-    ],
+      </Flex>
+    </DisclosureGroup>
+  ),
+  args: {
+    onExpandedChange: fn(),
   },
 });
 
 export const AllowsMultipleExpanded = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     allowsMultipleExpanded: true,
@@ -79,6 +86,7 @@ export const AllowsMultipleExpanded = meta.story({
 });
 
 export const DefaultExpandedKeys = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     defaultExpandedKeys: ["d2"],

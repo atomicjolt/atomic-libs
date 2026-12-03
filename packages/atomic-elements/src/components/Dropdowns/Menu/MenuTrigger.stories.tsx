@@ -14,6 +14,10 @@ const meta = preview.meta({
   parameters: {
     layout: "centered",
   },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     ...OverlayTriggerArgTypes,
     children: {
@@ -31,34 +35,34 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    children: [
+  render: (args) => (
+    <MenuTrigger {...args}>
       <Button key="button">
         Open Me
         <MaterialIcon icon="arrow_drop_down" />
-      </Button>,
+      </Button>
       <Popover placement="bottom left" key="popover">
         <Menu>
           <Item onAction={() => alert("Item 1")}>Item 1</Item>
           <Item onAction={() => alert("Item 2")}>Item 2</Item>
           <Item onAction={() => alert("Item 3")}>Item 3</Item>
         </Menu>
-      </Popover>,
-    ],
-  },
+      </Popover>
+    </MenuTrigger>
+  ),
 });
 
 export const IconButtonTrigger = meta.story({
-  args: {
-    children: [
-      <IconButton key="button" icon="arrow_drop_down" aria-label="Open menu" />,
+  render: (args) => (
+    <MenuTrigger {...args}>
+      <IconButton key="button" icon="arrow_drop_down" aria-label="Open menu" />
       <Popover placement="bottom left" key="popover">
         <Menu>
           <Item onAction={() => alert("Item 1")}>Item 1</Item>
           <Item onAction={() => alert("Item 2")}>Item 2</Item>
           <Item onAction={() => alert("Item 3")}>Item 3</Item>
         </Menu>
-      </Popover>,
-    ],
-  },
+      </Popover>
+    </MenuTrigger>
+  ),
 });

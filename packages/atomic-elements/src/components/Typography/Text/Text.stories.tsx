@@ -61,15 +61,17 @@ export const Primary = meta.story({
 });
 
 export const WithLink = meta.story({
+  render: (args) => (
+    <Text {...args}>
+      The quick brown fox jumps over the{" "}
+      <Link target="_blank" href="https://example.com">
+        lazy dog
+      </Link>
+    </Text>
+  ),
   args: {
     as: "p",
     $size: "3",
-    children: [
-      "The quick brown fox jumps over the ",
-      <Link target="_blank" href="https://example.com">
-        lazy dog
-      </Link>,
-    ],
   },
 });
 

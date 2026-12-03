@@ -11,6 +11,10 @@ const meta = preview.meta({
     layout: "centered",
     cssprops: { dropdown, menu, button },
   },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     buttonVariant: {
       control: "select",
@@ -84,55 +88,62 @@ const meta = preview.meta({
 export const Primary = meta.story({
   args: {
     "aria-label": "More options",
-    children: [
+  },
+  render: (args) => (
+    <IconMenu {...args}>
       <Item id="item1" key="item1" onAction={() => alert("Item 1")}>
         Item 1
-      </Item>,
+      </Item>
       <Item id="item2" key="item2" onAction={() => alert("Item 2")}>
         Item 2
-      </Item>,
+      </Item>
       <Item id="item3" key="item3" onAction={() => alert("Item 3")}>
         Item 3
-      </Item>,
-    ],
-  },
+      </Item>
+    </IconMenu>
+  ),
 });
 
 export const WithSections = meta.story({
   args: {
     ...Primary.input.args,
-    children: [
-      <Item key="item1">Item 1</Item>,
-      <Item key="item2">Item 2</Item>,
+  },
+  render: (args) => (
+    <IconMenu {...args}>
+      <Item key="item1">Item 1</Item>
+      <Item key="item2">Item 2</Item>
       <Section key="section">
         <Item key="item3">Item 3</Item>
         <Item key="item4">Item 4</Item>
-      </Section>,
-    ],
-  },
+      </Section>
+    </IconMenu>
+  ),
 });
 
 export const WithIcons = meta.story({
   args: {
     ...Primary.input.args,
-    children: [
+  },
+  render: (args) => (
+    <IconMenu {...args}>
       <Item key="item1">
         <MaterialIcon icon="edit" />
         Edit
-      </Item>,
+      </Item>
       <Item key="item2">
         <MaterialIcon icon="delete" />
         Delete
-      </Item>,
+      </Item>
       <Item key="item3">
         <MaterialIcon icon="archive" />
         Archive
-      </Item>,
-    ],
-  },
+      </Item>
+    </IconMenu>
+  ),
 });
 
 export const DisabledItems = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     disabledKeys: ["item2"],

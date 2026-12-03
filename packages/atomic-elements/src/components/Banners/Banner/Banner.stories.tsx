@@ -32,33 +32,39 @@ export const Primary = meta.story({
 });
 
 export const WithIcon = meta.story({
+  render: (args) => (
+    <Banner {...args}>
+      <Banner.Icon icon="info" />
+      <Banner.Content>This is a banner</Banner.Content>
+    </Banner>
+  ),
   args: {
-    ...Primary.input.args,
-    children: [
-      <Banner.Icon key="icon" icon="info" />,
-      <Banner.Content key="content">This is a banner</Banner.Content>,
-    ],
+    variant: "info",
   },
 });
 
 export const WithIconButton = meta.story({
+  render: (args) => (
+    <Banner {...args}>
+      <Banner.Icon icon="info" />
+      <Banner.Content>This is a banner</Banner.Content>
+      <Banner.IconButton icon="close" />
+    </Banner>
+  ),
   args: {
-    ...Primary.input.args,
-    children: [
-      <Banner.Icon key="icon" icon="info" />,
-      <Banner.Content key="content">This is a banner</Banner.Content>,
-      <Banner.IconButton key="action" icon="close" />,
-    ],
+    variant: "info",
   },
 });
 
 export const WithButton = meta.story({
+  render: (args) => (
+    <Banner {...args}>
+      <Banner.Icon icon="info" />
+      <Banner.Content>This is a banner</Banner.Content>
+      <Banner.Button>Click Me</Banner.Button>
+    </Banner>
+  ),
   args: {
-    ...Primary.input.args,
-    children: [
-      <Banner.Icon key="icon" icon="info" />,
-      <Banner.Content key="content">This is a banner</Banner.Content>,
-      <Banner.Button key="action">Click Me</Banner.Button>,
-    ],
+    variant: "info",
   },
 });

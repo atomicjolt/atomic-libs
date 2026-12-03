@@ -73,21 +73,23 @@ const meta = preview.meta({
  * below) and `Modal.Footer` (right-aligns its buttons). Each part is
  * optional. `isOpen` keeps this one open. */
 export const Primary = meta.story({
-  args: {
-    isOpen: true,
-    children: [
-      <Modal.Header key="header">
+  render: (args) => (
+    <Modal {...args}>
+      <Modal.Header>
         <Modal.Title>Title</Modal.Title>
         <IconButton icon="close" variant="ghost" />
-      </Modal.Header>,
-      <Modal.Body key="body">
+      </Modal.Header>
+      <Modal.Body>
         <Text $size="3">This is the content of the modal</Text>
-      </Modal.Body>,
-      <Modal.Footer key="footer">
+      </Modal.Body>
+      <Modal.Footer>
         <Button variant="secondary">Cancel</Button>
         <Button variant="primary">Save</Button>
-      </Modal.Footer>,
-    ],
+      </Modal.Footer>
+    </Modal>
+  ),
+  args: {
+    isOpen: true,
   },
 });
 
@@ -302,15 +304,12 @@ export const WithForm = meta.story({
  * whole modal scrolls, header and footer included. To keep them in view, cap
  * the modal's height and let only `Modal.Body` scroll, as here. */
 export const LongContent = meta.story({
-  args: {
-    isOpen: true,
-    $maxHeight: "80vh",
-    style: { display: "flex", flexDirection: "column" },
-    children: [
-      <Modal.Header key="header">
+  render: (args) => (
+    <Modal {...args}>
+      <Modal.Header>
         <Modal.Title>Terms of service</Modal.Title>
-      </Modal.Header>,
-      <Modal.Body key="body" style={{ overflowY: "auto" }}>
+      </Modal.Header>
+      <Modal.Body style={{ overflowY: "auto" }}>
         <Flex $direction="column" $gap="3">
           {Array.from({ length: 12 }, (_, i) => (
             <Text key={i} $size="3">
@@ -321,12 +320,17 @@ export const LongContent = meta.story({
             </Text>
           ))}
         </Flex>
-      </Modal.Body>,
-      <Modal.Footer key="footer">
+      </Modal.Body>
+      <Modal.Footer>
         <Button variant="secondary">Decline</Button>
         <Button variant="primary">Accept</Button>
-      </Modal.Footer>,
-    ],
+      </Modal.Footer>
+    </Modal>
+  ),
+  args: {
+    isOpen: true,
+    $maxHeight: "80vh",
+    style: { display: "flex", flexDirection: "column" },
   },
   parameters: {
     docs: {
@@ -447,6 +451,7 @@ export const WithCustomContent = meta.story({
 /** A modal sits near the top of the viewport by default. `isCentered` centers
  * it vertically. */
 export const Centered = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     isCentered: true,

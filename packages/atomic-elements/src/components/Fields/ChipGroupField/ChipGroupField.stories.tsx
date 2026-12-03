@@ -13,6 +13,10 @@ const meta = preview.meta({
   parameters: {
     layout: "centered",
   },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     // Options match the chip ids used in the stories below.
     ...MultiSelectionArgTypes,
@@ -29,47 +33,60 @@ const meta = preview.meta({
   },
 });
 
-const chips = (
-  <ChipGroupField.List key="list">
-    <Chip id="news">News</Chip>
-    <Chip id="travel">Travel</Chip>
-    <Chip id="gaming">Gaming</Chip>
-    <Chip id="shopping">Shopping</Chip>
-  </ChipGroupField.List>
-);
-
 export const Primary = meta.story({
-  args: {
-    children: [<Label key="label">Label</Label>, chips],
-  },
+  render: (args) => (
+    <ChipGroupField {...args}>
+      <Label>Label</Label>
+      <ChipGroupField.List>
+        <Chip id="news">News</Chip>
+        <Chip id="travel">Travel</Chip>
+        <Chip id="gaming">Gaming</Chip>
+        <Chip id="shopping">Shopping</Chip>
+      </ChipGroupField.List>
+    </ChipGroupField>
+  ),
 });
 
 export const Removable = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.input.args,
     onRemove: fn(),
   },
 });
 
 export const Selectable = meta.story({
+  render: (args) => (
+    <ChipGroupField {...args}>
+      <Label>Interests</Label>
+      <Message>Pick the topics you want to follow</Message>
+      <ChipGroupField.List>
+        <Chip id="news">News</Chip>
+        <Chip id="travel">Travel</Chip>
+        <Chip id="gaming">Gaming</Chip>
+        <Chip id="shopping">Shopping</Chip>
+      </ChipGroupField.List>
+    </ChipGroupField>
+  ),
   args: {
     selectionMode: "multiple",
     defaultSelectedKeys: ["news", "gaming"],
-    children: [
-      <Label key="label">Interests</Label>,
-      <Message key="message">Pick the topics you want to follow</Message>,
-      chips,
-    ],
   },
 });
 
 export const Invalid = meta.story({
+  render: (args) => (
+    <ChipGroupField {...args}>
+      <Label>Interests</Label>
+      <ChipGroupField.List>
+        <Chip id="news">News</Chip>
+        <Chip id="travel">Travel</Chip>
+        <Chip id="gaming">Gaming</Chip>
+        <Chip id="shopping">Shopping</Chip>
+      </ChipGroupField.List>
+      <ErrorMessage>Pick at least one topic</ErrorMessage>
+    </ChipGroupField>
+  ),
   args: {
     isInvalid: true,
-    children: [
-      <Label key="label">Interests</Label>,
-      chips,
-      <ErrorMessage key="error">Pick at least one topic</ErrorMessage>,
-    ],
   },
 });

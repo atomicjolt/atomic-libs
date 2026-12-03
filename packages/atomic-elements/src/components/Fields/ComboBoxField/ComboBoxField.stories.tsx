@@ -49,40 +49,40 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
+  render: (args) => (
+    <ComboBoxField {...args}>
+      <Label>Label</Label>
+      <Message>Message</Message>
+      <Input />
+      <ErrorMessage>Error</ErrorMessage>
+      <Popover>
+        <ListBox>
+          <Item key="item1">Item 1</Item>
+          <Item key="item2">Item 2</Item>
+          <Item key="item3">Item 3</Item>
+          <Item key="item4">Item 4</Item>
+          <Item key="item5">Item 5</Item>
+        </ListBox>
+      </Popover>
+    </ComboBoxField>
+  ),
   args: {
     onInputChange: fn(),
     onOpenChange: fn(),
     onSelectionChange: fn(),
     menuTrigger: "focus",
-    children: [
-      <Label key="label">Label</Label>,
-      <Message key="message">Message</Message>,
-      <Input key="input" />,
-      <ErrorMessage key="error">Error</ErrorMessage>,
-      <Popover key="popover">
-        <ListBox>
-          <Item key="item1">Item 1</Item>
-          <Item key="item2">Item 2</Item>
-          <Item key="item3">Item 3</Item>
-          <Item key="item4">Item 4</Item>
-          <Item key="item5">Item 5</Item>
-        </ListBox>
-      </Popover>,
-    ],
   },
 });
 
 export const WithTriggerButton = meta.story({
-  args: {
-    ...Primary.input.args,
-    menuTrigger: "input",
-    children: [
-      <Label key="label">Label</Label>,
-      <ComboInput key="input">
+  render: (args) => (
+    <ComboBoxField {...args}>
+      <Label>Label</Label>
+      <ComboInput>
         <Input />
         <IconButton icon="arrow_drop_down" variant="ghost" />
-      </ComboInput>,
-      <Popover key="popover">
+      </ComboInput>
+      <Popover>
         <ListBox>
           <Item key="item1">Item 1</Item>
           <Item key="item2">Item 2</Item>
@@ -90,7 +90,11 @@ export const WithTriggerButton = meta.story({
           <Item key="item4">Item 4</Item>
           <Item key="item5">Item 5</Item>
         </ListBox>
-      </Popover>,
-    ],
+      </Popover>
+    </ComboBoxField>
+  ),
+  args: {
+    ...Primary.input.args,
+    menuTrigger: "input",
   },
 });

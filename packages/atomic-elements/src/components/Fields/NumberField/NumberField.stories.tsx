@@ -53,22 +53,25 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
+  render: (args) => (
+    <NumberField {...args}>
+      <Label>Label</Label>
+      <Message>Message</Message>
+      <Group isMerged>
+        <NumberField.DecrementButton icon="remove" />
+        <Input />
+        <NumberField.IncrementButton icon="add" />
+      </Group>
+      <ErrorMessage>Error Message</ErrorMessage>
+    </NumberField>
+  ),
   args: {
     size: "large",
-    children: [
-      <Label key="label">Label</Label>,
-      <Message key="message">Message</Message>,
-      <Group isMerged key="group">
-        <NumberField.DecrementButton icon="remove" />
-        <Input key="input" />
-        <NumberField.IncrementButton icon="add" />
-      </Group>,
-      <ErrorMessage key="error">Error Message</ErrorMessage>,
-    ],
   },
 });
 
 export const WithBounds = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     minValue: 0,
@@ -77,6 +80,7 @@ export const WithBounds = meta.story({
 });
 
 export const FormatAsCurrency = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     defaultValue: 10,
@@ -88,6 +92,7 @@ export const FormatAsCurrency = meta.story({
 });
 
 export const FormatAsPercent = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     defaultValue: 0.5,
@@ -98,6 +103,7 @@ export const FormatAsPercent = meta.story({
 });
 
 export const FormatAsUnit = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     defaultValue: 10,

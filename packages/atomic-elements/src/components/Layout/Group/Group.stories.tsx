@@ -28,49 +28,41 @@ const meta = preview.meta({
 });
 
 export const Buttons = meta.story({
+  render: (args) => (
+    <Group {...args}>
+      <Button variant="secondary">Button 1</Button>
+      <Button variant="secondary">Button 2</Button>
+      <Button variant="secondary">Button 3</Button>
+    </Group>
+  ),
   args: {
     isMerged: true,
-    children: [
-      <Button key="1" variant="secondary">
-        Button 1
-      </Button>,
-      <Button key="2" variant="secondary">
-        Button 2
-      </Button>,
-      <Button key="3" variant="secondary">
-        Button 3
-      </Button>,
-    ],
   },
 });
 
 export const InputsAndButton = meta.story({
+  render: (args) => (
+    <Group {...args}>
+      <TextInput aria-label="Username" placeholder="Username" />
+      <TextInput aria-label="Password" placeholder="Password" />
+      <Button variant="primary">Login</Button>
+    </Group>
+  ),
   args: {
     isMerged: true,
-    children: [
-      <TextInput key="1" aria-label="Username" placeholder="Username" />,
-      <TextInput key="2" aria-label="Password" placeholder="Password" />,
-      <Button key="3" variant="primary">
-        Login
-      </Button>,
-    ],
   },
 });
 
 export const Vertical = meta.story({
+  render: (args) => (
+    <Group {...args}>
+      <Button variant="secondary">Button 1</Button>
+      <Button variant="secondary">Button 2</Button>
+      <Button variant="secondary">Button 3</Button>
+    </Group>
+  ),
   args: {
     isMerged: true,
     $direction: "column",
-    children: [
-      <Button key="1" variant="secondary">
-        Button 1
-      </Button>,
-      <Button key="2" variant="secondary">
-        Button 2
-      </Button>,
-      <Button key="3" variant="secondary">
-        Button 3
-      </Button>,
-    ],
   },
 });

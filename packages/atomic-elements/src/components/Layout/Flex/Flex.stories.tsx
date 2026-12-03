@@ -64,37 +64,44 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
+  render: (args) => (
+    <Flex {...args}>
+      <View $flexBasis="64px" $height="64px" $bg="primary100" />
+      <View $flexBasis="64px" $height="64px" $bg="primary200" />
+      <View $flexBasis="64px" $height="64px" $bg="primary300" />
+      <View $flexBasis="64px" $height="64px" $bg="primary400" />
+      <View $flexBasis="64px" $height="64px" $bg="primary500" />
+      <View $flexBasis="64px" $height="64px" $bg="primary600" />
+      <View $flexBasis="64px" $height="64px" $bg="primary700" />
+      <View $flexBasis="64px" $height="64px" $bg="primary800" />
+      <View $flexBasis="64px" $height="64px" $bg="primary900" />
+    </Flex>
+  ),
   args: {
     $direction: "row",
     $gap: "3",
     $height: "64px",
-    children: [
-      <View key="1" $width="64px" $bg="accent-clr" />,
-      <View key="2" $width="64px" $bg="accent-clr" />,
-      <View key="3" $width="64px" $bg="accent-clr" />,
-    ],
   },
 });
 
 export const FlexWrap = meta.story({
+  render: (args) => (
+    <Flex {...args}>
+      <View $flexBasis="64px" $height="64px" $bg="primary100" />
+      <View $flexBasis="64px" $height="64px" $bg="primary200" />
+      <View $flexBasis="64px" $height="64px" $bg="primary300" />
+      <View $flexBasis="64px" $height="64px" $bg="primary400" />
+      <View $flexBasis="64px" $height="64px" $bg="primary500" />
+      <View $flexBasis="64px" $height="64px" $bg="primary600" />
+      <View $flexBasis="64px" $height="64px" $bg="primary700" />
+      <View $flexBasis="64px" $height="64px" $bg="primary800" />
+      <View $flexBasis="64px" $height="64px" $bg="primary900" />
+    </Flex>
+  ),
   args: {
     $direction: "row",
     $gap: "16px",
     $wrap: "wrap",
     $maxWidth: "250px",
-    children: [
-      <View key="1" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="2" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="3" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="4" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="5" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="6" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="7" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="8" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="9" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="10" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="11" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-      <View key="12" $flexBasis="64px" $height="64px" $bg="accent-clr" />,
-    ],
   },
 });

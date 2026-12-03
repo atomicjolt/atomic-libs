@@ -12,6 +12,10 @@ const meta = preview.meta({
     layout: "centered",
     cssprops: { dropdown, listbox },
   },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     ...InputControls,
     ...LoadingArgTypes,
@@ -75,15 +79,18 @@ const meta = preview.meta({
 export const Default = meta.story({
   args: {
     label: "Multiselect Label",
-    children: [
-      <Item key="val1">Option 1</Item>,
-      <Item key="val2">Option 2</Item>,
-      <Item key="val3">Option 3</Item>,
-    ],
   },
+  render: (args) => (
+    <MultiSelect {...args}>
+      <Item key="val1">Option 1</Item>
+      <Item key="val2">Option 2</Item>
+      <Item key="val3">Option 3</Item>
+    </MultiSelect>
+  ),
 });
 
 export const Floating = meta.story({
+  ...Default.input,
   args: {
     ...Default.input.args,
     variant: "floating",
@@ -91,6 +98,7 @@ export const Floating = meta.story({
 });
 
 export const Loading = meta.story({
+  ...Default.input,
   args: {
     ...Default.input.args,
     isLoading: true,

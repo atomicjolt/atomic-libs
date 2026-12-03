@@ -77,14 +77,30 @@ export const Default = meta.story({
 export const Placement = meta.story({
   render: (args) => (
     <Flex $gap="2">
-      {(["top", "bottom", "left", "right"] as const).map((placement) => (
-        <OverlayTrigger key={placement}>
-          <Button variant="secondary">{placement}</Button>
-          <Popover variant="popup" {...args} placement={placement}>
-            <Text $size="3">Placed {placement}</Text>
-          </Popover>
-        </OverlayTrigger>
-      ))}
+      <OverlayTrigger>
+        <Button variant="secondary">top</Button>
+        <Popover variant="popup" {...args} placement="top">
+          <Text $size="3">Placed top</Text>
+        </Popover>
+      </OverlayTrigger>
+      <OverlayTrigger>
+        <Button variant="secondary">bottom</Button>
+        <Popover variant="popup" {...args} placement="bottom">
+          <Text $size="3">Placed bottom</Text>
+        </Popover>
+      </OverlayTrigger>
+      <OverlayTrigger>
+        <Button variant="secondary">left</Button>
+        <Popover variant="popup" {...args} placement="left">
+          <Text $size="3">Placed left</Text>
+        </Popover>
+      </OverlayTrigger>
+      <OverlayTrigger>
+        <Button variant="secondary">right</Button>
+        <Popover variant="popup" {...args} placement="right">
+          <Text $size="3">Placed right</Text>
+        </Popover>
+      </OverlayTrigger>
     </Flex>
   ),
 });
@@ -133,7 +149,7 @@ export const WithMenu = meta.story({
 export const Standalone = meta.story({
   render: function StandalonePopover(args) {
     const triggerRef = useRef<HTMLButtonElement>(null);
-    const [isOpen, setIsOpen] = useState(args.isOpen ?? false);
+    const [isOpen, setIsOpen] = useState(true);
     return (
       <>
         <Button

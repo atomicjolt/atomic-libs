@@ -77,40 +77,45 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    label: "Radio Group Label",
-    children: [
+  render: (args) => (
+    <RadioGroup {...args}>
       <Radio key="1" value="opt1">
         Option 1
-      </Radio>,
+      </Radio>
       <Radio key="2" value="opt2">
         Option 2
-      </Radio>,
+      </Radio>
       <Radio key="3" value="opt3">
         Option 3
-      </Radio>,
-    ],
+      </Radio>
+    </RadioGroup>
+  ),
+  args: {
+    label: "Radio Group Label",
   },
 });
 
 export const WithDisabledOptions = meta.story({
-  args: {
-    label: "Radio Group Label",
-    children: [
+  render: (args) => (
+    <RadioGroup {...args}>
       <Radio key="1" value="opt1">
         Option 1
-      </Radio>,
+      </Radio>
       <Radio key="2" value="opt2" isDisabled>
         Option 2
-      </Radio>,
+      </Radio>
       <Radio key="3" value="opt3">
         Option 3
-      </Radio>,
-    ],
+      </Radio>
+    </RadioGroup>
+  ),
+  args: {
+    label: "Radio Group Label",
   },
 });
 
 export const WithDefaultValue = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     defaultValue: "opt2",
@@ -118,6 +123,7 @@ export const WithDefaultValue = meta.story({
 });
 
 export const WithError = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     isInvalid: true,
@@ -126,6 +132,7 @@ export const WithError = meta.story({
 });
 
 export const Loading = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     isLoading: true,

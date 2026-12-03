@@ -23,6 +23,10 @@ const meta = preview.meta({
     layout: "centered",
     cssprops: { dropdown, listbox, button },
   },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     ...FieldStateControls,
     ...RenderPropsArgTypes,
@@ -72,52 +76,54 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    onSelectionChange: fn(),
-    onOpenChange: fn(),
-    children: [
-      <Label key="label">Select an item</Label>,
-      <Message key="message">Choose an item from the list</Message>,
-      <Button key="button" variant="dropdown">
+  render: (args) => (
+    <SelectField {...args}>
+      <Label>Select an item</Label>
+      <Message>Choose an item from the list</Message>
+      <Button variant="dropdown">
         <SelectField.Value placeholder="Select an option" />
         <MaterialIcon icon="arrow_drop_down" style={{ marginLeft: "auto" }} />
-      </Button>,
-      <Popover key="popover">
+      </Button>
+      <Popover>
         <ListBox>
           <Item id="1">Item 1</Item>
           <Item id="2">Item 2</Item>
           <Item id="3">Item 3</Item>
         </ListBox>
-      </Popover>,
-      <ErrorMessage key="error">Something went wrong</ErrorMessage>,
-    ],
+      </Popover>
+      <ErrorMessage>Something went wrong</ErrorMessage>
+    </SelectField>
+  ),
+  args: {
+    onSelectionChange: fn(),
+    onOpenChange: fn(),
   },
 });
 
 export const WithSections = meta.story({
-  args: {
-    ...Primary.input.args,
-    children: [
-      <Label key="label">Select an item</Label>,
-
-      <Message key="message">Choose an item from the list</Message>,
-      <Button key="button" variant="dropdown">
+  render: (args) => (
+    <SelectField {...args}>
+      <Label>Select an item</Label>
+      <Message>Choose an item from the list</Message>
+      <Button variant="dropdown">
         <SelectField.Value placeholder="Select an option" />
         <MaterialIcon icon="arrow_drop_down" style={{ marginLeft: "auto" }} />
-      </Button>,
-      <Popover key="popover">
+      </Button>
+      <Popover>
         <ListBox>
           <Section title="Section 1">
             <Item id="1">Item 1</Item>
             <Item id="2">Item 2</Item>
           </Section>
-
           <Section title="Section 2">
             <Item id="3">Item 3</Item>
             <Item id="4">Item 4</Item>
           </Section>
         </ListBox>
-      </Popover>,
-    ],
+      </Popover>
+    </SelectField>
+  ),
+  args: {
+    ...Primary.input.args,
   },
 });

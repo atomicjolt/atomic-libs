@@ -23,6 +23,10 @@ const meta = preview.meta({
   parameters: {
     layout: "centered",
   },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     ...AriaLabelArgTypes,
     onAction: {
@@ -72,25 +76,28 @@ type Story = StoryObj<typeof Menu>;
 export const Primary = meta.story({
   args: {
     "aria-label": "Actions",
-    children: [
+  },
+  render: (args) => (
+    <Menu {...args}>
       <Item key="1" onAction={() => alert("Item 1")}>
         Item 1
-      </Item>,
+      </Item>
       <Item key="2" onAction={() => alert("Item 2")}>
         Item 2
-      </Item>,
+      </Item>
       <Item key="3" onAction={() => alert("Item 3")}>
         Item 3
-      </Item>,
-    ],
-  },
+      </Item>
+    </Menu>
+  ),
 });
 
 export const WithSections = meta.story({
-  ...Primary.input,
   args: {
     "aria-label": "Actions",
-    children: [
+  },
+  render: (args) => (
+    <Menu {...args}>
       <Section key="section1" title="Section 1">
         <Item key="1" onAction={() => alert("Item 1")}>
           First Item in Section 1
@@ -98,7 +105,7 @@ export const WithSections = meta.story({
         <Item key="2" onAction={() => alert("Item 2")}>
           Second Item in Section 1
         </Item>
-      </Section>,
+      </Section>
       <Section key="section2" title="Section 2">
         <Item key="3" onAction={() => alert("Item 3")}>
           First Item in Section 2
@@ -106,7 +113,7 @@ export const WithSections = meta.story({
         <Item key="4" onAction={() => alert("Item 4")}>
           Second Item in Section 2
         </Item>
-      </Section>,
-    ],
-  },
+      </Section>
+    </Menu>
+  ),
 });

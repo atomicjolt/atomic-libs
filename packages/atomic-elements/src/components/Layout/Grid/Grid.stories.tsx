@@ -93,21 +93,23 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
+  render: (args) => (
+    <Grid {...args}>
+      <View $bg="primary100" />
+      <View $bg="primary200" />
+      <View $bg="primary300" />
+      <View $bg="primary400" />
+      <View $bg="primary500" />
+      <View $bg="primary600" />
+      <View $bg="primary700" />
+      <View $bg="primary800" />
+      <View $bg="primary900" />
+    </Grid>
+  ),
   args: {
     $columns: "3",
     $gap: "3",
     $rows: "repeat(3, 64px)",
     $width: "auto",
-    children: [
-      <View key="1" $bg="primary100" />,
-      <View key="2" $bg="primary200" />,
-      <View key="3" $bg="primary300" />,
-      <View key="4" $bg="primary400" />,
-      <View key="5" $bg="primary500" />,
-      <View key="6" $bg="primary600" />,
-      <View key="7" $bg="primary700" />,
-      <View key="8" $bg="primary800" />,
-      <View key="9" $bg="primary900" />,
-    ],
   },
 });

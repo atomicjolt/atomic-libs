@@ -22,9 +22,9 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    children: [
-      <List.Item key="4">
+  render: (args) => (
+    <List {...args}>
+      <List.Item>
         <Text as="div" $size="3" $weight="bold">
           Medicine
         </Text>
@@ -32,8 +32,8 @@ export const Primary = meta.story({
           Description for medicine. Lorem ipsum dolor sit amet, consectetur
           adipiscing elit.
         </Text>
-      </List.Item>,
-      <List.Item key="5">
+      </List.Item>
+      <List.Item>
         <Text as="div" $size="3" $weight="bold">
           Travelling
         </Text>
@@ -41,8 +41,8 @@ export const Primary = meta.story({
           Description for travelling. Lorem ipsum dolor sit amet, consectetur
           adipiscing elit.
         </Text>
-      </List.Item>,
-      <List.Item key="6">
+      </List.Item>
+      <List.Item>
         <Text as="div" $size="3" $weight="bold">
           Gaming
         </Text>
@@ -50,15 +50,15 @@ export const Primary = meta.story({
           Description for gaming. Lorem ipsum dolor sit amet, consectetur
           adipiscing elit.
         </Text>
-      </List.Item>,
-    ],
-  },
+      </List.Item>
+    </List>
+  ),
 });
 
 export const WithActions = meta.story({
-  args: {
-    children: [
-      <List.Item key="4">
+  render: (args) => (
+    <List {...args}>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <View $flexGrow="1">
             <Text as="div" $size="3" $weight="bold">
@@ -72,8 +72,8 @@ export const WithActions = meta.story({
           <IconButton icon="edit" variant="ghost" aria-label="Edit" />
           <IconButton icon="close" variant="ghost" aria-label="Remove" />
         </Flex>
-      </List.Item>,
-      <List.Item key="5">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <View $flexGrow="1">
             <Text as="div" $size="3" $weight="bold">
@@ -87,8 +87,8 @@ export const WithActions = meta.story({
           <IconButton icon="edit" variant="ghost" aria-label="Edit" />
           <IconButton icon="close" variant="ghost" aria-label="Remove" />
         </Flex>
-      </List.Item>,
-      <List.Item key="6">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <View $flexGrow="1">
             <Text as="div" $size="3" $weight="bold">
@@ -102,15 +102,15 @@ export const WithActions = meta.story({
           <IconButton icon="edit" variant="ghost" aria-label="Edit" />
           <IconButton icon="close" variant="ghost" aria-label="Remove" />
         </Flex>
-      </List.Item>,
-    ],
-  },
+      </List.Item>
+    </List>
+  ),
 });
 
 export const WithSelection = meta.story({
-  args: {
-    children: [
-      <List.Item key="4">
+  render: (args) => (
+    <List {...args}>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <CheckBox aria-label="Select medicine" defaultSelected />
           <View $flexGrow="1">
@@ -123,8 +123,8 @@ export const WithSelection = meta.story({
             </Text>
           </View>
         </Flex>
-      </List.Item>,
-      <List.Item key="5">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <CheckBox aria-label="Select travelling" />
           <View $flexGrow="1">
@@ -137,8 +137,8 @@ export const WithSelection = meta.story({
             </Text>
           </View>
         </Flex>
-      </List.Item>,
-      <List.Item key="6">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <CheckBox aria-label="Select gaming" defaultSelected />
           <View $flexGrow="1">
@@ -151,7 +151,7 @@ export const WithSelection = meta.story({
             </Text>
           </View>
         </Flex>
-      </List.Item>,
-    ],
-  },
+      </List.Item>
+    </List>
+  ),
 });

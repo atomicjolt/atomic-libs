@@ -25,16 +25,19 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
+  render: (args) => (
+    <ComboInput {...args}>
+      <MaterialIcon icon="search" />
+      <Input placeholder="Search" />
+    </ComboInput>
+  ),
   args: {
-    children: [
-      <MaterialIcon icon="search" key="icon" />,
-      <Input placeholder="Search" key="actual-input" />,
-    ],
     padding: "both",
   },
 });
 
 export const Loading = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     isLoading: true,
@@ -43,16 +46,15 @@ export const Loading = meta.story({
 });
 
 export const NumberInputWithSearch = meta.story({
-  render: (args) => <ComboInput {...args}></ComboInput>,
+  render: (args) => (
+    <ComboInput {...args}>
+      <Input />
+      <Text $size="3">/10</Text>
+      <IconButton icon="search" variant="ghost" />
+    </ComboInput>
+  ),
   args: {
     padding: "left",
-    children: [
-      <Input key="input" />,
-      <Text key="text" $size="3">
-        /10
-      </Text>,
-      <IconButton icon="search" variant="ghost" key="icon" />,
-    ],
   },
 });
 

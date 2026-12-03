@@ -127,7 +127,7 @@ export const Primary = meta.story({
 /** `defaultOpen` on `ToolTipTrigger` opens the tooltip on the first render.
  * After that it opens and closes as usual. */
 export const DefaultOpen = meta.story({
-  render: Primary.input.render,
+  ...Primary.input,
   args: {
     defaultOpen: true,
   },

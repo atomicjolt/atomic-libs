@@ -18,12 +18,12 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({
-  args: {
-    children: [
-      <Label key="label">Label</Label>,
-      <Message key="message">Message</Message>,
-      <Input key="input" />,
-      <ErrorMessage key="error">Error Message</ErrorMessage>,
-    ],
-  },
+  render: (args) => (
+    <Field {...args}>
+      <Label>Label</Label>
+      <Message>Message</Message>
+      <Input />
+      <ErrorMessage>Error Message</ErrorMessage>
+    </Field>
+  ),
 });

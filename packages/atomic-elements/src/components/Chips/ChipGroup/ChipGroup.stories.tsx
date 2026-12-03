@@ -20,6 +20,10 @@ const {
 const meta = preview.meta({
   title: "Content/Chips/ChipGroup",
   component: ChipGroup,
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   parameters: {
     layout: "centered",
     cssprops: { chip },
@@ -44,26 +48,21 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
+  render: (args) => (
+    <ChipGroup {...args}>
+      <Chip id="news">News</Chip>
+      <Chip id="travel">Travel</Chip>
+      <Chip id="gaming">Gaming</Chip>
+      <Chip id="shopping">Shopping</Chip>
+    </ChipGroup>
+  ),
   args: {
     label: "Chip Group",
-    children: [
-      <Chip key="news" id="news">
-        News
-      </Chip>,
-      <Chip key="travel" id="travel">
-        Travel
-      </Chip>,
-      <Chip key="gaming" id="gaming">
-        Gaming
-      </Chip>,
-      <Chip key="shopping" id="shopping">
-        Shopping
-      </Chip>,
-    ],
   },
 });
 
 export const RemoveChip = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     onRemove: fn(),
@@ -71,6 +70,7 @@ export const RemoveChip = meta.story({
 });
 
 export const MultipleSelection = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     selectionMode: "multiple",
@@ -79,6 +79,7 @@ export const MultipleSelection = meta.story({
 });
 
 export const DisabledChips = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     disabledKeys: ["shopping"],
@@ -86,6 +87,7 @@ export const DisabledChips = meta.story({
 });
 
 export const InlineLabel = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     labelPlacement: "inline",
@@ -93,6 +95,7 @@ export const InlineLabel = meta.story({
 });
 
 export const WithMessage = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     message: "Pick the topics you're interested in",
@@ -100,6 +103,7 @@ export const WithMessage = meta.story({
 });
 
 export const WithError = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     isInvalid: true,

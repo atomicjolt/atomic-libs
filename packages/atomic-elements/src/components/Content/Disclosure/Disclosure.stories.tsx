@@ -26,13 +26,10 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: {
-    onExpandedChange: fn(),
-    children: [
-      <Disclosure.Trigger key="trigger">
-        Additional Information
-      </Disclosure.Trigger>,
-      <Disclosure.Panel key="panel">
+  render: (args) => (
+    <Disclosure {...args}>
+      <Disclosure.Trigger>Additional Information</Disclosure.Trigger>
+      <Disclosure.Panel>
         <p style={{ fontSize: "2rem" }}>
           Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque
           ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum
@@ -42,19 +39,21 @@ export const Primary = meta.story({
           autem voluptatum asperiores blanditiis. Sint delectus perspiciatis
           accusantium eaque nemo inventore!
         </p>
-      </Disclosure.Panel>,
-    ],
+      </Disclosure.Panel>
+    </Disclosure>
+  ),
+  args: {
+    onExpandedChange: fn(),
   },
 });
 
 export const CustomTrigger = meta.story({
-  args: {
-    ...Primary.input.args,
-    children: [
-      <Button slot="trigger" key="button" variant="secondary">
+  render: (args) => (
+    <Disclosure {...args}>
+      <Button slot="trigger" variant="secondary">
         Additional Information
-      </Button>,
-      <Disclosure.Panel key="panel">
+      </Button>
+      <Disclosure.Panel>
         <p style={{ fontSize: "2rem" }}>
           Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque
           ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum
@@ -64,25 +63,26 @@ export const CustomTrigger = meta.story({
           autem voluptatum asperiores blanditiis. Sint delectus perspiciatis
           accusantium eaque nemo inventore!
         </p>
-      </Disclosure.Panel>,
-    ],
+      </Disclosure.Panel>
+    </Disclosure>
+  ),
+  args: {
+    onExpandedChange: fn(),
   },
 });
 
 export const TriggerIcons = meta.story({
-  args: {
-    ...Primary.input.args,
-    children: [
+  render: (args) => (
+    <Disclosure {...args}>
       <Disclosure.Trigger
-        key="trigger"
         icons={{
           expanded: "remove",
           collapsed: "add",
         }}
       >
         Additional Information
-      </Disclosure.Trigger>,
-      <Disclosure.Panel key="panel">
+      </Disclosure.Trigger>
+      <Disclosure.Panel>
         <p style={{ fontSize: "2rem" }}>
           Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque
           ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum
@@ -92,12 +92,16 @@ export const TriggerIcons = meta.story({
           autem voluptatum asperiores blanditiis. Sint delectus perspiciatis
           accusantium eaque nemo inventore!
         </p>
-      </Disclosure.Panel>,
-    ],
+      </Disclosure.Panel>
+    </Disclosure>
+  ),
+  args: {
+    onExpandedChange: fn(),
   },
 });
 
 export const DefaultExpanded = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     defaultExpanded: true,
@@ -105,6 +109,7 @@ export const DefaultExpanded = meta.story({
 });
 
 export const Disabled = meta.story({
+  ...Primary.input,
   args: {
     ...Primary.input.args,
     isDisabled: true,

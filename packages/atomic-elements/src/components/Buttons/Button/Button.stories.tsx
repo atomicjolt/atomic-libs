@@ -247,9 +247,13 @@ export const WithIcon = meta.story({
       control: false,
     },
   },
+  render: (args) => (
+    <Button {...args}>
+      <MaterialIcon icon="add" />
+      Primary
+    </Button>
+  ),
   args: {
-    ...Primary.input.args,
-    children: [<MaterialIcon icon="add" key="add" />, "Primary"],
     variant: "primary",
   },
 });

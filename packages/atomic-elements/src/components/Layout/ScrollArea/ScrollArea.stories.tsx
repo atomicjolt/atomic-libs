@@ -24,98 +24,68 @@ const gradient =
   "linear-gradient(135deg, #2a7b9b 0%, #57c785 50%, #eddd53 100%)";
 
 export const Vertical = meta.story({
-  args: {
-    children: [
-      <Flex
-        $direction="row"
-        $width="100%"
-        $height="100%"
-        $gap="1"
-        key="vertical"
-      >
+  render: (args) => (
+    <ScrollArea {...args}>
+      <Flex $direction="row" $width="100%" $height="100%" $gap="1">
         <ScrollArea.Viewport style={{ height: 900 }}>
           <View $height="4000px" $width="1000px" $bg={gradient} />
         </ScrollArea.Viewport>
 
         <ScrollArea.Bar orientation="vertical" />
-      </Flex>,
-    ],
-  },
+      </Flex>
+    </ScrollArea>
+  ),
 });
 
 export const Horizontal = meta.story({
-  args: {
-    children: [
-      <Flex
-        $direction="column"
-        $width="100%"
-        $height="100%"
-        $gap="1"
-        key="horizontal"
-      >
+  render: (args) => (
+    <ScrollArea {...args}>
+      <Flex $direction="column" $width="100%" $height="100%" $gap="1">
         <ScrollArea.Viewport style={{ width: 900, height: 300 }}>
           <View $width="4000px" $height="100%" $bg={gradient} />
         </ScrollArea.Viewport>
 
         <ScrollArea.Bar orientation="horizontal" />
-      </Flex>,
-    ],
-  },
+      </Flex>
+    </ScrollArea>
+  ),
 });
 
 export const HorizontalAbove = meta.story({
-  args: {
-    children: [
-      <Flex
-        $direction="column"
-        $width="100%"
-        $height="100%"
-        $gap="1"
-        key="horizontal-above"
-      >
+  render: (args) => (
+    <ScrollArea {...args}>
+      <Flex $direction="column" $width="100%" $height="100%" $gap="1">
         <ScrollArea.Bar orientation="horizontal" />
         <ScrollArea.Viewport style={{ width: 900, height: 300 }}>
           <View $width="4000px" $height="100%" $bg={gradient} />
         </ScrollArea.Viewport>
-      </Flex>,
-    ],
-  },
+      </Flex>
+    </ScrollArea>
+  ),
 });
 
 export const AlwaysShowBar = meta.story({
-  args: {
-    children: [
-      <Flex
-        $direction="column"
-        $width="100%"
-        $height="100%"
-        $gap="1"
-        key="always"
-      >
+  render: (args) => (
+    <ScrollArea {...args}>
+      <Flex $direction="column" $width="100%" $height="100%" $gap="1">
         <ScrollArea.Viewport style={{ width: 900, height: 300 }}>
           <View $width="100%" $height="100%" $bg={gradient} />
         </ScrollArea.Viewport>
         <ScrollArea.Bar orientation="horizontal" show="always" />
-      </Flex>,
-    ],
-  },
+      </Flex>
+    </ScrollArea>
+  ),
 });
 
 export const ReserveSpace = meta.story({
-  args: {
-    children: [
-      <Flex
-        $direction="column"
-        $width="100%"
-        $height="100%"
-        $gap="1"
-        key="reserve-space"
-      >
+  render: (args) => (
+    <ScrollArea {...args}>
+      <Flex $direction="column" $width="100%" $height="100%" $gap="1">
         <ScrollArea.Viewport style={{ width: 900, height: 300 }}>
           <View $width="100%" $height="100%" $bg={gradient} />
         </ScrollArea.Viewport>
         <ScrollArea.Bar orientation="horizontal" reserveSpace />
-      </Flex>,
-    ],
-  },
+      </Flex>
+    </ScrollArea>
+  ),
 });
