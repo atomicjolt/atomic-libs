@@ -115,6 +115,23 @@ describe("semantic tokens", () => {
     }
   });
 
+  it("subtle surfaces differ from the surfaces they sit on", () => {
+    const pairs: [string, string][] = [
+      ["background-clr-subtle", "background-clr"],
+      ["background-clr-raised-subtle", "background-clr-raised"],
+    ];
+    for (const scheme of Object.keys(defaultTheme.colorSchemes)) {
+      for (const [subtle, surface] of pairs) {
+        expect
+          .soft(
+            resolveToLiteral(defaultTheme, subtle, scheme),
+            `${scheme}: ${subtle} vs ${surface}`
+          )
+          .not.toBe(resolveToLiteral(defaultTheme, surface, scheme));
+      }
+    }
+  });
+
   it("color props accept palette, semantic and deprecated names", () => {
     for (const name of ["neutral100", "text-clr-secondary", "text-clr-alt"]) {
       expect(textColor({ $color: name, theme: defaultTheme })).toEqual({

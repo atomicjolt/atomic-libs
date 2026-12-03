@@ -17,6 +17,8 @@ export const semanticColors = {
   "background-clr-strong": "{neutral400}",
   "background-clr-disabled": "{neutral300}",
   "background-clr-raised": "{background-clr}",
+  // A subtle surface on a raised one, such as a panel in a raised card
+  "background-clr-raised-subtle": "{background-clr-subtle}",
   "background-clr-inverted": "{neutral800}",
   "backdrop-clr": "hsla(0, 0%, 100%, 0.75)",
 
@@ -145,6 +147,8 @@ export const darkColors = {
   "background-clr-strong": "{neutral500}",
   "background-clr-disabled": "{neutral700}",
   "background-clr-raised": "{neutral800}",
+  // background-clr-subtle is the raised color in dark, so step lighter
+  "background-clr-raised-subtle": "{neutral700}",
   "background-clr-inverted": "{neutral100}",
   "backdrop-clr": "hsla(221, 39%, 11%, 0.75)",
 

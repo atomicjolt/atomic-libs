@@ -3,24 +3,35 @@ import { useRenderProps } from "@hooks/useRenderProps";
 import { Text, TextProps } from "@components/Typography/Text";
 import { ViewProps } from "@components/Layout/View";
 import { Grid, GridProps } from "@components/Layout/Grid";
-import { ElementWrapper, RenderBaseProps } from "../../../types";
+import {
+  CanHaveVariant,
+  ElementWrapper,
+  RenderBaseProps,
+} from "../../../types";
 import { Flex, FlexProps } from "../../Layout/Flex";
 import { StyledCardPanel, CardWrapper, StyleProps } from "./Card.styles";
 
 export interface CardProps
   extends RenderBaseProps<never>,
     ElementWrapper<HTMLDivElement>,
-    StyleProps {}
+    StyleProps,
+    CanHaveVariant<"raised"> {}
 
-/** Card component groups a set of related pieces of content and actions */
+/**
+ * Card component groups a set of related pieces of content and actions.
+ *
+ * Use `variant="raised"` for a card that floats above the page, such as the
+ * surface of a `Popover`: it gets a raised background and a shadow.
+ */
 export function Card(props: CardProps) {
-  const { children, className, style, ...rest } = props;
+  const { children, className, style, variant, ...rest } = props;
 
   const renderProps = useRenderProps({
     componentClassName: "aje-card",
     children,
     className,
     style,
+    variant,
   });
 
   return (
@@ -57,12 +68,12 @@ function CardPanel(props: ViewProps) {
 
 /** Card Stack. Wraps a set of Card.Panel components in a flex container with column direction */
 function CardStack(props: FlexProps) {
-  return <Flex $gap="var(--card-padding)" $direction="column" {...props} />;
+  return <Flex $gap="var(--card-gap)" $direction="column" {...props} />;
 }
 
 /** Card Columns. Wraps a set of Card.Panel components in a flex container */
 function CardColumns(props: FlexProps) {
-  return <Flex $gap="var(--card-padding)" {...props} />;
+  return <Flex $gap="var(--card-gap)" {...props} />;
 }
 
 /** Card Title */
@@ -72,16 +83,31 @@ function CardTitle(props: TextProps) {
 
 /** Card Header. Wraps Card.Title and optionally some actions. Handles padding */
 function CardHeader(props: FlexProps) {
-  return <Flex $gap="2" $mb="var(--card-padding)" $align="center" {...props} />;
+  return <Flex $gap="2" $mb="var(--card-gap)" $align="center" {...props} />;
+}
+
+/** Card Footer. Holds the card's actions, aligned to the end. Handles padding */
+function CardFooter(props: FlexProps) {
+  return (
+    <Flex
+      $gap="2"
+      $mt="var(--card-gap)"
+      $align="center"
+      $justify="end"
+      {...props}
+    />
+  );
 }
 
 /** Card Grid. Wraps a set of Card.Panel components in a grid container */
 function CardGrid(props: GridProps) {
-  return <Grid $gap="var(--card-padding)" {...props} />;
+  return <Grid $gap="var(--card-gap)" {...props} />;
 }
 
 Card.Header = CardHeader;
 setDisplayName(CardHeader, "Card.Header");
+Card.Footer = CardFooter;
+setDisplayName(CardFooter, "Card.Footer");
 Card.Title = CardTitle;
 setDisplayName(CardTitle, "Card.Title");
 Card.Panel = CardPanel;

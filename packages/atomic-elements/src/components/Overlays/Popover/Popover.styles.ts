@@ -43,6 +43,19 @@ export const PopoverContent = styled.div<{
     --popover-padding: var(--popup-padding);
   }
 
+  /* A raised Card as the surface. The card draws its own background, border
+     and shadow; the popover only positions it. The popover's overflow would
+     clip the card's shadow, so the card scrolls instead. */
+  &:has(> .aje-card--raised) {
+    --popover-min-height: auto;
+    overflow: visible;
+
+    & > .aje-card--raised {
+      max-height: inherit;
+      overflow-y: auto;
+    }
+  }
+
   &.aje-popover--datepicker {
     --popover-min-height: auto;
     --popover-box-shadow: var(--shadow-md);
