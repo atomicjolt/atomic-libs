@@ -1,0 +1,6 @@
+import{n as e,o as t}from"./rolldown-runtime-DUjHZjTj.js";import{Dt as n,R as r,dt as i,z as a}from"./iframe-Dr8HJHax.js";import{i as o,r as s}from"./utils-Xr9FwcOv.js";import{n as c,t as l}from"./filterDOMProps-PICRmxyX.js";import{n as u,r as d}from"./useRenderProps-DKVCi9C1.js";import{n as f,t as p}from"./mixins-598yE0wi.js";import{n as m,t as h}from"./ErrorMessage.context-8CnRo0Hy.js";var g,_,v,y;function b(){return(b=e((()=>{g=t(n(),1),a(),p(),s(),u(),m(),c(),_=i(),v=r.p`
+  ${f.Bold}
+  font-size: 1.3rem;
+  margin: 3px 0 0;
+  color: var(--error-clr);
+`,y=g.forwardRef(function(e,t){[e,t]=o(h,e,t);let{className:n,size:r=`medium`,as:i=`p`,isInvalid:a,children:s,...c}=e,u=d({componentClassName:n,size:r});if(a)return(0,_.jsx)(v,{as:i,ref:t,...u,...l(c),children:s})})})))()}export{b as n,y as t};

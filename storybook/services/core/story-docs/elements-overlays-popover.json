@@ -4,7 +4,7 @@
       "id": "elements-overlays-popover",
       "name": "Popover",
       "path": "./packages/atomic-elements/src/components/Overlays/Popover/Popover.stories.tsx",
-      "import": "import {\n  Button,\n  Flex,\n  Item,\n  Menu,\n  MenuTrigger,\n  OverlayTrigger,\n  Popover,\n  Text,\n  ToggleSwitch,\n} from '@atomicjolt/atomic-elements';",
+      "import": "import {\n  Button,\n  Card,\n  Flex,\n  Item,\n  Menu,\n  MenuTrigger,\n  OverlayTrigger,\n  Popover,\n  Text,\n  ToggleSwitch,\n} from '@atomicjolt/atomic-elements';",
       "stories": {
         "elements-overlays-popover--default": {
           "id": "elements-overlays-popover--default",
@@ -146,6 +146,27 @@
             "\n    style={{ width: \"var(--trigger-width)\" }}\n  >\n    <Text $size=\"3\">\n      This popover is exactly as wide as the button that opened it.\n    </Text>\n  </Popover>\n</OverlayTrigger>;"
           ],
           "description": "The popover sets `--trigger-width` to the trigger's width, so it can match\nit, as here. A function child receives the same value as `triggerWidth`."
+        },
+        "elements-overlays-popover--with-card": {
+          "id": "elements-overlays-popover--with-card",
+          "name": "With Card",
+          "snippet": "const WithCard = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <OverlayTrigger isOpen={isOpen} onOpenChange={setIsOpen}>\n      <Button variant=\"secondary\">Notification settings</Button>\n      <Popover style={{ width: \"320px\" }}>\n        <Card variant=\"raised\">\n          <Card.Header>\n            <Card.Title>Notifications</Card.Title>\n          </Card.Header>\n          <Card.Panel>\n            <Flex $direction=\"column\" $gap=\"3\">\n              <ToggleSwitch defaultSelected>\n                Email me about comments\n              </ToggleSwitch>\n              <ToggleSwitch>Email me weekly summaries</ToggleSwitch>\n            </Flex>\n          </Card.Panel>\n          <Card.Footer>\n            <Button variant=\"secondary\" onPress={() => setIsOpen(false)}>\n              Cancel\n            </Button>\n            <Button onPress={() => setIsOpen(false)}>Save</Button>\n          </Card.Footer>\n        </Card>\n      </Popover>\n    </OverlayTrigger>\n  );\n};",
+          "template": [
+            "const WithCard = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <OverlayTrigger isOpen={isOpen} onOpenChange={setIsOpen}>\n      <Button variant=\"secondary\">Notification settings</Button>\n      <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ width: \"320px\" }}>\n        <Card variant=\"raised\">\n          <Card.Header>\n            <Card.Title>Notifications</Card.Title>\n          </Card.Header>\n          <Card.Panel>\n            <Flex $direction=\"column\" $gap=\"3\">\n              <ToggleSwitch defaultSelected>\n                Email me about comments\n              </ToggleSwitch>\n              <ToggleSwitch>Email me weekly summaries</ToggleSwitch>\n            </Flex>\n          </Card.Panel>\n          <Card.Footer>\n            <Button variant=\"secondary\" onPress={() => setIsOpen(false)}>\n              Cancel\n            </Button>\n            <Button onPress={() => setIsOpen(false)}>Save</Button>\n          </Card.Footer>\n        </Card>\n      </Popover>\n    </OverlayTrigger>\n  );\n};"
+          ],
+          "description": "For a structured surface, leave out the `variant` and make a\n`<Card variant=\"raised\">` the popover's child: the card draws the\nbackground, border and shadow, and its header, panels and footer lay out\nthe content."
         },
         "elements-overlays-popover--with-menu": {
           "id": "elements-overlays-popover--with-menu",

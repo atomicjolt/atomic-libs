@@ -4,7 +4,7 @@
       "id": "elements-content-card",
       "name": "Card",
       "path": "./packages/atomic-elements/src/components/Content/Card/Card.stories.tsx",
-      "import": "import { Card, Divider, Flex, IconButton, Text } from '@atomicjolt/atomic-elements';",
+      "import": "import { Button, Card, Divider, Flex, IconButton, Text } from '@atomicjolt/atomic-elements';",
       "stories": {
         "elements-content-card--primary": {
           "id": "elements-content-card--primary",
@@ -119,6 +119,55 @@
             },
             ">\n  <Card.Header $justify=\"space-between\">\n    <Card.Title>Card Title</Card.Title>\n    <Flex $gap=\"2\">\n      <IconButton icon=\"add\" aria-label=\"Add\" />\n      <IconButton icon=\"delete\" aria-label=\"Delete\" />\n    </Flex>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n</Card>;"
           ]
+        },
+        "elements-content-card--with-footer": {
+          "id": "elements-content-card--with-footer",
+          "name": "With Footer",
+          "snippet": "const WithFooter = () => <Card style={{ maxWidth: \"420px\" }}>\n  <Card.Header>\n    <Card.Title>Archive course</Card.Title>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">\n      Students lose access to the course, but its grades and submissions\n      are kept.\n    </Text>\n  </Card.Panel>\n  <Card.Footer>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button>Archive</Button>\n  </Card.Footer>\n</Card>;",
+          "template": [
+            "const WithFooter = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ maxWidth: \"420px\" }}>\n  <Card.Header>\n    <Card.Title>Archive course</Card.Title>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">\n      Students lose access to the course, but its grades and submissions\n      are kept.\n    </Text>\n  </Card.Panel>\n  <Card.Footer>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button>Archive</Button>\n  </Card.Footer>\n</Card>;"
+          ],
+          "description": "`Card.Footer` holds the card's actions, aligned to the end."
+        },
+        "elements-content-card--raised": {
+          "id": "elements-content-card--raised",
+          "name": "Raised",
+          "snippet": "const Raised = () => <Card variant=\"raised\" style={{ maxWidth: \"320px\" }}>\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">A raised card floats above the page.</Text>\n  </Card.Panel>\n</Card>;",
+          "template": [
+            "const Raised = () => <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"raised\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ maxWidth: \"320px\" }}>\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">A raised card floats above the page.</Text>\n  </Card.Panel>\n</Card>;"
+          ],
+          "description": "`variant=\"raised\"` is for a card that floats above the page, such as the\nsurface of a `Popover`: it gets a raised background and a shadow. Restyle\nit with the `card-raised-*` theme tokens."
         }
       }
     }

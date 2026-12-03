@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/99 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">8/99 infos</a><span class="filter-pill ok" aria-disabled="true">378 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">36/378 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/99 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">8/99 infos</a><span class="filter-pill ok" aria-disabled="true">381 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">36/381 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -2677,16 +2677,19 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Card</h2>
       <div class="badges">
-        <label for="c-7-elements-content-card-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-7-elements-content-card-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-7-elements-content-card-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-7-elements-content-card-stories" class="badge ok as-toggle">8 stories</label>
         
-        <label for="c-7-elements-content-card-subcomponents" class="badge ok as-toggle">6 subcomponents</label>
+        <label for="c-7-elements-content-card-subcomponents" class="badge ok as-toggle">7 subcomponents</label>
       </div>
     </div>
     <div class="meta" title="./packages/atomic-elements/src/components/Content/Card/Card.stories.tsx">elements-content-card · ./packages/atomic-elements/src/components/Content/Card/Card.stories.tsx</div>
     
-    <div class="hint">Card component groups a set of related pieces of content and actions</div>
+    <div class="hint">Card component groups a set of related pieces of content and actions.
+
+Use `variant=&quot;raised&quot;` for a card that floats above the page, such as the
+surface of a `Popover`: it gets a raised background and a shadow.</div>
     
   </div>
 
@@ -2706,7 +2709,7 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Content/Card/index.tsx::Card</code></pre>
             <pre><code>Props:</code></pre>
@@ -2714,7 +2717,12 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
 
 className?: RenderClassName&lt;never&gt;
 
-style?: RenderStyle&lt;never&gt; | undefined</code></pre>
+style?: RenderStyle&lt;never&gt; | undefined
+
+/**
+ * Visual style of the component.
+ */
+variant?: SuggestStrings&lt;&quot;raised&quot;&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -2726,7 +2734,7 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Card, Divider, Flex, IconButton, Text } from '@atomicjolt/atomic-elements';</code></pre>
+                <pre><code>import { Button, Card, Divider, Flex, IconButton, Text } from '@atomicjolt/atomic-elements';</code></pre>
               </div>
           
           
@@ -2858,6 +2866,49 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
 &lt;/Card&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Footer</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`Card.Footer` holds the card&#39;s actions, aligned to the end.</div>
+              <pre><code>const WithFooter = () =&gt; &lt;Card style={{ maxWidth: &quot;420px&quot; }}&gt;
+  &lt;Card.Header&gt;
+    &lt;Card.Title&gt;Archive course&lt;/Card.Title&gt;
+  &lt;/Card.Header&gt;
+  &lt;Card.Panel&gt;
+    &lt;Text $size=&quot;3&quot;&gt;
+      Students lose access to the course, but its grades and submissions
+      are kept.
+    &lt;/Text&gt;
+  &lt;/Card.Panel&gt;
+  &lt;Card.Footer&gt;
+    &lt;Button variant=&quot;secondary&quot;&gt;Cancel&lt;/Button&gt;
+    &lt;Button&gt;Archive&lt;/Button&gt;
+  &lt;/Card.Footer&gt;
+&lt;/Card&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Raised</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`variant=&quot;raised&quot;` is for a card that floats above the page, such as the
+surface of a `Popover`: it gets a raised background and a shadow. Restyle
+it with the `card-raised-*` theme tokens.</div>
+              <pre><code>const Raised = () =&gt; &lt;Card variant=&quot;raised&quot; style={{ maxWidth: &quot;320px&quot; }}&gt;
+  &lt;Card.Header&gt;
+    &lt;Card.Title&gt;Card Title&lt;/Card.Title&gt;
+  &lt;/Card.Header&gt;
+  &lt;Card.Panel&gt;
+    &lt;Text $size=&quot;3&quot;&gt;A raised card floats above the page.&lt;/Text&gt;
+  &lt;/Card.Panel&gt;
+&lt;/Card&gt;;</code></pre>
+              
+            </div>
         </div>
     
     
@@ -2923,6 +2974,31 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
       <div class="hint">./packages/atomic-elements/src/components/Content/Card/index.tsx</div>
       
       <div class="hint">Card Panel. Wraps some content within a card</div>
+      
+      <pre><code>import { Card } from &#39;@atomicjolt/atomic-elements&#39;;</code></pre>
+      
+      
+      
+          <pre><code>Component: packages/atomic-elements/src/components/Content/Card/index.tsx::Card (react-component-meta)</code></pre>
+          <pre><code>as?: &quot;div&quot; | &quot;span&quot;
+
+children?: RenderChildren&lt;never&gt;
+
+className?: RenderClassName&lt;never&gt;
+
+style?: RenderStyle&lt;never&gt; | undefined</code></pre>
+    </div>
+  
+    <div class="note ok">
+      <div class="row">
+        <span class="ex-name">Card.Footer</span>
+        <span class="badge ok">
+          4 prop types
+        </span>
+      </div>
+      <div class="hint">./packages/atomic-elements/src/components/Content/Card/index.tsx</div>
+      
+      <div class="hint">Card Footer. Holds the card&#39;s actions, aligned to the end. Handles padding</div>
       
       <pre><code>import { Card } from &#39;@atomicjolt/atomic-elements&#39;;</code></pre>
       
@@ -18622,7 +18698,7 @@ variant?: SuggestStrings&lt;CustomSelectVariants&gt; | undefined</code></pre>
       <div class="badges">
         <label for="c-71-elements-overlays-popover-props" class="badge ok as-toggle">26 prop types</label>
         
-        <label for="c-71-elements-overlays-popover-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-71-elements-overlays-popover-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -18636,7 +18712,10 @@ Escape closes it.
 
 For content of your own, use `variant=&quot;popup&quot;`: a padded surface with a
 border and shadow. Without a variant it has no visual style of its own.
-Menus, selects and date pickers style it through their own variants.</div>
+Menus, selects and date pickers style it through their own variants.
+
+For a structured surface with a header, panels and actions, leave out the
+variant and make a `&lt;Card variant=&quot;raised&quot;&gt;` its child.</div>
     
   </div>
 
@@ -18810,6 +18889,7 @@ variant?: SuggestStrings&lt;&quot;menu&quot; | &quot;listbox&quot; | &quot;popup
                 </div>
                 <pre><code>import {
   Button,
+  Card,
   Flex,
   Item,
   Menu,
@@ -18906,6 +18986,47 @@ it, as here. A function child receives the same value as `triggerWidth`.</div>
     &lt;/Text&gt;
   &lt;/Popover&gt;
 &lt;/OverlayTrigger&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Card</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">For a structured surface, leave out the `variant` and make a
+`&lt;Card variant=&quot;raised&quot;&gt;` the popover&#39;s child: the card draws the
+background, border and shadow, and its header, panels and footer lay out
+the content.</div>
+              <pre><code>const WithCard = () =&gt; {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    &lt;OverlayTrigger isOpen={isOpen} onOpenChange={setIsOpen}&gt;
+      &lt;Button variant=&quot;secondary&quot;&gt;Notification settings&lt;/Button&gt;
+      &lt;Popover style={{ width: &quot;320px&quot; }}&gt;
+        &lt;Card variant=&quot;raised&quot;&gt;
+          &lt;Card.Header&gt;
+            &lt;Card.Title&gt;Notifications&lt;/Card.Title&gt;
+          &lt;/Card.Header&gt;
+          &lt;Card.Panel&gt;
+            &lt;Flex $direction=&quot;column&quot; $gap=&quot;3&quot;&gt;
+              &lt;ToggleSwitch defaultSelected&gt;
+                Email me about comments
+              &lt;/ToggleSwitch&gt;
+              &lt;ToggleSwitch&gt;Email me weekly summaries&lt;/ToggleSwitch&gt;
+            &lt;/Flex&gt;
+          &lt;/Card.Panel&gt;
+          &lt;Card.Footer&gt;
+            &lt;Button variant=&quot;secondary&quot; onPress={() =&gt; setIsOpen(false)}&gt;
+              Cancel
+            &lt;/Button&gt;
+            &lt;Button onPress={() =&gt; setIsOpen(false)}&gt;Save&lt;/Button&gt;
+          &lt;/Card.Footer&gt;
+        &lt;/Card&gt;
+      &lt;/Popover&gt;
+    &lt;/OverlayTrigger&gt;
+  );
+};</code></pre>
               
             </div>
             <div class="note ok">

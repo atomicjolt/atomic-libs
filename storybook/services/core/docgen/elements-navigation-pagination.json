@@ -1041,6 +1041,25 @@
                   }
                 ]
               },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "SuggestStrings<ButtonVariants> | undefined"
+                },
+                "description": "Visual style of the component.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "HasVariant",
+                  "fileName": "packages/atomic-elements/src/types/common.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "HasVariant",
+                    "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              },
               "isLoading": {
                 "name": "isLoading",
                 "required": false,
@@ -1075,25 +1094,6 @@
                 "declarations": [
                   {
                     "name": "TypeLiteral",
-                    "fileName": "packages/atomic-elements/src/types/common.ts"
-                  }
-                ]
-              },
-              "variant": {
-                "name": "variant",
-                "required": false,
-                "type": {
-                  "name": "SuggestStrings<ButtonVariants> | undefined"
-                },
-                "description": "Visual style of the component.",
-                "defaultValue": null,
-                "parent": {
-                  "name": "HasVariant",
-                  "fileName": "packages/atomic-elements/src/types/common.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "HasVariant",
                     "fileName": "packages/atomic-elements/src/types/common.ts"
                   }
                 ]
@@ -8228,6 +8228,20 @@
                 }
               }
             },
+            "variant": {
+              "name": "variant",
+              "description": "Visual style of the component.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SuggestStrings<ButtonVariants> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SuggestStrings<ButtonVariants> | undefined"
+                }
+              }
+            },
             "isLoading": {
               "name": "isLoading",
               "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
@@ -8251,20 +8265,6 @@
               "table": {
                 "type": {
                   "summary": "string"
-                }
-              }
-            },
-            "variant": {
-              "name": "variant",
-              "description": "Visual style of the component.",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "SuggestStrings<ButtonVariants> | undefined"
-              },
-              "table": {
-                "type": {
-                  "summary": "SuggestStrings<ButtonVariants> | undefined"
                 }
               }
             },
@@ -11207,6 +11207,25 @@
                   }
                 ]
               },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "SuggestStrings<ButtonVariants> | undefined"
+                },
+                "description": "Visual style of the component.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "HasVariant",
+                  "fileName": "packages/atomic-elements/src/types/common.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "HasVariant",
+                    "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              },
               "isLoading": {
                 "name": "isLoading",
                 "required": false,
@@ -11241,25 +11260,6 @@
                 "declarations": [
                   {
                     "name": "TypeLiteral",
-                    "fileName": "packages/atomic-elements/src/types/common.ts"
-                  }
-                ]
-              },
-              "variant": {
-                "name": "variant",
-                "required": false,
-                "type": {
-                  "name": "SuggestStrings<ButtonVariants> | undefined"
-                },
-                "description": "Visual style of the component.",
-                "defaultValue": null,
-                "parent": {
-                  "name": "HasVariant",
-                  "fileName": "packages/atomic-elements/src/types/common.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "HasVariant",
                     "fileName": "packages/atomic-elements/src/types/common.ts"
                   }
                 ]
@@ -18394,6 +18394,20 @@
                 }
               }
             },
+            "variant": {
+              "name": "variant",
+              "description": "Visual style of the component.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SuggestStrings<ButtonVariants> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SuggestStrings<ButtonVariants> | undefined"
+                }
+              }
+            },
             "isLoading": {
               "name": "isLoading",
               "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
@@ -18417,20 +18431,6 @@
               "table": {
                 "type": {
                   "summary": "string"
-                }
-              }
-            },
-            "variant": {
-              "name": "variant",
-              "description": "Visual style of the component.",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "SuggestStrings<ButtonVariants> | undefined"
-              },
-              "table": {
-                "type": {
-                  "summary": "SuggestStrings<ButtonVariants> | undefined"
                 }
               }
             },
@@ -21373,6 +21373,25 @@
                   }
                 ]
               },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "SuggestStrings<ButtonVariants> | undefined"
+                },
+                "description": "Visual style of the component.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "HasVariant",
+                  "fileName": "packages/atomic-elements/src/types/common.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "HasVariant",
+                    "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              },
               "isLoading": {
                 "name": "isLoading",
                 "required": false,
@@ -21407,25 +21426,6 @@
                 "declarations": [
                   {
                     "name": "TypeLiteral",
-                    "fileName": "packages/atomic-elements/src/types/common.ts"
-                  }
-                ]
-              },
-              "variant": {
-                "name": "variant",
-                "required": false,
-                "type": {
-                  "name": "SuggestStrings<ButtonVariants> | undefined"
-                },
-                "description": "Visual style of the component.",
-                "defaultValue": null,
-                "parent": {
-                  "name": "HasVariant",
-                  "fileName": "packages/atomic-elements/src/types/common.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "HasVariant",
                     "fileName": "packages/atomic-elements/src/types/common.ts"
                   }
                 ]
@@ -28560,6 +28560,20 @@
                 }
               }
             },
+            "variant": {
+              "name": "variant",
+              "description": "Visual style of the component.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SuggestStrings<ButtonVariants> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SuggestStrings<ButtonVariants> | undefined"
+                }
+              }
+            },
             "isLoading": {
               "name": "isLoading",
               "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
@@ -28583,20 +28597,6 @@
               "table": {
                 "type": {
                   "summary": "string"
-                }
-              }
-            },
-            "variant": {
-              "name": "variant",
-              "description": "Visual style of the component.",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "SuggestStrings<ButtonVariants> | undefined"
-              },
-              "table": {
-                "type": {
-                  "summary": "SuggestStrings<ButtonVariants> | undefined"
                 }
               }
             },
@@ -31539,6 +31539,25 @@
                   }
                 ]
               },
+              "variant": {
+                "name": "variant",
+                "required": false,
+                "type": {
+                  "name": "SuggestStrings<ButtonVariants> | undefined"
+                },
+                "description": "Visual style of the component.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "HasVariant",
+                  "fileName": "packages/atomic-elements/src/types/common.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "HasVariant",
+                    "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              },
               "isLoading": {
                 "name": "isLoading",
                 "required": false,
@@ -31573,25 +31592,6 @@
                 "declarations": [
                   {
                     "name": "TypeLiteral",
-                    "fileName": "packages/atomic-elements/src/types/common.ts"
-                  }
-                ]
-              },
-              "variant": {
-                "name": "variant",
-                "required": false,
-                "type": {
-                  "name": "SuggestStrings<ButtonVariants> | undefined"
-                },
-                "description": "Visual style of the component.",
-                "defaultValue": null,
-                "parent": {
-                  "name": "HasVariant",
-                  "fileName": "packages/atomic-elements/src/types/common.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "HasVariant",
                     "fileName": "packages/atomic-elements/src/types/common.ts"
                   }
                 ]
@@ -38726,6 +38726,20 @@
                 }
               }
             },
+            "variant": {
+              "name": "variant",
+              "description": "Visual style of the component.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SuggestStrings<ButtonVariants> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SuggestStrings<ButtonVariants> | undefined"
+                }
+              }
+            },
             "isLoading": {
               "name": "isLoading",
               "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
@@ -38749,20 +38763,6 @@
               "table": {
                 "type": {
                   "summary": "string"
-                }
-              }
-            },
-            "variant": {
-              "name": "variant",
-              "description": "Visual style of the component.",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "SuggestStrings<ButtonVariants> | undefined"
-              },
-              "table": {
-                "type": {
-                  "summary": "SuggestStrings<ButtonVariants> | undefined"
                 }
               }
             },

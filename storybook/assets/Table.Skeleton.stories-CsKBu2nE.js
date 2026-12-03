@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t,r as n}from"./iframe-Dr8HJHax.js";import{n as r,t as i}from"./Table.component-C-5-iHBC.js";var a,o,s,c;function l(){return(l=e((()=>{t(),r(),a=n.meta({title:`Content/Table/Skeleton`,component:i.Skeleton,parameters:{layout:`padded`},argTypes:{columns:{control:{type:`number`,min:1},description:`Number of columns in the table`},rows:{control:{type:`number`,min:1},description:`Number of rows in the table`,table:{defaultValue:{summary:`10`}}}},args:{columns:3,"aria-label":`Loading table`}}),o=a.story({}),s=a.story({args:{columns:5,rows:3}}),c=[`Primary`,`FewRows`],o.input.parameters={...o.input.parameters,docs:{...o.input.parameters?.docs,source:{originalSource:`meta.story({})`,...o.input.parameters?.docs?.source},description:{story:`Ten rows, the default.`,...o.input.parameters?.docs?.description}}},s.input.parameters={...s.input.parameters,docs:{...s.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    columns: 5,
+    rows: 3,
+  },
+})`,...s.input.parameters?.docs?.source},description:{story:`Match the table that will replace it, so the layout doesn't jump when the
+data arrives.`,...s.input.parameters?.docs?.description}}}})))()}l();export{s as FewRows,o as Primary,c as __namedExportsOrder};

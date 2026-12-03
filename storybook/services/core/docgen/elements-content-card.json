@@ -4,7 +4,7 @@
       "id": "elements-content-card",
       "path": "./packages/atomic-elements/src/components/Content/Card/Card.stories.tsx",
       "name": "Card",
-      "description": "Card component groups a set of related pieces of content and actions",
+      "description": "Card component groups a set of related pieces of content and actions.\n\nUse `variant=\"raised\"` for a card that floats above the page, such as the\nsurface of a `Popover`: it gets a raised background and a shadow.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Card",
@@ -65,6 +65,25 @@
               {
                 "name": "RenderStyleProps",
                 "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "SuggestStrings<\"raised\"> | undefined"
+            },
+            "description": "Visual style of the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HasVariant",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasVariant",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
               }
             ]
           }
@@ -442,6 +461,167 @@
                   {
                     "name": "ViewProps",
                     "fileName": "packages/atomic-elements/src/components/Layout/View/View.component.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"span\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "span"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"span\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "Card.Footer": {
+          "name": "Card.Footer",
+          "path": "./packages/atomic-elements/src/components/Content/Card/index.tsx",
+          "description": "Card Footer. Holds the card's actions, aligned to the end. Handles padding",
+          "import": "import { Card } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Card.Footer",
+            "exportName": "Card",
+            "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"span\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"span\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FlexProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FlexProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
                   }
                 ]
               },
@@ -1091,6 +1271,20 @@
           "table": {
             "type": {
               "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SuggestStrings<\"raised\"> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SuggestStrings<\"raised\"> | undefined"
             }
           }
         }

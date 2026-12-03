@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t,r as n,u as r,v as i}from"./iframe-Dr8HJHax.js";import{n as a,t as o}from"./BouncingDots.component-Bd4U38GE.js";import{C as s,t as c,y as l}from"./helpers-Bw3aO825.js";var u,d,f;function p(){return(p=e((()=>{t(),a(),s(),i(),u=n.meta({title:`Feedback/Animations/BouncingDots`,component:o,parameters:{layout:`centered`,cssprops:{animation:r}},argTypes:{...l,...c}}),d=u.story({args:{}}),f=[`Primary`],d.input.parameters={...d.input.parameters,docs:{...d.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {},
+})`,...d.input.parameters?.docs?.source}}}})))()}p();export{d as Primary,f as __namedExportsOrder};

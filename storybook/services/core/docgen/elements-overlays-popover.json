@@ -4,7 +4,7 @@
       "id": "elements-overlays-popover",
       "path": "./packages/atomic-elements/src/components/Overlays/Popover/Popover.stories.tsx",
       "name": "Popover",
-      "description": "An overlay positioned next to a target, such as a panel that opens from a\nbutton. Put it in an `OverlayTrigger` after its trigger, or position it\nyourself with `triggerRef` and `isOpen`. Clicking outside it or pressing\nEscape closes it.\n\nFor content of your own, use `variant=\"popup\"`: a padded surface with a\nborder and shadow. Without a variant it has no visual style of its own.\nMenus, selects and date pickers style it through their own variants.",
+      "description": "An overlay positioned next to a target, such as a panel that opens from a\nbutton. Put it in an `OverlayTrigger` after its trigger, or position it\nyourself with `triggerRef` and `isOpen`. Clicking outside it or pressing\nEscape closes it.\n\nFor content of your own, use `variant=\"popup\"`: a padded surface with a\nborder and shadow. Without a variant it has no visual style of its own.\nMenus, selects and date pickers style it through their own variants.\n\nFor a structured surface with a header, panels and actions, leave out the\nvariant and make a `<Card variant=\"raised\">` its child.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Popover",
