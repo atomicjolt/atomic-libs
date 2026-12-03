@@ -1,8 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "#.storybook/preview";
 import { Form } from "../components/Form.js";
-import { DOCS_URL, describe, FormsDocsPage, useStorySubmit, withSubmittedValues } from "./FormStory.js";
+import {
+  DOCS_URL,
+  describe,
+  FormsDocsPage,
+  useStorySubmit,
+  withSubmittedValues,
+} from "./FormStory.js";
 
-const meta: Meta = {
+const meta = preview.meta({
   title: "Composed Fields",
   decorators: [withSubmittedValues],
   parameters: {
@@ -17,12 +23,9 @@ const meta: Meta = {
       },
     },
   },
-};
+});
 
-export default meta;
-type Story = StoryObj;
-
-export const SideBySide: Story = {
+export const SideBySide = meta.story({
   render: function Render() {
     return (
       <Form onSubmit={useStorySubmit()}>
@@ -34,7 +37,9 @@ export const SideBySide: Story = {
         />
         <Form.TextField name="composed" isRequired="This field is required">
           <Form.Label>Composed</Form.Label>
-          <Form.Message>Form.TextField, with the message above the input</Form.Message>
+          <Form.Message>
+            Form.TextField, with the message above the input
+          </Form.Message>
           <Form.Input />
           <Form.ErrorMessage />
         </Form.TextField>
@@ -44,12 +49,12 @@ export const SideBySide: Story = {
   },
   parameters: {
     docs: describe(
-      "The same required field both ways. Submit empty: inside a composed field, `<Form.ErrorMessage />` with no children shows the field's validation message.",
+      "The same required field both ways. Submit empty: inside a composed field, `<Form.ErrorMessage />` with no children shows the field's validation message."
     ),
   },
-};
+});
 
-export const CustomErrorText: Story = {
+export const CustomErrorText = meta.story({
   render: function Render() {
     return (
       <Form onSubmit={useStorySubmit()}>
@@ -60,11 +65,17 @@ export const CustomErrorText: Story = {
         >
           <Form.Label>Seats</Form.Label>
           <Form.Input />
-          <Form.ErrorMessage>Enter how many seats you need (1 or more)</Form.ErrorMessage>
+          <Form.ErrorMessage>
+            Enter how many seats you need (1 or more)
+          </Form.ErrorMessage>
         </Form.NumberField>
         <Form.SubmitButton>Submit</Form.SubmitButton>
       </Form>
     );
   },
-  parameters: { docs: describe("Children of `Form.ErrorMessage` replace the validation message.") },
-};
+  parameters: {
+    docs: describe(
+      "Children of `Form.ErrorMessage` replace the validation message."
+    ),
+  },
+});

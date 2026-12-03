@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { Select } from ".";
 
@@ -10,11 +10,15 @@ const {
   ...SelectInputControls
 } = InputControls;
 
-const meta: Meta<typeof Select> = {
+const meta = preview.meta({
   title: "Inputs/Selection/Select",
   component: Select,
   parameters: {
     layout: "centered",
+  },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
   },
   argTypes: {
     value: {
@@ -53,33 +57,32 @@ const meta: Meta<typeof Select> = {
       table: { defaultValue: { summary: "auto-generated" } },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Select>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Select label",
-    children: [
+  },
+  render: (args) => (
+    <Select {...args}>
       <option value="value1" key="1">
         Option 1
-      </option>,
+      </option>
       <option value="value2" key="2">
         Option 2
-      </option>,
+      </option>
       <option value="value3" key="3">
         Option 3
-      </option>,
-    ],
-  },
-};
+      </option>
+    </Select>
+  ),
+});
 
-export const Invalid: Story = {
+export const Invalid = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Please select an option",
   },
-};
+});

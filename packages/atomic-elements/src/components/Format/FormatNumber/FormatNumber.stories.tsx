@@ -1,7 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { FormatNumber } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Formatting/FormatNumber",
   component: FormatNumber,
   parameters: {
@@ -49,27 +50,27 @@ export default {
       options: ["short", "long"],
     },
   },
-} as Meta<typeof FormatNumber>;
+});
 
 type Story = StoryObj<typeof FormatNumber>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     value: 123456.789,
   },
-};
+});
 
-export const AsPercent: Story = {
+export const AsPercent = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     value: 0.1234,
     style: "percent",
   },
-};
+});
 
-export const AsUnit: Story = {
+export const AsUnit = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     style: "unit",
     unit: "meter",
     unitDisplay: "long",
@@ -83,11 +84,11 @@ export const AsUnit: Story = {
       options: ["long", "short", "narrow"],
     },
   },
-};
+});
 
-export const AsCurrency: Story = {
+export const AsCurrency = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     style: "currency",
     currency: "USD",
     currencyDisplay: "symbol",
@@ -107,4 +108,4 @@ export const AsCurrency: Story = {
       options: ["standard", "accounting"],
     },
   },
-};
+});

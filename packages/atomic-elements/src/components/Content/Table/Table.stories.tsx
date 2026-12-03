@@ -1,6 +1,6 @@
+import preview from "#.storybook/preview";
 import { useState } from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import { Table } from ".";
 import { SortDescriptor } from "react-stately";
 import { SearchDescriptor } from "../../../types";
@@ -15,8 +15,9 @@ import { useDragAndDrop } from "@components/DragAndDrop/useDragAndDrop";
 // Row ids used by the stories, so the selection controls have real keys.
 const rowKeys = ["charizard", "blastoise", "venusaur", "pikachu"];
 
-const meta: Meta<typeof Table> = {
-  title: "Content/Table",
+const meta = preview.meta({
+  // Table.Skeleton's stories sit next to these, under the "Table" group.
+  title: "Content/Table/Table",
   component: Table,
   subcomponents: {
     "Table.Column": Table.Column,
@@ -98,26 +99,17 @@ const meta: Meta<typeof Table> = {
       options: ["always", "selected"],
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Table>;
-
-export const Primary: Story = {
-  args: {
-    "aria-label": "Pokemon",
-    onCellAction: fn(),
-    onRowAction: fn(),
-    onSortChange: fn(),
-    onSearchChange: fn(),
-    children: [
-      <Table.Header key="header">
+export const Primary = meta.story({
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column isRowHeader>Name</Table.Column>
         <Table.Column>Type</Table.Column>
         <Table.Column>Level</Table.Column>
-      </Table.Header>,
-      <Table.Body key="body">
+      </Table.Header>
+      <Table.Body>
         <Table.Row id="charizard">
           <Table.Cell>Charizard</Table.Cell>
           <Table.Cell>Fire, Flying</Table.Cell>
@@ -138,16 +130,22 @@ export const Primary: Story = {
           <Table.Cell>Electric</Table.Cell>
           <Table.Cell>100</Table.Cell>
         </Table.Row>
-      </Table.Body>,
-    ],
-  },
-};
-
-export const NestedColumns: Story = {
+      </Table.Body>
+    </Table>
+  ),
   args: {
-    "aria-label": "Pokemon stats",
-    children: [
-      <Table.Header key="header">
+    "aria-label": "Pokemon",
+    onCellAction: fn(),
+    onRowAction: fn(),
+    onSortChange: fn(),
+    onSearchChange: fn(),
+  },
+});
+
+export const NestedColumns = meta.story({
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column title="Basic Info" showDivider>
           <Table.Column id="name" isRowHeader>
             Name
@@ -165,56 +163,61 @@ export const NestedColumns: Story = {
           </Table.Column>
           <Table.Column id="defense">Defense</Table.Column>
         </Table.Column>
-      </Table.Header>,
-      <Table.Body key="body">
-        <Table.Row key="1">
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
           <Table.Cell>Charizard</Table.Cell>
           <Table.Cell>Fire, Flying</Table.Cell>
           <Table.Cell>78</Table.Cell>
           <Table.Cell>84</Table.Cell>
           <Table.Cell>78</Table.Cell>
         </Table.Row>
-        <Table.Row key="2">
+        <Table.Row>
           <Table.Cell>Blastoise</Table.Cell>
           <Table.Cell>Water</Table.Cell>
           <Table.Cell>79</Table.Cell>
           <Table.Cell>83</Table.Cell>
           <Table.Cell>100</Table.Cell>
         </Table.Row>
-        <Table.Row key="3">
+        <Table.Row>
           <Table.Cell>Venusaur</Table.Cell>
           <Table.Cell>Grass, Poison</Table.Cell>
           <Table.Cell>80</Table.Cell>
           <Table.Cell>82</Table.Cell>
           <Table.Cell>83</Table.Cell>
         </Table.Row>
-        <Table.Row key="4">
+        <Table.Row>
           <Table.Cell>Pikachu</Table.Cell>
           <Table.Cell>Electric</Table.Cell>
           <Table.Cell>35</Table.Cell>
           <Table.Cell>55</Table.Cell>
           <Table.Cell>40</Table.Cell>
         </Table.Row>
-      </Table.Body>,
-    ],
-  },
-};
-
-export const MultipleSelection: Story = {
+      </Table.Body>
+    </Table>
+  ),
   args: {
-    ...Primary.args,
+    "aria-label": "Pokemon stats",
+  },
+});
+
+export const MultipleSelection = meta.story({
+  ...Primary.input,
+  args: {
+    ...Primary.input.args,
     selectionMode: "multiple",
   },
-};
+});
 
-export const SingleSelection: Story = {
+export const SingleSelection = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     selectionMode: "single",
   },
-};
+});
 
-export const SortableHeaders: Story = {
+export const SortableHeaders = meta.story({
   render: (args) => {
     const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
       column: "name",
@@ -268,9 +271,9 @@ export const SortableHeaders: Story = {
   args: {
     "aria-label": "Sortable Pokemon",
   },
-};
+});
 
-export const SearchableColumns: Story = {
+export const SearchableColumns = meta.story({
   render: (props) => {
     const [searchDescriptor, setSearchDescriptor] = useState<SearchDescriptor>({
       column: "name",
@@ -340,25 +343,12 @@ export const SearchableColumns: Story = {
   args: {
     "aria-label": "Table with searching",
   },
-};
+});
 
-export const CustomizeIcons: Story = {
-  args: {
-    "aria-label": "Pokemon",
-    sortDescriptor: {
-      column: "name",
-      direction: "descending",
-    },
-    sortVisibility: "always",
-    icons: {
-      searchClose: "close",
-      searchOpen: "search",
-      sortAscending: "arrow_upward",
-      sortDescending: "arrow_downward",
-      sortNeutral: "sort",
-    },
-    children: [
-      <Table.Header key="header">
+export const CustomizeIcons = meta.story({
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column id="name" isRowHeader allowsSorting>
           Name
         </Table.Column>
@@ -368,8 +358,8 @@ export const CustomizeIcons: Story = {
         <Table.Column id="level" allowsSorting>
           Level
         </Table.Column>
-      </Table.Header>,
-      <Table.Body key="body">
+      </Table.Header>
+      <Table.Body>
         <Table.Row>
           <Table.Cell>Charizard</Table.Cell>
           <Table.Cell>Fire, Flying</Table.Cell>
@@ -390,59 +380,95 @@ export const CustomizeIcons: Story = {
           <Table.Cell>Electric</Table.Cell>
           <Table.Cell>100</Table.Cell>
         </Table.Row>
-      </Table.Body>,
-    ],
-  },
-};
-
-export const LoadingState: Story = {
+      </Table.Body>
+    </Table>
+  ),
   args: {
-    ...Primary.args,
-    children: [
-      <Table.Header key="header">
+    "aria-label": "Pokemon",
+    sortDescriptor: {
+      column: "name",
+      direction: "descending",
+    },
+    sortVisibility: "always",
+    icons: {
+      searchClose: "close",
+      searchOpen: "search",
+      sortAscending: "arrow_upward",
+      sortDescending: "arrow_downward",
+      sortNeutral: "sort",
+    },
+  },
+});
+
+export const LoadingState = meta.story({
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column isRowHeader>Name</Table.Column>
         <Table.Column>Type</Table.Column>
         <Table.Column>Level</Table.Column>
-      </Table.Header>,
-      <Table.Body key="body" isLoading loadingRows={8} />,
-    ],
-  },
-};
-
-export const TableSkeleton: StoryObj<typeof Table.Skeleton> = {
-  render: (args) => <Table.Skeleton {...args} />,
+      </Table.Header>
+      <Table.Body isLoading loadingRows={8} />
+    </Table>
+  ),
   args: {
-    rows: 10,
-    columns: 3,
+    "aria-label": "Pokemon",
   },
-};
+});
 
-export const RenderEmptyTable: Story = {
-  ...Primary,
-  args: {
-    "aria-label": "Empty table",
-    children: [
-      <Table.Header key="header">
+export const RenderEmptyTable = meta.story({
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column isRowHeader>Name</Table.Column>
         <Table.Column>Type</Table.Column>
         <Table.Column>Level</Table.Column>
-      </Table.Header>,
+      </Table.Header>
       <Table.Body
-        key="body"
         renderEmpty={
           <Flex $justify="center">There are no rows available!</Flex>
         }
-      />,
-    ],
+      />
+    </Table>
+  ),
+  args: {
+    "aria-label": "Empty table",
   },
-};
+});
 
-export const WithTableBottom: Story = {
-  ...Primary,
+export const WithTableBottom = meta.story({
   render: (args) => (
     <>
-      <Table {...args} />
-      <Table.Bottom isSticky={args.isSticky}>
+      <Table {...args}>
+        <Table.Header>
+          <Table.Column isRowHeader>Name</Table.Column>
+          <Table.Column>Type</Table.Column>
+          <Table.Column>Level</Table.Column>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Charizard</Table.Cell>
+            <Table.Cell>Fire, Flying</Table.Cell>
+            <Table.Cell>67</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>Blastoise</Table.Cell>
+            <Table.Cell>Water</Table.Cell>
+            <Table.Cell>56</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>Venusaur</Table.Cell>
+            <Table.Cell>Grass, Poison</Table.Cell>
+            <Table.Cell>83</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>Pikachu</Table.Cell>
+            <Table.Cell>Electric</Table.Cell>
+            <Table.Cell>100</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+      <Table.Bottom>
         <Flex $align="center" $height="100%" $pl="var(--table-padding-horz)">
           <Button variant="secondary">
             <MaterialIcon icon="add" />
@@ -453,17 +479,44 @@ export const WithTableBottom: Story = {
     </>
   ),
   args: {
-    ...Primary.args,
+    "aria-label": "Pokemon",
     hasBottom: true,
   },
-};
+});
 
-export const WithPagination: Story = {
-  ...Primary,
+export const WithPagination = meta.story({
   render: (args) => (
     <>
-      <Table {...args} />
-      <Table.Bottom isSticky={args.isSticky}>
+      <Table {...args}>
+        <Table.Header>
+          <Table.Column isRowHeader>Name</Table.Column>
+          <Table.Column>Type</Table.Column>
+          <Table.Column>Level</Table.Column>
+        </Table.Header>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Charizard</Table.Cell>
+            <Table.Cell>Fire, Flying</Table.Cell>
+            <Table.Cell>67</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>Blastoise</Table.Cell>
+            <Table.Cell>Water</Table.Cell>
+            <Table.Cell>56</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>Venusaur</Table.Cell>
+            <Table.Cell>Grass, Poison</Table.Cell>
+            <Table.Cell>83</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>Pikachu</Table.Cell>
+            <Table.Cell>Electric</Table.Cell>
+            <Table.Cell>100</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+      <Table.Bottom>
         <Flex
           $align="center"
           $justify="end"
@@ -484,13 +537,12 @@ export const WithPagination: Story = {
     </>
   ),
   args: {
-    ...Primary.args,
+    "aria-label": "Pokemon",
     hasBottom: true,
   },
-};
+});
 
-export const StickyRowHeader: Story = {
-  ...Primary,
+export const StickyRowHeader = meta.story({
   decorators: [
     (Story) => (
       <div style={{ width: "800px", overflow: "auto" }}>
@@ -498,10 +550,9 @@ export const StickyRowHeader: Story = {
       </div>
     ),
   ],
-  args: {
-    ...Primary.args,
-    children: [
-      <Table.Header key="header">
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column isRowHeader showDivider width={100}>
           Name
         </Table.Column>
@@ -510,9 +561,9 @@ export const StickyRowHeader: Story = {
         <Table.Column>HP</Table.Column>
         <Table.Column>Attack</Table.Column>
         <Table.Column>Defense</Table.Column>
-      </Table.Header>,
-      <Table.Body key="body">
-        <Table.Row key="1">
+      </Table.Header>
+      <Table.Body>
+        <Table.Row>
           <Table.Cell>Charizard</Table.Cell>
           <Table.Cell>Fire, Flying</Table.Cell>
           <Table.Cell>67</Table.Cell>
@@ -520,7 +571,7 @@ export const StickyRowHeader: Story = {
           <Table.Cell>84</Table.Cell>
           <Table.Cell>78</Table.Cell>
         </Table.Row>
-        <Table.Row key="2">
+        <Table.Row>
           <Table.Cell>Blastoise</Table.Cell>
           <Table.Cell>Water</Table.Cell>
           <Table.Cell>56</Table.Cell>
@@ -528,7 +579,7 @@ export const StickyRowHeader: Story = {
           <Table.Cell>83</Table.Cell>
           <Table.Cell>100</Table.Cell>
         </Table.Row>
-        <Table.Row key="3">
+        <Table.Row>
           <Table.Cell>Venusaur</Table.Cell>
           <Table.Cell>Grass, Poison</Table.Cell>
           <Table.Cell>83</Table.Cell>
@@ -536,7 +587,7 @@ export const StickyRowHeader: Story = {
           <Table.Cell>82</Table.Cell>
           <Table.Cell>83</Table.Cell>
         </Table.Row>
-        <Table.Row key="4">
+        <Table.Row>
           <Table.Cell>Pikachu</Table.Cell>
           <Table.Cell>Electric</Table.Cell>
           <Table.Cell>100</Table.Cell>
@@ -544,34 +595,35 @@ export const StickyRowHeader: Story = {
           <Table.Cell>55</Table.Cell>
           <Table.Cell>40</Table.Cell>
         </Table.Row>
-      </Table.Body>,
-    ],
+      </Table.Body>
+    </Table>
+  ),
+  args: {
+    "aria-label": "Pokemon",
     isSticky: true,
     style: {
       width: "1000px",
     },
   },
-};
+});
 
-export const WithStripedRows: Story = {
-  ...Primary,
+export const WithStripedRows = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     striped: "odd",
   },
-};
+});
 
-export const WithRightAlignedColumns: Story = {
-  ...Primary,
-  args: {
-    ...Primary.args,
-    children: [
-      <Table.Header key="header">
+export const WithRightAlignedColumns = meta.story({
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column isRowHeader>Name</Table.Column>
         <Table.Column align="right">Type</Table.Column>
         <Table.Column align="right">Level</Table.Column>
-      </Table.Header>,
-      <Table.Body key="body">
+      </Table.Header>
+      <Table.Body>
         <Table.Row>
           <Table.Cell>Charizard</Table.Cell>
           <Table.Cell>Fire, Flying</Table.Cell>
@@ -592,17 +644,18 @@ export const WithRightAlignedColumns: Story = {
           <Table.Cell>Electric</Table.Cell>
           <Table.Cell>100</Table.Cell>
         </Table.Row>
-      </Table.Body>,
-    ],
-  },
-};
-
-export const UpperCaseColumnHeaders: Story = {
-  ...Primary,
+      </Table.Body>
+    </Table>
+  ),
   args: {
-    ...Primary.args,
-    children: [
-      <Table.Header key="header">
+    "aria-label": "Pokemon",
+  },
+});
+
+export const UpperCaseColumnHeaders = meta.story({
+  render: (args) => (
+    <Table {...args}>
+      <Table.Header>
         <Table.Column isRowHeader>
           <Text $transform="uppercase">Name</Text>
         </Table.Column>
@@ -612,8 +665,8 @@ export const UpperCaseColumnHeaders: Story = {
         <Table.Column>
           <Text $transform="uppercase">Level</Text>
         </Table.Column>
-      </Table.Header>,
-      <Table.Body key="body">
+      </Table.Header>
+      <Table.Body>
         <Table.Row>
           <Table.Cell>Charizard</Table.Cell>
           <Table.Cell>Fire, Flying</Table.Cell>
@@ -634,10 +687,13 @@ export const UpperCaseColumnHeaders: Story = {
           <Table.Cell>Electric</Table.Cell>
           <Table.Cell>100</Table.Cell>
         </Table.Row>
-      </Table.Body>,
-    ],
+      </Table.Body>
+    </Table>
+  ),
+  args: {
+    "aria-label": "Pokemon",
   },
-};
+});
 
 const reorderableRows = [
   { id: "charizard", name: "Charizard", type: "Fire, Flying" },
@@ -646,9 +702,10 @@ const reorderableRows = [
   { id: "pikachu", name: "Pikachu", type: "Electric" },
 ];
 
-/** Rows reorder by their drag button, with a pointer or the keyboard
- * (focus the button, press Enter, choose a place and press Enter again). */
-export const ReorderableRows: Story = {
+/** Rows reorder by dragging them, or with the keyboard: focus a row, press
+ * → to reach its drag button, press Enter, Tab to a place and press Enter
+ * again. */
+export const ReorderableRows = meta.story({
   render: function ReorderableRowsStory(args) {
     const [rows, setRows] = useState(reorderableRows);
     const { dragAndDropHooks } = useDragAndDrop({
@@ -697,4 +754,30 @@ export const ReorderableRows: Story = {
       </Table>
     );
   },
-};
+  play: async ({ canvas, userEvent }) => {
+    const rowNames = () =>
+      canvas.getAllByRole("rowheader").map((cell) => cell.textContent);
+
+    canvas.getByRole("row", { name: /Charizard/ }).focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(
+      canvas.getByRole("button", { name: "Drag Charizard" })
+    ).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+
+    const target = await canvas.findByRole("button", {
+      name: "Insert between Blastoise and Venusaur",
+    });
+    target.focus();
+    await userEvent.keyboard("{Enter}");
+
+    await waitFor(() =>
+      expect(rowNames()).toEqual([
+        "Blastoise",
+        "Charizard",
+        "Venusaur",
+        "Pikachu",
+      ])
+    );
+  },
+});

@@ -1,9 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { Menu } from ".";
 import { Item, Section } from "@components/Collection";
 import { AriaLabelArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Actions/Menus/Menu",
   component: Menu,
   decorators: [
@@ -21,6 +22,10 @@ export default {
   ],
   parameters: {
     layout: "centered",
+  },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
   },
   argTypes: {
     ...AriaLabelArgTypes,
@@ -64,32 +69,35 @@ export default {
         "Whether focus should wrap around the menu when using the keyboard.",
     },
   },
-} as Meta<typeof Menu>;
+});
 
 type Story = StoryObj<typeof Menu>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "Actions",
-    children: [
+  },
+  render: (args) => (
+    <Menu {...args}>
       <Item key="1" onAction={() => alert("Item 1")}>
         Item 1
-      </Item>,
+      </Item>
       <Item key="2" onAction={() => alert("Item 2")}>
         Item 2
-      </Item>,
+      </Item>
       <Item key="3" onAction={() => alert("Item 3")}>
         Item 3
-      </Item>,
-    ],
-  },
-};
+      </Item>
+    </Menu>
+  ),
+});
 
-export const WithSections: Story = {
-  ...Primary,
+export const WithSections = meta.story({
   args: {
     "aria-label": "Actions",
-    children: [
+  },
+  render: (args) => (
+    <Menu {...args}>
       <Section key="section1" title="Section 1">
         <Item key="1" onAction={() => alert("Item 1")}>
           First Item in Section 1
@@ -97,7 +105,7 @@ export const WithSections: Story = {
         <Item key="2" onAction={() => alert("Item 2")}>
           Second Item in Section 1
         </Item>
-      </Section>,
+      </Section>
       <Section key="section2" title="Section 2">
         <Item key="3" onAction={() => alert("Item 3")}>
           First Item in Section 2
@@ -105,7 +113,7 @@ export const WithSections: Story = {
         <Item key="4" onAction={() => alert("Item 4")}>
           Second Item in Section 2
         </Item>
-      </Section>,
-    ],
-  },
-};
+      </Section>
+    </Menu>
+  ),
+});

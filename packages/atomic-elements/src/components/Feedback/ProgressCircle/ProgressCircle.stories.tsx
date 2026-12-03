@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ProgressCircle } from ".";
 import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 import { progressCircle } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Feedback/Loading/ProgressCircle",
   component: ProgressCircle,
   parameters: {
@@ -55,29 +55,27 @@ export default {
       description: "Options to format the value label.",
     },
   },
-} as Meta<typeof ProgressCircle>;
+});
 
-type Story = StoryObj<typeof ProgressCircle>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "Upload progress",
     value: 35,
     $size: "100",
   },
-};
+});
 
-export const ValueLabel: Story = {
+export const ValueLabel = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     $trackWidth: "5",
     showValueLabel: true,
   },
-};
+});
 
-export const ValueLabelFormatOptions: Story = {
+export const ValueLabelFormatOptions = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     $trackWidth: "5",
     showValueLabel: true,
     formatOptions: {
@@ -85,9 +83,9 @@ export const ValueLabelFormatOptions: Story = {
       currency: "JPY",
     },
   },
-};
+});
 
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   args: {
     "aria-label": "Loading",
     isIndeterminate: true,
@@ -96,9 +94,9 @@ export const Indeterminate: Story = {
     $size: "100",
     $trackWidth: "5",
   },
-};
+});
 
-export const CustomRange: Story = {
+export const CustomRange = meta.story({
   args: {
     "aria-label": "Progress",
     value: 50,
@@ -108,4 +106,4 @@ export const CustomRange: Story = {
     $size: "100",
     showValueLabel: true,
   },
-};
+});

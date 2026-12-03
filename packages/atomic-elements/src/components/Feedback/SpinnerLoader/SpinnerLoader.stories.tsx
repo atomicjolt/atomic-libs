@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { loader } from "@styles/theme/component";
 import { SpinnerLoader } from ".";
 import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 
-const meta: Meta<typeof SpinnerLoader> = {
+const meta = preview.meta({
   title: "Feedback/Loading/SpinnerLoader",
   component: SpinnerLoader,
   parameters: {
@@ -21,16 +21,12 @@ const meta: Meta<typeof SpinnerLoader> = {
       control: "text",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof SpinnerLoader>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "Loading",
     message: "Getting ducks in a row...",
     orientation: "horizontal",
   },
-};
+});

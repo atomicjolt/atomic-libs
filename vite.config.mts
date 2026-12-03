@@ -13,10 +13,22 @@ export default defineConfig({
         import.meta.dirname,
         "packages/atomic-elements/src/components"
       ),
-      "@hooks": path.resolve(import.meta.dirname, "packages/atomic-elements/src/hooks"),
-      "@styles": path.resolve(import.meta.dirname, "packages/atomic-elements/src/styles"),
-      "@utils": path.resolve(import.meta.dirname, "packages/atomic-elements/src/utils"),
-      "@sb": path.resolve(import.meta.dirname, "packages/atomic-elements/storybook"),
+      "@hooks": path.resolve(
+        import.meta.dirname,
+        "packages/atomic-elements/src/hooks"
+      ),
+      "@styles": path.resolve(
+        import.meta.dirname,
+        "packages/atomic-elements/src/styles"
+      ),
+      "@utils": path.resolve(
+        import.meta.dirname,
+        "packages/atomic-elements/src/utils"
+      ),
+      "@sb": path.resolve(
+        import.meta.dirname,
+        "packages/atomic-elements/storybook"
+      ),
     },
   },
 });

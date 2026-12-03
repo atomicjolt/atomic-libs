@@ -1,7 +1,7 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Label } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Fields/Parts/Label",
   component: Label,
   parameters: {
@@ -10,12 +10,10 @@ export default {
   argTypes: {
     as: { control: false },
   },
-} as Meta<typeof Label>;
+});
 
-type Story = StoryObj<typeof Label>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Label",
   },
-};
+});

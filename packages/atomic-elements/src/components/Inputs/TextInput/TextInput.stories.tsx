@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { TextInput } from ".";
 import { TextInputControls, LoadingArgTypes } from "@sb/helpers";
 import { input } from "@styles/theme/component";
 
-const meta: Meta<typeof TextInput> = {
+const meta = preview.meta({
   title: "Inputs/Text/TextInput",
   component: TextInput,
   parameters: {
@@ -45,29 +45,25 @@ const meta: Meta<typeof TextInput> = {
       description: "Maximum number of characters that can be entered",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof TextInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     label: "Text input label",
   },
-};
+});
 
-export const Floating: Story = {
+export const Floating = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "floating",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

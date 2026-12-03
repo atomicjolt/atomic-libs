@@ -1,8 +1,9 @@
+import { defineMain } from "@storybook/react-vite/node";
 import { fileURLToPath } from "node:url";
 import { mergeConfig } from "vite";
-import type { StorybookConfig } from "@storybook/react-vite";
+import { dirname } from "node:path";
 
-const config: StorybookConfig = {
+export default defineMain({
   // Each package gets its own section in the sidebar.
   stories: [
     // The landing page: what's in this Storybook and where the guides are.
@@ -34,6 +35,15 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       resolve: {
         alias: [
+          // CSF Factories stories import the preview as `#.storybook/preview`.
+          // Node resolves `#` imports from the nearest package.json, which
+          // for stories under packages/* is the package's, not the root's.
+          {
+            find: /^#\.storybook\/preview$/,
+            replacement: fileURLToPath(
+              new URL("./preview.tsx", import.meta.url)
+            ),
+          },
           // Forms stories show copyable examples that import from the
           // package by name; resolve that to its source.
           {
@@ -49,7 +59,10 @@ const config: StorybookConfig = {
           {
             find: /^@atomicjolt\/atomic-elements$/,
             replacement: fileURLToPath(
-              new URL("../packages/atomic-elements/src/index.ts", import.meta.url)
+              new URL(
+                "../packages/atomic-elements/src/index.ts",
+                import.meta.url
+              )
             ),
           },
         ],
@@ -57,12 +70,15 @@ const config: StorybookConfig = {
     });
   },
 
-  addons: ["@storybook/addon-links", "@storybook/addon-docs"],
+  addons: [
+    getAbsolutePath("@storybook/addon-links"),
+    getAbsolutePath("@storybook/addon-docs"),
+  ],
 
   staticDirs: ["../public"],
 
   framework: {
-    name: "@storybook/react-vite",
+    name: getAbsolutePath("@storybook/react-vite"),
     options: {},
   },
   core: {
@@ -105,6 +121,77 @@ const config: StorybookConfig = {
   docs: {
     defaultName: "Overview",
   },
-};
+  storySorts: [
+    {
+      order: [
+        "Welcome",
+        "Elements",
+        [
+          "Introduction",
+          "Layout",
+          ["View", "Flex", "Grid", "Group", "ScrollArea", "Divider"],
+          "Typography",
+          ["Text", "Heading", "Strong", "Em", "Link"],
+          "Content",
+          [
+            "Card",
+            "List",
+            "Table",
+            ["Table", "Skeleton"],
+            "Disclosure",
+            "Chips",
+            "Icons",
+          ],
+          "Navigation",
+          ["Navbar", "Tabs", "Pagination"],
+          "Actions",
+          ["Button", "IconButton", "ButtonGroup", "FileTrigger", "Menus"],
+          "Inputs",
+          [
+            "Text",
+            ["TextInput", "TextAreaInput", "NumberInput", "SearchInput"],
+            "Selection",
+            [
+              "CheckBox",
+              "RadioGroup",
+              "ToggleSwitch",
+              "Select",
+              "CustomSelect",
+              "ComboBox",
+              "MultiSelect",
+              "ListBox",
+            ],
+            "Date & Time",
+            "Files",
+          ],
+          "Fields",
+          ["Field", "TextField", "*", "Parts"],
+          "Overlays",
+          ["Popover", "OverlayTrigger", "ToolTip", "Modals"],
+          "Feedback",
+          ["Loading", "Messages", "Animations", "ErrorBoundary"],
+          "Formatting",
+        ],
+        "JSON Forms",
+        ["Introduction", "useJsonForm", "Controls", "Layouts", "Rules"],
+        "Forms",
+        [
+          "Introduction",
+          "Validation",
+          "Composed Fields",
+          "All Inputs",
+          "Defaults And Reset",
+          "Server Errors",
+        ],
+      ],
+    },
+  ],
+});
 
-export default config;
+/**
+ * This function is used to resolve the absolute path of a package.
+ * It is needed in projects that are set up within a monorepo.
+ */
+function getAbsolutePath(value: string): any {
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
+}

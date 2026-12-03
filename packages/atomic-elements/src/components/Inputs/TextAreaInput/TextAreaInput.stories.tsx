@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { TextAreaInput } from ".";
 import { TextInputControls, LoadingArgTypes } from "@sb/helpers";
 import { input, textarea } from "@styles/theme/component";
 
-const meta: Meta<typeof TextAreaInput> = {
+const meta = preview.meta({
   title: "Inputs/Text/TextAreaInput",
   component: TextAreaInput,
   parameters: {
@@ -23,25 +23,21 @@ const meta: Meta<typeof TextAreaInput> = {
       table: { category: "Events" },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof TextAreaInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     defaultValue: "Textarea content",
     size: "full",
     label: "Textarea label",
     message: "1000 characters",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

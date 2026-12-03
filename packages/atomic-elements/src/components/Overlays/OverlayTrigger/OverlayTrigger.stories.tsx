@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import { useState } from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { OverlayTrigger } from ".";
 import { Pressable } from "./Pressable";
 import { Popover } from "../Popover";
@@ -10,11 +10,15 @@ import { Flex } from "@components/Layout/Flex";
 import { Text } from "@components/Typography/Text";
 import { OverlayTriggerArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Overlays/OverlayTrigger",
   component: OverlayTrigger,
   parameters: {
     layout: "centered",
+  },
+  // Each story renders its own trigger and overlay.
+  args: {
+    children: undefined,
   },
   argTypes: {
     ...OverlayTriggerArgTypes,
@@ -30,15 +34,13 @@ export default {
       options: ["dialog", "menu", "listbox", "tree", "grid"],
     },
   },
-} as Meta<typeof OverlayTrigger>;
-
-type Story = StoryObj<typeof OverlayTrigger>;
+});
 
 /** `OverlayTrigger` takes two children: the trigger, then the overlay. Pressing
  * the trigger opens the overlay; it closes on Escape, or for a popover, a
  * click outside. The trigger can be any component that handles presses, like
  * `Button` or `IconButton`. */
-export const Primary: Story = {
+export const Primary = meta.story({
   render: (args) => (
     <OverlayTrigger {...args}>
       <Button variant="secondary">What's new?</Button>
@@ -54,11 +56,11 @@ export const Primary: Story = {
       </Popover>
     </OverlayTrigger>
   ),
-};
+});
 
 /** The same trigger opens a `Modal`. Pass the modal's children as a function
  * to get `close`, and call it from the modal's buttons. */
-export const WithModal: Story = {
+export const WithModal = meta.story({
   render: (args) => (
     <OverlayTrigger {...args}>
       <Button>Delete project</Button>
@@ -99,12 +101,12 @@ export const WithModal: Story = {
       story: { inline: false, height: "320px" },
     },
   },
-};
+});
 
 /** By default the trigger keeps the open state itself. To control it, pass
  * `isOpen` and `onOpenChange`, here so the page can show whether it's open.
  * `defaultOpen` opens it on the first render instead. */
-export const Controlled: Story = {
+export const Controlled = meta.story({
   render: function ControlledTrigger(args) {
     const [isOpen, setIsOpen] = useState(false);
     return (
@@ -121,13 +123,13 @@ export const Controlled: Story = {
       </Flex>
     );
   },
-};
+});
 
 /** To use an element that isn't a component like `Button` as the trigger,
  * wrap it in `Pressable`. The element must still be focusable and have an
  * interactive role, as this one does with `tabIndex={0}` and `role="button"`,
  * so keyboard and screen reader users can use it. */
-export const CustomTriggerTarget: Story = {
+export const CustomTriggerTarget = meta.story({
   render: (args) => (
     <OverlayTrigger {...args}>
       <Pressable>
@@ -162,4 +164,4 @@ export const CustomTriggerTarget: Story = {
       </Popover>
     </OverlayTrigger>
   ),
-};
+});

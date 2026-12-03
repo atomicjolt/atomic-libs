@@ -1,6 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "#.storybook/preview";
 import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
-import { control, JsonFormsDocsPage, JsonFormsStory, jsonFormsArgTypes } from "./JsonFormsStory.js";
+import {
+  control,
+  JsonFormsDocsPage,
+  JsonFormsStory,
+  jsonFormsArgTypes,
+} from "./JsonFormsStory.js";
 
 const schema: JsonSchema = {
   type: "object",
@@ -13,7 +18,7 @@ const schema: JsonSchema = {
   },
 };
 
-const meta: Meta<typeof JsonFormsStory> = {
+const meta = preview.meta({
   title: "Layouts",
   component: JsonFormsStory,
   argTypes: jsonFormsArgTypes,
@@ -29,30 +34,49 @@ const meta: Meta<typeof JsonFormsStory> = {
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof JsonFormsStory>;
+});
 
 const ui = (element: object) => element as UISchemaElement;
 const describe = (text: string) => ({ docs: { description: { story: text } } });
 
-export const Vertical: Story = {
-  args: { uischema: ui({ type: "VerticalLayout", elements: [control("first"), control("last"), control("email")] }) },
-  parameters: describe("`VerticalLayout` stacks its elements. Each field fills the layout's width."),
-};
+export const Vertical = meta.story({
+  args: {
+    uischema: ui({
+      type: "VerticalLayout",
+      elements: [control("first"), control("last"), control("email")],
+    }),
+  },
+  parameters: describe(
+    "`VerticalLayout` stacks its elements. Each field fills the layout's width."
+  ),
+});
 
-export const Horizontal: Story = {
-  args: { uischema: ui({ type: "HorizontalLayout", elements: [control("first"), control("last")] }) },
-  parameters: describe("`HorizontalLayout` puts its elements side by side at equal widths. Each field fills its column."),
-};
+export const Horizontal = meta.story({
+  args: {
+    uischema: ui({
+      type: "HorizontalLayout",
+      elements: [control("first"), control("last")],
+    }),
+  },
+  parameters: describe(
+    "`HorizontalLayout` puts its elements side by side at equal widths. Each field fills its column."
+  ),
+});
 
-export const Group: Story = {
-  args: { uischema: ui({ type: "Group", label: "Contact", elements: [control("first"), control("email")] }) },
-  parameters: describe("`Group` shows its `label` as a heading: an `h2` at size `\"5\"` by default."),
-};
+export const Group = meta.story({
+  args: {
+    uischema: ui({
+      type: "Group",
+      label: "Contact",
+      elements: [control("first"), control("email")],
+    }),
+  },
+  parameters: describe(
+    '`Group` shows its `label` as a heading: an `h2` at size `"5"` by default.'
+  ),
+});
 
-export const GroupHeadingOptions: Story = {
+export const GroupHeadingOptions = meta.story({
   args: {
     uischema: ui({
       type: "Group",
@@ -62,11 +86,11 @@ export const GroupHeadingOptions: Story = {
     }),
   },
   parameters: describe(
-    "`options.headingLevel` (`\"h1\"`–`\"h6\"`) sets the heading element and `options.headingSize` (a scale step) its size.",
+    '`options.headingLevel` (`"h1"`–`"h6"`) sets the heading element and `options.headingSize` (a scale step) its size.'
   ),
-};
+});
 
-export const NestedGroups: Story = {
+export const NestedGroups = meta.story({
   args: {
     uischema: ui({
       type: "Group",
@@ -76,7 +100,12 @@ export const NestedGroups: Story = {
           type: "Group",
           label: "Name",
           options: { headingLevel: "h3", headingSize: "4" },
-          elements: [{ type: "HorizontalLayout", elements: [control("first"), control("last")] }],
+          elements: [
+            {
+              type: "HorizontalLayout",
+              elements: [control("first"), control("last")],
+            },
+          ],
         },
         {
           type: "Group",
@@ -87,23 +116,31 @@ export const NestedGroups: Story = {
       ],
     }),
   },
-  parameters: describe("Step `headingLevel` and `headingSize` down for nested groups."),
-};
+  parameters: describe(
+    "Step `headingLevel` and `headingSize` down for nested groups."
+  ),
+});
 
-export const Card: Story = {
+export const Card = meta.story({
   args: {
     uischema: ui({
       type: "Card",
       label: "Contact",
-      elements: [{ type: "HorizontalLayout", elements: [control("first"), control("last")] }, control("email")],
+      elements: [
+        {
+          type: "HorizontalLayout",
+          elements: [control("first"), control("last")],
+        },
+        control("email"),
+      ],
     }),
   },
   parameters: describe(
-    "`Card` renders an atomic-elements Card. Its `label` is a heading styled like `Card.Title`, with the same heading options as Group.",
+    "`Card` renders an atomic-elements Card. Its `label` is a heading styled like `Card.Title`, with the same heading options as Group."
   ),
-};
+});
 
-export const CardPanels: Story = {
+export const CardPanels = meta.story({
   args: {
     uischema: ui({
       type: "Card",
@@ -112,51 +149,78 @@ export const CardPanels: Story = {
       elements: [
         {
           type: "VerticalLayout",
-          elements: [{ type: "Label", text: "Name", options: { weight: "bold" } }, control("first"), control("last")],
+          elements: [
+            { type: "Label", text: "Name", options: { weight: "bold" } },
+            control("first"),
+            control("last"),
+          ],
         },
         {
           type: "VerticalLayout",
-          elements: [{ type: "Label", text: "Address", options: { weight: "bold" } }, control("street"), control("city")],
+          elements: [
+            { type: "Label", text: "Address", options: { weight: "bold" } },
+            control("street"),
+            control("city"),
+          ],
         },
       ],
     }),
   },
   parameters: describe(
-    "`options.panels`: `\"single\"` (default) puts every element in one panel; `\"stack\"` and `\"columns\"` give each element its own panel.",
+    '`options.panels`: `"single"` (default) puts every element in one panel; `"stack"` and `"columns"` give each element its own panel.'
   ),
-};
+});
 
-export const Label: Story = {
-  args: {
-    uischema: ui({
-      type: "VerticalLayout",
-      elements: [{ type: "Label", text: "Tell us how to reach you. We never share your email." }, control("email")],
-    }),
-  },
-  parameters: describe("`Label` renders plain text: a `div` at size `\"3\"`."),
-};
-
-export const LabelOptions: Story = {
+export const Label = meta.story({
   args: {
     uischema: ui({
       type: "VerticalLayout",
       elements: [
-        { type: "Label", text: "Create your account", options: { size: "6", weight: "bold", as: "p" } },
+        {
+          type: "Label",
+          text: "Tell us how to reach you. We never share your email.",
+        },
+        control("email"),
+      ],
+    }),
+  },
+  parameters: describe('`Label` renders plain text: a `div` at size `"3"`.'),
+});
+
+export const LabelOptions = meta.story({
+  args: {
+    uischema: ui({
+      type: "VerticalLayout",
+      elements: [
+        {
+          type: "Label",
+          text: "Create your account",
+          options: { size: "6", weight: "bold", as: "p" },
+        },
         control("email"),
         {
           type: "Label",
           text: "We'll only use your email to send receipts and important account notices.",
-          options: { size: "2", color: "text-clr-secondary", wrap: "pretty", as: "p" },
+          options: {
+            size: "2",
+            color: "text-clr-secondary",
+            wrap: "pretty",
+            as: "p",
+          },
         },
         {
           type: "Label",
           text: "All fields are optional",
-          options: { align: "center", color: "text-clr-secondary", props: { $transform: "uppercase" } },
+          options: {
+            align: "center",
+            color: "text-clr-secondary",
+            props: { $transform: "uppercase" },
+          },
         },
       ],
     }),
   },
   parameters: describe(
-    "`size`, `weight`, `color`, `align`, `wrap` and `as` style the text; `props` passes anything else to `Text`.",
+    "`size`, `weight`, `color`, `align`, `wrap` and `as` style the text; `props` passes anything else to `Text`."
   ),
-};
+});

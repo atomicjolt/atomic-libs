@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { FieldStateControls } from "@sb/helpers";
 import { MultiSelectField } from ".";
 import { dropdown, listbox } from "@styles/theme/component";
@@ -11,12 +11,16 @@ import { Item } from "@components/Collection";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 
-export default {
+const meta = preview.meta({
   title: "Fields/MultiSelectField",
   component: MultiSelectField,
   parameters: {
     layout: "centered",
     cssprops: { dropdown, listbox },
+  },
+  // Each story renders its own children.
+  args: {
+    children: undefined,
   },
   argTypes: {
     // Not InputControls: MultiSelectField has no label / error / message props
@@ -64,27 +68,25 @@ export default {
       },
     },
   },
-} as Meta<typeof MultiSelectField>;
+});
 
-type Story = StoryObj<typeof MultiSelectField>;
-
-export const Default: Story = {
-  args: {
-    children: [
-      <Label key="label">Select an item</Label>,
-      <Message key="message">Choose an item from the list</Message>,
-      <Button key="button" variant="dropdown">
+export const Default = meta.story({
+  render: (args) => (
+    <MultiSelectField {...args}>
+      <Label>Select an item</Label>
+      <Message>Choose an item from the list</Message>
+      <Button variant="dropdown">
         Select Items
         <MaterialIcon icon="arrow_drop_down" style={{ marginLeft: "auto" }} />
-      </Button>,
-      <Popover key="popover">
+      </Button>
+      <Popover>
         <ListBox>
           <Item id="1">Item 1</Item>
           <Item id="2">Item 2</Item>
           <Item id="3">Item 3</Item>
         </ListBox>
-      </Popover>,
-      <ErrorMessage key="error">Something went wrong</ErrorMessage>,
-    ],
-  },
-};
+      </Popover>
+      <ErrorMessage>Something went wrong</ErrorMessage>
+    </MultiSelectField>
+  ),
+});

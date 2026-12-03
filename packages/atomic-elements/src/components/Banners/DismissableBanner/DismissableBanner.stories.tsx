@@ -1,11 +1,11 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { DismissableBanner, ErrorBanner, WarningBanner } from ".";
 import { banner } from "@styles/theme/component";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 
-export default {
+const meta = preview.meta({
   title: "Feedback/Messages/DismissableBanner",
   component: DismissableBanner,
   parameters: {
@@ -22,29 +22,27 @@ export default {
       options: ["default", "outlined", "round", "sharp", "two-tone"],
     },
   },
-} as Meta<typeof DismissableBanner>;
+});
 
-type Story = StoryObj<typeof DismissableBanner>;
-
-export const Info: Story = {
+export const Info = meta.story({
   args: {
     children: "Notification Settings Saved",
     variant: "info",
     icon: "info",
     onDismiss: fn(),
   },
-};
+});
 
-export const Error: Story = {
+export const Error = meta.story({
   render: (props) => <ErrorBanner {...props} />,
   args: {
     children: "Something went wrong",
   },
-};
+});
 
-export const Warning: Story = {
+export const Warning = meta.story({
   render: (props) => <WarningBanner {...props} />,
   args: {
     children: "Something went wrong",
   },
-};
+});

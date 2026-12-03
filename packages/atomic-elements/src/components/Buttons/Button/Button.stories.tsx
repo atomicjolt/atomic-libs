@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Button } from ".";
 import {
   AriaLabelArgTypes,
@@ -10,8 +10,10 @@ import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { Flex } from "@components/Layout/Flex";
 import { button } from "@styles/theme/component";
 
-const meta: Meta<typeof Button> = {
+export const meta = preview.meta({
   title: "Actions/Button",
+  // `meta` is exported for IconButton's stories to reuse; it isn't a story.
+  excludeStories: ["meta"],
   component: Button,
   parameters: {
     layout: "centered",
@@ -118,92 +120,88 @@ const meta: Meta<typeof Button> = {
         "If true, the button will be excluded from the tab order and will not be focusable via keyboard navigation.",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Button>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Primary",
     variant: "primary",
   },
-};
+});
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Secondary",
     variant: "secondary",
   },
-};
+});
 
-export const Link: Story = {
+export const Link = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Link",
     variant: "link",
   },
-};
+});
 
-export const Error: Story = {
+export const Error = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Error",
     variant: "error",
   },
-};
+});
 
-export const Success: Story = {
+export const Success = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Success",
     variant: "success",
   },
-};
+});
 
-export const Inverted: Story = {
+export const Inverted = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Inverted",
     variant: "inverted",
   },
-};
+});
 
-export const Content: Story = {
+export const Content = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Content",
     variant: "content",
   },
-};
+});
 
-export const Border: Story = {
+export const Border = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Border",
     variant: "border",
   },
-};
+});
 
-export const Ghost: Story = {
+export const Ghost = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Ghost",
     variant: "ghost",
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Disabled",
     isDisabled: true,
   },
-};
+});
 
-export const Sizes: Story = {
+export const Sizes = meta.story({
   render: (args) => (
     <Flex $gap="8px" $align="center">
       <Button {...args} size="small">
@@ -218,40 +216,44 @@ export const Sizes: Story = {
     </Flex>
   ),
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Primary",
     variant: "primary",
     isLoading: true,
     loadingLabel: "Now Loading",
   },
-};
+});
 
-export const LoadingComplete: Story = {
+export const LoadingComplete = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     children: "Primary",
     variant: "primary",
     isLoading: true,
     loadingLabel: "Now Loading",
     loadingComplete: true,
   },
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   argTypes: {
     children: {
       control: false,
     },
   },
+  render: (args) => (
+    <Button {...args}>
+      <MaterialIcon icon="add" />
+      Primary
+    </Button>
+  ),
   args: {
-    ...Primary.args,
-    children: [<MaterialIcon icon="add" key="add" />, "Primary"],
     variant: "primary",
   },
-};
+});

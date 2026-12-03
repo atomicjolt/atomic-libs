@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import {
   FieldStateControls,
   FocusEventsArgTypes,
@@ -8,7 +8,7 @@ import {
 import { checkbox } from "@styles/theme/component";
 import { CheckBox } from ".";
 
-const meta: Meta<typeof CheckBox> = {
+const meta = preview.meta({
   title: "Inputs/Selection/CheckBox",
   component: CheckBox,
   parameters: {
@@ -91,37 +91,33 @@ const meta: Meta<typeof CheckBox> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof CheckBox>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Checkbox Label",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});
 
-export const Indeterminate: Story = {
+export const Indeterminate = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isIndeterminate: true,
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "You must accept the terms",
   },
-};
+});

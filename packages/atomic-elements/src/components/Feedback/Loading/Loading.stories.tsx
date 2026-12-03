@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Loading } from ".";
 import { Button } from "@components/Buttons/Button";
 import { CheckBox } from "@components/Inputs/CheckBox";
@@ -6,7 +6,7 @@ import { NumberInput } from "@components/Inputs/NumberInput";
 import { SearchInput } from "@components/Inputs/SearchInput";
 import { TextInput } from "@components/Inputs/TextInput";
 
-const meta: Meta<typeof Loading> = {
+const meta = preview.meta({
   title: "Feedback/Loading/Loading",
   component: Loading,
   argTypes: {
@@ -27,28 +27,24 @@ const meta: Meta<typeof Loading> = {
       description: "Content that shares the loading state.",
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Loading>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     isLoading: true,
     loadingLabel: "Loading",
     children: <TextInput label="Name" placeholder="Jane Doe" />,
   },
-};
+});
 
-export const NotLoading: Story = {
+export const NotLoading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: false,
   },
-};
+});
 
-export const WrappingMultipleComponents: Story = {
+export const WrappingMultipleComponents = meta.story({
   args: {
     isLoading: true,
     loadingLabel: "Loading",
@@ -59,7 +55,7 @@ export const WrappingMultipleComponents: Story = {
       <CheckBox>Subscribe to updates</CheckBox>
     </Loading>
   ),
-};
+});
 
 /**
  * A more realistic example: a form with several different field types, all wrapped
@@ -67,7 +63,7 @@ export const WrappingMultipleComponents: Story = {
  * they all pick up the ambient state from context. Toggle the `isLoading` control to see every
  * field switch to its loading skeleton at once.
  */
-export const ExampleForm: Story = {
+export const ExampleForm = meta.story({
   args: {
     isLoading: true,
     loadingLabel: "Loading",
@@ -98,4 +94,4 @@ export const ExampleForm: Story = {
       <Button>Save</Button>
     </Loading>
   ),
-};
+});

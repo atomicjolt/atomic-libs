@@ -1,9 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Chip } from ".";
 import { fn } from "storybook/test";
 import { PressableArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Content/Chips/Chip",
   component: Chip,
   parameters: {
@@ -29,57 +29,55 @@ export default {
       },
     },
   },
-} as Meta<typeof Chip>;
+});
 
-type Story = StoryObj<typeof Chip>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     children: "Chip",
   },
-};
+});
 
-export const Removable: Story = {
+export const Removable = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onRemove: fn(),
   },
-};
+});
 
-export const Warning: Story = {
+export const Warning = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "warning",
   },
-};
+});
 
-export const Success: Story = {
+export const Success = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "success",
   },
-};
+});
 
-export const Danger: Story = {
+export const Danger = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "danger",
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
-    ...Removable.args,
+    ...Removable.input.args,
     isDisabled: true,
   },
-};
+});
 
-export const Pressable: Story = {
+export const Pressable = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     onPress: fn(),
   },
   argTypes: {
     ...PressableArgTypes,
   },
-};
+});

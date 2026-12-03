@@ -1,10 +1,6 @@
 import React, { useSyncExternalStore } from "react";
 import { addons, types } from "storybook/manager-api";
-import {
-  IconButton,
-  TooltipLinkList,
-  WithTooltip,
-} from "storybook/internal/components";
+import { Select } from "storybook/internal/components";
 import { MoonIcon, SunIcon } from "@storybook/icons";
 import { atomicDarkTheme, atomicLightTheme } from "./atomicTheme";
 import {
@@ -51,28 +47,16 @@ function UiThemeTool() {
   ).split(":");
 
   return (
-    <WithTooltip
-      placement="bottom"
-      trigger="click"
-      closeOnOutsideClick
-      tooltip={({ onHide }) => (
-        <TooltipLinkList
-          links={OPTIONS.map(({ id, title }) => ({
-            id,
-            title,
-            active: setting === id,
-            onClick: () => {
-              setUiThemeSetting(id);
-              onHide();
-            },
-          }))}
-        />
-      )}
-    >
-      <IconButton ariaLabel="Storybook theme" disableAllTooltips>
-        {resolved === "dark" ? <MoonIcon /> : <SunIcon />}
-      </IconButton>
-    </WithTooltip>
+    <Select
+      ariaLabel="Storybook theme"
+      tooltip="Storybook theme"
+      icon={resolved === "dark" ? <MoonIcon /> : <SunIcon />}
+      showSelectedOptionTitle={false}
+      padding="small"
+      options={OPTIONS.map(({ id, title }) => ({ value: id, title }))}
+      defaultOptions={setting}
+      onSelect={(value) => setUiThemeSetting(value as UiThemeSetting)}
+    />
   );
 }
 

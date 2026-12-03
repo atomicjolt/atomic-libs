@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import React from "react";
-import { Meta, StoryObj } from "@storybook/react-vite";
 import { NumberField } from ".";
 import { Label } from "../Atoms/Label";
 import { Message } from "../Atoms/Message";
@@ -8,7 +8,7 @@ import { ErrorMessage } from "../Atoms/ErrorMessage";
 import { Group } from "../../Layout/Group";
 import { FieldStateControls, LoadingArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Fields/NumberField",
   component: NumberField,
   parameters: {
@@ -50,62 +50,66 @@ export default {
       description: "Value of the input when controlled",
     },
   },
-} as Meta<typeof NumberField>;
+});
 
-type Story = StoryObj<typeof NumberField>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
+  render: (args) => (
+    <NumberField {...args}>
+      <Label>Label</Label>
+      <Message>Message</Message>
+      <Group isMerged>
+        <NumberField.DecrementButton icon="remove" />
+        <Input />
+        <NumberField.IncrementButton icon="add" />
+      </Group>
+      <ErrorMessage>Error Message</ErrorMessage>
+    </NumberField>
+  ),
   args: {
     size: "large",
-    children: [
-      <Label key="label">Label</Label>,
-      <Message key="message">Message</Message>,
-      <Group isMerged key="group">
-        <NumberField.DecrementButton icon="remove" />
-        <Input key="input" />
-        <NumberField.IncrementButton icon="add" />
-      </Group>,
-      <ErrorMessage key="error">Error Message</ErrorMessage>,
-    ],
   },
-};
+});
 
-export const WithBounds: Story = {
+export const WithBounds = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     minValue: 0,
     maxValue: 10,
   },
-};
+});
 
-export const FormatAsCurrency: Story = {
+export const FormatAsCurrency = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: 10,
     formatOptions: {
       style: "currency",
       currency: "USD",
     },
   },
-};
+});
 
-export const FormatAsPercent: Story = {
+export const FormatAsPercent = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: 0.5,
     formatOptions: {
       style: "percent",
     },
   },
-};
+});
 
-export const FormatAsUnit: Story = {
+export const FormatAsUnit = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: 10,
     formatOptions: {
       style: "unit",
       unit: "mile-per-hour",
     },
   },
-};
+});

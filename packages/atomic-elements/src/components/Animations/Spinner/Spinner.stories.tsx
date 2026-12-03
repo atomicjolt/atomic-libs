@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Spinner } from ".";
 import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 
-const meta: Meta<typeof Spinner> = {
+const meta = preview.meta({
   title: "Feedback/Animations/Spinner",
   component: Spinner,
   parameters: {
@@ -70,14 +70,10 @@ const meta: Meta<typeof Spinner> = {
     valueLabel: { table: { disable: true } },
     formatOptions: { table: { disable: true } },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof Spinner>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "Loading",
   },
-};
+});

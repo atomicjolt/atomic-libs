@@ -1,10 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { NumberInput } from ".";
 import { TextInputControls, LoadingArgTypes } from "@sb/helpers";
 import { input } from "@styles/theme/component";
 import { fn } from "storybook/test";
 
-const meta: Meta<typeof NumberInput> = {
+const meta = preview.meta({
   title: "Inputs/Text/NumberInput",
   component: NumberInput,
   parameters: {
@@ -54,78 +54,74 @@ const meta: Meta<typeof NumberInput> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-type Story = StoryObj<typeof NumberInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onChange: fn(),
     label: "Number input",
   },
-};
+});
 
-export const WithBounds: Story = {
+export const WithBounds = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     minValue: 0,
     maxValue: 100,
   },
-};
+});
 
-export const FormatAsCurrency: Story = {
+export const FormatAsCurrency = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: 10,
     formatOptions: {
       style: "currency",
       currency: "USD",
     },
   },
-};
+});
 
-export const FormatAsPercent: Story = {
+export const FormatAsPercent = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: 0.5,
     formatOptions: {
       style: "percent",
     },
   },
-};
+});
 
-export const FormatAsUnit: Story = {
+export const FormatAsUnit = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultValue: 10,
     formatOptions: {
       style: "unit",
       unit: "mile-per-hour",
     },
   },
-};
+});
 
-export const Floating: Story = {
+export const Floating = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     variant: "floating",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isInvalid: true,
     error: "Please enter a valid number",
   },
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     isLoading: true,
     loadingLabel: "Loading",
   },
-};
+});

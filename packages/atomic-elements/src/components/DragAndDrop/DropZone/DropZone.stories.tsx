@@ -1,9 +1,10 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { fn } from "storybook/test";
 import { DropZone } from ".";
 import { Flex } from "@components/Layout/Flex";
 
-export default {
+const meta = preview.meta({
   title: "Inputs/Files/DropZone",
   component: DropZone,
   parameters: {
@@ -38,11 +39,11 @@ export default {
       control: false,
     },
   },
-} as Meta<typeof DropZone>;
+});
 
 type Story = StoryObj<typeof DropZone>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     onDrop: fn(),
     onDropActivate: fn(),
@@ -66,4 +67,4 @@ export const Primary: Story = {
       </div>
     ),
   },
-};
+});

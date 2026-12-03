@@ -1,8 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import preview from "#.storybook/preview";
 import type { UISchemaElement } from "@jsonforms/core";
-import { control, JsonFormsDocsPage, JsonFormsStory, jsonFormsArgTypes, when } from "./JsonFormsStory.js";
+import {
+  control,
+  JsonFormsDocsPage,
+  JsonFormsStory,
+  jsonFormsArgTypes,
+  when,
+} from "./JsonFormsStory.js";
 
-const meta: Meta<typeof JsonFormsStory> = {
+const meta = preview.meta({
   title: "Rules",
   component: JsonFormsStory,
   argTypes: jsonFormsArgTypes,
@@ -20,15 +26,12 @@ const meta: Meta<typeof JsonFormsStory> = {
       },
     },
   },
-};
-
-export default meta;
-type Story = StoryObj<typeof JsonFormsStory>;
+});
 
 const ui = (element: object) => element as UISchemaElement;
 const describe = (text: string) => ({ docs: { description: { story: text } } });
 
-export const ShowWhenChecked: Story = {
+export const ShowWhenChecked = meta.story({
   args: {
     schema: {
       type: "object",
@@ -39,18 +42,27 @@ export const ShowWhenChecked: Story = {
     },
     uischema: ui({
       type: "VerticalLayout",
-      elements: [control("hasPet"), control("petName", when("SHOW", "hasPet", { const: true }))],
+      elements: [
+        control("hasPet"),
+        control("petName", when("SHOW", "hasPet", { const: true })),
+      ],
     }),
   },
-  parameters: describe("`SHOW` with a `const` condition: hidden until the box is checked."),
-};
+  parameters: describe(
+    "`SHOW` with a `const` condition: hidden until the box is checked."
+  ),
+});
 
-export const SwitchOnChoice: Story = {
+export const SwitchOnChoice = meta.story({
   args: {
     schema: {
       type: "object",
       properties: {
-        method: { type: "string", title: "Contact me by", enum: ["Email", "Phone"] },
+        method: {
+          type: "string",
+          title: "Contact me by",
+          enum: ["Email", "Phone"],
+        },
         email: { type: "string", title: "Email" },
         phone: { type: "string", title: "Phone" },
       },
@@ -65,9 +77,9 @@ export const SwitchOnChoice: Story = {
     }),
   },
   parameters: describe("One `SHOW` rule per field on the same choice."),
-};
+});
 
-export const EnableField: Story = {
+export const EnableField = meta.story({
   args: {
     schema: {
       type: "object",
@@ -85,10 +97,12 @@ export const EnableField: Story = {
       ],
     }),
   },
-  parameters: describe("`ENABLE` / `DISABLE` keep the field visible; disabled fields render read-only."),
-};
+  parameters: describe(
+    "`ENABLE` / `DISABLE` keep the field visible; disabled fields render read-only."
+  ),
+});
 
-export const RuleOnALayout: Story = {
+export const RuleOnALayout = meta.story({
   args: {
     schema: {
       type: "object",
@@ -111,16 +125,26 @@ export const RuleOnALayout: Story = {
       ],
     }),
   },
-  parameters: describe("Rules work on layouts too. Any schema keyword can be a condition, here `minimum`."),
-};
+  parameters: describe(
+    "Rules work on layouts too. Any schema keyword can be a condition, here `minimum`."
+  ),
+});
 
-export const FailWhenUndefined: Story = {
+export const FailWhenUndefined = meta.story({
   args: {
     schema: {
       type: "object",
       properties: {
-        allergy: { type: "string", title: "Allergies", enum: ["None", "Peanuts", "Dairy", "Other"] },
-        severity: { type: "string", title: "Severity", enum: ["Mild", "Moderate", "Severe"] },
+        allergy: {
+          type: "string",
+          title: "Allergies",
+          enum: ["None", "Peanuts", "Dairy", "Other"],
+        },
+        severity: {
+          type: "string",
+          title: "Severity",
+          enum: ["Mild", "Moderate", "Severe"],
+        },
       },
     },
     uischema: ui({
@@ -129,22 +153,31 @@ export const FailWhenUndefined: Story = {
         control("allergy"),
         control("severity", {
           options: { format: "radio" },
-          ...when("SHOW", "allergy", { not: { const: "None" } }, { failWhenUndefined: true }),
+          ...when(
+            "SHOW",
+            "allergy",
+            { not: { const: "None" } },
+            { failWhenUndefined: true }
+          ),
         }),
       ],
     }),
   },
   parameters: describe(
-    "An empty field matches `not`. `failWhenUndefined: true` keeps the follow-up hidden until a real answer is picked.",
+    "An empty field matches `not`. `failWhenUndefined: true` keeps the follow-up hidden until a real answer is picked."
   ),
-};
+});
 
-export const AndOr: Story = {
+export const AndOr = meta.story({
   args: {
     schema: {
       type: "object",
       properties: {
-        product: { type: "string", title: "Product", enum: ["E-book", "Paperback", "Hardcover"] },
+        product: {
+          type: "string",
+          title: "Product",
+          enum: ["E-book", "Paperback", "Hardcover"],
+        },
         pickup: { type: "boolean", title: "Pick up in store" },
         address: { type: "string", title: "Shipping address" },
       },
@@ -153,7 +186,15 @@ export const AndOr: Story = {
       type: "VerticalLayout",
       elements: [
         control("product"),
-        control("pickup", when("SHOW", "product", { enum: ["Paperback", "Hardcover"] }, { failWhenUndefined: true })),
+        control(
+          "pickup",
+          when(
+            "SHOW",
+            "product",
+            { enum: ["Paperback", "Hardcover"] },
+            { failWhenUndefined: true }
+          )
+        ),
         control("address", {
           rule: {
             effect: "SHOW",
@@ -163,11 +204,20 @@ export const AndOr: Story = {
                 {
                   type: "OR",
                   conditions: [
-                    { scope: "#/properties/product", schema: { const: "Paperback" } },
-                    { scope: "#/properties/product", schema: { const: "Hardcover" } },
+                    {
+                      scope: "#/properties/product",
+                      schema: { const: "Paperback" },
+                    },
+                    {
+                      scope: "#/properties/product",
+                      schema: { const: "Hardcover" },
+                    },
                   ],
                 },
-                { scope: "#/properties/pickup", schema: { not: { const: true } } },
+                {
+                  scope: "#/properties/pickup",
+                  schema: { not: { const: true } },
+                },
               ],
             },
           },
@@ -175,10 +225,12 @@ export const AndOr: Story = {
       ],
     }),
   },
-  parameters: describe("`AND` / `OR` conditions combine others: physical orders not picked up in store need an address."),
-};
+  parameters: describe(
+    "`AND` / `OR` conditions combine others: physical orders not picked up in store need an address."
+  ),
+});
 
-export const ArrayContains: Story = {
+export const ArrayContains = meta.story({
   args: {
     schema: {
       type: "object",
@@ -196,16 +248,29 @@ export const ArrayContains: Story = {
       type: "VerticalLayout",
       elements: [
         control("topics"),
-        control("otherTopic", when("SHOW", "topics", { contains: { const: "Other" } }, { failWhenUndefined: true })),
+        control(
+          "otherTopic",
+          when(
+            "SHOW",
+            "topics",
+            { contains: { const: "Other" } },
+            { failWhenUndefined: true }
+          )
+        ),
       ],
     }),
   },
-  parameters: describe("`contains` checks a multi-select. Without `failWhenUndefined`, an empty field would match."),
-};
+  parameters: describe(
+    "`contains` checks a multi-select. Without `failWhenUndefined`, an empty field would match."
+  ),
+});
 
-export const ValidateFunction: Story = {
+export const ValidateFunction = meta.story({
   args: {
-    schema: { type: "object", properties: { email: { type: "string", title: "Email" } } },
+    schema: {
+      type: "object",
+      properties: { email: { type: "string", title: "Email" } },
+    },
     uischema: ui({
       type: "VerticalLayout",
       elements: [
@@ -219,7 +284,9 @@ export const ValidateFunction: Story = {
             condition: {
               scope: "#/properties/email",
               validate: ({ data }: { data: unknown }) =>
-                typeof data === "string" && data.includes("@") && !data.endsWith(".edu"),
+                typeof data === "string" &&
+                data.includes("@") &&
+                !data.endsWith(".edu"),
             },
           },
         },
@@ -229,11 +296,11 @@ export const ValidateFunction: Story = {
   // A function can't round-trip through the JSON editor.
   argTypes: { uischema: { control: false } },
   parameters: describe(
-    "A condition can be a function (`validate`) instead of a schema. It only works in UI schemas built in code.",
+    "A condition can be a function (`validate`) instead of a schema. It only works in UI schemas built in code."
   ),
-};
+});
 
-export const RulesAndValidation: Story = {
+export const RulesAndValidation = meta.story({
   args: {
     schema: {
       type: "object",
@@ -246,11 +313,14 @@ export const RulesAndValidation: Story = {
     },
     uischema: ui({
       type: "VerticalLayout",
-      elements: [control("employed"), control("employer", when("SHOW", "employed", { const: true }))],
+      elements: [
+        control("employed"),
+        control("employer", when("SHOW", "employed", { const: true })),
+      ],
     }),
     validationMode: "ValidateAndShow",
   },
   parameters: describe(
-    "Rules don't affect validation: a hidden, top-level `required` field still blocks the form. Use `if` / `then` so the requirement matches the rule.",
+    "Rules don't affect validation: a hidden, top-level `required` field still blocks the form. Use `if` / `then` so the requirement matches the rule."
   ),
-};
+});

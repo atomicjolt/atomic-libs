@@ -132,7 +132,9 @@ function DocsColorSchemeStyles({ uiMode }: { uiMode: "light" | "dark" }) {
  * theme, like the rest of Storybook's UI (the "Storybook theme" setting). The toolbar's color
  * scheme only applies to the components in the story previews.
  */
-export function ElementsDocsContainer(props: DocsContainerProps) {
+export function ElementsDocsContainer(
+  props: React.PropsWithChildren<DocsContainerProps>
+) {
   const colorScheme = useStore(requestedScheme);
   const uiDark = useUiDark();
 

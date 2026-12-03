@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { now, getLocalTimeZone } from "@internationalized/date";
 import { LoadingArgTypes, TextInputControls } from "@sb/helpers";
 import { DateInput } from ".";
@@ -32,7 +32,10 @@ const dateControl = {
   mapping: datePresets,
 } as const;
 
-export default {
+// The component has no placeholder prop, so leave that control out.
+const { placeholder: _placeholder, ...textInputControls } = TextInputControls;
+
+const meta = preview.meta({
   title: "Inputs/Date & Time/DateInput",
   component: DateInput,
   parameters: {
@@ -45,10 +48,7 @@ export default {
   },
   argTypes: {
     ...LoadingArgTypes,
-    ...TextInputControls,
-    placeholder: {
-      table: { disable: true },
-    },
+    ...textInputControls,
     defaultValue: {
       ...dateControl,
       description:
@@ -113,121 +113,119 @@ export default {
         "A function that is called for every date on the calendar. If it returns true, the date is disabled",
     },
   },
-} as Meta<typeof DateInput>;
+});
 
-type Story = StoryObj<typeof DateInput>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     defaultValue: date,
     label: "Date input",
     hideTimeZone: true,
   },
-};
+});
 
-export const DayGranularity: Story = {
+export const DayGranularity = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Birth Date",
     granularity: "day",
     message: "Select your date of birth",
   },
-};
+});
 
-export const HourGranularity: Story = {
+export const HourGranularity = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Meeting Date & Time",
     granularity: "hour",
     hideTimeZone: false,
     message: "Choose a date and hour",
   },
-};
+});
 
-export const MinuteGranularity: Story = {
+export const MinuteGranularity = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Appointment Time",
     granularity: "minute",
     hideTimeZone: false,
     message: "Select date and time to the minute",
   },
-};
+});
 
-export const SecondGranularity: Story = {
+export const SecondGranularity = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Exact Timestamp",
     granularity: "second",
     hideTimeZone: false,
     message: "Precise time with seconds",
   },
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Event Date",
     isInvalid: true,
     error: "Please enter a valid date",
     message: "Choose when your event will happen",
   },
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "System Date",
     isDisabled: true,
     message: "This date cannot be changed",
   },
-};
+});
 
-export const Required: Story = {
+export const Required = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Due Date",
     isRequired: true,
     message: "This field is required",
   },
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Created Date",
     isReadOnly: true,
     message: "This date is read-only",
   },
-};
+});
 
-export const WithLeadingZeros: Story = {
+export const WithLeadingZeros = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Formatted Date",
     shouldForceLeadingZeros: true,
     message: "Date with leading zeros (01/05/2024)",
   },
-};
+});
 
-export const HourCycle24: Story = {
+export const HourCycle24 = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "24-Hour Format",
     granularity: "minute",
     hourCycle: 24,
     hideTimeZone: false,
     message: "Time in 24-hour format",
   },
-};
+});
 
-export const MinAndMaxValues: Story = {
+export const MinAndMaxValues = meta.story({
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     label: "Delivery Date",
     granularity: "day",
     minValue: date,
     maxValue: date.add({ weeks: 2 }),
     message: "Choose a date in the next two weeks",
   },
-};
+});

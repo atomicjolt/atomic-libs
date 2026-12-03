@@ -1,7 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { FormatOptional } from ".";
 
-export default {
+const meta = preview.meta({
   title: "Formatting/FormatOptional",
   component: FormatOptional,
   parameters: {
@@ -19,24 +20,24 @@ export default {
       control: "text",
     },
   },
-} as Meta<typeof FormatOptional>;
+});
 
 type Story = StoryObj<typeof FormatOptional>;
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     value: "Hello World",
   },
-};
+});
 
-export const Fallback: Story = {
+export const Fallback = meta.story({
   args: {
     value: null,
     fallback: "No value",
   },
-};
+});
 
-export const CustomizeRender: Story = {
+export const CustomizeRender = meta.story({
   args: {
     value: "Hello World",
     children: (v: any) => <strong>{v}</strong>,
@@ -52,4 +53,4 @@ export const CustomizeRender: Story = {
       },
     },
   },
-};
+});

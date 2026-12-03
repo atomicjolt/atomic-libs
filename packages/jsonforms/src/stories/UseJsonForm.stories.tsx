@@ -1,5 +1,5 @@
+import preview from "#.storybook/preview";
 import React, { useMemo, useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react";
 import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
 import type { ErrorObject } from "ajv";
 import { JsonForms } from "@jsonforms/react";
@@ -31,7 +31,9 @@ const uischema = {
 const renderers = [...atomicRenderers, ...devAtomicRenderers];
 
 const validate = (data: Profile) =>
-  data.email?.endsWith("@example.com") ? [fieldError("email", "example.com addresses aren't allowed")] : [];
+  data.email?.endsWith("@example.com")
+    ? [fieldError("email", "example.com addresses aren't allowed")]
+    : [];
 
 /** A profile form driven by `useJsonForm`, with its state shown underneath. */
 function UseJsonFormDemo() {
@@ -57,19 +59,25 @@ function UseJsonFormDemo() {
         <Button variant="secondary" onPress={form.reset}>
           Reset
         </Button>
-        <Button variant="secondary" onPress={() => setServerErrors([fieldError("name", "That name is taken")])}>
+        <Button
+          variant="secondary"
+          onPress={() =>
+            setServerErrors([fieldError("name", "That name is taken")])
+          }
+        >
           Simulate server error
         </Button>
       </Flex>
       <Text $size="2">
-        isValid: <strong>{String(form.isValid)}</strong> · isDirty: <strong>{String(form.isDirty)}</strong> ·
-        submitted: <strong>{submitted ? JSON.stringify(submitted) : "—"}</strong>
+        isValid: <strong>{String(form.isValid)}</strong> · isDirty:{" "}
+        <strong>{String(form.isDirty)}</strong> · submitted:{" "}
+        <strong>{submitted ? JSON.stringify(submitted) : "—"}</strong>
       </Text>
     </Flex>
   );
 }
 
-const meta: Meta<typeof UseJsonFormDemo> = {
+const meta = preview.meta({
   title: "useJsonForm",
   component: UseJsonFormDemo,
   parameters: {
@@ -82,8 +90,6 @@ const meta: Meta<typeof UseJsonFormDemo> = {
       },
     },
   },
-};
+});
 
-export default meta;
-
-export const Example: StoryObj<typeof UseJsonFormDemo> = {};
+export const Example = meta.story();

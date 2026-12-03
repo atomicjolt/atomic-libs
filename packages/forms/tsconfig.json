@@ -1,8 +1,6 @@
 {
-  "extends": "../../tsconfig.json",
+  "extends": ["../../tsconfig.json", "../../tsconfig.storybook.json"],
   "include": ["lib", "vitest.setup.ts"],
-  "compilerOptions": {
-    "module": "nodenext",
-    "moduleResolution": "nodenext"
-  }
+  // Library code is checked with nodenext by tsconfig.build.json (the build).
+  "compilerOptions": {}
 }

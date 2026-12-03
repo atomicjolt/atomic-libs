@@ -1,12 +1,16 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Disclosure, DisclosureGroup } from ".";
 import { Flex } from "../../Layout/Flex";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 
-export default {
+const meta = preview.meta({
   title: "Content/Disclosure/DisclosureGroup",
   component: DisclosureGroup,
+  // Each story renders its own children.
+  args: {
+    children: undefined,
+  },
   argTypes: {
     // DisclosureGroup renders no element of its own, so it takes no
     // className or style.
@@ -37,16 +41,13 @@ export default {
       description: "Disable all panels",
     },
   },
-} as Meta<typeof DisclosureGroup>;
+});
 
-type Story = StoryObj<typeof DisclosureGroup>;
-
-export const Primary: Story = {
-  args: {
-    onExpandedChange: fn(),
-    children: [
-      <Flex key="flex" $direction="column" $gap="10px">
-        <Disclosure key="d1" id="d1">
+export const Primary = meta.story({
+  render: (args) => (
+    <DisclosureGroup {...args}>
+      <Flex $direction="column" $gap="10px">
+        <Disclosure id="d1">
           <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>
           <Disclosure.Panel>
             <p style={{ fontSize: "25px" }}>
@@ -57,7 +58,7 @@ export const Primary: Story = {
             </p>
           </Disclosure.Panel>
         </Disclosure>
-        <Disclosure key="d2" id="d2">
+        <Disclosure id="d2">
           <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>
           <Disclosure.Panel>
             <p style={{ fontSize: "25px" }}>
@@ -68,21 +69,26 @@ export const Primary: Story = {
             </p>
           </Disclosure.Panel>
         </Disclosure>
-      </Flex>,
-    ],
-  },
-};
-
-export const AllowsMultipleExpanded: Story = {
+      </Flex>
+    </DisclosureGroup>
+  ),
   args: {
-    ...Primary.args,
+    onExpandedChange: fn(),
+  },
+});
+
+export const AllowsMultipleExpanded = meta.story({
+  ...Primary.input,
+  args: {
+    ...Primary.input.args,
     allowsMultipleExpanded: true,
   },
-};
+});
 
-export const DefaultExpandedKeys: Story = {
+export const DefaultExpandedKeys = meta.story({
+  ...Primary.input,
   args: {
-    ...Primary.args,
+    ...Primary.input.args,
     defaultExpandedKeys: ["d2"],
   },
-};
+});

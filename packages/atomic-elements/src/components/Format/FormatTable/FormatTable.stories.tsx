@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { FormatTable } from ".";
 import { AriaLabelArgTypes } from "@sb/helpers";
 
-export default {
+const meta = preview.meta({
   title: "Formatting/FormatTable",
   component: FormatTable,
   argTypes: {
@@ -11,11 +11,9 @@ export default {
       control: "text",
     },
   },
-} as Meta<typeof FormatTable>;
+});
 
-type Story = StoryObj<typeof FormatTable>;
-
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     "aria-label": "People",
     columns: [
@@ -27,4 +25,4 @@ export const Primary: Story = {
       { key: "bob", name: "Bob", age: 30 },
     ],
   },
-};
+});

@@ -1,8 +1,9 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import { StoryObj } from "@storybook/react-vite";
 import { Divider } from ".";
 import { divider } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Layout/Divider",
   component: Divider,
   parameters: {
@@ -27,16 +28,16 @@ export default {
       </div>
     ),
   ],
-} as Meta<typeof Divider>;
+});
 
 type Story = StoryObj<typeof Divider>;
 
-export const Default: Story = {
+export const Default = meta.story({
   args: {},
-};
+});
 
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: {
     orientation: "vertical",
   },
-};
+});

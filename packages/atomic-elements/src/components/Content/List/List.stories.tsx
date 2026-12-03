@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { List } from ".";
 import { MarginArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { Text } from "../../Typography/Text";
@@ -8,7 +8,7 @@ import { IconButton } from "@components/Buttons/IconButton";
 import { CheckBox } from "@components/Inputs/CheckBox";
 import { list } from "@styles/theme/component";
 
-export default {
+const meta = preview.meta({
   title: "Content/List",
   component: List,
   subcomponents: { "List.Item": List.Item },
@@ -19,14 +19,12 @@ export default {
     ...RenderPropsArgTypes,
     ...MarginArgTypes,
   },
-} as Meta<typeof List>;
+});
 
-type Story = StoryObj<typeof List>;
-
-export const Primary: Story = {
-  args: {
-    children: [
-      <List.Item key="4">
+export const Primary = meta.story({
+  render: (args) => (
+    <List {...args}>
+      <List.Item>
         <Text as="div" $size="3" $weight="bold">
           Medicine
         </Text>
@@ -34,8 +32,8 @@ export const Primary: Story = {
           Description for medicine. Lorem ipsum dolor sit amet, consectetur
           adipiscing elit.
         </Text>
-      </List.Item>,
-      <List.Item key="5">
+      </List.Item>
+      <List.Item>
         <Text as="div" $size="3" $weight="bold">
           Travelling
         </Text>
@@ -43,8 +41,8 @@ export const Primary: Story = {
           Description for travelling. Lorem ipsum dolor sit amet, consectetur
           adipiscing elit.
         </Text>
-      </List.Item>,
-      <List.Item key="6">
+      </List.Item>
+      <List.Item>
         <Text as="div" $size="3" $weight="bold">
           Gaming
         </Text>
@@ -52,15 +50,15 @@ export const Primary: Story = {
           Description for gaming. Lorem ipsum dolor sit amet, consectetur
           adipiscing elit.
         </Text>
-      </List.Item>,
-    ],
-  },
-};
+      </List.Item>
+    </List>
+  ),
+});
 
-export const WithActions: Story = {
-  args: {
-    children: [
-      <List.Item key="4">
+export const WithActions = meta.story({
+  render: (args) => (
+    <List {...args}>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <View $flexGrow="1">
             <Text as="div" $size="3" $weight="bold">
@@ -74,8 +72,8 @@ export const WithActions: Story = {
           <IconButton icon="edit" variant="ghost" aria-label="Edit" />
           <IconButton icon="close" variant="ghost" aria-label="Remove" />
         </Flex>
-      </List.Item>,
-      <List.Item key="5">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <View $flexGrow="1">
             <Text as="div" $size="3" $weight="bold">
@@ -89,8 +87,8 @@ export const WithActions: Story = {
           <IconButton icon="edit" variant="ghost" aria-label="Edit" />
           <IconButton icon="close" variant="ghost" aria-label="Remove" />
         </Flex>
-      </List.Item>,
-      <List.Item key="6">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <View $flexGrow="1">
             <Text as="div" $size="3" $weight="bold">
@@ -104,15 +102,15 @@ export const WithActions: Story = {
           <IconButton icon="edit" variant="ghost" aria-label="Edit" />
           <IconButton icon="close" variant="ghost" aria-label="Remove" />
         </Flex>
-      </List.Item>,
-    ],
-  },
-};
+      </List.Item>
+    </List>
+  ),
+});
 
-export const WithSelection: Story = {
-  args: {
-    children: [
-      <List.Item key="4">
+export const WithSelection = meta.story({
+  render: (args) => (
+    <List {...args}>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <CheckBox aria-label="Select medicine" defaultSelected />
           <View $flexGrow="1">
@@ -125,8 +123,8 @@ export const WithSelection: Story = {
             </Text>
           </View>
         </Flex>
-      </List.Item>,
-      <List.Item key="5">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <CheckBox aria-label="Select travelling" />
           <View $flexGrow="1">
@@ -139,8 +137,8 @@ export const WithSelection: Story = {
             </Text>
           </View>
         </Flex>
-      </List.Item>,
-      <List.Item key="6">
+      </List.Item>
+      <List.Item>
         <Flex $gap="2" $align="center">
           <CheckBox aria-label="Select gaming" defaultSelected />
           <View $flexGrow="1">
@@ -153,7 +151,7 @@ export const WithSelection: Story = {
             </Text>
           </View>
         </Flex>
-      </List.Item>,
-    ],
-  },
-};
+      </List.Item>
+    </List>
+  ),
+});
