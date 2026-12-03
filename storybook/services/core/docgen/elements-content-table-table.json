@@ -219,6 +219,25 @@
               }
             ]
           },
+          "dragAndDropHooks": {
+            "name": "dragAndDropHooks",
+            "required": false,
+            "type": {
+              "name": "DragAndDropHooks"
+            },
+            "description": "The hooks returned by `useDragAndDrop`, to let users drag rows, such as\nto reorder them. Each draggable row needs a\n`<IconButton slot=\"drag\" icon=\"drag_indicator\" />` in one of its cells,\nso keyboard and screen reader users can drag it too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
           "aria-label": {
             "name": "aria-label",
             "required": false,
@@ -1685,6 +1704,7 @@
         "Table.Row": {
           "name": "Table.Row",
           "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
+          "description": "A table row. Forwards its ref to the `<tr>`.",
           "import": "import { Table } from '@atomicjolt/atomic-elements';",
           "jsDocTags": {},
           "reactComponentMeta": {
@@ -1828,6 +1848,44 @@
                   {
                     "name": "DomProps",
                     "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              },
+              "ref": {
+                "name": "ref",
+                "required": false,
+                "type": {
+                  "name": "Ref<HTMLTableRowElement> | undefined"
+                },
+                "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RefAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RefAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              },
+              "key": {
+                "name": "key",
+                "required": false,
+                "type": {
+                  "name": "Key | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Attributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Attributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
                   }
                 ]
               }
@@ -2294,6 +2352,20 @@
             },
             "defaultValue": {
               "summary": "\"selected\""
+            }
+          }
+        },
+        "dragAndDropHooks": {
+          "name": "dragAndDropHooks",
+          "description": "The hooks returned by `useDragAndDrop`, to let users drag rows, such as\nto reorder them. Each draggable row needs a\n`<IconButton slot=\"drag\" icon=\"drag_indicator\" />` in one of its cells,\nso keyboard and screen reader users can drag it too.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DragAndDropHooks"
+          },
+          "table": {
+            "type": {
+              "summary": "DragAndDropHooks"
             }
           }
         },

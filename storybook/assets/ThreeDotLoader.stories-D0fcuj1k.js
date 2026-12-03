@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{C as t,n,r,v as i}from"./iframe-CW8RFhQs.js";import{n as a,t as o}from"./ThreeDotLoader.component-DDqzh3WG.js";import{C as s,t as c,y as l}from"./helpers-DST35PLU.js";var u,d,f;function p(){return(p=e((()=>{n(),i(),s(),a(),u=r.meta({title:`Feedback/Loading/ThreeDotLoader`,component:o,parameters:{cssprops:{loader:t}},argTypes:{...c,...l,isLoading:{control:`boolean`,table:{category:`State`}},message:{control:`text`}}}),d=u.story({args:{message:`Spinning up the engines...`}}),f=[`Primary`],d.input.parameters={...d.input.parameters,docs:{...d.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    message: "Spinning up the engines...",
+  },
+})`,...d.input.parameters?.docs?.source}}}})))()}p();export{d as Primary,f as __namedExportsOrder};

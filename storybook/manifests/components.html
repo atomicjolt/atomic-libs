@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/99 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">8/99 infos</a><span class="filter-pill ok" aria-disabled="true">381 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">36/381 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">4/99 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">8/99 infos</a><span class="filter-pill ok" aria-disabled="true">382 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">36/382 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">4 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -21852,9 +21852,9 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-84-elements-content-table-table-props" class="badge ok as-toggle">38 prop types</label>
+        <label for="c-84-elements-content-table-table-props" class="badge ok as-toggle">39 prop types</label>
         
-        <label for="c-84-elements-content-table-table-stories" class="badge ok as-toggle">15 stories</label>
+        <label for="c-84-elements-content-table-table-stories" class="badge ok as-toggle">16 stories</label>
         
         <label for="c-84-elements-content-table-table-subcomponents" class="badge ok as-toggle">4 subcomponents</label>
       </div>
@@ -21906,7 +21906,7 @@ Features:
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">38 prop types</span>
+              <span class="badge ok">39 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Content/Table/index.tsx::Table</code></pre>
             <pre><code>Props:</code></pre>
@@ -21964,6 +21964,14 @@ disallowEmptySelection?: boolean
  * Whether typeahead navigation is disabled.
  */
 disallowTypeAhead?: boolean = false
+
+/**
+ * The hooks returned by `useDragAndDrop`, to let users drag rows, such as
+ * to reorder them. Each draggable row needs a
+ * `&lt;IconButton slot=&quot;drag&quot; icon=&quot;drag_indicator&quot; /&gt;` in one of its cells,
+ * so keyboard and screen reader users can drag it too.
+ */
+dragAndDropHooks?: DragAndDropHooks
 
 /**
  * The currently expanded keys in the collection (controlled).
@@ -22102,7 +22110,7 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Flex, MaterialIcon, Pagination, Table, Text } from '@atomicjolt/atomic-elements';
+                <pre><code>import { Button, Flex, IconButton, MaterialIcon, Pagination, Table, Text } from '@atomicjolt/atomic-elements';
 import { fn } from 'storybook/test';</code></pre>
               </div>
           
@@ -22825,6 +22833,65 @@ import { fn } from 'storybook/test';</code></pre>
 &lt;/Table&gt;;</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Reorderable Rows</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Rows reorder by dragging them, or with the keyboard: focus a row, press
+→ to reach its drag button, press Enter, Tab to a place and press Enter
+again.</div>
+              <pre><code>const ReorderableRows = () =&gt; {
+  const [rows, setRows] = useState(reorderableRows);
+  const { dragAndDropHooks } = useDragAndDrop({
+    getItems: (keys) =&gt;
+      [...keys].map((key) =&gt; ({ &quot;text/plain&quot;: String(key) })),
+    onReorder: (event) =&gt; {
+      setRows((current) =&gt; {
+        // Find the boundary in the original rows, since the target can be
+        // one of the dragged rows (dropping right next to itself)
+        const index = current.findIndex((row) =&gt; row.id === event.target.key);
+        const boundary =
+          event.target.dropPosition === &quot;before&quot; ? index : index + 1;
+        const isDragged = (row: { id: string }) =&gt; event.keys.has(row.id);
+        const dragged = current.filter(isDragged);
+        const rest = current.filter((row) =&gt; !isDragged(row));
+        const at = current
+          .slice(0, boundary)
+          .filter((row) =&gt; !isDragged(row)).length;
+        return [...rest.slice(0, at), ...dragged, ...rest.slice(at)];
+      });
+    },
+  });
+
+  return (
+    &lt;Table aria-label=&quot;Reorderable Pokémon&quot; dragAndDropHooks={dragAndDropHooks}&gt;
+      &lt;Table.Header&gt;
+        &lt;Table.Column id=&quot;drag&quot; width={56} aria-label=&quot;Order&quot;&gt;
+          {&quot;&quot;}
+        &lt;/Table.Column&gt;
+        &lt;Table.Column id=&quot;name&quot; isRowHeader&gt;
+          Name
+        &lt;/Table.Column&gt;
+        &lt;Table.Column id=&quot;type&quot;&gt;Type&lt;/Table.Column&gt;
+      &lt;/Table.Header&gt;
+      &lt;Table.Body items={rows}&gt;
+        {(row) =&gt; (
+          &lt;Table.Row id={row.id}&gt;
+            &lt;Table.Cell&gt;
+              &lt;IconButton slot=&quot;drag&quot; icon=&quot;drag_indicator&quot; aria-label={`Drag ${row.name}`} /&gt;
+            &lt;/Table.Cell&gt;
+            &lt;Table.Cell&gt;{row.name}&lt;/Table.Cell&gt;
+            &lt;Table.Cell&gt;{row.type}&lt;/Table.Cell&gt;
+          &lt;/Table.Row&gt;
+        )}
+      &lt;/Table.Body&gt;
+    &lt;/Table&gt;
+  );
+};</code></pre>
+              
+            </div>
         </div>
     
     
@@ -22983,12 +23050,12 @@ renderEmpty?: ReactNode | (() =&gt; ReactNode)</code></pre>
       <div class="row">
         <span class="ex-name">Table.Row</span>
         <span class="badge ok">
-          7 prop types
+          9 prop types
         </span>
       </div>
       <div class="hint">./packages/atomic-elements/src/components/Content/Table/index.tsx</div>
       
-      
+      <div class="hint">A table row. Forwards its ref to the `&lt;tr&gt;`.</div>
       
       <pre><code>import { Table } from &#39;@atomicjolt/atomic-elements&#39;;</code></pre>
       
@@ -23008,10 +23075,19 @@ dependencies?: any[]
  */
 id?: string
 
+key?: Key | null | undefined
+
 /**
  * Callback when a user clicks on or otherwise interacts with the cell
  */
 onAction?: () =&gt; void
+
+/**
+ * Allows getting a ref to the component instance.
+ * Once the component unmounts, React will set `ref.current` to `null`
+ * (or call the ref with `null` if you passed a callback ref).
+ */
+ref?: Ref&lt;HTMLTableRowElement&gt; | undefined
 
 style?: RenderStyle&lt;never&gt; | undefined</code></pre>
     </div>

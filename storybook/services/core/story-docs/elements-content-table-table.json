@@ -4,7 +4,7 @@
       "id": "elements-content-table-table",
       "name": "Table",
       "path": "./packages/atomic-elements/src/components/Content/Table/Table.stories.tsx",
-      "import": "import { Button, Flex, MaterialIcon, Pagination, Table, Text } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "import": "import { Button, Flex, IconButton, MaterialIcon, Pagination, Table, Text } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
       "stories": {
         "elements-content-table-table--primary": {
           "id": "elements-content-table-table--primary",
@@ -561,6 +561,28 @@
             },
             ">\n  <Table.Header>\n    <Table.Column isRowHeader>\n      <Text $transform=\"uppercase\">Name</Text>\n    </Table.Column>\n    <Table.Column>\n      <Text $transform=\"uppercase\">Type</Text>\n    </Table.Column>\n    <Table.Column>\n      <Text $transform=\"uppercase\">Level</Text>\n    </Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
           ]
+        },
+        "elements-content-table-table--reorderable-rows": {
+          "id": "elements-content-table-table--reorderable-rows",
+          "name": "Reorderable Rows",
+          "snippet": "const ReorderableRows = () => {\n  const [rows, setRows] = useState(reorderableRows);\n  const { dragAndDropHooks } = useDragAndDrop({\n    getItems: (keys) =>\n      [...keys].map((key) => ({ \"text/plain\": String(key) })),\n    onReorder: (event) => {\n      setRows((current) => {\n        // Find the boundary in the original rows, since the target can be\n        // one of the dragged rows (dropping right next to itself)\n        const index = current.findIndex((row) => row.id === event.target.key);\n        const boundary =\n          event.target.dropPosition === \"before\" ? index : index + 1;\n        const isDragged = (row: { id: string }) => event.keys.has(row.id);\n        const dragged = current.filter(isDragged);\n        const rest = current.filter((row) => !isDragged(row));\n        const at = current\n          .slice(0, boundary)\n          .filter((row) => !isDragged(row)).length;\n        return [...rest.slice(0, at), ...dragged, ...rest.slice(at)];\n      });\n    },\n  });\n\n  return (\n    <Table aria-label=\"Reorderable Pokémon\" dragAndDropHooks={dragAndDropHooks}>\n      <Table.Header>\n        <Table.Column id=\"drag\" width={56} aria-label=\"Order\">\n          {\"\"}\n        </Table.Column>\n        <Table.Column id=\"name\" isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id=\"type\">Type</Table.Column>\n      </Table.Header>\n      <Table.Body items={rows}>\n        {(row) => (\n          <Table.Row id={row.id}>\n            <Table.Cell>\n              <IconButton slot=\"drag\" icon=\"drag_indicator\" aria-label={`Drag ${row.name}`} />\n            </Table.Cell>\n            <Table.Cell>{row.name}</Table.Cell>\n            <Table.Cell>{row.type}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const ReorderableRows = () => {\n  const [rows, setRows] = useState(reorderableRows);\n  const { dragAndDropHooks } = useDragAndDrop({\n    getItems: (keys) =>\n      [...keys].map((key) => ({ \"text/plain\": String(key) })),\n    onReorder: (event) => {\n      setRows((current) => {\n        // Find the boundary in the original rows, since the target can be\n        // one of the dragged rows (dropping right next to itself)\n        const index = current.findIndex((row) => row.id === event.target.key);\n        const boundary =\n          event.target.dropPosition === \"before\" ? index : index + 1;\n        const isDragged = (row: { id: string }) => event.keys.has(row.id);\n        const dragged = current.filter(isDragged);\n        const rest = current.filter((row) => !isDragged(row));\n        const at = current\n          .slice(0, boundary)\n          .filter((row) => !isDragged(row)).length;\n        return [...rest.slice(0, at), ...dragged, ...rest.slice(at)];\n      });\n    },\n  });\n\n  return (\n    <Table",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "dragAndDropHooks",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " aria-label=\"Reorderable Pokémon\" dragAndDropHooks={dragAndDropHooks}>\n      <Table.Header>\n        <Table.Column id=\"drag\" width={56} aria-label=\"Order\">\n          {\"\"}\n        </Table.Column>\n        <Table.Column id=\"name\" isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id=\"type\">Type</Table.Column>\n      </Table.Header>\n      <Table.Body items={rows}>\n        {(row) => (\n          <Table.Row id={row.id}>\n            <Table.Cell>\n              <IconButton slot=\"drag\" icon=\"drag_indicator\" aria-label={`Drag ${row.name}`} />\n            </Table.Cell>\n            <Table.Cell>{row.name}</Table.Cell>\n            <Table.Cell>{row.type}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ],
+          "description": "Rows reorder by dragging them, or with the keyboard: focus a row, press\n→ to reach its drag button, press Enter, Tab to a place and press Enter\nagain."
         }
       }
     }
