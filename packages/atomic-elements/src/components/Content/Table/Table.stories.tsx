@@ -9,6 +9,8 @@ import { Flex } from "../../Layout/Flex";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon, Pagination, Text } from "@components/index";
 import { MultiSelectionArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { IconButton } from "@components/Buttons/IconButton";
+import { useDragAndDrop } from "@components/DragAndDrop/useDragAndDrop";
 
 // Row ids used by the stories, so the selection controls have real keys.
 const rowKeys = ["charizard", "blastoise", "venusaur", "pikachu"];
@@ -634,5 +636,58 @@ export const UpperCaseColumnHeaders: Story = {
         </Table.Row>
       </Table.Body>,
     ],
+  },
+};
+
+const reorderableRows = [
+  { id: "charizard", name: "Charizard", type: "Fire, Flying" },
+  { id: "blastoise", name: "Blastoise", type: "Water" },
+  { id: "venusaur", name: "Venusaur", type: "Grass, Poison" },
+  { id: "pikachu", name: "Pikachu", type: "Electric" },
+];
+
+/** Rows reorder by their drag button, with a pointer or the keyboard
+ * (focus the button, press Enter, choose a place and press Enter again). */
+export const ReorderableRows: Story = {
+  render: function ReorderableRowsStory(args) {
+    const [rows, setRows] = useState(reorderableRows);
+    const { dragAndDropHooks } = useDragAndDrop({
+      getItems: (keys) =>
+        [...keys].map((key) => ({ "text/plain": String(key) })),
+      onReorder: (event) => {
+        setRows((current) => {
+          const dragged = current.filter((row) => event.keys.has(row.id));
+          const rest = current.filter((row) => !event.keys.has(row.id));
+          const index = rest.findIndex((row) => row.id === event.target.key);
+          const at = event.target.dropPosition === "before" ? index : index + 1;
+          return [...rest.slice(0, at), ...dragged, ...rest.slice(at)];
+        });
+      },
+    });
+
+    return (
+      <Table {...args} aria-label="Reorderable Pokémon" dragAndDropHooks={dragAndDropHooks}>
+        <Table.Header>
+          <Table.Column id="drag" width={56} aria-label="Order">
+            {""}
+          </Table.Column>
+          <Table.Column id="name" isRowHeader>
+            Name
+          </Table.Column>
+          <Table.Column id="type">Type</Table.Column>
+        </Table.Header>
+        <Table.Body items={rows}>
+          {(row) => (
+            <Table.Row id={row.id}>
+              <Table.Cell>
+                <IconButton slot="drag" icon="drag_indicator" aria-label={`Drag ${row.name}`} />
+              </Table.Cell>
+              <Table.Cell>{row.name}</Table.Cell>
+              <Table.Cell>{row.type}</Table.Cell>
+            </Table.Row>
+          )}
+        </Table.Body>
+      </Table>
+    );
   },
 };

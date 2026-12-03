@@ -18,6 +18,7 @@ import {
   SuggestStrings,
 } from "../../../types";
 import { TableCollection } from "./TableCollection";
+import type { DragAndDropHooks } from "../../DragAndDrop/useDragAndDrop";
 
 export interface LoadingProps {
   /** Whether the table is in a loading state
@@ -111,6 +112,13 @@ export interface TableProps<T>
    * @default "selected"
    */
   sortVisibility?: "always" | "selected";
+
+  /** The hooks returned by `useDragAndDrop`, to let users drag rows, such as
+   * to reorder them. Each draggable row needs a
+   * `<IconButton slot="drag" icon="drag_indicator" />` in one of its cells,
+   * so keyboard and screen reader users can drag it too.
+   */
+  dragAndDropHooks?: DragAndDropHooks;
 }
 
 export interface TableStateExtensions {

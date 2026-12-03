@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { forwardRef, useContext } from "react";
 import { filterDOMProps, mergeProps, useObjectRef } from "@react-aria/utils";
 import { useTableRow, useTableSelectionCheckbox } from "@react-aria/table";
 import { Collection, createBranchComponent } from "@react-aria/collections";
@@ -6,6 +6,9 @@ import { Node } from "react-stately";
 
 import { DomProps, RenderStyleProps } from "../../../../types";
 import { useFocusRing } from "@hooks/useFocusRing";
+import { ButtonContext } from "@components/Buttons/Button/Button.context";
+import { DragAndDropContext } from "../../../DragAndDrop/useDragAndDrop";
+import { TableItemDropIndicator } from "./TableDropIndicator";
 import { useRenderProps } from "@hooks/useRenderProps";
 import { useCollectionRenderer } from "@hooks/useCollectionRenderer";
 import { DEFAULT_SLOT } from "@hooks/useSlottedContext";
@@ -34,25 +37,43 @@ export const TableRow = createBranchComponent(
     row: Node<T>
   ) {
     const state = useContext(TableStateContext)!;
+    const { dragAndDropHooks, dragState, dropState } =
+      useContext(DragAndDropContext);
     const ref = useObjectRef(forwardedRef);
-    const { rowProps, ...states } = useTableRow({ node: row }, state, ref);
+    const { rowProps, ...states } = useTableRow(
+      { node: row, shouldSelectOnPressUp: !!dragState },
+      state,
+      ref
+    );
     const { checkboxProps } = useTableSelectionCheckbox(
       { key: row.key },
       state
     );
     const { focusProps } = useFocusRing();
 
+    // The row drags by its drag button, so keyboard and screen reader
+    // users can drag it too
+    const draggableItem =
+      dragState && dragAndDropHooks?.useDraggableItem
+        ? dragAndDropHooks.useDraggableItem(
+            { key: row.key, hasDragButton: true },
+            dragState
+          )
+        : undefined;
+    const isDragging = dragState?.isDragging(row.key);
+
     const renderProps = useRenderProps({
       componentClassName: "aje-table__row",
       ...props,
       selectors: {
         "data-selected": states.isSelected,
+        "data-dragging": isDragging,
       },
     });
 
     const { CollectionBranchRenderer } = useCollectionRenderer();
 
-    return (
+    const content = (
       <CheckBoxContext.Provider
         value={{
           slots: {
@@ -61,11 +82,29 @@ export const TableRow = createBranchComponent(
           },
         }}
       >
+        {dropState && dragAndDropHooks?.useDropIndicator && (
+          <TableItemDropIndicator
+            target={{ type: "item", key: row.key, dropPosition: "on" }}
+            isHiddenRow
+          />
+        )}
         <StyledRow
-          {...mergeProps(rowProps, focusProps, renderProps)}
+          {...mergeProps(
+            rowProps,
+            focusProps,
+            renderProps,
+            draggableItem?.dragProps
+          )}
           {...filterDOMProps(props)}
           ref={ref}
           id={props.id}
+          data-drop-target={
+            dropState?.isDropTarget({
+              type: "item",
+              key: row.key,
+              dropPosition: "on",
+            }) || undefined
+          }
         >
           <CollectionBranchRenderer
             collection={state.collection}
@@ -73,6 +112,24 @@ export const TableRow = createBranchComponent(
           />
         </StyledRow>
       </CheckBoxContext.Provider>
+    );
+
+    if (!draggableItem) return content;
+
+    return (
+      <ButtonContext.Provider
+        value={{
+          slots: {
+            [DEFAULT_SLOT]: {},
+            drag: {
+              ...draggableItem.dragButtonProps,
+              variant: "ghost",
+            },
+          },
+        }}
+      >
+        {content}
+      </ButtonContext.Provider>
     );
   },
   (props) => (
@@ -86,11 +143,14 @@ export const TableRow = createBranchComponent(
   )
 );
 
-export function TableRowWrapper<T extends object>(props: TableRowProps<T>) {
+function TableRowWrapperInner<T extends object>(
+  props: TableRowProps<T>,
+  ref: React.ForwardedRef<HTMLTableRowElement>
+) {
   const { selectionMode } = useTableOptions();
 
   return (
-    <TableRow {...props}>
+    <TableRow {...props} ref={ref}>
       {["multiple", "single"].includes(selectionMode ?? "") && (
         <TableCell>
           <CheckBox slot="selection" />
@@ -100,3 +160,10 @@ export function TableRowWrapper<T extends object>(props: TableRowProps<T>) {
     </TableRow>
   );
 }
+
+/** A table row. Forwards its ref to the `<tr>`. */
+export const TableRowWrapper = forwardRef(TableRowWrapperInner) as <
+  T extends object,
+>(
+  props: TableRowProps<T> & React.RefAttributes<HTMLTableRowElement>
+) => React.ReactElement | null;
