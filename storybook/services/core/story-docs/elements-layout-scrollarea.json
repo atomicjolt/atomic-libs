@@ -1,0 +1,108 @@
+{
+  "components": {
+    "elements-layout-scrollarea": {
+      "id": "elements-layout-scrollarea",
+      "name": "ScrollArea",
+      "path": "./packages/atomic-elements/src/components/Layout/ScrollArea/ScrollArea.stories.tsx",
+      "import": "import { Flex, ScrollArea, View } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-layout-scrollarea--vertical": {
+          "id": "elements-layout-scrollarea--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <ScrollArea>\n  <Flex $direction=\"row\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ height: 900 }}>\n      <View $height=\"4000px\" $width=\"1000px\" $bg={gradient} />\n    </ScrollArea.Viewport>\n\n    <ScrollArea.Bar orientation=\"vertical\" />\n  </Flex>\n</ScrollArea>;",
+          "template": [
+            "const Vertical = () => <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Flex $direction=\"row\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ height: 900 }}>\n      <View $height=\"4000px\" $width=\"1000px\" $bg={gradient} />\n    </ScrollArea.Viewport>\n\n    <ScrollArea.Bar orientation=\"vertical\" />\n  </Flex>\n</ScrollArea>;"
+          ]
+        },
+        "elements-layout-scrollarea--horizontal": {
+          "id": "elements-layout-scrollarea--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <ScrollArea>\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"4000px\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n\n    <ScrollArea.Bar orientation=\"horizontal\" />\n  </Flex>\n</ScrollArea>;",
+          "template": [
+            "const Horizontal = () => <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"4000px\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n\n    <ScrollArea.Bar orientation=\"horizontal\" />\n  </Flex>\n</ScrollArea>;"
+          ]
+        },
+        "elements-layout-scrollarea--horizontal-above": {
+          "id": "elements-layout-scrollarea--horizontal-above",
+          "name": "Horizontal Above",
+          "snippet": "const HorizontalAbove = () => <ScrollArea>\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Bar orientation=\"horizontal\" />\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"4000px\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n  </Flex>\n</ScrollArea>;",
+          "template": [
+            "const HorizontalAbove = () => <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Bar orientation=\"horizontal\" />\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"4000px\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n  </Flex>\n</ScrollArea>;"
+          ]
+        },
+        "elements-layout-scrollarea--always-show-bar": {
+          "id": "elements-layout-scrollarea--always-show-bar",
+          "name": "Always Show Bar",
+          "snippet": "const AlwaysShowBar = () => <ScrollArea>\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"100%\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n    <ScrollArea.Bar orientation=\"horizontal\" show=\"always\" />\n  </Flex>\n</ScrollArea>;",
+          "template": [
+            "const AlwaysShowBar = () => <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"100%\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n    <ScrollArea.Bar orientation=\"horizontal\" show=\"always\" />\n  </Flex>\n</ScrollArea>;"
+          ]
+        },
+        "elements-layout-scrollarea--reserve-space": {
+          "id": "elements-layout-scrollarea--reserve-space",
+          "name": "Reserve Space",
+          "snippet": "const ReserveSpace = () => <ScrollArea>\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"100%\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n    <ScrollArea.Bar orientation=\"horizontal\" reserveSpace />\n  </Flex>\n</ScrollArea>;",
+          "template": [
+            "const ReserveSpace = () => <ScrollArea",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Flex $direction=\"column\" $width=\"100%\" $height=\"100%\" $gap=\"1\">\n    <ScrollArea.Viewport style={{ width: 900, height: 300 }}>\n      <View $width=\"100%\" $height=\"100%\" $bg={gradient} />\n    </ScrollArea.Viewport>\n    <ScrollArea.Bar orientation=\"horizontal\" reserveSpace />\n  </Flex>\n</ScrollArea>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

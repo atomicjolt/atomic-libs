@@ -1,0 +1,285 @@
+{
+  "components": {
+    "elements-content-disclosure-disclosure": {
+      "id": "elements-content-disclosure-disclosure",
+      "path": "./packages/atomic-elements/src/components/Content/Disclosure/Disclosure.stories.tsx",
+      "name": "Disclosure",
+      "description": "A disclosure is a collapsible section of content. It is composed of a trigger\nand a panel. The trigger is a button that controls the visibility of the panel.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Disclosure",
+        "exportName": "Disclosure",
+        "filePath": "packages/atomic-elements/src/components/Content/Disclosure/index.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the disclosure. Inside a DisclosureGroup, this is the key used\nin `expandedKeys` / `defaultExpandedKeys`. Generated when omitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Disclosure/Disclosure.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Disclosure/Disclosure.component.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the disclosure is disabled: its trigger can't be pressed, so the\npanel can't be expanded or collapsed.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Disclosure/Disclosure.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Disclosure/Disclosure.component.tsx"
+              }
+            ]
+          },
+          "isExpanded": {
+            "name": "isExpanded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the disclosure is expanded (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          },
+          "defaultExpanded": {
+            "name": "defaultExpanded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the disclosure is expanded by default (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          },
+          "onExpandedChange": {
+            "name": "onExpandedChange",
+            "required": false,
+            "type": {
+              "name": "(isExpanded: boolean) => void"
+            },
+            "description": "Handler that is called when the disclosure expanded state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<DisclosureRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<DisclosureRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<DisclosureRenderProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "Identifies the disclosure. Inside a DisclosureGroup, this is the key used\nin `expandedKeys` / `defaultExpandedKeys`. Generated when omitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the disclosure is disabled: its trigger can't be pressed, so the\npanel can't be expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isExpanded": {
+          "name": "isExpanded",
+          "description": "Whether the disclosure is expanded (controlled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultExpanded": {
+          "name": "defaultExpanded",
+          "description": "Whether the disclosure is expanded by default (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onExpandedChange": {
+          "name": "onExpandedChange",
+          "description": "Handler that is called when the disclosure expanded state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isExpanded: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isExpanded: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<DisclosureRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<DisclosureRenderProps>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<DisclosureRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<DisclosureRenderProps>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<DisclosureRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<DisclosureRenderProps> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

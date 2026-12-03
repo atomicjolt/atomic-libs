@@ -1,0 +1,157 @@
+{
+  "components": {
+    "elements-content-disclosure-disclosure": {
+      "id": "elements-content-disclosure-disclosure",
+      "name": "Disclosure",
+      "path": "./packages/atomic-elements/src/components/Content/Disclosure/Disclosure.stories.tsx",
+      "import": "import { Button, Disclosure } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-content-disclosure-disclosure--primary": {
+          "id": "elements-content-disclosure-disclosure--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Disclosure onExpandedChange={fn()}>\n  <Disclosure.Trigger>Additional Information</Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;",
+          "template": [
+            "const Primary = () => <Disclosure",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": " onExpandedChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Disclosure.Trigger>Additional Information</Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;"
+          ]
+        },
+        "elements-content-disclosure-disclosure--custom-trigger": {
+          "id": "elements-content-disclosure-disclosure--custom-trigger",
+          "name": "Custom Trigger",
+          "snippet": "const CustomTrigger = () => <Disclosure onExpandedChange={fn()}>\n  <Button slot=\"trigger\" variant=\"secondary\">\n    Additional Information\n  </Button>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;",
+          "template": [
+            "const CustomTrigger = () => <Disclosure",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": " onExpandedChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button slot=\"trigger\" variant=\"secondary\">\n    Additional Information\n  </Button>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;"
+          ]
+        },
+        "elements-content-disclosure-disclosure--trigger-icons": {
+          "id": "elements-content-disclosure-disclosure--trigger-icons",
+          "name": "Trigger Icons",
+          "snippet": "const TriggerIcons = () => <Disclosure onExpandedChange={fn()}>\n  <Disclosure.Trigger\n    icons={{\n      expanded: \"remove\",\n      collapsed: \"add\",\n    }}\n  >\n    Additional Information\n  </Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;",
+          "template": [
+            "const TriggerIcons = () => <Disclosure",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": " onExpandedChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Disclosure.Trigger\n    icons={{\n      expanded: \"remove\",\n      collapsed: \"add\",\n    }}\n  >\n    Additional Information\n  </Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;"
+          ]
+        },
+        "elements-content-disclosure-disclosure--default-expanded": {
+          "id": "elements-content-disclosure-disclosure--default-expanded",
+          "name": "Default Expanded",
+          "snippet": "const DefaultExpanded = () => <Disclosure\n  onExpandedChange={fn()}\n  defaultExpanded\n>\n  <Disclosure.Trigger>Additional Information</Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;",
+          "template": [
+            "const DefaultExpanded = () => <Disclosure",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": "\n  onExpandedChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultExpanded",
+              "text": "\n  defaultExpanded",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "defaultExpanded",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Disclosure.Trigger>Additional Information</Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;"
+          ]
+        },
+        "elements-content-disclosure-disclosure--disabled": {
+          "id": "elements-content-disclosure-disclosure--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Disclosure onExpandedChange={fn()} isDisabled>\n  <Disclosure.Trigger>Additional Information</Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;",
+          "template": [
+            "const Disabled = () => <Disclosure",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": " onExpandedChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": " isDisabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "isDisabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Disclosure.Trigger>Additional Information</Disclosure.Trigger>\n  <Disclosure.Panel>\n    <p style={{ fontSize: \"2rem\" }}>\n      Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magnam atque\n      ea, nisi vero nam libero, quae, quam dicta ratione autem voluptatum\n      asperiores blanditiis. Sint delectus perspiciatis accusantium eaque\n      nemo inventore! Lorem, ipsum dolor sit amet consectetur adipisicing\n      elit. Magnam atque ea, nisi vero nam libero, quae, quam dicta ratione\n      autem voluptatum asperiores blanditiis. Sint delectus perspiciatis\n      accusantium eaque nemo inventore!\n    </p>\n  </Disclosure.Panel>\n</Disclosure>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

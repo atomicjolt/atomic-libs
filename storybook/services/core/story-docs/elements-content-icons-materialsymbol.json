@@ -1,0 +1,45 @@
+{
+  "components": {
+    "elements-content-icons-materialsymbol": {
+      "id": "elements-content-icons-materialsymbol",
+      "name": "MaterialSymbol",
+      "path": "./packages/atomic-elements/src/components/Icons/MaterialSymbol/MaterialSymbol.stories.tsx",
+      "import": "import { MaterialSymbol } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-content-icons-materialsymbol--primary": {
+          "id": "elements-content-icons-materialsymbol--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <MaterialSymbol symbol=\"label\" size=\"large\" />;",
+          "template": [
+            "const Primary = () => <MaterialSymbol",
+            {
+              "kind": "attr",
+              "arg": "symbol",
+              "text": " symbol=\"label\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "symbol",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

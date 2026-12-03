@@ -1,0 +1,38 @@
+{
+  "components": {
+    "elements-fields-parts-label": {
+      "id": "elements-fields-parts-label",
+      "name": "Label",
+      "path": "./packages/atomic-elements/src/components/Fields/Atoms/Label/Label.stories.tsx",
+      "import": "import { Label } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-parts-label--primary": {
+          "id": "elements-fields-parts-label--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Label>Label</Label>;",
+          "template": [
+            "const Primary = () => <Label",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Label"
+            },
+            "</Label>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,1067 @@
+{
+  "components": {
+    "elements-formatting-formatdate": {
+      "id": "elements-formatting-formatdate",
+      "path": "./packages/atomic-elements/src/components/Format/FormatDate/FormatDate.stories.tsx",
+      "name": "FormatDate",
+      "description": "Language-sensitive date and time formatting, using the current locale.\nAccepts the `Intl.DateTimeFormat` options as props.\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormatDate",
+        "exportName": "FormatDate",
+        "filePath": "packages/atomic-elements/src/components/Format/FormatDate/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "Date | null | undefined"
+            },
+            "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "FormatterChildren<string>"
+            },
+            "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered when `value` is `null` or `undefined`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "calendar": {
+            "name": "calendar",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateFormatterOptions",
+              "fileName": "node_modules/@react-aria/i18n/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateFormatterOptions",
+                "fileName": "node_modules/@react-aria/i18n/dist/types.d.ts"
+              }
+            ]
+          },
+          "localeMatcher": {
+            "name": "localeMatcher",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"best fit\" | \"lookup\"",
+              "value": [
+                {
+                  "value": "\"best fit\""
+                },
+                {
+                  "value": "\"lookup\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "weekday": {
+            "name": "weekday",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"long\" | \"short\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "era": {
+            "name": "era",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"long\" | \"short\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "year": {
+            "name": "year",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"2-digit\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"2-digit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "month": {
+            "name": "month",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"2-digit\" | \"long\" | \"short\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"2-digit\""
+                },
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "day": {
+            "name": "day",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"2-digit\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"2-digit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "hour": {
+            "name": "hour",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"2-digit\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"2-digit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "minute": {
+            "name": "minute",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"2-digit\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"2-digit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "second": {
+            "name": "second",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"numeric\" | \"2-digit\"",
+              "value": [
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"2-digit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "timeZoneName": {
+            "name": "timeZoneName",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"short\" | \"long\" | \"shortOffset\" | \"longOffset\" | \"shortGeneric\" | \"longGeneric\"",
+              "value": [
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"shortOffset\""
+                },
+                {
+                  "value": "\"longOffset\""
+                },
+                {
+                  "value": "\"shortGeneric\""
+                },
+                {
+                  "value": "\"longGeneric\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "formatMatcher": {
+            "name": "formatMatcher",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"best fit\" | \"basic\"",
+              "value": [
+                {
+                  "value": "\"best fit\""
+                },
+                {
+                  "value": "\"basic\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              },
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          },
+          "hour12": {
+            "name": "hour12",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "timeZone": {
+            "name": "timeZone",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "dayPeriod": {
+            "name": "dayPeriod",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"narrow\" | \"short\" | \"long\"",
+              "value": [
+                {
+                  "value": "\"narrow\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"long\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              },
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          },
+          "numberingSystem": {
+            "name": "numberingSystem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "dateStyle": {
+            "name": "dateStyle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"full\" | \"long\" | \"medium\" | \"short\"",
+              "value": [
+                {
+                  "value": "\"full\""
+                },
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"short\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              },
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          },
+          "timeStyle": {
+            "name": "timeStyle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"full\" | \"long\" | \"medium\" | \"short\"",
+              "value": [
+                {
+                  "value": "\"full\""
+                },
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"short\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              },
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          },
+          "hourCycle": {
+            "name": "hourCycle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h11\" | \"h12\" | \"h23\" | \"h24\"",
+              "value": [
+                {
+                  "value": "\"h11\""
+                },
+                {
+                  "value": "\"h12\""
+                },
+                {
+                  "value": "\"h23\""
+                },
+                {
+                  "value": "\"h24\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "fractionalSecondDigits": {
+            "name": "fractionalSecondDigits",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateTimeFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DateTimeFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Date | null | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormatterChildren<string>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormatterChildren<string>"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Rendered when `value` is `null` or `undefined`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "calendar": {
+          "name": "calendar",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "localeMatcher": {
+          "name": "localeMatcher",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"best fit\" | \"lookup\"",
+            "name": "enum",
+            "value": [
+              "best fit",
+              "lookup"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"best fit\" | \"lookup\""
+            }
+          }
+        },
+        "weekday": {
+          "name": "weekday",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"long\" | \"short\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "long",
+              "short",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"long\" | \"short\" | \"narrow\""
+            }
+          }
+        },
+        "era": {
+          "name": "era",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"long\" | \"short\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "long",
+              "short",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"long\" | \"short\" | \"narrow\""
+            }
+          }
+        },
+        "year": {
+          "name": "year",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"2-digit\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "2-digit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"2-digit\""
+            }
+          }
+        },
+        "month": {
+          "name": "month",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"2-digit\" | \"long\" | \"short\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "2-digit",
+              "long",
+              "short",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"2-digit\" | \"long\" | \"short\" | \"narrow\""
+            }
+          }
+        },
+        "day": {
+          "name": "day",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"2-digit\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "2-digit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"2-digit\""
+            }
+          }
+        },
+        "hour": {
+          "name": "hour",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"2-digit\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "2-digit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"2-digit\""
+            }
+          }
+        },
+        "minute": {
+          "name": "minute",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"2-digit\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "2-digit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"2-digit\""
+            }
+          }
+        },
+        "second": {
+          "name": "second",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"numeric\" | \"2-digit\"",
+            "name": "enum",
+            "value": [
+              "numeric",
+              "2-digit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"numeric\" | \"2-digit\""
+            }
+          }
+        },
+        "timeZoneName": {
+          "name": "timeZoneName",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"short\" | \"long\" | \"shortOffset\" | \"longOffset\" | \"shortGeneric\" | \"longGeneric\"",
+            "name": "enum",
+            "value": [
+              "short",
+              "long",
+              "shortOffset",
+              "longOffset",
+              "shortGeneric",
+              "longGeneric"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"short\" | \"long\" | \"shortOffset\" | \"longOffset\" | \"shortGeneric\" | \"longGeneric\""
+            }
+          }
+        },
+        "formatMatcher": {
+          "name": "formatMatcher",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"best fit\" | \"basic\"",
+            "name": "enum",
+            "value": [
+              "best fit",
+              "basic"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"best fit\" | \"basic\""
+            }
+          }
+        },
+        "hour12": {
+          "name": "hour12",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "timeZone": {
+          "name": "timeZone",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dayPeriod": {
+          "name": "dayPeriod",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"narrow\" | \"short\" | \"long\"",
+            "name": "enum",
+            "value": [
+              "narrow",
+              "short",
+              "long"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"narrow\" | \"short\" | \"long\""
+            }
+          }
+        },
+        "numberingSystem": {
+          "name": "numberingSystem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "dateStyle": {
+          "name": "dateStyle",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"full\" | \"long\" | \"medium\" | \"short\"",
+            "name": "enum",
+            "value": [
+              "full",
+              "long",
+              "medium",
+              "short"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | \"long\" | \"medium\" | \"short\""
+            }
+          }
+        },
+        "timeStyle": {
+          "name": "timeStyle",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"full\" | \"long\" | \"medium\" | \"short\"",
+            "name": "enum",
+            "value": [
+              "full",
+              "long",
+              "medium",
+              "short"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | \"long\" | \"medium\" | \"short\""
+            }
+          }
+        },
+        "hourCycle": {
+          "name": "hourCycle",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"h11\" | \"h12\" | \"h23\" | \"h24\"",
+            "name": "enum",
+            "value": [
+              "h11",
+              "h12",
+              "h23",
+              "h24"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h11\" | \"h12\" | \"h23\" | \"h24\""
+            }
+          }
+        },
+        "fractionalSecondDigits": {
+          "name": "fractionalSecondDigits",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3"
+            }
+          }
+        }
+      }
+    }
+  }
+}

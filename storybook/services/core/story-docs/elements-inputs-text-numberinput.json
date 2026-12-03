@@ -1,0 +1,360 @@
+{
+  "components": {
+    "elements-inputs-text-numberinput": {
+      "id": "elements-inputs-text-numberinput",
+      "name": "NumberInput",
+      "path": "./packages/atomic-elements/src/components/Inputs/NumberInput/NumberInput.stories.tsx",
+      "import": "import { NumberInput } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-inputs-text-numberinput--primary": {
+          "id": "elements-inputs-text-numberinput--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <NumberInput onChange={fn()} label=\"Number input\" />;",
+          "template": [
+            "const Primary = () => <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Number input\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-inputs-text-numberinput--with-bounds": {
+          "id": "elements-inputs-text-numberinput--with-bounds",
+          "name": "With Bounds",
+          "snippet": "const WithBounds = () => (\n  <NumberInput\n    onChange={fn()}\n    label=\"Number input\"\n    minValue={0}\n    maxValue={100}\n  />\n);",
+          "template": [
+            "const WithBounds = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Number input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minValue",
+              "text": "\n    minValue={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxValue",
+              "text": "\n    maxValue={100}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label",
+                "minValue",
+                "maxValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-text-numberinput--format-as-currency": {
+          "id": "elements-inputs-text-numberinput--format-as-currency",
+          "name": "Format As Currency",
+          "snippet": "const FormatAsCurrency = () => (\n  <NumberInput\n    onChange={fn()}\n    label=\"Number input\"\n    defaultValue={10}\n    formatOptions={{\n      style: \"currency\",\n      currency: \"USD\",\n    }}\n  />\n);",
+          "template": [
+            "const FormatAsCurrency = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Number input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={10}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "formatOptions",
+              "text": "\n    formatOptions={{\n      style: \"currency\",\n      currency: \"USD\",\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label",
+                "defaultValue",
+                "formatOptions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-text-numberinput--format-as-percent": {
+          "id": "elements-inputs-text-numberinput--format-as-percent",
+          "name": "Format As Percent",
+          "snippet": "const FormatAsPercent = () => (\n  <NumberInput\n    onChange={fn()}\n    label=\"Number input\"\n    defaultValue={0.5}\n    formatOptions={{\n      style: \"percent\",\n    }}\n  />\n);",
+          "template": [
+            "const FormatAsPercent = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Number input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={0.5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "formatOptions",
+              "text": "\n    formatOptions={{\n      style: \"percent\",\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label",
+                "defaultValue",
+                "formatOptions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-text-numberinput--format-as-unit": {
+          "id": "elements-inputs-text-numberinput--format-as-unit",
+          "name": "Format As Unit",
+          "snippet": "const FormatAsUnit = () => (\n  <NumberInput\n    onChange={fn()}\n    label=\"Number input\"\n    defaultValue={10}\n    formatOptions={{\n      style: \"unit\",\n      unit: \"mile-per-hour\",\n    }}\n  />\n);",
+          "template": [
+            "const FormatAsUnit = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Number input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={10}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "formatOptions",
+              "text": "\n    formatOptions={{\n      style: \"unit\",\n      unit: \"mile-per-hour\",\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label",
+                "defaultValue",
+                "formatOptions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-text-numberinput--floating": {
+          "id": "elements-inputs-text-numberinput--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => (\n  <NumberInput onChange={fn()} label=\"Number input\" variant=\"floating\" />\n);",
+          "template": [
+            "const Floating = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Number input\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"floating\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "elements-inputs-text-numberinput--with-error": {
+          "id": "elements-inputs-text-numberinput--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <NumberInput\n    onChange={fn()}\n    label=\"Number input\"\n    isInvalid\n    error=\"Please enter a valid number\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Number input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": "\n    isInvalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Please enter a valid number\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label",
+                "isInvalid",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-text-numberinput--loading": {
+          "id": "elements-inputs-text-numberinput--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <NumberInput\n    onChange={fn()}\n    label=\"Number input\"\n    isLoading\n    loadingLabel=\"Loading\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Number input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n    loadingLabel=\"Loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "label",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

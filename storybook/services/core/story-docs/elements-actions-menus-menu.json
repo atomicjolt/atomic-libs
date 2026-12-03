@@ -1,0 +1,65 @@
+{
+  "components": {
+    "elements-actions-menus-menu": {
+      "id": "elements-actions-menus-menu",
+      "name": "Menu",
+      "path": "./packages/atomic-elements/src/components/Dropdowns/Menu/Menu.stories.tsx",
+      "import": "import { Item, Menu, Section } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-actions-menus-menu--primary": {
+          "id": "elements-actions-menus-menu--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Menu aria-label=\"Actions\">\n  <Item key=\"1\" onAction={() => alert(\"Item 1\")}>\n    Item 1\n  </Item>\n  <Item key=\"2\" onAction={() => alert(\"Item 2\")}>\n    Item 2\n  </Item>\n  <Item key=\"3\" onAction={() => alert(\"Item 3\")}>\n    Item 3\n  </Item>\n</Menu>;",
+          "template": [
+            "const Primary = () => <Menu",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Actions\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item key=\"1\" onAction={() => alert(\"Item 1\")}>\n    Item 1\n  </Item>\n  <Item key=\"2\" onAction={() => alert(\"Item 2\")}>\n    Item 2\n  </Item>\n  <Item key=\"3\" onAction={() => alert(\"Item 3\")}>\n    Item 3\n  </Item>\n</Menu>;"
+          ]
+        },
+        "elements-actions-menus-menu--with-sections": {
+          "id": "elements-actions-menus-menu--with-sections",
+          "name": "With Sections",
+          "snippet": "const WithSections = () => <Menu aria-label=\"Actions\">\n  <Section key=\"section1\" title=\"Section 1\">\n    <Item key=\"1\" onAction={() => alert(\"Item 1\")}>\n      First Item in Section 1\n    </Item>\n    <Item key=\"2\" onAction={() => alert(\"Item 2\")}>\n      Second Item in Section 1\n    </Item>\n  </Section>\n  <Section key=\"section2\" title=\"Section 2\">\n    <Item key=\"3\" onAction={() => alert(\"Item 3\")}>\n      First Item in Section 2\n    </Item>\n    <Item key=\"4\" onAction={() => alert(\"Item 4\")}>\n      Second Item in Section 2\n    </Item>\n  </Section>\n</Menu>;",
+          "template": [
+            "const WithSections = () => <Menu",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Actions\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Section key=\"section1\" title=\"Section 1\">\n    <Item key=\"1\" onAction={() => alert(\"Item 1\")}>\n      First Item in Section 1\n    </Item>\n    <Item key=\"2\" onAction={() => alert(\"Item 2\")}>\n      Second Item in Section 1\n    </Item>\n  </Section>\n  <Section key=\"section2\" title=\"Section 2\">\n    <Item key=\"3\" onAction={() => alert(\"Item 3\")}>\n      First Item in Section 2\n    </Item>\n    <Item key=\"4\" onAction={() => alert(\"Item 4\")}>\n      Second Item in Section 2\n    </Item>\n  </Section>\n</Menu>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

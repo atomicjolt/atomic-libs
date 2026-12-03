@@ -1,0 +1,138 @@
+{
+  "components": {
+    "elements-navigation-tabs": {
+      "id": "elements-navigation-tabs",
+      "name": "Tabs",
+      "path": "./packages/atomic-elements/src/components/Content/Tabs/Tabs.stories.tsx",
+      "import": "import { Tabs, Text } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-navigation-tabs--primary": {
+          "id": "elements-navigation-tabs--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Tabs onSelectionChange={fn()}>\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;",
+          "template": [
+            "const Primary = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": " onSelectionChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelectionChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;"
+          ]
+        },
+        "elements-navigation-tabs--cards": {
+          "id": "elements-navigation-tabs--cards",
+          "name": "Cards",
+          "snippet": "const Cards = () => <Tabs onSelectionChange={fn()} variant=\"card\">\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;",
+          "template": [
+            "const Cards = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": " onSelectionChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"card\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelectionChange",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;"
+          ]
+        },
+        "elements-navigation-tabs--toggle": {
+          "id": "elements-navigation-tabs--toggle",
+          "name": "Toggle",
+          "snippet": "const Toggle = () => <Tabs onSelectionChange={fn()} variant=\"toggle\">\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;",
+          "template": [
+            "const Toggle = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": " onSelectionChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"toggle\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelectionChange",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;"
+          ]
+        },
+        "elements-navigation-tabs--disabled-tab": {
+          "id": "elements-navigation-tabs--disabled-tab",
+          "name": "Disabled Tab",
+          "snippet": "const DisabledTab = () => <Tabs\n  onSelectionChange={fn()}\n  disabledKeys={[\"tab2\"]}\n>\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;",
+          "template": [
+            "const DisabledTab = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabledKeys",
+              "text": "\n  disabledKeys={[\"tab2\"]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelectionChange",
+                "disabledKeys",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Tabs.List>\n    <Tabs.Tab id=\"tab1\">Tab One</Tabs.Tab>\n    <Tabs.Tab id=\"tab2\">Tab Two</Tabs.Tab>\n    <Tabs.Tab id=\"tab3\">Tab Three</Tabs.Tab>\n  </Tabs.List>\n  <Tabs.Panel id=\"tab1\">\n    <Text $size=\"3\">Tab One Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab2\">\n    <Text $size=\"3\">Tab Two Content</Text>\n  </Tabs.Panel>\n  <Tabs.Panel id=\"tab3\">\n    <Text $size=\"3\">Tab Three Content</Text>\n  </Tabs.Panel>\n</Tabs>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

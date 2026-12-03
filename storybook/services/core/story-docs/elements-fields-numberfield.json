@@ -1,0 +1,199 @@
+{
+  "components": {
+    "elements-fields-numberfield": {
+      "id": "elements-fields-numberfield",
+      "name": "NumberField",
+      "path": "./packages/atomic-elements/src/components/Fields/NumberField/NumberField.stories.tsx",
+      "import": "import { ErrorMessage, Group, Input, Label, Message, NumberField } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-numberfield--primary": {
+          "id": "elements-fields-numberfield--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <NumberField size=\"large\">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;",
+          "template": [
+            "const Primary = () => <NumberField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;"
+          ]
+        },
+        "elements-fields-numberfield--with-bounds": {
+          "id": "elements-fields-numberfield--with-bounds",
+          "name": "With Bounds",
+          "snippet": "const WithBounds = () => <NumberField size=\"large\" minValue={0} maxValue={10}>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;",
+          "template": [
+            "const WithBounds = () => <NumberField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "minValue",
+              "text": " minValue={0}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxValue",
+              "text": " maxValue={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "minValue",
+                "maxValue",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;"
+          ]
+        },
+        "elements-fields-numberfield--format-as-currency": {
+          "id": "elements-fields-numberfield--format-as-currency",
+          "name": "Format As Currency",
+          "snippet": "const FormatAsCurrency = () => <NumberField\n  size=\"large\"\n  defaultValue={10}\n  formatOptions={{\n    style: \"currency\",\n    currency: \"USD\",\n  }}\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;",
+          "template": [
+            "const FormatAsCurrency = () => <NumberField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"large\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={10}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "formatOptions",
+              "text": "\n  formatOptions={{\n    style: \"currency\",\n    currency: \"USD\",\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue",
+                "formatOptions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;"
+          ]
+        },
+        "elements-fields-numberfield--format-as-percent": {
+          "id": "elements-fields-numberfield--format-as-percent",
+          "name": "Format As Percent",
+          "snippet": "const FormatAsPercent = () => <NumberField\n  size=\"large\"\n  defaultValue={0.5}\n  formatOptions={{\n    style: \"percent\",\n  }}\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;",
+          "template": [
+            "const FormatAsPercent = () => <NumberField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"large\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={0.5}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "formatOptions",
+              "text": "\n  formatOptions={{\n    style: \"percent\",\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue",
+                "formatOptions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;"
+          ]
+        },
+        "elements-fields-numberfield--format-as-unit": {
+          "id": "elements-fields-numberfield--format-as-unit",
+          "name": "Format As Unit",
+          "snippet": "const FormatAsUnit = () => <NumberField\n  size=\"large\"\n  defaultValue={10}\n  formatOptions={{\n    style: \"unit\",\n    unit: \"mile-per-hour\",\n  }}\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;",
+          "template": [
+            "const FormatAsUnit = () => <NumberField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"large\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={10}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "formatOptions",
+              "text": "\n  formatOptions={{\n    style: \"unit\",\n    unit: \"mile-per-hour\",\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "defaultValue",
+                "formatOptions",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Group isMerged>\n    <NumberField.DecrementButton icon=\"remove\" />\n    <Input />\n    <NumberField.IncrementButton icon=\"add\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</NumberField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

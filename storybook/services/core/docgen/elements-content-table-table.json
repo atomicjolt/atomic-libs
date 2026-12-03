@@ -1,0 +1,2720 @@
+{
+  "components": {
+    "elements-content-table-table": {
+      "id": "elements-content-table-table",
+      "path": "./packages/atomic-elements/src/components/Content/Table/Table.stories.tsx",
+      "name": "Table",
+      "description": "Table component\n\nFeatures:\n- Column Sorting\n- Column Searching\n- Row & Cell Actions\n- Row Selection",
+      "jsDocTags": {
+        "example": [
+          "```jsx\n<Table>\n <Table.Header>\n   <Table.Column isRowHeader>Column 1</Table.Column>\n   <Table.Column>Column 2</Table.Column>\n   <Table.Column>Column 3</Table.Column>\n </Table.Header>\n <Table.Body>\n   <Table.Row>\n     <Table.Cell>Row 1, Cell 1</Table.Cell>\n     <Table.Cell>Row 1, Cell 2</Table.Cell>\n     <Table.Cell>Row 1, Cell 3</Table.Cell>\n   </Table.Row>\n   <Table.Row>\n     <Table.Cell>Row 2, Cell 1</Table.Cell>\n     <Table.Cell>Row 2, Cell 2</Table.Cell>\n     <Table.Cell>Row 2, Cell 3</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Table",
+        "exportName": "Table",
+        "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+        "props": {
+          "allowsExpandableRows": {
+            "name": "allowsExpandableRows",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Not implemented yet: setting it to `true` throws. Kept for a future\nrow-nesting feature.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "selectionBehavior": {
+            "name": "selectionBehavior",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"toggle\" | \"replace\"",
+              "value": [
+                {
+                  "value": "\"toggle\""
+                },
+                {
+                  "value": "\"replace\""
+                }
+              ]
+            },
+            "description": "The selection behavior for the table.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "isSticky": {
+            "name": "isSticky",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keeps the first column (the row header) fixed in place while the\ntable scrolls horizontally.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "hasBottom": {
+            "name": "hasBottom",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Table makes use of <Table.Bottom> to attach\nadditional content to the bottom of the table",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "striped": {
+            "name": "striped",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"even\" | \"odd\"",
+              "value": [
+                {
+                  "value": "\"even\""
+                },
+                {
+                  "value": "\"odd\""
+                }
+              ]
+            },
+            "description": "Whether the table rows have alternating background colors",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "icons": {
+            "name": "icons",
+            "required": false,
+            "type": {
+              "name": "Partial<TableColumnIcons>"
+            },
+            "description": "Icon set used for sorting and searching. Icons you pass are merged\nover the defaults.",
+            "defaultValue": {
+              "value": "{ sortAscending: \"arrow_drop_down\", sortDescending: \"arrow_drop_up\", sortNeutral: \"swap_vert\", searchOpen: \"search\", searchClose: \"close\" }"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "sortVisibility": {
+            "name": "sortVisibility",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"always\" | \"selected\"",
+              "value": [
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"selected\""
+                }
+              ]
+            },
+            "description": "Determines the visibility of the column's sort controls\n- \"always\" shows sort controls regardless of sorting state\n- \"selected\" shows sort controls only when the column is currently sorted",
+            "defaultValue": {
+              "value": "\"selected\""
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "layoutDelegate": {
+            "name": "layoutDelegate",
+            "required": false,
+            "type": {
+              "name": "LayoutDelegate"
+            },
+            "description": "The layout object for the table. Computes what content is visible and how to position and style them.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTableProps",
+              "fileName": "node_modules/@react-aria/table/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTableProps",
+                "fileName": "node_modules/@react-aria/table/dist/types.d.ts"
+              }
+            ]
+          },
+          "layout": {
+            "name": "layout",
+            "required": false,
+            "type": {
+              "name": "DeprecatedLayout"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTableProps",
+              "fileName": "node_modules/@react-aria/table/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTableProps",
+                "fileName": "node_modules/@react-aria/table/dist/types.d.ts"
+              }
+            ]
+          },
+          "isVirtualized": {
+            "name": "isVirtualized",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the grid uses virtual scrolling.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "disallowTypeAhead": {
+            "name": "disallowTypeAhead",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether typeahead navigation is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "keyboardDelegate": {
+            "name": "keyboardDelegate",
+            "required": false,
+            "type": {
+              "name": "KeyboardDelegate"
+            },
+            "description": "An optional keyboard delegate implementation for type to select,\nto override the default.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "focusMode": {
+            "name": "focusMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"row\" | \"cell\"",
+              "value": [
+                {
+                  "value": "\"row\""
+                },
+                {
+                  "value": "\"cell\""
+                }
+              ]
+            },
+            "description": "Whether initial grid focus should be placed on the grid row or grid cell.",
+            "defaultValue": {
+              "value": "'row'"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "getRowText": {
+            "name": "getRowText",
+            "required": false,
+            "type": {
+              "name": "(key: Key) => string"
+            },
+            "description": "A function that returns the text that should be announced by assistive technology when a row is added or removed from selection.",
+            "defaultValue": {
+              "value": "(key) => state.collection.getItem(key)?.textValue"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "scrollRef": {
+            "name": "scrollRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null>"
+            },
+            "description": "The ref attached to the scrollable body. Used to provided automatic scrolling on item focus for non-virtualized grids.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "onRowAction": {
+            "name": "onRowAction",
+            "required": false,
+            "type": {
+              "name": "(key: Key) => void"
+            },
+            "description": "Handler that is called when a user performs an action on the row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "onCellAction": {
+            "name": "onCellAction",
+            "required": false,
+            "type": {
+              "name": "(key: Key) => void"
+            },
+            "description": "Handler that is called when a user performs an action on the cell.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "node_modules/@react-aria/grid/dist/types.d.ts"
+              }
+            ]
+          },
+          "selectionMode": {
+            "name": "selectionMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"single\" | \"multiple\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"single\""
+                },
+                {
+                  "value": "\"multiple\""
+                }
+              ]
+            },
+            "description": "The type of selection that is allowed in the collection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "disallowEmptySelection": {
+            "name": "disallowEmptySelection",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the collection allows empty selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "selectedKeys": {
+            "name": "selectedKeys",
+            "required": false,
+            "type": {
+              "name": "\"all\" | Iterable<Key> | undefined"
+            },
+            "description": "The currently selected keys in the collection (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "defaultSelectedKeys": {
+            "name": "defaultSelectedKeys",
+            "required": false,
+            "type": {
+              "name": "\"all\" | Iterable<Key> | undefined"
+            },
+            "description": "The initial selected keys in the collection (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "onSelectionChange": {
+            "name": "onSelectionChange",
+            "required": false,
+            "type": {
+              "name": "(keys: Selection) => void"
+            },
+            "description": "Handler that is called when the selection changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "disabledKeys": {
+            "name": "disabledKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The currently disabled keys in the collection (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "sortDescriptor": {
+            "name": "sortDescriptor",
+            "required": false,
+            "type": {
+              "name": "SortDescriptor"
+            },
+            "description": "The current sorted column and direction.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Sortable",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Sortable",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "onSortChange": {
+            "name": "onSortChange",
+            "required": false,
+            "type": {
+              "name": "(descriptor: SortDescriptor) => any"
+            },
+            "description": "Handler that is called when the sorted column or direction changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Sortable",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Sortable",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "searchDescriptor": {
+            "name": "searchDescriptor",
+            "required": false,
+            "type": {
+              "name": "SearchDescriptor"
+            },
+            "description": "Object representing the current search state of the table",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SearchProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "onSearchChange": {
+            "name": "onSearchChange",
+            "required": false,
+            "type": {
+              "name": "(descriptor: SearchDescriptor) => void"
+            },
+            "description": "Handler called whenever a change is made to the searchDescriptor",
+            "defaultValue": null,
+            "parent": {
+              "name": "SearchProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "SearchProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "expandedKeys": {
+            "name": "expandedKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The currently expanded keys in the collection (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "Expandable",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Expandable",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "defaultExpandedKeys": {
+            "name": "defaultExpandedKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The initial expanded keys in the collection (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "Expandable",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Expandable",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "onExpandedChange": {
+            "name": "onExpandedChange",
+            "required": false,
+            "type": {
+              "name": "(keys: Set<Key>) => any"
+            },
+            "description": "Handler that is called when items are expanded or collapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "Expandable",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Expandable",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Table.Column": {
+          "name": "Table.Column",
+          "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
+          "import": "import { Table } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Table.Column",
+            "exportName": "Table",
+            "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+            "props": {
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"left\" | \"right\" | \"center\"",
+                  "value": [
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"center\""
+                    }
+                  ]
+                },
+                "description": "The alignment of the column content",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableColumnWrapperProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableColumnWrapperProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                  }
+                ]
+              },
+              "allowsSearching": {
+                "name": "allowsSearching",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the column can be searched on",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableColumnProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableColumnProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                  }
+                ]
+              },
+              "showDivider": {
+                "name": "showDivider",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to show a divider between this column and the next",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableColumnProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableColumnProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                  }
+                ]
+              },
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableColumnProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableColumnProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                  }
+                ]
+              },
+              "colSpan": {
+                "name": "colSpan",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The number of columns to span",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableColumnProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableColumnProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                  }
+                ]
+              },
+              "title": {
+                "name": "title",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The label to show in the header cell when this column groups nested\n`Table.Column`s. Not used for leaf columns, which use `children` instead.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableColumnProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableColumnProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableColumn.tsx"
+                  }
+                ]
+              },
+              "childColumns": {
+                "name": "childColumns",
+                "required": false,
+                "type": {
+                  "name": "object[]",
+                  "element": {
+                    "name": "object"
+                  }
+                },
+                "description": "A list of child columns used when dynamically rendering nested child columns.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "width": {
+                "name": "width",
+                "required": false,
+                "type": {
+                  "name": "ColumnSize | null | undefined"
+                },
+                "description": "The width of the column.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "minWidth": {
+                "name": "minWidth",
+                "required": false,
+                "type": {
+                  "name": "ColumnStaticSize | null | undefined"
+                },
+                "description": "The minimum width of the column.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "maxWidth": {
+                "name": "maxWidth",
+                "required": false,
+                "type": {
+                  "name": "ColumnStaticSize | null | undefined"
+                },
+                "description": "The maximum width of the column.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "defaultWidth": {
+                "name": "defaultWidth",
+                "required": false,
+                "type": {
+                  "name": "ColumnSize | null | undefined"
+                },
+                "description": "The default width of the column.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "allowsResizing": {
+                "name": "allowsResizing",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the column allows resizing.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "allowsSorting": {
+                "name": "allowsSorting",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the column allows sorting.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "isRowHeader": {
+                "name": "isRowHeader",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether a column is a [row header](https://www.w3.org/TR/wai-aria-1.1/#rowheader) and should be announced by assistive technology during row navigation.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "textValue": {
+                "name": "textValue",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "A string representation of the column's contents, used for accessibility announcements.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ColumnProps",
+                  "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "ColumnProps",
+                    "fileName": "node_modules/@react-types/table/src/index.d.ts"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<TableColumnRenderProps>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<TableColumnRenderProps>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<TableColumnRenderProps> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "align": {
+              "name": "align",
+              "description": "The alignment of the column content",
+              "type": {
+                "required": false,
+                "raw": "\"left\" | \"right\" | \"center\"",
+                "name": "enum",
+                "value": [
+                  "left",
+                  "right",
+                  "center"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"left\" | \"right\" | \"center\""
+                }
+              }
+            },
+            "allowsSearching": {
+              "name": "allowsSearching",
+              "description": "Whether the column can be searched on",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "showDivider": {
+              "name": "showDivider",
+              "description": "Whether to show a divider between this column and the next",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "colSpan": {
+              "name": "colSpan",
+              "description": "The number of columns to span",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            },
+            "title": {
+              "name": "title",
+              "description": "The label to show in the header cell when this column groups nested\n`Table.Column`s. Not used for leaf columns, which use `children` instead.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "childColumns": {
+              "name": "childColumns",
+              "description": "A list of child columns used when dynamically rendering nested child columns.",
+              "type": {
+                "required": false,
+                "raw": "object[]",
+                "name": "array",
+                "value": {
+                  "name": "object"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "object[]"
+                }
+              }
+            },
+            "width": {
+              "name": "width",
+              "description": "The width of the column.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ColumnSize | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ColumnSize | null | undefined"
+                }
+              }
+            },
+            "minWidth": {
+              "name": "minWidth",
+              "description": "The minimum width of the column.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ColumnStaticSize | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ColumnStaticSize | null | undefined"
+                }
+              }
+            },
+            "maxWidth": {
+              "name": "maxWidth",
+              "description": "The maximum width of the column.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ColumnStaticSize | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ColumnStaticSize | null | undefined"
+                }
+              }
+            },
+            "defaultWidth": {
+              "name": "defaultWidth",
+              "description": "The default width of the column.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ColumnSize | null | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ColumnSize | null | undefined"
+                }
+              }
+            },
+            "allowsResizing": {
+              "name": "allowsResizing",
+              "description": "Whether the column allows resizing.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "allowsSorting": {
+              "name": "allowsSorting",
+              "description": "Whether the column allows sorting.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "isRowHeader": {
+              "name": "isRowHeader",
+              "description": "Whether a column is a [row header](https://www.w3.org/TR/wai-aria-1.1/#rowheader) and should be announced by assistive technology during row navigation.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "textValue": {
+              "name": "textValue",
+              "description": "A string representation of the column's contents, used for accessibility announcements.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<TableColumnRenderProps>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<TableColumnRenderProps>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<TableColumnRenderProps>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<TableColumnRenderProps>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<TableColumnRenderProps> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<TableColumnRenderProps> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "Table.Body": {
+          "name": "Table.Body",
+          "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
+          "import": "import { Table } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Table.Body",
+            "exportName": "Table",
+            "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+            "props": {
+              "renderEmpty": {
+                "name": "renderEmpty",
+                "required": false,
+                "type": {
+                  "name": "ReactNode | (() => ReactNode)"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableBodyProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBody.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableBodyProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBody.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode | ((item: object) => ReactNode)"
+                },
+                "description": "The contents of the table body. Supports static items or a function for dynamic rendering.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableBodyProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBody.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableBodyProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBody.tsx"
+                  }
+                ]
+              },
+              "items": {
+                "name": "items",
+                "required": false,
+                "type": {
+                  "name": "Iterable<object>"
+                },
+                "description": "A list of row objects in the table body used when dynamically rendering rows.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableBodyProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBody.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableBodyProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBody.tsx"
+                  }
+                ]
+              },
+              "isLoading": {
+                "name": "isLoading",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the table is in a loading state",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LoadingProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LoadingProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+                  }
+                ]
+              },
+              "loadingLabel": {
+                "name": "loadingLabel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Label announced to screen readers while loading",
+                "defaultValue": {
+                  "value": "\"Loading\" (translated)"
+                },
+                "parent": {
+                  "name": "LoadingProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LoadingProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+                  }
+                ]
+              },
+              "loadingRows": {
+                "name": "loadingRows",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The number of rows to render when loading",
+                "defaultValue": {
+                  "value": "10"
+                },
+                "parent": {
+                  "name": "LoadingProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LoadingProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/Table.types.ts"
+                  }
+                ]
+              },
+              "ref": {
+                "name": "ref",
+                "required": false,
+                "type": {
+                  "name": "Ref<HTMLTableSectionElement> | undefined"
+                },
+                "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RefAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RefAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              },
+              "key": {
+                "name": "key",
+                "required": false,
+                "type": {
+                  "name": "Key | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Attributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Attributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "renderEmpty": {
+              "name": "renderEmpty",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode | (() => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode | (() => ReactNode)"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The contents of the table body. Supports static items or a function for dynamic rendering.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode | ((item: object) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode | ((item: object) => ReactNode)"
+                }
+              }
+            },
+            "items": {
+              "name": "items",
+              "description": "A list of row objects in the table body used when dynamically rendering rows.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Iterable<object>"
+              },
+              "table": {
+                "type": {
+                  "summary": "Iterable<object>"
+                }
+              }
+            },
+            "isLoading": {
+              "name": "isLoading",
+              "description": "Whether the table is in a loading state",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "loadingLabel": {
+              "name": "loadingLabel",
+              "description": "Label announced to screen readers while loading",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "\"Loading\" (translated)"
+                }
+              }
+            },
+            "loadingRows": {
+              "name": "loadingRows",
+              "description": "The number of rows to render when loading",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "10"
+                }
+              }
+            }
+          }
+        },
+        "Table.Row": {
+          "name": "Table.Row",
+          "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
+          "import": "import { Table } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Table.Row",
+            "exportName": "Table",
+            "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+            "props": {
+              "onAction": {
+                "name": "onAction",
+                "required": false,
+                "type": {
+                  "name": "() => void"
+                },
+                "description": "Callback when a user clicks on or otherwise interacts with the cell",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableRowProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableRowProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableRowProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableRowProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                  }
+                ]
+              },
+              "columns": {
+                "name": "columns",
+                "required": false,
+                "type": {
+                  "name": "object[]",
+                  "element": {
+                    "name": "object"
+                  }
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableRowProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableRowProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                  }
+                ]
+              },
+              "dependencies": {
+                "name": "dependencies",
+                "required": false,
+                "type": {
+                  "name": "any[]",
+                  "element": {
+                    "name": "any"
+                  }
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableRowProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableRowProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableRow.tsx"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Unique id for the component",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DomProps",
+                  "fileName": "packages/atomic-elements/src/types/common.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DomProps",
+                    "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "onAction": {
+              "name": "onAction",
+              "description": "Callback when a user clicks on or otherwise interacts with the cell",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "() => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "() => void"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
+                }
+              }
+            },
+            "columns": {
+              "name": "columns",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "object[]",
+                "name": "array",
+                "value": {
+                  "name": "object"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "object[]"
+                }
+              }
+            },
+            "dependencies": {
+              "name": "dependencies",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "any[]",
+                "name": "array",
+                "value": {
+                  "name": "other",
+                  "value": "any"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "any[]"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "Unique id for the component",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            }
+          }
+        },
+        "Table.Bottom": {
+          "name": "Table.Bottom",
+          "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
+          "import": "import { Table } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Table.Bottom",
+            "exportName": "Table",
+            "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+            "props": {
+              "isSticky": {
+                "name": "isSticky",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableBottomProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBottom.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableBottomProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBottom.tsx"
+                  }
+                ]
+              },
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableBottomProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBottom.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableBottomProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBottom.tsx"
+                  }
+                ]
+              },
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "ComponentType<{}> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableBottomProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBottom.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableBottomProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableBottom.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "isSticky": {
+              "name": "isSticky",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ComponentType<{}> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "ComponentType<{}> | undefined"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "allowsExpandableRows": {
+          "name": "allowsExpandableRows",
+          "description": "Not implemented yet: setting it to `true` throws. Kept for a future\nrow-nesting feature.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "selectionBehavior": {
+          "name": "selectionBehavior",
+          "description": "The selection behavior for the table.",
+          "type": {
+            "required": false,
+            "raw": "\"toggle\" | \"replace\"",
+            "name": "enum",
+            "value": [
+              "toggle",
+              "replace"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"toggle\" | \"replace\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isSticky": {
+          "name": "isSticky",
+          "description": "Keeps the first column (the row header) fixed in place while the\ntable scrolls horizontally.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hasBottom": {
+          "name": "hasBottom",
+          "description": "Table makes use of <Table.Bottom> to attach\nadditional content to the bottom of the table",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "striped": {
+          "name": "striped",
+          "description": "Whether the table rows have alternating background colors",
+          "type": {
+            "required": false,
+            "raw": "\"even\" | \"odd\"",
+            "name": "enum",
+            "value": [
+              "even",
+              "odd"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"even\" | \"odd\""
+            }
+          }
+        },
+        "icons": {
+          "name": "icons",
+          "description": "Icon set used for sorting and searching. Icons you pass are merged\nover the defaults.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TableColumnIcons>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TableColumnIcons>"
+            },
+            "defaultValue": {
+              "summary": "object",
+              "detail": "{\n  sortAscending: 'arrow_drop_down',\n  sortDescending: 'arrow_drop_up',\n  sortNeutral: 'swap_vert',\n  searchOpen: 'search',\n  searchClose: 'close'\n}"
+            }
+          }
+        },
+        "sortVisibility": {
+          "name": "sortVisibility",
+          "description": "Determines the visibility of the column's sort controls\n- \"always\" shows sort controls regardless of sorting state\n- \"selected\" shows sort controls only when the column is currently sorted",
+          "type": {
+            "required": false,
+            "raw": "\"always\" | \"selected\"",
+            "name": "enum",
+            "value": [
+              "always",
+              "selected"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"always\" | \"selected\""
+            },
+            "defaultValue": {
+              "summary": "\"selected\""
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "layoutDelegate": {
+          "name": "layoutDelegate",
+          "description": "The layout object for the table. Computes what content is visible and how to position and style them.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LayoutDelegate"
+          },
+          "table": {
+            "type": {
+              "summary": "LayoutDelegate"
+            }
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DeprecatedLayout"
+          },
+          "table": {
+            "type": {
+              "summary": "DeprecatedLayout"
+            }
+          }
+        },
+        "isVirtualized": {
+          "name": "isVirtualized",
+          "description": "Whether the grid uses virtual scrolling.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disallowTypeAhead": {
+          "name": "disallowTypeAhead",
+          "description": "Whether typeahead navigation is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "keyboardDelegate": {
+          "name": "keyboardDelegate",
+          "description": "An optional keyboard delegate implementation for type to select,\nto override the default.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KeyboardDelegate"
+          },
+          "table": {
+            "type": {
+              "summary": "KeyboardDelegate"
+            }
+          }
+        },
+        "focusMode": {
+          "name": "focusMode",
+          "description": "Whether initial grid focus should be placed on the grid row or grid cell.",
+          "type": {
+            "required": false,
+            "raw": "\"row\" | \"cell\"",
+            "name": "enum",
+            "value": [
+              "row",
+              "cell"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"cell\""
+            },
+            "defaultValue": {
+              "summary": "'row'"
+            }
+          }
+        },
+        "getRowText": {
+          "name": "getRowText",
+          "description": "A function that returns the text that should be announced by assistive technology when a row is added or removed from selection.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => string"
+            },
+            "defaultValue": {
+              "summary": "key => state.collection.getItem(key)?.textValue"
+            }
+          }
+        },
+        "scrollRef": {
+          "name": "scrollRef",
+          "description": "The ref attached to the scrollable body. Used to provided automatic scrolling on item focus for non-virtualized grids.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null>"
+            }
+          }
+        },
+        "onRowAction": {
+          "name": "onRowAction",
+          "description": "Handler that is called when a user performs an action on the row.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
+            }
+          }
+        },
+        "onCellAction": {
+          "name": "onCellAction",
+          "description": "Handler that is called when a user performs an action on the cell.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
+            }
+          }
+        },
+        "selectionMode": {
+          "name": "selectionMode",
+          "description": "The type of selection that is allowed in the collection.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"single\" | \"multiple\""
+            }
+          }
+        },
+        "disallowEmptySelection": {
+          "name": "disallowEmptySelection",
+          "description": "Whether the collection allows empty selection.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "selectedKeys": {
+          "name": "selectedKeys",
+          "description": "The currently selected keys in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            }
+          }
+        },
+        "defaultSelectedKeys": {
+          "name": "defaultSelectedKeys",
+          "description": "The initial selected keys in the collection (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            }
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Handler that is called when the selection changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Selection) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Selection) => void"
+            }
+          }
+        },
+        "disabledKeys": {
+          "name": "disabledKeys",
+          "description": "The currently disabled keys in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            }
+          }
+        },
+        "sortDescriptor": {
+          "name": "sortDescriptor",
+          "description": "The current sorted column and direction.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SortDescriptor"
+          },
+          "table": {
+            "type": {
+              "summary": "SortDescriptor"
+            }
+          }
+        },
+        "onSortChange": {
+          "name": "onSortChange",
+          "description": "Handler that is called when the sorted column or direction changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(descriptor: SortDescriptor) => any"
+          },
+          "table": {
+            "type": {
+              "summary": "(descriptor: SortDescriptor) => any"
+            }
+          }
+        },
+        "searchDescriptor": {
+          "name": "searchDescriptor",
+          "description": "Object representing the current search state of the table",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SearchDescriptor"
+          },
+          "table": {
+            "type": {
+              "summary": "SearchDescriptor"
+            }
+          }
+        },
+        "onSearchChange": {
+          "name": "onSearchChange",
+          "description": "Handler called whenever a change is made to the searchDescriptor",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(descriptor: SearchDescriptor) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(descriptor: SearchDescriptor) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "expandedKeys": {
+          "name": "expandedKeys",
+          "description": "The currently expanded keys in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            }
+          }
+        },
+        "defaultExpandedKeys": {
+          "name": "defaultExpandedKeys",
+          "description": "The initial expanded keys in the collection (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            }
+          }
+        },
+        "onExpandedChange": {
+          "name": "onExpandedChange",
+          "description": "Handler that is called when items are expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Set<Key>) => any"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Set<Key>) => any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

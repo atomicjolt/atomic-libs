@@ -1,0 +1,112 @@
+{
+  "components": {
+    "elements-feedback-loading-loader": {
+      "id": "elements-feedback-loading-loader",
+      "name": "Loader",
+      "path": "./packages/atomic-elements/src/components/Feedback/Loader/Loader.stories.tsx",
+      "import": "import { Loader, Spinner } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-loading-loader--primary": {
+          "id": "elements-feedback-loading-loader--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Loader message=\"Loading...\">\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      viewBox=\"0 0 200 200\"\n      height=\"200px\"\n      width=\"200px\"\n    >\n      <rect\n        fill=\"#3298FF\"\n        stroke=\"#3298FF\"\n        strokeWidth=\"30\"\n        strokeLinejoin=\"round\"\n        width=\"30\"\n        height=\"30\"\n        x=\"85\"\n        y=\"85\"\n        rx=\"0\"\n        ry=\"0\"\n      >\n        <animate\n          attributeName=\"rx\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"15;15;5;15;15\"\n          keySplines=\".5 0 .5 1;.8 0 1 .2;0 .8 .2 1;.5 0 .5 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n        <animate\n          attributeName=\"ry\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"15;15;10;15;15\"\n          keySplines=\".5 0 .5 1;.8 0 1 .2;0 .8 .2 1;.5 0 .5 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n        <animate\n          attributeName=\"height\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"30;30;1;30;30\"\n          keySplines=\".5 0 .5 1;.8 0 1 .2;0 .8 .2 1;.5 0 .5 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n        <animate\n          attributeName=\"y\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"40;170;40;\"\n          keySplines=\".6 0 1 .4;0 .8 .2 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n      </rect>\n    </svg>\n  </Loader>\n);",
+          "template": [
+            "const Primary = () => (\n  <Loader",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Loading...\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <svg\n      xmlns=\"http://www.w3.org/2000/svg\"\n      viewBox=\"0 0 200 200\"\n      height=\"200px\"\n      width=\"200px\"\n    >\n      <rect\n        fill=\"#3298FF\"\n        stroke=\"#3298FF\"\n        strokeWidth=\"30\"\n        strokeLinejoin=\"round\"\n        width=\"30\"\n        height=\"30\"\n        x=\"85\"\n        y=\"85\"\n        rx=\"0\"\n        ry=\"0\"\n      >\n        <animate\n          attributeName=\"rx\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"15;15;5;15;15\"\n          keySplines=\".5 0 .5 1;.8 0 1 .2;0 .8 .2 1;.5 0 .5 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n        <animate\n          attributeName=\"ry\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"15;15;10;15;15\"\n          keySplines=\".5 0 .5 1;.8 0 1 .2;0 .8 .2 1;.5 0 .5 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n        <animate\n          attributeName=\"height\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"30;30;1;30;30\"\n          keySplines=\".5 0 .5 1;.8 0 1 .2;0 .8 .2 1;.5 0 .5 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n        <animate\n          attributeName=\"y\"\n          calcMode=\"spline\"\n          dur=\"2\"\n          values=\"40;170;40;\"\n          keySplines=\".6 0 1 .4;0 .8 .2 1\"\n          repeatCount=\"indefinite\"\n        ></animate>\n      </rect>\n    </svg>",
+              "space": "\n    "
+            },
+            "\n  </Loader>\n);"
+          ]
+        },
+        "elements-feedback-loading-loader--spinner-loader-example": {
+          "id": "elements-feedback-loading-loader--spinner-loader-example",
+          "name": "Spinner Loader Example",
+          "snippet": "const SpinnerLoaderExample = () => (\n  <Loader message=\"Loading...\" orientation=\"horizontal\">\n    <Spinner $size=\"2em\" aria-label=\"Loading\" />\n  </Loader>\n);",
+          "template": [
+            "const SpinnerLoaderExample = () => (\n  <Loader",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Loading...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message",
+                "orientation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Spinner $size=\"2em\" aria-label=\"Loading\" />",
+              "space": "\n    "
+            },
+            "\n  </Loader>\n);"
+          ]
+        },
+        "elements-feedback-loading-loader--complete": {
+          "id": "elements-feedback-loading-loader--complete",
+          "name": "Complete",
+          "snippet": "const Complete = () => <Loader isLoading={false} />;",
+          "template": [
+            "const Complete = () => <Loader",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "When `isLoading` is false, the loading animation is replaced with a checkmark."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

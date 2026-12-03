@@ -1,0 +1,60 @@
+{
+  "components": {
+    "elements-layout-grid": {
+      "id": "elements-layout-grid",
+      "name": "Grid",
+      "path": "./packages/atomic-elements/src/components/Layout/Grid/Grid.stories.tsx",
+      "import": "import { Grid, View } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-layout-grid--primary": {
+          "id": "elements-layout-grid--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Grid {...{ \"$columns\": \"3\", \"$gap\": \"3\", \"$rows\": \"repeat(3, 64px)\", \"$width\": \"auto\" }}>\n  <View $bg=\"primary100\" />\n  <View $bg=\"primary200\" />\n  <View $bg=\"primary300\" />\n  <View $bg=\"primary400\" />\n  <View $bg=\"primary500\" />\n  <View $bg=\"primary600\" />\n  <View $bg=\"primary700\" />\n  <View $bg=\"primary800\" />\n  <View $bg=\"primary900\" />\n</Grid>;",
+          "template": [
+            "const Primary = () => <Grid {...{ \"$columns\": ",
+            {
+              "kind": "value",
+              "arg": "$columns",
+              "text": "\"3\""
+            },
+            ", \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"3\""
+            },
+            ", \"$rows\": ",
+            {
+              "kind": "value",
+              "arg": "$rows",
+              "text": "\"repeat(3, 64px)\""
+            },
+            ", \"$width\": ",
+            {
+              "kind": "value",
+              "arg": "$width",
+              "text": "\"auto\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$columns",
+                "$gap",
+                "$rows",
+                "$width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <View $bg=\"primary100\" />\n  <View $bg=\"primary200\" />\n  <View $bg=\"primary300\" />\n  <View $bg=\"primary400\" />\n  <View $bg=\"primary500\" />\n  <View $bg=\"primary600\" />\n  <View $bg=\"primary700\" />\n  <View $bg=\"primary800\" />\n  <View $bg=\"primary900\" />\n</Grid>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

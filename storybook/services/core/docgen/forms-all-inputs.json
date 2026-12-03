@@ -1,0 +1,14 @@
+{
+  "components": {
+    "forms-all-inputs": {
+      "id": "forms-all-inputs",
+      "path": "./packages/forms/lib/stories/AllInputs.stories.tsx",
+      "name": "AllInputs",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n\n./packages/forms/lib/stories/AllInputs.stories.tsx:\nimport preview from \"#.storybook/preview\";\nimport { AllInputsExample } from \"./examples/AllInputsExample.js\";\nimport source from \"./examples/AllInputsExample.tsx?raw\";\nimport {\n  DOCS_URL,\n  exampleSource,\n  FormsDocsPage,\n  useStorySubmit,\n  withSubmittedValues,\n} from \"./FormStory.js\";\n\nconst meta = preview.meta({\n  title: \"All Inputs\",\n  decorators: [withSubmittedValues],\n  parameters: {\n    docs: {\n      page: FormsDocsPage,\n      description: {\n        component:\n          \"Every `Form.*` input in one form. Submit to see what each stores: text and numbers as-is, \" +\n          \"dates and times as `@internationalized/date` values, single selections as a key, \" +\n          \"multiple selections as an array of keys, and files as a `File`. \" +\n          `See [Components](${DOCS_URL}/Components).`,\n      },\n    },\n  },\n});\n\nexport const AllInputs = meta.story({\n  render: function Render() {\n    return <AllInputsExample onSubmit={useStorySubmit()} />;\n  },\n  parameters: { docs: exampleSource(source) },\n});\n"
+      }
+    }
+  }
+}

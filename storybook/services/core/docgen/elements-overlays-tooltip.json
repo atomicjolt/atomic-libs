@@ -1,0 +1,912 @@
+{
+  "components": {
+    "elements-overlays-tooltip": {
+      "id": "elements-overlays-tooltip",
+      "path": "./packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.stories.tsx",
+      "name": "ToolTip",
+      "description": "A popup with more information about an element, shown when the element is\nhovered or focused.\n\nPut it in a `ToolTipTrigger` after its target: the trigger connects the two\nand opens the tooltip. Focusable atomic-elements components (`Button`,\n`TextInput`, …) work as targets as they are; wrap anything else in\n`ToolTipTarget`.",
+      "jsDocTags": {
+        "example": [
+          "<ToolTipTrigger>\n  <Button>Save</Button>\n  <ToolTip>Saves your changes</ToolTip>\n</ToolTipTrigger>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ToolTip",
+        "exportName": "ToolTip",
+        "filePath": "packages/atomic-elements/src/components/Overlays/ToolTip/index.tsx",
+        "props": {
+          "triggerRef": {
+            "name": "triggerRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<Element | null>"
+            },
+            "description": "The ref for the element which the tooltip positions itself with respect to.\n\nWhen used within a TooltipTrigger this is set automatically. It is only required when used standalone.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolTipProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolTipProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.component.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"right\" | \"left\" | \"top\" | \"bottom\"",
+              "value": [
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                }
+              ]
+            },
+            "description": "Placement of the tooltip relative to the target element",
+            "defaultValue": {
+              "value": "\"top\""
+            },
+            "parent": {
+              "name": "ToolTipProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolTipProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.component.tsx"
+              }
+            ]
+          },
+          "transitionDuration": {
+            "name": "transitionDuration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Time in milliseconds for the tooltip to fade in and out. The tooltip\nstays mounted until the fade-out finishes.",
+            "defaultValue": {
+              "value": "300"
+            },
+            "parent": {
+              "name": "ToolTipProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolTipProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.component.tsx"
+              }
+            ]
+          },
+          "containerPadding": {
+            "name": "containerPadding",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
+            "defaultValue": {
+              "value": "12"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "offset": {
+            "name": "offset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "crossOffset": {
+            "name": "crossOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "shouldFlip": {
+            "name": "shouldFlip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the element is rendered.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "arrowBoundaryOffset": {
+            "name": "arrowBoundaryOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "AriaPositionProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPositionProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Handler that is called when the overlay's open state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ToolTipTrigger": {
+          "name": "ToolTipTrigger",
+          "path": "./packages/atomic-elements/src/components/Overlays/ToolTip/index.tsx",
+          "description": "Wraps a target element and a `ToolTip`, and shows the tooltip when the target is hovered or focused.",
+          "import": "import { ToolTipTrigger } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ToolTipTrigger",
+            "exportName": "ToolTipTrigger",
+            "filePath": "packages/atomic-elements/src/components/Overlays/ToolTip/index.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": true,
+                "type": {
+                  "name": "[ReactElement<any, string | JSXElementConstructor<any>>, ReactElement<ToolTipProps, string | JSXElementConstructor<any>>]"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ToolTipTriggerProps",
+                  "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTipTrigger.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ToolTipTriggerProps",
+                    "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTipTrigger.component.tsx"
+                  }
+                ]
+              },
+              "isDisabled": {
+                "name": "isDisabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the tooltip should be disabled, independent from the trigger.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipTriggerProps",
+                  "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TooltipTriggerProps",
+                    "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                  }
+                ]
+              },
+              "delay": {
+                "name": "delay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The delay time for the tooltip to show up. [See guidelines](https://spectrum.adobe.com/page/tooltip/#Immediate-or-delayed-appearance).",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "TooltipTriggerProps",
+                  "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TooltipTriggerProps",
+                    "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                  }
+                ]
+              },
+              "closeDelay": {
+                "name": "closeDelay",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The delay time for the tooltip to close. [See guidelines](https://spectrum.adobe.com/page/tooltip/#Warmup-and-cooldown).",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "TooltipTriggerProps",
+                  "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TooltipTriggerProps",
+                    "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                  }
+                ]
+              },
+              "trigger": {
+                "name": "trigger",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"focus\"",
+                  "value": [
+                    {
+                      "value": "\"focus\""
+                    }
+                  ]
+                },
+                "description": "By default, opens for both focus and hover. Can be made to open only for focus.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TooltipTriggerProps",
+                  "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "TooltipTriggerProps",
+                    "fileName": "node_modules/@react-types/tooltip/src/index.d.ts"
+                  }
+                ]
+              },
+              "isOpen": {
+                "name": "isOpen",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the overlay is open by default (controlled).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "OverlayTriggerProps",
+                  "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "OverlayTriggerProps",
+                    "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+                  }
+                ]
+              },
+              "defaultOpen": {
+                "name": "defaultOpen",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the overlay is open by default (uncontrolled).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "OverlayTriggerProps",
+                  "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "OverlayTriggerProps",
+                    "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+                  }
+                ]
+              },
+              "onOpenChange": {
+                "name": "onOpenChange",
+                "required": false,
+                "type": {
+                  "name": "(isOpen: boolean) => void"
+                },
+                "description": "Handler that is called when the overlay's open state changes.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "OverlayTriggerProps",
+                  "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "OverlayTriggerProps",
+                    "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "Argument | Argument[]"
+                },
+                "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+                "defaultValue": null,
+                "parent": {
+                  "name": "HasClassName",
+                  "fileName": "packages/atomic-elements/src/types/common.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "HasClassName",
+                    "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "[ReactElement<any, string | JSXElementConstructor<any>>, ReactElement<ToolTipProps, string | JSXElementConstructor<any>>]"
+              },
+              "table": {
+                "type": {
+                  "summary": "[ReactElement<any, string | JSXElementConstructor<any>>, ReactElement<ToolTipProps, string | JSXElementConstructor<any>>]"
+                }
+              }
+            },
+            "isDisabled": {
+              "name": "isDisabled",
+              "description": "Whether the tooltip should be disabled, independent from the trigger.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "delay": {
+              "name": "delay",
+              "description": "The delay time for the tooltip to show up. [See guidelines](https://spectrum.adobe.com/page/tooltip/#Immediate-or-delayed-appearance).",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "closeDelay": {
+              "name": "closeDelay",
+              "description": "The delay time for the tooltip to close. [See guidelines](https://spectrum.adobe.com/page/tooltip/#Warmup-and-cooldown).",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "trigger": {
+              "name": "trigger",
+              "description": "By default, opens for both focus and hover. Can be made to open only for focus.",
+              "type": {
+                "required": false,
+                "raw": "\"focus\"",
+                "name": "enum",
+                "value": [
+                  "focus"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"focus\""
+                }
+              }
+            },
+            "isOpen": {
+              "name": "isOpen",
+              "description": "Whether the overlay is open by default (controlled).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "defaultOpen": {
+              "name": "defaultOpen",
+              "description": "Whether the overlay is open by default (uncontrolled).",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "onOpenChange": {
+              "name": "onOpenChange",
+              "description": "Handler that is called when the overlay's open state changes.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(isOpen: boolean) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(isOpen: boolean) => void"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Argument | Argument[]"
+              },
+              "table": {
+                "type": {
+                  "summary": "Argument | Argument[]"
+                }
+              }
+            }
+          }
+        },
+        "ToolTipTarget": {
+          "name": "ToolTipTarget",
+          "path": "./packages/atomic-elements/src/components/Overlays/ToolTip/index.tsx",
+          "description": "Makes a custom element focusable so it can be the target of a `ToolTipTrigger`.",
+          "import": "import { ToolTipTarget } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ToolTipTarget",
+            "exportName": "ToolTipTarget",
+            "filePath": "packages/atomic-elements/src/components/Overlays/ToolTip/index.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": true,
+                "type": {
+                  "name": "ReactElement<any, string | JSXElementConstructor<any>>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ToolTipTargetProps",
+                  "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTipTarget.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TypeLiteral",
+                    "fileName": "packages/atomic-elements/src/components/Overlays/ToolTip/ToolTipTarget.component.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "ReactElement<any, string | JSXElementConstructor<any>>"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactElement<any, string | JSXElementConstructor<any>>"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "triggerRef": {
+          "name": "triggerRef",
+          "description": "The ref for the element which the tooltip positions itself with respect to.\n\nWhen used within a TooltipTrigger this is set automatically. It is only required when used standalone.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<Element | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<Element | null>"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Placement of the tooltip relative to the target element",
+          "type": {
+            "required": false,
+            "raw": "\"right\" | \"left\" | \"top\" | \"bottom\"",
+            "name": "enum",
+            "value": [
+              "right",
+              "left",
+              "top",
+              "bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"right\" | \"left\" | \"top\" | \"bottom\""
+            },
+            "defaultValue": {
+              "summary": "\"top\""
+            }
+          }
+        },
+        "transitionDuration": {
+          "name": "transitionDuration",
+          "description": "Time in milliseconds for the tooltip to fade in and out. The tooltip\nstays mounted until the fade-out finishes.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "300"
+            }
+          }
+        },
+        "containerPadding": {
+          "name": "containerPadding",
+          "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "12"
+            }
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "crossOffset": {
+          "name": "crossOffset",
+          "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "shouldFlip": {
+          "name": "shouldFlip",
+          "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the element is rendered.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "arrowBoundaryOffset": {
+          "name": "arrowBoundaryOffset",
+          "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the overlay is open by default (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Handler that is called when the overlay's open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

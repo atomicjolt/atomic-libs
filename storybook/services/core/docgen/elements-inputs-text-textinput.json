@@ -1,0 +1,1847 @@
+{
+  "components": {
+    "elements-inputs-text-textinput": {
+      "id": "elements-inputs-text-textinput",
+      "path": "./packages/atomic-elements/src/components/Inputs/TextInput/TextInput.stories.tsx",
+      "name": "TextInput",
+      "description": "A single-line text input with a label, help text and error message.\nForwards a `ref` to the input element. Use `TextAreaInput` for multi-line\ntext and `NumberInput` for numbers.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextInput",
+        "exportName": "TextInput",
+        "filePath": "packages/atomic-elements/src/components/Inputs/TextInput/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The current value (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The default value (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Handler that is called when the value changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the element should receive focus on render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusableProps",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusableProps",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "aria-activedescendant": {
+            "name": "aria-activedescendant",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTextFieldProps",
+              "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTextFieldProps",
+                "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-autocomplete": {
+            "name": "aria-autocomplete",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"inline\" | \"list\" | \"both\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"inline\""
+                },
+                {
+                  "value": "\"list\""
+                },
+                {
+                  "value": "\"both\""
+                }
+              ]
+            },
+            "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTextFieldProps",
+              "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTextFieldProps",
+                "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-haspopup": {
+            "name": "aria-haspopup",
+            "required": false,
+            "type": {
+              "name": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+            },
+            "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTextFieldProps",
+              "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTextFieldProps",
+                "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-controls": {
+            "name": "aria-controls",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTextFieldProps",
+              "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTextFieldProps",
+                "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+              }
+            ]
+          },
+          "enterKeyHint": {
+            "name": "enterKeyHint",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+              "value": [
+                {
+                  "value": "\"enter\""
+                },
+                {
+                  "value": "\"done\""
+                },
+                {
+                  "value": "\"go\""
+                },
+                {
+                  "value": "\"next\""
+                },
+                {
+                  "value": "\"previous\""
+                },
+                {
+                  "value": "\"search\""
+                },
+                {
+                  "value": "\"send\""
+                }
+              ]
+            },
+            "description": "An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint].",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTextFieldProps",
+              "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTextFieldProps",
+                "fileName": "node_modules/@react-types/textfield/src/index.d.ts"
+              }
+            ]
+          },
+          "autoComplete": {
+            "name": "autoComplete",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "maxLength": {
+            "name": "maxLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum number of characters supported by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefmaxlength).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "minLength": {
+            "name": "minLength",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum number of characters required by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefminlength).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "(string & {}) | \"search\" | \"email\" | \"text\" | \"tel\" | \"url\" | \"password\" | undefined"
+            },
+            "description": "The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).",
+            "defaultValue": {
+              "value": "\"text\""
+            },
+            "parent": {
+              "name": "TextInputDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "inputMode": {
+            "name": "inputMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"text\""
+                },
+                {
+                  "value": "\"tel\""
+                },
+                {
+                  "value": "\"url\""
+                },
+                {
+                  "value": "\"email\""
+                },
+                {
+                  "value": "\"numeric\""
+                },
+                {
+                  "value": "\"decimal\""
+                },
+                {
+                  "value": "\"search\""
+                }
+              ]
+            },
+            "description": "Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "autoCorrect": {
+            "name": "autoCorrect",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "spellCheck": {
+            "name": "spellCheck",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "An enumerated attribute that defines whether the element may be checked for spelling errors. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-errormessage": {
+            "name": "aria-errormessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element that provides an error message for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaValidationProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaValidationProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onCopy": {
+            "name": "onCopy",
+            "required": false,
+            "type": {
+              "name": "ClipboardEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when the user copies text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncopy).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onCut": {
+            "name": "onCut",
+            "required": false,
+            "type": {
+              "name": "ClipboardEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when the user cuts text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncut).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onPaste": {
+            "name": "onPaste",
+            "required": false,
+            "type": {
+              "name": "ClipboardEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when the user pastes text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/onpaste).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onCompositionStart": {
+            "name": "onCompositionStart",
+            "required": false,
+            "type": {
+              "name": "CompositionEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when a text composition system starts a new text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onCompositionEnd": {
+            "name": "onCompositionEnd",
+            "required": false,
+            "type": {
+              "name": "CompositionEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when a text composition system completes or cancels the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onCompositionUpdate": {
+            "name": "onCompositionUpdate",
+            "required": false,
+            "type": {
+              "name": "CompositionEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when a new character is received in the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "ReactEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when text in the input is selected. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/select_event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onBeforeInput": {
+            "name": "onBeforeInput",
+            "required": false,
+            "type": {
+              "name": "FormEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when the input value is about to be modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onInput": {
+            "name": "onInput",
+            "required": false,
+            "type": {
+              "name": "FormEventHandler<HTMLInputElement>"
+            },
+            "description": "Handler that is called when the input value is modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputDOMEvents",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputDOMEvents",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Handler that is called when the element receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "description": "Handler that is called when the element loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(isFocused: boolean) => void"
+            },
+            "description": "Handler that is called when the element's focus status changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is pressed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyUp": {
+            "name": "onKeyUp",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is released.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Temporary text that occupies the text input when it is empty.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextInputBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TextInputBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "excludeFromTabOrder": {
+            "name": "excludeFromTabOrder",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusableDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusableDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Size of the component",
+            "defaultValue": {
+              "value": "\"medium\""
+            },
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpTextProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpTextProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "For additional information (ex. date format mm/dd/yy)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Error message for the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be modified. Should be made to not look like a editable field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field must be interacted with. Should be indicated in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isInvalid": {
+            "name": "isInvalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the Field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldDomProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldDomProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "SuggestStrings<Variants> | undefined"
+            },
+            "description": "Visual style of the component.",
+            "defaultValue": {
+              "value": "\"default\""
+            },
+            "parent": {
+              "name": "HasVariant",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasVariant",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The current value (controlled).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The default value (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Handler that is called when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether the element should receive focus on render.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "aria-activedescendant": {
+          "name": "aria-activedescendant",
+          "description": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-autocomplete": {
+          "name": "aria-autocomplete",
+          "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"inline\" | \"list\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "inline",
+              "list",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"inline\" | \"list\" | \"both\""
+            }
+          }
+        },
+        "aria-haspopup": {
+          "name": "aria-haspopup",
+          "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+            }
+          }
+        },
+        "aria-controls": {
+          "name": "aria-controls",
+          "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "description": "An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint].",
+          "type": {
+            "required": false,
+            "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+            "name": "enum",
+            "value": [
+              "enter",
+              "done",
+              "go",
+              "next",
+              "previous",
+              "search",
+              "send"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\""
+            }
+          }
+        },
+        "autoComplete": {
+          "name": "autoComplete",
+          "description": "Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "maxLength": {
+          "name": "maxLength",
+          "description": "The maximum number of characters supported by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefmaxlength).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "minLength": {
+          "name": "minLength",
+          "description": "The minimum number of characters required by the input. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefminlength).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "(string & {}) | \"search\" | \"email\" | \"text\" | \"tel\" | \"url\" | \"password\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(string & {}) | \"search\" | \"email\" | \"text\" | \"tel\" | \"url\" | \"password\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"text\""
+            }
+          }
+        },
+        "inputMode": {
+          "name": "inputMode",
+          "description": "Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute).",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "text",
+              "tel",
+              "url",
+              "email",
+              "numeric",
+              "decimal",
+              "search"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\""
+            }
+          }
+        },
+        "autoCorrect": {
+          "name": "autoCorrect",
+          "description": "An attribute that takes as its value a space-separated string that describes what, if any, type of autocomplete functionality the input should provide. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#autocomplete).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "spellCheck": {
+          "name": "spellCheck",
+          "description": "An enumerated attribute that defines whether the element may be checked for spelling errors. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-errormessage": {
+          "name": "aria-errormessage",
+          "description": "Identifies the element that provides an error message for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "Handler that is called when the user copies text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncopy).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ClipboardEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ClipboardEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onCut": {
+          "name": "onCut",
+          "description": "Handler that is called when the user cuts text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncut).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ClipboardEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ClipboardEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onPaste": {
+          "name": "onPaste",
+          "description": "Handler that is called when the user pastes text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/onpaste).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ClipboardEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ClipboardEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onCompositionStart": {
+          "name": "onCompositionStart",
+          "description": "Handler that is called when a text composition system starts a new text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CompositionEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "CompositionEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onCompositionEnd": {
+          "name": "onCompositionEnd",
+          "description": "Handler that is called when a text composition system completes or cancels the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CompositionEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "CompositionEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onCompositionUpdate": {
+          "name": "onCompositionUpdate",
+          "description": "Handler that is called when a new character is received in the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CompositionEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "CompositionEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Handler that is called when text in the input is selected. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/select_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onBeforeInput": {
+          "name": "onBeforeInput",
+          "description": "Handler that is called when the input value is about to be modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onInput": {
+          "name": "onInput",
+          "description": "Handler that is called when the input value is modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormEventHandler<HTMLInputElement>"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Handler that is called when the element receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Handler that is called when the element loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            }
+          }
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the element's focus status changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isFocused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isFocused: boolean) => void"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Handler that is called when a key is pressed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "onKeyUp": {
+          "name": "onKeyUp",
+          "description": "Handler that is called when a key is released.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Temporary text that occupies the text input when it is empty.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "excludeFromTabOrder": {
+          "name": "excludeFromTabOrder",
+          "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Argument | Argument[]"
+          },
+          "table": {
+            "type": {
+              "summary": "Argument | Argument[]"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the component",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large",
+              "auto",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "For additional information (ex. date format mm/dd/yy)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message for the field",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Field cannot be modified. Should be made to not look like a editable field",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Field must be interacted with. Should be indicated in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the Field",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SuggestStrings<Variants> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SuggestStrings<Variants> | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"default\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

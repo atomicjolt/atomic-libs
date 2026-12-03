@@ -1,0 +1,105 @@
+{
+  "components": {
+    "elements-content-disclosure-disclosuregroup": {
+      "id": "elements-content-disclosure-disclosuregroup",
+      "name": "DisclosureGroup",
+      "path": "./packages/atomic-elements/src/components/Content/Disclosure/DisclosureGroup.stories.tsx",
+      "import": "import { Disclosure, DisclosureGroup, Flex } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-content-disclosure-disclosuregroup--primary": {
+          "id": "elements-content-disclosure-disclosuregroup--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <DisclosureGroup onExpandedChange={fn()}>\n  <Flex $direction=\"column\" $gap=\"10px\">\n    <Disclosure id=\"d1\">\n      <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos\n          aliquid consequuntur expedita ratione sed ab fugiat laudantium.\n          Porro expedita, voluptate aspernatur consequatur inventore\n          corporis odio voluptatem quod, corrupti, iste tempora.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n    <Disclosure id=\"d2\">\n      <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio\n          nemo expedita officia quod, nihil molestiae voluptate vel\n          laudantium facilis culpa debitis labore obcaecati temporibus ut\n          repellendus, ab similique harum accusantium.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n  </Flex>\n</DisclosureGroup>;",
+          "template": [
+            "const Primary = () => <DisclosureGroup",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": " onExpandedChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Flex $direction=\"column\" $gap=\"10px\">\n    <Disclosure id=\"d1\">\n      <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos\n          aliquid consequuntur expedita ratione sed ab fugiat laudantium.\n          Porro expedita, voluptate aspernatur consequatur inventore\n          corporis odio voluptatem quod, corrupti, iste tempora.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n    <Disclosure id=\"d2\">\n      <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio\n          nemo expedita officia quod, nihil molestiae voluptate vel\n          laudantium facilis culpa debitis labore obcaecati temporibus ut\n          repellendus, ab similique harum accusantium.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n  </Flex>\n</DisclosureGroup>;"
+          ]
+        },
+        "elements-content-disclosure-disclosuregroup--allows-multiple-expanded": {
+          "id": "elements-content-disclosure-disclosuregroup--allows-multiple-expanded",
+          "name": "Allows Multiple Expanded",
+          "snippet": "const AllowsMultipleExpanded = () => <DisclosureGroup\n  onExpandedChange={fn()}\n  allowsMultipleExpanded\n>\n  <Flex $direction=\"column\" $gap=\"10px\">\n    <Disclosure id=\"d1\">\n      <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos\n          aliquid consequuntur expedita ratione sed ab fugiat laudantium.\n          Porro expedita, voluptate aspernatur consequatur inventore\n          corporis odio voluptatem quod, corrupti, iste tempora.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n    <Disclosure id=\"d2\">\n      <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio\n          nemo expedita officia quod, nihil molestiae voluptate vel\n          laudantium facilis culpa debitis labore obcaecati temporibus ut\n          repellendus, ab similique harum accusantium.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n  </Flex>\n</DisclosureGroup>;",
+          "template": [
+            "const AllowsMultipleExpanded = () => <DisclosureGroup",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": "\n  onExpandedChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowsMultipleExpanded",
+              "text": "\n  allowsMultipleExpanded",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "allowsMultipleExpanded",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Flex $direction=\"column\" $gap=\"10px\">\n    <Disclosure id=\"d1\">\n      <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos\n          aliquid consequuntur expedita ratione sed ab fugiat laudantium.\n          Porro expedita, voluptate aspernatur consequatur inventore\n          corporis odio voluptatem quod, corrupti, iste tempora.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n    <Disclosure id=\"d2\">\n      <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio\n          nemo expedita officia quod, nihil molestiae voluptate vel\n          laudantium facilis culpa debitis labore obcaecati temporibus ut\n          repellendus, ab similique harum accusantium.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n  </Flex>\n</DisclosureGroup>;"
+          ]
+        },
+        "elements-content-disclosure-disclosuregroup--default-expanded-keys": {
+          "id": "elements-content-disclosure-disclosuregroup--default-expanded-keys",
+          "name": "Default Expanded Keys",
+          "snippet": "const DefaultExpandedKeys = () => <DisclosureGroup\n  onExpandedChange={fn()}\n  defaultExpandedKeys={[\"d2\"]}\n>\n  <Flex $direction=\"column\" $gap=\"10px\">\n    <Disclosure id=\"d1\">\n      <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos\n          aliquid consequuntur expedita ratione sed ab fugiat laudantium.\n          Porro expedita, voluptate aspernatur consequatur inventore\n          corporis odio voluptatem quod, corrupti, iste tempora.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n    <Disclosure id=\"d2\">\n      <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio\n          nemo expedita officia quod, nihil molestiae voluptate vel\n          laudantium facilis culpa debitis labore obcaecati temporibus ut\n          repellendus, ab similique harum accusantium.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n  </Flex>\n</DisclosureGroup>;",
+          "template": [
+            "const DefaultExpandedKeys = () => <DisclosureGroup",
+            {
+              "kind": "attr",
+              "arg": "onExpandedChange",
+              "text": "\n  onExpandedChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultExpandedKeys",
+              "text": "\n  defaultExpandedKeys={[\"d2\"]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onExpandedChange",
+                "defaultExpandedKeys",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Flex $direction=\"column\" $gap=\"10px\">\n    <Disclosure id=\"d1\">\n      <Disclosure.Trigger>First Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Eos\n          aliquid consequuntur expedita ratione sed ab fugiat laudantium.\n          Porro expedita, voluptate aspernatur consequatur inventore\n          corporis odio voluptatem quod, corrupti, iste tempora.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n    <Disclosure id=\"d2\">\n      <Disclosure.Trigger>Second Disclosure</Disclosure.Trigger>\n      <Disclosure.Panel>\n        <p style={{ fontSize: \"25px\" }}>\n          Lorem ipsum dolor sit amet consectetur adipisicing elit. Optio\n          nemo expedita officia quod, nihil molestiae voluptate vel\n          laudantium facilis culpa debitis labore obcaecati temporibus ut\n          repellendus, ab similique harum accusantium.\n        </p>\n      </Disclosure.Panel>\n    </Disclosure>\n  </Flex>\n</DisclosureGroup>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

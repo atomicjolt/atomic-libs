@@ -1,0 +1,400 @@
+{
+  "components": {
+    "json-forms-controls": {
+      "id": "json-forms-controls",
+      "name": "JsonFormsStory",
+      "path": "./packages/jsonforms/src/stories/Controls.stories.tsx",
+      "import": "import { JsonFormsStory } from '@atomicjolt/jsonforms';\nimport { control } from './JsonFormsStory.js';",
+      "stories": {
+        "json-forms-controls--text": {
+          "id": "json-forms-controls--text",
+          "name": "Text",
+          "snippet": "const Text = () => <JsonFormsStory />;",
+          "template": [
+            "const Text = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field({ type: \"string\", title: \"Name\", description: \"As it appears on your ID\", })` could not be resolved statically."
+        },
+        "json-forms-controls--text-area": {
+          "id": "json-forms-controls--text-area",
+          "name": "Text Area",
+          "snippet": "const TextArea = () => <JsonFormsStory />;",
+          "template": [
+            "const TextArea = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field({ type: \"string\", title: \"Bio\" }, { multi: true })` could not be resolved statically."
+        },
+        "json-forms-controls--number": {
+          "id": "json-forms-controls--number",
+          "name": "Number",
+          "snippet": "const Number = () => <JsonFormsStory />;",
+          "template": [
+            "const Number = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field({ type: \"number\", title: \"Price\", minimum: 0 })` could not be resolved statically."
+        },
+        "json-forms-controls--integer": {
+          "id": "json-forms-controls--integer",
+          "name": "Integer",
+          "snippet": "const Integer = () => <JsonFormsStory />;",
+          "template": [
+            "const Integer = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field({ type: \"integer\", title: \"Quantity\", minimum: 1 })` could not be resolved statically."
+        },
+        "json-forms-controls--check-box": {
+          "id": "json-forms-controls--check-box",
+          "name": "Check Box",
+          "snippet": "const CheckBox = () => <JsonFormsStory />;",
+          "template": [
+            "const CheckBox = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field({ type: \"boolean\", title: \"I agree to the terms\" })` could not be resolved statically."
+        },
+        "json-forms-controls--toggle": {
+          "id": "json-forms-controls--toggle",
+          "name": "Toggle",
+          "snippet": "const Toggle = () => <JsonFormsStory />;",
+          "template": [
+            "const Toggle = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { type: \"boolean\", title: \"Email notifications\" }, { toggle: true } )` could not be resolved statically."
+        },
+        "json-forms-controls--select": {
+          "id": "json-forms-controls--select",
+          "name": "Select",
+          "snippet": "const Select = () => <JsonFormsStory />;",
+          "template": [
+            "const Select = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field({ type: \"string\", title: \"Color\", enum: [\"Red\", \"Green\", \"Blue\"], })` could not be resolved statically."
+        },
+        "json-forms-controls--select-with-titles": {
+          "id": "json-forms-controls--select-with-titles",
+          "name": "Select With Titles",
+          "snippet": "const SelectWithTitles = () => <JsonFormsStory />;",
+          "template": [
+            "const SelectWithTitles = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { title: \"Plan\", oneOf: [ { const: null, title: \"None\" }, { const: \"basic\", title: \"Basic\" }, { const: \"pro\", title: \"Professional\" }, ], }, undefined, \"pro\" )` could not be resolved statically."
+        },
+        "json-forms-controls--radio": {
+          "id": "json-forms-controls--radio",
+          "name": "Radio",
+          "snippet": "const Radio = () => <JsonFormsStory />;",
+          "template": [
+            "const Radio = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { type: \"string\", title: \"Size\", enum: [\"Small\", \"Medium\", \"Large\"] }, { format: \"radio\" } )` could not be resolved statically."
+        },
+        "json-forms-controls--combo-box": {
+          "id": "json-forms-controls--combo-box",
+          "name": "Combo Box",
+          "snippet": "const ComboBox = () => <JsonFormsStory />;",
+          "template": [
+            "const ComboBox = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { type: \"string\", title: \"Country\", enum: [\"Canada\", \"Mexico\", \"United Kingdom\", \"United States\"], }, { autocomplete: true } )` could not be resolved statically."
+        },
+        "json-forms-controls--suggest": {
+          "id": "json-forms-controls--suggest",
+          "name": "Suggest",
+          "snippet": "const Suggest = () => <JsonFormsStory />;",
+          "template": [
+            "const Suggest = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { type: \"string\", title: \"Issuer\" }, { suggest: [ \"https://canvas.instructure.com\", \"https://schoology.schoology.com\", ], } )` could not be resolved statically."
+        },
+        "json-forms-controls--multi-select": {
+          "id": "json-forms-controls--multi-select",
+          "name": "Multi Select",
+          "snippet": "const MultiSelect = () => <JsonFormsStory />;",
+          "template": [
+            "const MultiSelect = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field({ type: \"array\", title: \"Topics\", uniqueItems: true, items: { type: \"string\", enum: [\"News\", \"Sports\", \"Travel\"] }, })` could not be resolved statically."
+        },
+        "json-forms-controls--date": {
+          "id": "json-forms-controls--date",
+          "name": "Date",
+          "snippet": "const Date = () => <JsonFormsStory />;",
+          "template": [
+            "const Date = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { type: \"string\", format: \"date\", title: \"Due date\" }, undefined, \"2026-11-25\" )` could not be resolved statically."
+        },
+        "json-forms-controls--time": {
+          "id": "json-forms-controls--time",
+          "name": "Time",
+          "snippet": "const Time = () => <JsonFormsStory />;",
+          "template": [
+            "const Time = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { type: \"string\", format: \"time\", title: \"Start time\" }, undefined, \"09:30:00\" )` could not be resolved statically."
+        },
+        "json-forms-controls--date-time": {
+          "id": "json-forms-controls--date-time",
+          "name": "Date Time",
+          "snippet": "const DateTime = () => <JsonFormsStory />;",
+          "template": [
+            "const DateTime = () => <JsonFormsStory",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "warning": "Incomplete snippet: `args: field( { type: \"string\", format: \"date-time\", title: \"Meeting\" }, undefined, \"2026-11-25T16:30:00.000Z\" )` could not be resolved statically."
+        },
+        "json-forms-controls--width": {
+          "id": "json-forms-controls--width",
+          "name": "Width",
+          "snippet": "const Width = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        name: { type: \"string\", title: \"Name\" },\n        role: { type: \"string\", title: \"Role\", enum: [\"Teacher\", \"Student\"] },\n        zip: { type: \"string\", title: \"Zip code\" },\n        due: { type: \"string\", format: \"date\", title: \"Due\" },\n      },\n    }}\n    uischema={{\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"name\"),\n        control(\"role\"),\n        control(\"zip\", { options: { trim: true } }),\n        control(\"due\", { options: { props: { size: \"large\" } } }),\n      ],\n    }}\n  />\n);",
+          "template": [
+            "const Width = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        name: { type: \"string\", title: \"Name\" },\n        role: { type: \"string\", title: \"Role\", enum: [\"Teacher\", \"Student\"] },\n        zip: { type: \"string\", title: \"Zip code\" },\n        due: { type: \"string\", format: \"date\", title: \"Due\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={{\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"name\"),\n        control(\"role\"),\n        control(\"zip\", { options: { trim: true } }),\n        control(\"due\", { options: { props: { size: \"large\" } } }),\n      ],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "json-forms-controls--read-only": {
+          "id": "json-forms-controls--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        name: { type: \"string\", title: \"Name\" },\n        role: { type: \"string\", title: \"Role\", enum: [\"Teacher\", \"Student\"] },\n        active: { type: \"boolean\", title: \"Active\" },\n      },\n    }}\n    uischema={{\n      type: \"VerticalLayout\",\n      elements: [control(\"name\"), control(\"role\"), control(\"active\")],\n    }}\n    data={{ name: \"Ada Lovelace\", role: \"Teacher\", active: true }}\n    readonly\n  />\n);",
+          "template": [
+            "const ReadOnly = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        name: { type: \"string\", title: \"Name\" },\n        role: { type: \"string\", title: \"Role\", enum: [\"Teacher\", \"Student\"] },\n        active: { type: \"boolean\", title: \"Active\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={{\n      type: \"VerticalLayout\",\n      elements: [control(\"name\"), control(\"role\"), control(\"active\")],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={{ name: \"Ada Lovelace\", role: \"Teacher\", active: true }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readonly",
+              "text": "\n    readonly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "uischema",
+                "data",
+                "readonly"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "json-forms-controls--invalid": {
+          "id": "json-forms-controls--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      required: [\"email\"],\n      properties: {\n        email: { type: \"string\", title: \"Email\", format: \"email\" },\n        age: { type: \"integer\", title: \"Age\", minimum: 18 },\n      },\n    }}\n    uischema={{\n      type: \"VerticalLayout\",\n      elements: [control(\"email\"), control(\"age\")],\n    }}\n    data={{ age: 12 }}\n  />\n);",
+          "template": [
+            "const Invalid = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      required: [\"email\"],\n      properties: {\n        email: { type: \"string\", title: \"Email\", format: \"email\" },\n        age: { type: \"integer\", title: \"Age\", minimum: 18 },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={{\n      type: \"VerticalLayout\",\n      elements: [control(\"email\"), control(\"age\")],\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={{ age: 12 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "uischema",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

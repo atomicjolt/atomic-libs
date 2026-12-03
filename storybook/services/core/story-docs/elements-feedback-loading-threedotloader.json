@@ -1,0 +1,38 @@
+{
+  "components": {
+    "elements-feedback-loading-threedotloader": {
+      "id": "elements-feedback-loading-threedotloader",
+      "name": "ThreeDotLoader",
+      "path": "./packages/atomic-elements/src/components/Feedback/ThreeDotLoader/ThreeDotLoader.stories.tsx",
+      "import": "import { ThreeDotLoader } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-loading-threedotloader--primary": {
+          "id": "elements-feedback-loading-threedotloader--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <ThreeDotLoader message=\"Spinning up the engines...\" />;",
+          "template": [
+            "const Primary = () => <ThreeDotLoader",
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": " message=\"Spinning up the engines...\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "message"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

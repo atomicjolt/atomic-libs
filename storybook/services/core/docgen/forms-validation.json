@@ -1,0 +1,640 @@
+{
+  "components": {
+    "forms-validation": {
+      "id": "forms-validation",
+      "path": "./packages/forms/lib/stories/Validation.stories.tsx",
+      "name": "Validation",
+      "description": "Form Component",
+      "jsDocTags": {
+        "description": [
+          "A wrapper component for react-hook-form that provides\na context for all form inputs. This component should be used as the\ntop level component for all forms. The properties that this component\naccepts are the same as the useForm hook from react-hook-form + the onSubmit\ncallback."
+        ],
+        "param": [
+          "{FormProps} props"
+        ],
+        "example": [
+          "function App() {\n return (\n  <Form onSubmit={(v) => console.log(v)}>\n    <Form.TextInput name=\"name\" label=\"Name\" required=\"Name is Required\" />\n  </Form>\n );\n}"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Form",
+        "exportName": "Form",
+        "filePath": "packages/forms/lib/components/Form.tsx",
+        "props": {
+          "onSubmit": {
+            "name": "onSubmit",
+            "required": true,
+            "type": {
+              "name": "(data: FieldValues) => void"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "packages/forms/lib/components/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "packages/forms/lib/components/Form.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormProps",
+              "fileName": "packages/forms/lib/components/Form.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormProps",
+                "fileName": "packages/forms/lib/components/Form.tsx"
+              }
+            ]
+          },
+          "mode": {
+            "name": "mode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"all\" | \"onBlur\" | \"onChange\" | \"onSubmit\" | \"onTouched\"",
+              "value": [
+                {
+                  "value": "\"all\""
+                },
+                {
+                  "value": "\"onBlur\""
+                },
+                {
+                  "value": "\"onChange\""
+                },
+                {
+                  "value": "\"onSubmit\""
+                },
+                {
+                  "value": "\"onTouched\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "reValidateMode": {
+            "name": "reValidateMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"onBlur\" | \"onChange\" | \"onSubmit\"",
+              "value": [
+                {
+                  "value": "\"onBlur\""
+                },
+                {
+                  "value": "\"onChange\""
+                },
+                {
+                  "value": "\"onSubmit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "defaultValues": {
+            "name": "defaultValues",
+            "required": false,
+            "type": {
+              "name": "AsyncDefaultValues<FieldValues> | { [x: string]: any; } | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "values": {
+            "name": "values",
+            "required": false,
+            "type": {
+              "name": "FieldValues"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "errors": {
+            "name": "errors",
+            "required": false,
+            "type": {
+              "name": "FieldErrors<FieldValues>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "resetOptions": {
+            "name": "resetOptions",
+            "required": false,
+            "type": {
+              "name": "Partial<{ keepDirtyValues: boolean; keepErrors: boolean; keepDirty: boolean; keepValues: boolean; keepDefaultValues: boolean; keepIsSubmitted: boolean; keepIsSubmitSuccessful: boolean; keepTouched: boolean; keepIsValidating: boolean; keepIsValid: boolean; keepSubmitCount: boolean; }>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "resolver": {
+            "name": "resolver",
+            "required": false,
+            "type": {
+              "name": "Resolver<FieldValues, any>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "context": {
+            "name": "context",
+            "required": false,
+            "type": {
+              "name": "any"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "shouldFocusError": {
+            "name": "shouldFocusError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "shouldUnregister": {
+            "name": "shouldUnregister",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "shouldUseNativeValidation": {
+            "name": "shouldUseNativeValidation",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "progressive": {
+            "name": "progressive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "criteriaMode": {
+            "name": "criteriaMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"firstError\" | \"all\"",
+              "value": [
+                {
+                  "value": "\"firstError\""
+                },
+                {
+                  "value": "\"all\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          },
+          "delayError": {
+            "name": "delayError",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "UseFormProps",
+              "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "node_modules/react-hook-form/dist/types/form.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onSubmit": {
+          "name": "onSubmit",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(data: FieldValues) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(data: FieldValues) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "mode": {
+          "name": "mode",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"all\" | \"onBlur\" | \"onChange\" | \"onSubmit\" | \"onTouched\"",
+            "name": "enum",
+            "value": [
+              "all",
+              "onBlur",
+              "onChange",
+              "onSubmit",
+              "onTouched"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | \"onBlur\" | \"onChange\" | \"onSubmit\" | \"onTouched\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "reValidateMode": {
+          "name": "reValidateMode",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"onBlur\" | \"onChange\" | \"onSubmit\"",
+            "name": "enum",
+            "value": [
+              "onBlur",
+              "onChange",
+              "onSubmit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"onBlur\" | \"onChange\" | \"onSubmit\""
+            }
+          }
+        },
+        "defaultValues": {
+          "name": "defaultValues",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "AsyncDefaultValues<FieldValues> | { [x: string]: any; } | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "AsyncDefaultValues<FieldValues> | { [x: string]: any; } | undefined"
+            }
+          }
+        },
+        "values": {
+          "name": "values",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FieldValues"
+          },
+          "table": {
+            "type": {
+              "summary": "FieldValues"
+            }
+          }
+        },
+        "errors": {
+          "name": "errors",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FieldErrors<FieldValues>"
+          },
+          "table": {
+            "type": {
+              "summary": "FieldErrors<FieldValues>"
+            }
+          }
+        },
+        "resetOptions": {
+          "name": "resetOptions",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<{ keepDirtyValues: boolean; keepErrors: boolean; keepDirty: boolean; keepValues: boolean; keepDefaultValues: boolean; keepIsSubmitted: boolean; keepIsSubmitSuccessful: boolean; keepTouched: boolean; keepIsValidating: boolean; keepIsValid: boolean; keepSubmitCount: boolean; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<{ keepDirtyValues: boolean; keepErrors: boolean; keepDirty: boolean; keepValues: boolean; keepDefaultValues: boolean; keepIsSubmitted: boolean; keepIsSubmitSuccessful: boolean; keepTouched: boolean; keepIsValidating: boolean; keepIsValid: boolean; keepSubmitCount: boolean; }>"
+            }
+          }
+        },
+        "resolver": {
+          "name": "resolver",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Resolver<FieldValues, any>"
+          },
+          "table": {
+            "type": {
+              "summary": "Resolver<FieldValues, any>"
+            }
+          }
+        },
+        "context": {
+          "name": "context",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "any"
+          },
+          "table": {
+            "type": {
+              "summary": "any"
+            }
+          }
+        },
+        "shouldFocusError": {
+          "name": "shouldFocusError",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "shouldUnregister": {
+          "name": "shouldUnregister",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "shouldUseNativeValidation": {
+          "name": "shouldUseNativeValidation",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "progressive": {
+          "name": "progressive",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "criteriaMode": {
+          "name": "criteriaMode",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"firstError\" | \"all\"",
+            "name": "enum",
+            "value": [
+              "firstError",
+              "all"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"firstError\" | \"all\""
+            }
+          }
+        },
+        "delayError": {
+          "name": "delayError",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

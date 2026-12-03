@@ -1,0 +1,21 @@
+{
+  "components": {
+    "forms-server-errors": {
+      "id": "forms-server-errors",
+      "name": "ServerErrors",
+      "path": "./packages/forms/lib/stories/ServerErrors.stories.tsx",
+      "import": "import { ServerErrorsExample } from '@atomicjolt/forms';",
+      "stories": {
+        "forms-server-errors--server-errors": {
+          "id": "forms-server-errors--server-errors",
+          "name": "Server Errors",
+          "snippet": "const ServerErrors = function Render() {\n  return <ServerErrorsExample onSubmit={useStorySubmit()} />;\n};",
+          "template": [
+            "const ServerErrors = function Render() {\n  return <ServerErrorsExample onSubmit={useStorySubmit()} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

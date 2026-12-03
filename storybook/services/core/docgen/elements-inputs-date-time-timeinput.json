@@ -1,0 +1,1159 @@
+{
+  "components": {
+    "elements-inputs-date-time-timeinput": {
+      "id": "elements-inputs-date-time-timeinput",
+      "path": "./packages/atomic-elements/src/components/Inputs/DateAndTimes/TimeInput/TimeInput.stories.tsx",
+      "name": "TimeInput",
+      "description": "A field for typing a time of day, one segment at a time. Accepts a `Time`\n(or a date-time) from the `@internationalized/date` library.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TimeInput",
+        "exportName": "TimeInput",
+        "filePath": "packages/atomic-elements/src/components/Inputs/DateAndTimes/TimeInput/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "TimeValue | null | undefined"
+            },
+            "description": "The current value (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "TimeValue | null | undefined"
+            },
+            "description": "The default value (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: MappedTimeValue<T> | null) => void"
+            },
+            "description": "Handler that is called when the value changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the element should receive focus on render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusableProps",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusableProps",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(isFocused: boolean) => void"
+            },
+            "description": "Handler that is called when the element's focus status changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is pressed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyUp": {
+            "name": "onKeyUp",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is released.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "hourCycle": {
+            "name": "hourCycle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "12 | 24",
+              "value": [
+                {
+                  "value": "12"
+                },
+                {
+                  "value": "24"
+                }
+              ]
+            },
+            "description": "Whether to display the time in 12 or 24 hour format. By default, this is determined by the user's locale.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+              }
+            ]
+          },
+          "granularity": {
+            "name": "granularity",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hour\" | \"minute\" | \"second\"",
+              "value": [
+                {
+                  "value": "\"hour\""
+                },
+                {
+                  "value": "\"minute\""
+                },
+                {
+                  "value": "\"second\""
+                }
+              ]
+            },
+            "description": "Determines the smallest unit that is displayed in the time picker.",
+            "defaultValue": {
+              "value": "'minute'"
+            },
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+              }
+            ]
+          },
+          "hideTimeZone": {
+            "name": "hideTimeZone",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to hide the time zone abbreviation.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+              }
+            ]
+          },
+          "shouldForceLeadingZeros": {
+            "name": "shouldForceLeadingZeros",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to always show leading zeros in the hour field.\nBy default, this is determined by the user's locale.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+              }
+            ]
+          },
+          "placeholderValue": {
+            "name": "placeholderValue",
+            "required": false,
+            "type": {
+              "name": "T"
+            },
+            "description": "A placeholder time that influences the format of the placeholder shown when no value is selected.\nDefaults to 12:00 AM or 00:00 depending on the hour cycle.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+              }
+            ]
+          },
+          "minValue": {
+            "name": "minValue",
+            "required": false,
+            "type": {
+              "name": "TimeValue | null | undefined"
+            },
+            "description": "The minimum allowed time that a user may select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+              }
+            ]
+          },
+          "maxValue": {
+            "name": "maxValue",
+            "required": false,
+            "type": {
+              "name": "TimeValue | null | undefined"
+            },
+            "description": "The maximum allowed time that a user may select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TimePickerProps",
+              "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "TimePickerProps",
+                "fileName": "node_modules/@react-types/datepicker/src/index.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Size of the component",
+            "defaultValue": {
+              "value": "\"medium\""
+            },
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpTextProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpTextProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "For additional information (ex. date format mm/dd/yy)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Error message for the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be modified. Should be made to not look like a editable field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field must be interacted with. Should be indicated in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isInvalid": {
+            "name": "isInvalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the Field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldDomProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldDomProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The current value (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TimeValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "TimeValue | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The default value (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TimeValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "TimeValue | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Handler that is called when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: MappedTimeValue<T> | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: MappedTimeValue<T> | null) => void"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether the element should receive focus on render.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Handler that is called when the element receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Handler that is called when the element loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the element's focus status changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isFocused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isFocused: boolean) => void"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Handler that is called when a key is pressed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "onKeyUp": {
+          "name": "onKeyUp",
+          "description": "Handler that is called when a key is released.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "hourCycle": {
+          "name": "hourCycle",
+          "description": "Whether to display the time in 12 or 24 hour format. By default, this is determined by the user's locale.",
+          "type": {
+            "required": false,
+            "raw": "12 | 24",
+            "name": "enum",
+            "value": [
+              12,
+              24
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "12 | 24"
+            }
+          }
+        },
+        "granularity": {
+          "name": "granularity",
+          "description": "Determines the smallest unit that is displayed in the time picker.",
+          "type": {
+            "required": false,
+            "raw": "\"hour\" | \"minute\" | \"second\"",
+            "name": "enum",
+            "value": [
+              "hour",
+              "minute",
+              "second"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hour\" | \"minute\" | \"second\""
+            },
+            "defaultValue": {
+              "summary": "'minute'"
+            }
+          }
+        },
+        "hideTimeZone": {
+          "name": "hideTimeZone",
+          "description": "Whether to hide the time zone abbreviation.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "shouldForceLeadingZeros": {
+          "name": "shouldForceLeadingZeros",
+          "description": "Whether to always show leading zeros in the hour field.\nBy default, this is determined by the user's locale.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "placeholderValue": {
+          "name": "placeholderValue",
+          "description": "A placeholder time that influences the format of the placeholder shown when no value is selected.\nDefaults to 12:00 AM or 00:00 depending on the hour cycle.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "T"
+          },
+          "table": {
+            "type": {
+              "summary": "T"
+            }
+          }
+        },
+        "minValue": {
+          "name": "minValue",
+          "description": "The minimum allowed time that a user may select.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TimeValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "TimeValue | null | undefined"
+            }
+          }
+        },
+        "maxValue": {
+          "name": "maxValue",
+          "description": "The maximum allowed time that a user may select.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TimeValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "TimeValue | null | undefined"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Argument | Argument[]"
+          },
+          "table": {
+            "type": {
+              "summary": "Argument | Argument[]"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the component",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large",
+              "auto",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "For additional information (ex. date format mm/dd/yy)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message for the field",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Field cannot be modified. Should be made to not look like a editable field",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Field must be interacted with. Should be indicated in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the Field",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

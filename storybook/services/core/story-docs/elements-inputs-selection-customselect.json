@@ -1,0 +1,197 @@
+{
+  "components": {
+    "elements-inputs-selection-customselect": {
+      "id": "elements-inputs-selection-customselect",
+      "name": "CustomSelect",
+      "path": "./packages/atomic-elements/src/components/Dropdowns/CustomSelect/CustomSelect.stories.tsx",
+      "import": "import { CustomSelect, Flex, Item, MaterialIcon, Section } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-selection-customselect--primary": {
+          "id": "elements-inputs-selection-customselect--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <CustomSelect label=\"Custom Select Label\">\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;",
+          "template": [
+            "const Primary = () => <CustomSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Custom Select Label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;"
+          ]
+        },
+        "elements-inputs-selection-customselect--with-sections": {
+          "id": "elements-inputs-selection-customselect--with-sections",
+          "name": "With Sections",
+          "snippet": "const WithSections = () => <CustomSelect label=\"Custom Select Label\">\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n  <Section title=\"Section Title\">\n    <Item id=\"val4\">Item 4</Item>\n    <Item id=\"val5\">Item 5</Item>\n  </Section>\n</CustomSelect>;",
+          "template": [
+            "const WithSections = () => <CustomSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Custom Select Label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n  <Section title=\"Section Title\">\n    <Item id=\"val4\">Item 4</Item>\n    <Item id=\"val5\">Item 5</Item>\n  </Section>\n</CustomSelect>;"
+          ]
+        },
+        "elements-inputs-selection-customselect--floating": {
+          "id": "elements-inputs-selection-customselect--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => <CustomSelect\n  label=\"Custom Select Label\"\n  variant=\"floating\"\n>\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;",
+          "template": [
+            "const Floating = () => <CustomSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Custom Select Label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"floating\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;"
+          ]
+        },
+        "elements-inputs-selection-customselect--ghost": {
+          "id": "elements-inputs-selection-customselect--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <CustomSelect label=\"Custom Select Label\" variant=\"ghost\">\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;",
+          "template": [
+            "const Ghost = () => <CustomSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Custom Select Label\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;"
+          ]
+        },
+        "elements-inputs-selection-customselect--loading": {
+          "id": "elements-inputs-selection-customselect--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <CustomSelect\n  label=\"Custom Select Label\"\n  isLoading\n  loadingLabel=\"Loading\"\n>\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;",
+          "template": [
+            "const Loading = () => <CustomSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Custom Select Label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n  isLoading",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n  loadingLabel=\"Loading\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Item id=\"val1\">Item 1</Item>\n  <Item id=\"val2\">Item 2</Item>\n  <Item id=\"val3\">Item 3</Item>\n</CustomSelect>;"
+          ]
+        },
+        "elements-inputs-selection-customselect--with-custom-content": {
+          "id": "elements-inputs-selection-customselect--with-custom-content",
+          "name": "With Custom Content",
+          "snippet": "const WithCustomContent = () => <CustomSelect label=\"Custom Select Label\">\n  <Item key=\"1\" textValue=\"Home\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"home\" />\n      Home\n    </Flex>\n  </Item>\n  <Item key=\"2\" textValue=\"Settings\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"settings\" />\n      Settings\n    </Flex>\n  </Item>\n  <Item key=\"3\" textValue=\"Profile\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"account_circle\" />\n      Profile\n    </Flex>\n  </Item>\n</CustomSelect>;",
+          "template": [
+            "const WithCustomContent = () => <CustomSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Custom Select Label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item key=\"1\" textValue=\"Home\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"home\" />\n      Home\n    </Flex>\n  </Item>\n  <Item key=\"2\" textValue=\"Settings\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"settings\" />\n      Settings\n    </Flex>\n  </Item>\n  <Item key=\"3\" textValue=\"Profile\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"account_circle\" />\n      Profile\n    </Flex>\n  </Item>\n</CustomSelect>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

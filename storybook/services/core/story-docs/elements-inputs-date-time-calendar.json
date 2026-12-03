@@ -1,0 +1,179 @@
+{
+  "components": {
+    "elements-inputs-date-time-calendar": {
+      "id": "elements-inputs-date-time-calendar",
+      "name": "Calendar",
+      "path": "./packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.stories.tsx",
+      "import": "import { Calendar, ErrorMessage, Flex, IconButton } from '@atomicjolt/atomic-elements';\nimport { today, getLocalTimeZone, isWeekend } from '@internationalized/date';",
+      "stories": {
+        "elements-inputs-date-time-calendar--primary": {
+          "id": "elements-inputs-date-time-calendar--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Calendar defaultValue={today(getLocalTimeZone())}>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;",
+          "template": [
+            "const Primary = () => <Calendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={today(getLocalTimeZone())}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;"
+          ]
+        },
+        "elements-inputs-date-time-calendar--with-max-and-min-values": {
+          "id": "elements-inputs-date-time-calendar--with-max-and-min-values",
+          "name": "With Max And Min Values",
+          "snippet": "const WithMaxAndMinValues = () => <Calendar\n  defaultValue={today(getLocalTimeZone())}\n  minValue={date.set({ month: date.month - 1 })}\n  maxValue={date.set({ month: date.month + 1 })}\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;",
+          "template": [
+            "const WithMaxAndMinValues = () => <Calendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={today(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "minValue",
+              "text": "\n  minValue={date.set({ month: date.month - 1 })}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxValue",
+              "text": "\n  maxValue={date.set({ month: date.month + 1 })}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "minValue",
+                "maxValue",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;"
+          ],
+          "warning": "Incomplete snippet: `date` could not be resolved statically."
+        },
+        "elements-inputs-date-time-calendar--with-error-message": {
+          "id": "elements-inputs-date-time-calendar--with-error-message",
+          "name": "With Error Message",
+          "snippet": "const WithErrorMessage = () => <Calendar\n  defaultValue={today(getLocalTimeZone())}\n  isInvalid\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n  <ErrorMessage>The Selected Date is Invalid</ErrorMessage>\n</Calendar>;",
+          "template": [
+            "const WithErrorMessage = () => <Calendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={today(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": "\n  isInvalid",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "isInvalid",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n  <ErrorMessage>The Selected Date is Invalid</ErrorMessage>\n</Calendar>;"
+          ]
+        },
+        "elements-inputs-date-time-calendar--disabled": {
+          "id": "elements-inputs-date-time-calendar--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Calendar\n  defaultValue={today(getLocalTimeZone())}\n  isDisabled\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;",
+          "template": [
+            "const Disabled = () => <Calendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={today(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n  isDisabled",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "isDisabled",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;"
+          ]
+        },
+        "elements-inputs-date-time-calendar--unavailable-dates": {
+          "id": "elements-inputs-date-time-calendar--unavailable-dates",
+          "name": "Unavailable Dates",
+          "snippet": "const UnavailableDates = () => <Calendar\n  defaultValue={today(getLocalTimeZone())}\n  isDateUnavailable={(value: DateValue) => isWeekend(value, \"en-US\")}\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;",
+          "template": [
+            "const UnavailableDates = () => <Calendar",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={today(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDateUnavailable",
+              "text": "\n  isDateUnavailable={(value: DateValue) => isWeekend(value, \"en-US\")}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "isDateUnavailable",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Flex $gap=\"20px\" $align=\"center\" $justify=\"space-between\">\n    <IconButton slot=\"previous-month\" icon=\"chevron_left\" variant=\"ghost\" />\n    <Calendar.Title />\n    <IconButton slot=\"next-month\" icon=\"chevron_right\" variant=\"ghost\" />\n  </Flex>\n  <Calendar.Grid>{(date) => <Calendar.Cell date={date} />}</Calendar.Grid>\n</Calendar>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

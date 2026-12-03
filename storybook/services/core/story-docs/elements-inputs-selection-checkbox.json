@@ -1,0 +1,150 @@
+{
+  "components": {
+    "elements-inputs-selection-checkbox": {
+      "id": "elements-inputs-selection-checkbox",
+      "name": "CheckBox",
+      "path": "./packages/atomic-elements/src/components/Inputs/CheckBox/CheckBox.stories.tsx",
+      "import": "import { CheckBox } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-selection-checkbox--primary": {
+          "id": "elements-inputs-selection-checkbox--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <CheckBox>Checkbox Label</CheckBox>;",
+          "template": [
+            "const Primary = () => <CheckBox",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Checkbox Label"
+            },
+            "</CheckBox>;"
+          ]
+        },
+        "elements-inputs-selection-checkbox--loading": {
+          "id": "elements-inputs-selection-checkbox--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <CheckBox isLoading loadingLabel=\"Loading\">\n    Checkbox Label\n  </CheckBox>\n);",
+          "template": [
+            "const Loading = () => (\n  <CheckBox",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Checkbox Label",
+              "space": "\n    "
+            },
+            "\n  </CheckBox>\n);"
+          ]
+        },
+        "elements-inputs-selection-checkbox--indeterminate": {
+          "id": "elements-inputs-selection-checkbox--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => <CheckBox isIndeterminate>Checkbox Label</CheckBox>;",
+          "template": [
+            "const Indeterminate = () => <CheckBox",
+            {
+              "kind": "attr",
+              "arg": "isIndeterminate",
+              "text": " isIndeterminate",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isIndeterminate",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Checkbox Label"
+            },
+            "</CheckBox>;"
+          ]
+        },
+        "elements-inputs-selection-checkbox--with-error": {
+          "id": "elements-inputs-selection-checkbox--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <CheckBox isInvalid error=\"You must accept the terms\">\n    Checkbox Label\n  </CheckBox>\n);",
+          "template": [
+            "const WithError = () => (\n  <CheckBox",
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": " isInvalid",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error=\"You must accept the terms\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isInvalid",
+                "error",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Checkbox Label",
+              "space": "\n    "
+            },
+            "\n  </CheckBox>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

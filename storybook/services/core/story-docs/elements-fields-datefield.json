@@ -1,0 +1,375 @@
+{
+  "components": {
+    "elements-fields-datefield": {
+      "id": "elements-fields-datefield",
+      "name": "DateField",
+      "path": "./packages/atomic-elements/src/components/Fields/DateField/DateField.stories.tsx",
+      "import": "import { ComboInput, DateField, ErrorMessage, Label, Message } from '@atomicjolt/atomic-elements';\nimport { now, getLocalTimeZone, today } from '@internationalized/date';",
+      "stories": {
+        "elements-fields-datefield--primary": {
+          "id": "elements-fields-datefield--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <DateField\n  defaultValue={now(getLocalTimeZone())}\n  granularity=\"day\"\n  hideTimeZone\n>\n  <Label>Date</Label>\n  <Message>Select a date</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n  <ErrorMessage>Please enter a valid date</ErrorMessage>\n</DateField>;",
+          "template": [
+            "const Primary = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={now(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"day\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Date</Label>\n  <Message>Select a date</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n  <ErrorMessage>Please enter a valid date</ErrorMessage>\n</DateField>;"
+          ]
+        },
+        "elements-fields-datefield--hour-granularity": {
+          "id": "elements-fields-datefield--hour-granularity",
+          "name": "Hour Granularity",
+          "snippet": "const HourGranularity = () => <DateField\n  defaultValue={now(getLocalTimeZone())}\n  granularity=\"hour\"\n  hideTimeZone\n>\n  <Label>Meeting Date & Time</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;",
+          "template": [
+            "const HourGranularity = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={now(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"hour\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Meeting Date & Time</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;"
+          ]
+        },
+        "elements-fields-datefield--minute-granularity": {
+          "id": "elements-fields-datefield--minute-granularity",
+          "name": "Minute Granularity",
+          "snippet": "const MinuteGranularity = () => <DateField\n  defaultValue={now(getLocalTimeZone())}\n  granularity=\"minute\"\n  hideTimeZone\n>\n  <Label>Appointment Time</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;",
+          "template": [
+            "const MinuteGranularity = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={now(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"minute\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Appointment Time</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;"
+          ]
+        },
+        "elements-fields-datefield--with-error": {
+          "id": "elements-fields-datefield--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => <DateField\n  defaultValue={now(getLocalTimeZone())}\n  granularity=\"day\"\n  hideTimeZone\n  isInvalid\n>\n  <Label>Event Date</Label>\n  <Message>Choose when your event will happen</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n  <ErrorMessage>Please select a future date</ErrorMessage>\n</DateField>;",
+          "template": [
+            "const WithError = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={now(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"day\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": "\n  isInvalid",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "isInvalid",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Event Date</Label>\n  <Message>Choose when your event will happen</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n  <ErrorMessage>Please select a future date</ErrorMessage>\n</DateField>;"
+          ]
+        },
+        "elements-fields-datefield--disabled": {
+          "id": "elements-fields-datefield--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <DateField\n  defaultValue={now(getLocalTimeZone())}\n  granularity=\"day\"\n  hideTimeZone\n  isDisabled\n>\n  <Label>System Date</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;",
+          "template": [
+            "const Disabled = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={now(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"day\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": "\n  isDisabled",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "isDisabled",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>System Date</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;"
+          ]
+        },
+        "elements-fields-datefield--required": {
+          "id": "elements-fields-datefield--required",
+          "name": "Required",
+          "snippet": "const Required = () => <DateField\n  defaultValue={now(getLocalTimeZone())}\n  granularity=\"day\"\n  hideTimeZone\n  isRequired\n>\n  <Label>Due Date</Label>\n  <Message>This field is required</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;",
+          "template": [
+            "const Required = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={now(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"day\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isRequired",
+              "text": "\n  isRequired",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "isRequired",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Due Date</Label>\n  <Message>This field is required</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;"
+          ]
+        },
+        "elements-fields-datefield--min-and-max-value": {
+          "id": "elements-fields-datefield--min-and-max-value",
+          "name": "Min And Max Value",
+          "snippet": "const MinAndMaxValue = () => <DateField\n  defaultValue={today(getLocalTimeZone()).subtract({ days: 1 })}\n  granularity=\"day\"\n  hideTimeZone\n  minValue={today(getLocalTimeZone())}\n  maxValue={today(getLocalTimeZone()).add({ days: 30 })}\n>\n  <Label>Start Date</Label>\n  <Message>Pick a date in the next 30 days</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n  <ErrorMessage>The date must be within the next 30 days</ErrorMessage>\n</DateField>;",
+          "template": [
+            "const MinAndMaxValue = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={today(getLocalTimeZone()).subtract({ days: 1 })}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"day\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "minValue",
+              "text": "\n  minValue={today(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxValue",
+              "text": "\n  maxValue={today(getLocalTimeZone()).add({ days: 30 })}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "minValue",
+                "maxValue",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Start Date</Label>\n  <Message>Pick a date in the next 30 days</Message>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n  <ErrorMessage>The date must be within the next 30 days</ErrorMessage>\n</DateField>;"
+          ]
+        },
+        "elements-fields-datefield--read-only": {
+          "id": "elements-fields-datefield--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => <DateField\n  defaultValue={now(getLocalTimeZone())}\n  granularity=\"day\"\n  hideTimeZone\n  isReadOnly\n>\n  <Label>Created On</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;",
+          "template": [
+            "const ReadOnly = () => <DateField",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue={now(getLocalTimeZone())}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n  granularity=\"day\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n  hideTimeZone",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isReadOnly",
+              "text": "\n  isReadOnly",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "granularity",
+                "hideTimeZone",
+                "isReadOnly",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Created On</Label>\n  <ComboInput padding=\"both\">\n    <DateField.Segments>\n      {(_, index) => <DateField.Segment key={index} index={index} />}\n    </DateField.Segments>\n  </ComboInput>\n</DateField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

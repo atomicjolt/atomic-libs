@@ -1,0 +1,343 @@
+{
+  "components": {
+    "elements-feedback-animations-bouncingdots": {
+      "id": "elements-feedback-animations-bouncingdots",
+      "path": "./packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.stories.tsx",
+      "name": "BouncingDots",
+      "description": "A row of dots that bounce in turn. Decorative unless given an\n`aria-label` or `aria-labelledby`, in which case it is exposed as an image.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "BouncingDots",
+        "exportName": "BouncingDots",
+        "filePath": "packages/atomic-elements/src/components/Animations/BouncingDots/index.tsx",
+        "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BouncingDotsProps",
+              "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BouncingDotsProps",
+                "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "BouncingDotsProps",
+              "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BouncingDotsProps",
+                "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "Size of the dots",
+            "defaultValue": {
+              "value": "\"medium\""
+            },
+            "parent": {
+              "name": "BouncingDotsProps",
+              "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BouncingDotsProps",
+                "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Duration of the animation in milliseconds",
+            "defaultValue": {
+              "value": "500"
+            },
+            "parent": {
+              "name": "BouncingDotsProps",
+              "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BouncingDotsProps",
+                "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+              }
+            ]
+          },
+          "count": {
+            "name": "count",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of dots to render",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "BouncingDotsProps",
+              "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BouncingDotsProps",
+                "fileName": "packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.component.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the dots",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Duration of the animation in milliseconds",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "500"
+            }
+          }
+        },
+        "count": {
+          "name": "count",
+          "description": "Number of dots to render",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

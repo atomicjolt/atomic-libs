@@ -1,0 +1,481 @@
+{
+  "components": {
+    "elements-inputs-files-dropzone": {
+      "id": "elements-inputs-files-dropzone",
+      "path": "./packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.stories.tsx",
+      "name": "DropZone",
+      "description": "DropZone component. Used to create an area\nwhere one or multiple objects can be dragged and dropped",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DropZone",
+        "exportName": "DropZone",
+        "filePath": "packages/atomic-elements/src/components/DragAndDrop/DropZone/index.tsx",
+        "props": {
+          "onDropEnter": {
+            "name": "onDropEnter",
+            "required": false,
+            "type": {
+              "name": "(e: DropEnterEvent) => void"
+            },
+            "description": "Handler that is called when a valid drag enters the drop target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropZoneProps",
+              "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropZoneProps",
+                "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+              }
+            ]
+          },
+          "onDropMove": {
+            "name": "onDropMove",
+            "required": false,
+            "type": {
+              "name": "(e: DropMoveEvent) => void"
+            },
+            "description": "Handler that is called when a valid drag is moved within the drop target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropZoneProps",
+              "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropZoneProps",
+                "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+              }
+            ]
+          },
+          "onDropActivate": {
+            "name": "onDropActivate",
+            "required": false,
+            "type": {
+              "name": "(e: DropActivateEvent) => void"
+            },
+            "description": "Handler that is called after a valid drag is held over the drop target for a period of time",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropZoneProps",
+              "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropZoneProps",
+                "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+              }
+            ]
+          },
+          "onDropExit": {
+            "name": "onDropExit",
+            "required": false,
+            "type": {
+              "name": "(e: DropExitEvent) => void"
+            },
+            "description": "Handler called when a valid drag exits the drop target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropZoneProps",
+              "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropZoneProps",
+                "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+              }
+            ]
+          },
+          "onDrop": {
+            "name": "onDrop",
+            "required": false,
+            "type": {
+              "name": "(e: DropEvent) => void"
+            },
+            "description": "Handler that is called when a valid drag is dropped on the drop target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropZoneProps",
+              "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropZoneProps",
+                "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the DropZone is disabled. When disabled, it will not accept any drops",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DropZoneProps",
+              "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropZoneProps",
+                "fileName": "packages/atomic-elements/src/components/DragAndDrop/DropZone/DropZone.component.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<DropZoneRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<DropZoneRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<DropZoneRenderProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onDropEnter": {
+          "name": "onDropEnter",
+          "description": "Handler that is called when a valid drag enters the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropEnterEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropEnterEvent) => void"
+            }
+          }
+        },
+        "onDropMove": {
+          "name": "onDropMove",
+          "description": "Handler that is called when a valid drag is moved within the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropMoveEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropMoveEvent) => void"
+            }
+          }
+        },
+        "onDropActivate": {
+          "name": "onDropActivate",
+          "description": "Handler that is called after a valid drag is held over the drop target for a period of time",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropActivateEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropActivateEvent) => void"
+            }
+          }
+        },
+        "onDropExit": {
+          "name": "onDropExit",
+          "description": "Handler called when a valid drag exits the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropExitEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropExitEvent) => void"
+            }
+          }
+        },
+        "onDrop": {
+          "name": "onDrop",
+          "description": "Handler that is called when a valid drag is dropped on the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropEvent) => void"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the DropZone is disabled. When disabled, it will not accept any drops",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<DropZoneRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<DropZoneRenderProps>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<DropZoneRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<DropZoneRenderProps>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<DropZoneRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<DropZoneRenderProps> | undefined"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

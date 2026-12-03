@@ -1,0 +1,203 @@
+{
+  "components": {
+    "elements-layout-grid": {
+      "id": "elements-layout-grid",
+      "path": "./packages/atomic-elements/src/components/Layout/Grid/Grid.stories.tsx",
+      "name": "Grid",
+      "description": "Component to create CSS grid layouts",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Grid",
+        "exportName": "Grid",
+        "filePath": "packages/atomic-elements/src/components/Layout/Grid/index.tsx",
+        "props": {
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"span\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"span\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "packages/atomic-elements/src/components/Layout/Grid/Grid.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "packages/atomic-elements/src/components/Layout/Grid/Grid.component.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"span\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "span"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"span\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "components": {
+    "elements-typography-text": {
+      "id": "elements-typography-text",
+      "name": "Text",
+      "path": "./packages/atomic-elements/src/components/Typography/Text/Text.stories.tsx",
+      "import": "import { Link, Text, View } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-typography-text--primary": {
+          "id": "elements-typography-text--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Text as=\"div\" {...{ \"$size\": \"3\" }}>\n    The quick brown fox jumps over the lazy dog\n  </Text>\n);",
+          "template": [
+            "const Primary = () => (\n  <Text",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            " {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"3\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    The quick brown fox jumps over the lazy dog",
+              "space": "\n    "
+            },
+            "\n  </Text>\n);"
+          ]
+        },
+        "elements-typography-text--with-link": {
+          "id": "elements-typography-text--with-link",
+          "name": "With Link",
+          "snippet": "const WithLink = () => <Text as=\"p\" {...{ \"$size\": \"3\" }}>\n  The quick brown fox jumps over the{\" \"}\n  <Link target=\"_blank\" href=\"https://example.com\">\n    lazy dog\n  </Link>\n</Text>;",
+          "template": [
+            "const WithLink = () => <Text",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"p\"",
+              "space": " "
+            },
+            " {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"3\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  The quick brown fox jumps over the{\" \"}\n  <Link target=\"_blank\" href=\"https://example.com\">\n    lazy dog\n  </Link>\n</Text>;"
+          ]
+        },
+        "elements-typography-text--truncated": {
+          "id": "elements-typography-text--truncated",
+          "name": "Truncated",
+          "snippet": "const Truncated = () => {\n  return (\n    <View $maxWidth=\"250px\">\n      <Text as=\"div\" {...{ \"$size\": \"3\", \"$truncate\": true }}>The quick brown fox jumps over the lazy dog</Text>\n    </View>\n  );\n};",
+          "template": [
+            "const Truncated = () => {\n  return (\n    <View $maxWidth=\"250px\">\n      <Text",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            " {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"3\""
+            },
+            ", \"$truncate\": ",
+            {
+              "kind": "value",
+              "arg": "$truncate",
+              "text": "true"
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "$size",
+                "$truncate",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">The quick brown fox jumps over the lazy dog</Text>\n    </View>\n  );\n};"
+          ]
+        },
+        "elements-typography-text--clamped": {
+          "id": "elements-typography-text--clamped",
+          "name": "Clamped",
+          "snippet": "const Clamped = () => (\n  <Text as=\"div\" {...{ \"$size\": \"3\", \"$clamp\": \"2\", \"$maxWidth\": \"250px\" }}>\n    {`Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laudantium distinctio eius nesciunt eveniet sint ad dicta suscipit, quod ipsum facere laboriosam adipisci excepturi quia deserunt, aperiam maxime neque dignissimos atque!`}\n  </Text>\n);",
+          "template": [
+            "const Clamped = () => (\n  <Text",
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": " as=\"div\"",
+              "space": " "
+            },
+            " {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"3\""
+            },
+            ", \"$clamp\": ",
+            {
+              "kind": "value",
+              "arg": "$clamp",
+              "text": "\"2\""
+            },
+            ", \"$maxWidth\": ",
+            {
+              "kind": "value",
+              "arg": "$maxWidth",
+              "text": "\"250px\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "$size",
+                "$clamp",
+                "$maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`Lorem ipsum dolor sit, amet consectetur adipisicing elit. Laudantium distinctio eius nesciunt eveniet sint ad dicta suscipit, quod ipsum facere laboriosam adipisci excepturi quia deserunt, aperiam maxime neque dignissimos atque!`}",
+              "space": "\n    "
+            },
+            "\n  </Text>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

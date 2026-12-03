@@ -1,0 +1,121 @@
+{
+  "components": {
+    "elements-feedback-messages-actionbanner": {
+      "id": "elements-feedback-messages-actionbanner",
+      "name": "ActionBanner",
+      "path": "./packages/atomic-elements/src/components/Banners/ActionBanner/ActionBanner.stories.tsx",
+      "import": "import { ActionBanner } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-feedback-messages-actionbanner--info": {
+          "id": "elements-feedback-messages-actionbanner--info",
+          "name": "Info",
+          "snippet": "const Info = () => (\n  <ActionBanner\n    variant=\"info\"\n    icon=\"info\"\n    buttonText=\"Go to Post\"\n    onPress={fn()}\n  >\n    Article Posted! Now just wait for the comments to start rolling in\n  </ActionBanner>\n);",
+          "template": [
+            "const Info = () => (\n  <ActionBanner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"info\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"info\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonText",
+              "text": "\n    buttonText=\"Go to Post\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": "\n    onPress={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "icon",
+                "buttonText",
+                "onPress",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Article Posted! Now just wait for the comments to start rolling in",
+              "space": "\n    "
+            },
+            "\n  </ActionBanner>\n);"
+          ]
+        },
+        "elements-feedback-messages-actionbanner--upgrade": {
+          "id": "elements-feedback-messages-actionbanner--upgrade",
+          "name": "Upgrade",
+          "snippet": "const Upgrade = () => (\n  <ActionBanner\n    variant=\"info\"\n    icon=\"new_releases\"\n    buttonText=\"Upgrade Now\"\n    onPress={fn()}\n  >\n    Your trial expires in 30 Days. Upgrade now to re-enable Atomic Assessments\n  </ActionBanner>\n);",
+          "template": [
+            "const Upgrade = () => (\n  <ActionBanner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"info\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"new_releases\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonText",
+              "text": "\n    buttonText=\"Upgrade Now\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": "\n    onPress={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "icon",
+                "buttonText",
+                "onPress",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Your trial expires in 30 Days. Upgrade now to re-enable Atomic Assessments",
+              "space": "\n    "
+            },
+            "\n  </ActionBanner>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

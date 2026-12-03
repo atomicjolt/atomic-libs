@@ -1,0 +1,67 @@
+{
+  "components": {
+    "elements-overlays-modals-errormodal": {
+      "id": "elements-overlays-modals-errormodal",
+      "name": "ErrorModal",
+      "path": "./packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.stories.tsx",
+      "import": "import { ErrorModal } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-overlays-modals-errormodal--primary": {
+          "id": "elements-overlays-modals-errormodal--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <ErrorModal isOpen title=\"Error\" buttonText=\"Close\" isCentered>\n    An error has occurred\n  </ErrorModal>\n);",
+          "template": [
+            "const Primary = () => (\n  <ErrorModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttonText",
+              "text": " buttonText=\"Close\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isCentered",
+              "text": " isCentered",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "title",
+                "buttonText",
+                "isCentered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    An error has occurred",
+              "space": "\n    "
+            },
+            "\n  </ErrorModal>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

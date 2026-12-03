@@ -1,0 +1,38 @@
+{
+  "components": {
+    "elements-typography-em": {
+      "id": "elements-typography-em",
+      "name": "Em",
+      "path": "./packages/atomic-elements/src/components/Typography/Em/Em.stories.tsx",
+      "import": "import { Em, Text } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-typography-em--primary": {
+          "id": "elements-typography-em--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Text $size=\"3\">\n  The most important step a man can take; it's not the first one, is it?{\" \"}\n  <Em>It's the next one.</Em>\n</Text>;",
+          "template": [
+            "const Primary = () => <Text $size=\"3\">\n  The most important step a man can take; it's not the first one, is it?{\" \"}\n  <Em",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "It's the next one."
+            },
+            "</Em>\n</Text>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

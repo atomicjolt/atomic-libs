@@ -1,0 +1,213 @@
+{
+  "components": {
+    "elements-overlays-overlaytrigger": {
+      "id": "elements-overlays-overlaytrigger",
+      "path": "./packages/atomic-elements/src/components/Overlays/OverlayTrigger/OverlayTrigger.stories.tsx",
+      "name": "OverlayTrigger",
+      "description": "Connects a trigger to the overlay it opens. Its children are the trigger\n(any pressable component, like `Button`, or an element wrapped in\n`Pressable`), then the overlay (a `Popover` or `Modal`). Pressing the trigger\nopens the overlay.\n\nIt keeps the open state itself, or pass `isOpen` / `onOpenChange` to control\nit.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "OverlayTrigger",
+        "exportName": "OverlayTrigger",
+        "filePath": "packages/atomic-elements/src/components/Overlays/OverlayTrigger/index.tsx",
+        "props": {
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"dialog\" | \"menu\" | \"listbox\" | \"tree\" | \"grid\"",
+              "value": [
+                {
+                  "value": "\"dialog\""
+                },
+                {
+                  "value": "\"menu\""
+                },
+                {
+                  "value": "\"listbox\""
+                },
+                {
+                  "value": "\"tree\""
+                },
+                {
+                  "value": "\"grid\""
+                }
+              ]
+            },
+            "description": "The type of overlay you want to create",
+            "defaultValue": {
+              "value": "\"dialog\""
+            },
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/OverlayTrigger/OverlayTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/OverlayTrigger/OverlayTrigger.component.tsx"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Handler that is called when the overlay's open state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HasChildren",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasChildren",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "type": {
+          "name": "type",
+          "description": "The type of overlay you want to create",
+          "type": {
+            "required": false,
+            "raw": "\"dialog\" | \"menu\" | \"listbox\" | \"tree\" | \"grid\"",
+            "name": "enum",
+            "value": [
+              "dialog",
+              "menu",
+              "listbox",
+              "tree",
+              "grid"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"dialog\" | \"menu\" | \"listbox\" | \"tree\" | \"grid\""
+            },
+            "defaultValue": {
+              "summary": "\"dialog\""
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the overlay is open by default (controlled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the overlay is open by default (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Handler that is called when the overlay's open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

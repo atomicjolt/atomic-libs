@@ -1,0 +1,1100 @@
+{
+  "components": {
+    "elements-content-card": {
+      "id": "elements-content-card",
+      "path": "./packages/atomic-elements/src/components/Content/Card/Card.stories.tsx",
+      "name": "Card",
+      "description": "Card component groups a set of related pieces of content and actions",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Card",
+        "exportName": "Card",
+        "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Card.Header": {
+          "name": "Card.Header",
+          "path": "./packages/atomic-elements/src/components/Content/Card/index.tsx",
+          "description": "Card Header. Wraps Card.Title and optionally some actions. Handles padding",
+          "import": "import { Card } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Card.Header",
+            "exportName": "Card",
+            "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"span\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"span\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FlexProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FlexProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"span\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "span"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"span\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "Card.Title": {
+          "name": "Card.Title",
+          "path": "./packages/atomic-elements/src/components/Content/Card/index.tsx",
+          "description": "Card Title",
+          "import": "import { Card } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Card.Title",
+            "exportName": "Card",
+            "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"span\" | \"p\" | \"label\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"span\""
+                    },
+                    {
+                      "value": "\"p\""
+                    },
+                    {
+                      "value": "\"label\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": {
+                  "value": "\"span\""
+                },
+                "parent": {
+                  "name": "TextProps",
+                  "fileName": "packages/atomic-elements/src/components/Typography/Text/Text.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TextProps",
+                    "fileName": "packages/atomic-elements/src/components/Typography/Text/Text.component.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"span\" | \"p\" | \"label\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "span",
+                  "p",
+                  "label"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"span\" | \"p\" | \"label\""
+                },
+                "defaultValue": {
+                  "summary": "\"span\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "Card.Panel": {
+          "name": "Card.Panel",
+          "path": "./packages/atomic-elements/src/components/Content/Card/index.tsx",
+          "description": "Card Panel. Wraps some content within a card",
+          "import": "import { Card } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Card.Panel",
+            "exportName": "Card",
+            "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"span\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"span\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ViewProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/View/View.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ViewProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/View/View.component.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"span\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "span"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"span\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "Card.Columns": {
+          "name": "Card.Columns",
+          "path": "./packages/atomic-elements/src/components/Content/Card/index.tsx",
+          "description": "Card Columns. Wraps a set of Card.Panel components in a flex container",
+          "import": "import { Card } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Card.Columns",
+            "exportName": "Card",
+            "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"span\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"span\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FlexProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FlexProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"span\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "span"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"span\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "Card.Stack": {
+          "name": "Card.Stack",
+          "path": "./packages/atomic-elements/src/components/Content/Card/index.tsx",
+          "description": "Card Stack. Wraps a set of Card.Panel components in a flex container with column direction",
+          "import": "import { Card } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Card.Stack",
+            "exportName": "Card",
+            "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"span\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"span\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FlexProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "FlexProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"span\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "span"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"span\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "Card.Grid": {
+          "name": "Card.Grid",
+          "path": "./packages/atomic-elements/src/components/Content/Card/index.tsx",
+          "description": "Card Grid. Wraps a set of Card.Panel components in a grid container",
+          "import": "import { Card } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Card.Grid",
+            "exportName": "Card",
+            "filePath": "packages/atomic-elements/src/components/Content/Card/index.tsx",
+            "props": {
+              "as": {
+                "name": "as",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"div\" | \"span\"",
+                  "value": [
+                    {
+                      "value": "\"div\""
+                    },
+                    {
+                      "value": "\"span\""
+                    }
+                  ]
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "GridProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/Grid/Grid.component.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "GridProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/Grid/Grid.component.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "as": {
+              "name": "as",
+              "description": "",
+              "type": {
+                "required": false,
+                "raw": "\"div\" | \"span\"",
+                "name": "enum",
+                "value": [
+                  "div",
+                  "span"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"div\" | \"span\""
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

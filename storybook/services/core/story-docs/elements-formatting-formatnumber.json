@@ -1,0 +1,169 @@
+{
+  "components": {
+    "elements-formatting-formatnumber": {
+      "id": "elements-formatting-formatnumber",
+      "name": "FormatNumber",
+      "path": "./packages/atomic-elements/src/components/Format/FormatNumber/FormatNumber.stories.tsx",
+      "import": "import { FormatNumber } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-formatting-formatnumber--primary": {
+          "id": "elements-formatting-formatnumber--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <FormatNumber value={123456.789} />;",
+          "template": [
+            "const Primary = () => <FormatNumber",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={123456.789}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-formatting-formatnumber--as-percent": {
+          "id": "elements-formatting-formatnumber--as-percent",
+          "name": "As Percent",
+          "snippet": "const AsPercent = () => <FormatNumber value={0.1234} style=\"percent\" />;",
+          "template": [
+            "const AsPercent = () => <FormatNumber",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={0.1234}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style=\"percent\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "style"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-formatting-formatnumber--as-unit": {
+          "id": "elements-formatting-formatnumber--as-unit",
+          "name": "As Unit",
+          "snippet": "const AsUnit = () => (\n  <FormatNumber\n    value={123456.789}\n    style=\"unit\"\n    unit=\"meter\"\n    unitDisplay=\"long\"\n  />\n);",
+          "template": [
+            "const AsUnit = () => (\n  <FormatNumber",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={123456.789}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n    style=\"unit\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "unit",
+              "text": "\n    unit=\"meter\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "unitDisplay",
+              "text": "\n    unitDisplay=\"long\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "style",
+                "unit",
+                "unitDisplay"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-formatting-formatnumber--as-currency": {
+          "id": "elements-formatting-formatnumber--as-currency",
+          "name": "As Currency",
+          "snippet": "const AsCurrency = () => (\n  <FormatNumber\n    value={123456.789}\n    style=\"currency\"\n    currency=\"USD\"\n    currencyDisplay=\"symbol\"\n    currencySign=\"standard\"\n  />\n);",
+          "template": [
+            "const AsCurrency = () => (\n  <FormatNumber",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={123456.789}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n    style=\"currency\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "currency",
+              "text": "\n    currency=\"USD\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "currencyDisplay",
+              "text": "\n    currencyDisplay=\"symbol\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "currencySign",
+              "text": "\n    currencySign=\"standard\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "style",
+                "currency",
+                "currencyDisplay",
+                "currencySign"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

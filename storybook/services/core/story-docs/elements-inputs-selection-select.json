@@ -1,0 +1,79 @@
+{
+  "components": {
+    "elements-inputs-selection-select": {
+      "id": "elements-inputs-selection-select",
+      "name": "Select",
+      "path": "./packages/atomic-elements/src/components/Dropdowns/Select/Select.stories.tsx",
+      "import": "import { Select } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-selection-select--primary": {
+          "id": "elements-inputs-selection-select--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Select label=\"Select label\">\n  <option value=\"value1\" key=\"1\">\n    Option 1\n  </option>\n  <option value=\"value2\" key=\"2\">\n    Option 2\n  </option>\n  <option value=\"value3\" key=\"3\">\n    Option 3\n  </option>\n</Select>;",
+          "template": [
+            "const Primary = () => <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Select label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <option value=\"value1\" key=\"1\">\n    Option 1\n  </option>\n  <option value=\"value2\" key=\"2\">\n    Option 2\n  </option>\n  <option value=\"value3\" key=\"3\">\n    Option 3\n  </option>\n</Select>;"
+          ]
+        },
+        "elements-inputs-selection-select--invalid": {
+          "id": "elements-inputs-selection-select--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <Select\n  label=\"Select label\"\n  isInvalid\n  error=\"Please select an option\"\n>\n  <option value=\"value1\" key=\"1\">\n    Option 1\n  </option>\n  <option value=\"value2\" key=\"2\">\n    Option 2\n  </option>\n  <option value=\"value3\" key=\"3\">\n    Option 3\n  </option>\n</Select>;",
+          "template": [
+            "const Invalid = () => <Select",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Select label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": "\n  isInvalid",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n  error=\"Please select an option\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isInvalid",
+                "error",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <option value=\"value1\" key=\"1\">\n    Option 1\n  </option>\n  <option value=\"value2\" key=\"2\">\n    Option 2\n  </option>\n  <option value=\"value3\" key=\"3\">\n    Option 3\n  </option>\n</Select>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

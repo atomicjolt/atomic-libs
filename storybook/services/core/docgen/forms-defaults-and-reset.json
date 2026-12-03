@@ -1,0 +1,14 @@
+{
+  "components": {
+    "forms-defaults-and-reset": {
+      "id": "forms-defaults-and-reset",
+      "path": "./packages/forms/lib/stories/DefaultsAndReset.stories.tsx",
+      "name": "DefaultsAndReset",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n\n./packages/forms/lib/stories/DefaultsAndReset.stories.tsx:\nimport preview from \"#.storybook/preview\";\nimport { DefaultsAndResetExample } from \"./examples/DefaultsAndResetExample.js\";\nimport source from \"./examples/DefaultsAndResetExample.tsx?raw\";\nimport {\n  DOCS_URL,\n  exampleSource,\n  FormsDocsPage,\n  useStorySubmit,\n  withSubmittedValues,\n} from \"./FormStory.js\";\n\nconst meta = preview.meta({\n  title: \"Defaults And Reset\",\n  decorators: [withSubmittedValues],\n  parameters: {\n    docs: {\n      page: FormsDocsPage,\n      description: {\n        component:\n          \"`defaultValues` on `Form` (or `useForm`) fills every input, including dates and selections. \" +\n          \"Call `useForm` yourself and use `FormProvider` when you need `reset` or other form methods \" +\n          `outside the form's children. See [Usage](${DOCS_URL}/Usage).`,\n      },\n    },\n  },\n});\n\nexport const DefaultsAndReset = meta.story({\n  render: function Render() {\n    return <DefaultsAndResetExample onSubmit={useStorySubmit()} />;\n  },\n  parameters: { docs: exampleSource(source) },\n});\n"
+      }
+    }
+  }
+}

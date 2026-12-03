@@ -1,0 +1,266 @@
+{
+  "components": {
+    "elements-fields-comboinput": {
+      "id": "elements-fields-comboinput",
+      "path": "./packages/atomic-elements/src/components/Fields/ComboInput/ComboInput.stories.tsx",
+      "name": "ComboInput",
+      "description": "ComboInput is a wrapper component designed to provide an input-like interface\nthat focuses the actual input element when clicked. It is ideal for building\ncustom input components that are not standard input elements, or inputs that\nincorporate additional elements such as icons or buttons.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ComboInput",
+        "exportName": "ComboInput",
+        "filePath": "packages/atomic-elements/src/components/Fields/ComboInput/index.tsx",
+        "props": {
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLInputElement | null>"
+            },
+            "description": "ref to the input element that this virtual input should focus when clicked\nWhen `ComboInput` is used within a `Field` component, this prop is automatically\nprovided",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboInputProps",
+              "fileName": "packages/atomic-elements/src/components/Fields/ComboInput/ComboInput.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ComboInputProps",
+                "fileName": "packages/atomic-elements/src/components/Fields/ComboInput/ComboInput.types.ts"
+              }
+            ]
+          },
+          "padding": {
+            "name": "padding",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\" | \"both\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"both\""
+                }
+              ]
+            },
+            "description": "Where to include padding on the sides of the ComboInput\n- `left` - padding on the left side\n- `right` - padding on the right side\n- `both` - padding on both sides\n\nWhen unset, no side padding is added.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ComboInputProps",
+              "fileName": "packages/atomic-elements/src/components/Fields/ComboInput/ComboInput.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ComboInputProps",
+                "fileName": "packages/atomic-elements/src/components/Fields/ComboInput/ComboInput.types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "inputRef": {
+          "name": "inputRef",
+          "description": "ref to the input element that this virtual input should focus when clicked\nWhen `ComboInput` is used within a `Field` component, this prop is automatically\nprovided",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLInputElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLInputElement | null>"
+            }
+          }
+        },
+        "padding": {
+          "name": "padding",
+          "description": "Where to include padding on the sides of the ComboInput\n- `left` - padding on the left side\n- `right` - padding on the right side\n- `both` - padding on both sides\n\nWhen unset, no side padding is added.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\" | \"both\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

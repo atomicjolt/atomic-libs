@@ -1,0 +1,107 @@
+{
+  "components": {
+    "elements-fields-comboboxfield": {
+      "id": "elements-fields-comboboxfield",
+      "name": "ComboBoxField",
+      "path": "./packages/atomic-elements/src/components/Fields/ComboBoxField/ComboBoxField.stories.tsx",
+      "import": "import {\n  ComboBoxField,\n  ComboInput,\n  ErrorMessage,\n  IconButton,\n  Input,\n  Item,\n  Label,\n  ListBox,\n  Message,\n  Popover,\n} from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-fields-comboboxfield--primary": {
+          "id": "elements-fields-comboboxfield--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <ComboBoxField\n  onInputChange={fn()}\n  onOpenChange={fn()}\n  onSelectionChange={fn()}\n  menuTrigger=\"focus\"\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error</ErrorMessage>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;",
+          "template": [
+            "const Primary = () => <ComboBoxField",
+            {
+              "kind": "attr",
+              "arg": "onInputChange",
+              "text": "\n  onInputChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "menuTrigger",
+              "text": "\n  menuTrigger=\"focus\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onInputChange",
+                "onOpenChange",
+                "onSelectionChange",
+                "menuTrigger",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error</ErrorMessage>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;"
+          ]
+        },
+        "elements-fields-comboboxfield--with-trigger-button": {
+          "id": "elements-fields-comboboxfield--with-trigger-button",
+          "name": "With Trigger Button",
+          "snippet": "const WithTriggerButton = () => <ComboBoxField\n  onInputChange={fn()}\n  onOpenChange={fn()}\n  onSelectionChange={fn()}\n  menuTrigger=\"input\"\n>\n  <Label>Label</Label>\n  <ComboInput>\n    <Input />\n    <IconButton icon=\"arrow_drop_down\" variant=\"ghost\" />\n  </ComboInput>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;",
+          "template": [
+            "const WithTriggerButton = () => <ComboBoxField",
+            {
+              "kind": "attr",
+              "arg": "onInputChange",
+              "text": "\n  onInputChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "menuTrigger",
+              "text": "\n  menuTrigger=\"input\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onInputChange",
+                "onOpenChange",
+                "onSelectionChange",
+                "menuTrigger",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Label</Label>\n  <ComboInput>\n    <Input />\n    <IconButton icon=\"arrow_drop_down\" variant=\"ghost\" />\n  </ComboInput>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

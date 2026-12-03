@@ -1,0 +1,67 @@
+{
+  "components": {
+    "elements-overlays-modals-confirmationmodal": {
+      "id": "elements-overlays-modals-confirmationmodal",
+      "name": "ConfirmationModal",
+      "path": "./packages/atomic-elements/src/components/Overlays/ConfirmationModal/ConfirmationModal.stories.tsx",
+      "import": "import { ConfirmationModal } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-overlays-modals-confirmationmodal--primary": {
+          "id": "elements-overlays-modals-confirmationmodal--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <ConfirmationModal\n    isOpen\n    title=\"Delete Post?\"\n    confirmText=\"Delete\"\n    isCentered\n  >\n    Are you sure you want to delete this post? This action cannot be undone.\n  </ConfirmationModal>\n);",
+          "template": [
+            "const Primary = () => (\n  <ConfirmationModal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n    isOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Delete Post?\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "confirmText",
+              "text": "\n    confirmText=\"Delete\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isCentered",
+              "text": "\n    isCentered",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "title",
+                "confirmText",
+                "isCentered",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Are you sure you want to delete this post? This action cannot be undone.",
+              "space": "\n    "
+            },
+            "\n  </ConfirmationModal>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

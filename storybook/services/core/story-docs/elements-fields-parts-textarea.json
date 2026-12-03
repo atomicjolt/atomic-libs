@@ -1,0 +1,77 @@
+{
+  "components": {
+    "elements-fields-parts-textarea": {
+      "id": "elements-fields-parts-textarea",
+      "name": "TextArea",
+      "path": "./packages/atomic-elements/src/components/Fields/Atoms/TextArea/TextArea.stories.tsx",
+      "import": "import { TextArea } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-parts-textarea--primary": {
+          "id": "elements-fields-parts-textarea--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <TextArea placeholder=\"Placeholder\" />;",
+          "template": [
+            "const Primary = () => <TextArea",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Placeholder\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-fields-parts-textarea--loading": {
+          "id": "elements-fields-parts-textarea--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <TextArea placeholder=\"Placeholder\" isLoading loadingLabel=\"Loading\" />\n);",
+          "template": [
+            "const Loading = () => (\n  <TextArea",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Placeholder\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

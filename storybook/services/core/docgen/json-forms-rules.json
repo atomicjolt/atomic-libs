@@ -1,0 +1,243 @@
+{
+  "components": {
+    "json-forms-rules": {
+      "id": "json-forms-rules",
+      "path": "./packages/jsonforms/src/stories/Rules.stories.tsx",
+      "name": "JsonFormsStory",
+      "description": "A `<JsonForms>` wired up with the atomic renderers, for stories.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "JsonFormsStory",
+        "exportName": "JsonFormsStory",
+        "filePath": "packages/jsonforms/src/stories/JsonFormsStory.tsx",
+        "props": {
+          "schema": {
+            "name": "schema",
+            "required": true,
+            "type": {
+              "name": "JsonSchema"
+            },
+            "description": "JSON Schema for the data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonFormsStoryProps",
+              "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonFormsStoryProps",
+                "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+              }
+            ]
+          },
+          "uischema": {
+            "name": "uischema",
+            "required": false,
+            "type": {
+              "name": "UISchemaElement | undefined"
+            },
+            "description": "UI schema: which controls and layouts to render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonFormsStoryProps",
+              "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonFormsStoryProps",
+                "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "Initial data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonFormsStoryProps",
+              "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonFormsStoryProps",
+                "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+              }
+            ]
+          },
+          "readonly": {
+            "name": "readonly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render every control read-only.",
+            "defaultValue": null,
+            "parent": {
+              "name": "JsonFormsStoryProps",
+              "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonFormsStoryProps",
+                "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+              }
+            ]
+          },
+          "validationMode": {
+            "name": "validationMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ValidateAndShow\" | \"ValidateAndHide\" | \"NoValidation\"",
+              "value": [
+                {
+                  "value": "\"ValidateAndShow\""
+                },
+                {
+                  "value": "\"ValidateAndHide\""
+                },
+                {
+                  "value": "\"NoValidation\""
+                }
+              ]
+            },
+            "description": "When validation errors are shown.",
+            "defaultValue": {
+              "value": "\"ValidateAndShow\""
+            },
+            "parent": {
+              "name": "JsonFormsStoryProps",
+              "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonFormsStoryProps",
+                "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+              }
+            ]
+          },
+          "showData": {
+            "name": "showData",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the live data (and errors) under the form.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "JsonFormsStoryProps",
+              "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+            },
+            "declarations": [
+              {
+                "name": "JsonFormsStoryProps",
+                "fileName": "packages/jsonforms/src/stories/JsonFormsStory.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "schema": {
+          "name": "schema",
+          "description": "JSON Schema for the data.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "JsonSchema"
+          },
+          "table": {
+            "type": {
+              "summary": "JsonSchema"
+            }
+          }
+        },
+        "uischema": {
+          "name": "uischema",
+          "description": "UI schema: which controls and layouts to render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "UISchemaElement | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "UISchemaElement | undefined"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "Initial data.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "readonly": {
+          "name": "readonly",
+          "description": "Render every control read-only.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "validationMode": {
+          "name": "validationMode",
+          "description": "When validation errors are shown.",
+          "type": {
+            "required": false,
+            "raw": "\"ValidateAndShow\" | \"ValidateAndHide\" | \"NoValidation\"",
+            "name": "enum",
+            "value": [
+              "ValidateAndShow",
+              "ValidateAndHide",
+              "NoValidation"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ValidateAndShow\" | \"ValidateAndHide\" | \"NoValidation\""
+            },
+            "defaultValue": {
+              "summary": "\"ValidateAndShow\""
+            }
+          }
+        },
+        "showData": {
+          "name": "showData",
+          "description": "Show the live data (and errors) under the form.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

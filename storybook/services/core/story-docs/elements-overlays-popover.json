@@ -1,0 +1,204 @@
+{
+  "components": {
+    "elements-overlays-popover": {
+      "id": "elements-overlays-popover",
+      "name": "Popover",
+      "path": "./packages/atomic-elements/src/components/Overlays/Popover/Popover.stories.tsx",
+      "import": "import {\n  Button,\n  Flex,\n  Item,\n  Menu,\n  MenuTrigger,\n  OverlayTrigger,\n  Popover,\n  Text,\n  ToggleSwitch,\n} from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-overlays-popover--default": {
+          "id": "elements-overlays-popover--default",
+          "name": "Default",
+          "snippet": "const Default = () => <OverlayTrigger>\n  <Button variant=\"secondary\">Notifications</Button>\n  <Popover variant=\"popup\" style={{ width: \"280px\" }}>\n    <Flex $direction=\"column\" $gap=\"3\">\n      <Text $size=\"4\" $weight=\"bold\">\n        Notifications\n      </Text>\n      <ToggleSwitch defaultSelected>Email me about comments</ToggleSwitch>\n      <ToggleSwitch>Email me weekly summaries</ToggleSwitch>\n    </Flex>\n  </Popover>\n</OverlayTrigger>;",
+          "template": [
+            "const Default = () => <OverlayTrigger>\n  <Button variant=\"secondary\">Notifications</Button>\n  <Popover",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"popup\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " style={{ width: \"280px\" }}>\n    <Flex $direction=\"column\" $gap=\"3\">\n      <Text $size=\"4\" $weight=\"bold\">\n        Notifications\n      </Text>\n      <ToggleSwitch defaultSelected>Email me about comments</ToggleSwitch>\n      <ToggleSwitch>Email me weekly summaries</ToggleSwitch>\n    </Flex>\n  </Popover>\n</OverlayTrigger>;"
+          ],
+          "description": "Press the button. Inside an `OverlayTrigger`, the trigger opens the\npopover, and clicking outside it or pressing Escape closes it.\n\n`variant=\"popup\"` gives it a padded surface with a border and shadow, for\ncontent of your own. Restyle it with the `popup-*` theme tokens. Without a\nvariant, a `Popover` has no visual style: it only positions its content."
+        },
+        "elements-overlays-popover--placement": {
+          "id": "elements-overlays-popover--placement",
+          "name": "Placement",
+          "snippet": "const Placement = () => <Flex $gap=\"2\">\n  <OverlayTrigger>\n    <Button variant=\"secondary\">top</Button>\n    <Popover variant=\"popup\" placement=\"top\">\n      <Text $size=\"3\">Placed top</Text>\n    </Popover>\n  </OverlayTrigger>\n  <OverlayTrigger>\n    <Button variant=\"secondary\">bottom</Button>\n    <Popover variant=\"popup\" placement=\"bottom\">\n      <Text $size=\"3\">Placed bottom</Text>\n    </Popover>\n  </OverlayTrigger>\n  <OverlayTrigger>\n    <Button variant=\"secondary\">left</Button>\n    <Popover variant=\"popup\" placement=\"left\">\n      <Text $size=\"3\">Placed left</Text>\n    </Popover>\n  </OverlayTrigger>\n  <OverlayTrigger>\n    <Button variant=\"secondary\">right</Button>\n    <Popover variant=\"popup\" placement=\"right\">\n      <Text $size=\"3\">Placed right</Text>\n    </Popover>\n  </OverlayTrigger>\n</Flex>;",
+          "template": [
+            "const Placement = () => <Flex $gap=\"2\">\n  <OverlayTrigger>\n    <Button variant=\"secondary\">top</Button>\n    <Popover",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"popup\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placement=\"top\">\n      <Text $size=\"3\">Placed top</Text>\n    </Popover>\n  </OverlayTrigger>\n  <OverlayTrigger>\n    <Button variant=\"secondary\">bottom</Button>\n    <Popover",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"popup\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placement=\"bottom\">\n      <Text $size=\"3\">Placed bottom</Text>\n    </Popover>\n  </OverlayTrigger>\n  <OverlayTrigger>\n    <Button variant=\"secondary\">left</Button>\n    <Popover",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"popup\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placement=\"left\">\n      <Text $size=\"3\">Placed left</Text>\n    </Popover>\n  </OverlayTrigger>\n  <OverlayTrigger>\n    <Button variant=\"secondary\">right</Button>\n    <Popover",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"popup\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "placement",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " placement=\"right\">\n      <Text $size=\"3\">Placed right</Text>\n    </Popover>\n  </OverlayTrigger>\n</Flex>;"
+          ],
+          "description": "`placement` sets the side the popover prefers. If there isn't room there,\nit flips to the other side. `offset` sets the gap between the popover and\nits trigger."
+        },
+        "elements-overlays-popover--match-trigger-width": {
+          "id": "elements-overlays-popover--match-trigger-width",
+          "name": "Match Trigger Width",
+          "snippet": "const MatchTriggerWidth = () => <OverlayTrigger>\n  <Button variant=\"secondary\" style={{ width: \"320px\" }}>\n    Choose a workspace\n  </Button>\n  <Popover\n    variant=\"popup\"\n    style={{ width: \"var(--trigger-width)\" }}\n  >\n    <Text $size=\"3\">\n      This popover is exactly as wide as the button that opened it.\n    </Text>\n  </Popover>\n</OverlayTrigger>;",
+          "template": [
+            "const MatchTriggerWidth = () => <OverlayTrigger>\n  <Button variant=\"secondary\" style={{ width: \"320px\" }}>\n    Choose a workspace\n  </Button>\n  <Popover",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"popup\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n    style={{ width: \"var(--trigger-width)\" }}\n  >\n    <Text $size=\"3\">\n      This popover is exactly as wide as the button that opened it.\n    </Text>\n  </Popover>\n</OverlayTrigger>;"
+          ],
+          "description": "The popover sets `--trigger-width` to the trigger's width, so it can match\nit, as here. A function child receives the same value as `triggerWidth`."
+        },
+        "elements-overlays-popover--with-menu": {
+          "id": "elements-overlays-popover--with-menu",
+          "name": "With Menu",
+          "snippet": "const WithMenu = () => <MenuTrigger>\n  <Button>Actions</Button>\n  <Popover>\n    <Menu>\n      <Item>Edit</Item>\n      <Item>Duplicate</Item>\n      <Item>Delete</Item>\n    </Menu>\n  </Popover>\n</MenuTrigger>;",
+          "template": [
+            "const WithMenu = () => <MenuTrigger>\n  <Button>Actions</Button>\n  <Popover",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Menu>\n      <Item>Edit</Item>\n      <Item>Duplicate</Item>\n      <Item>Delete</Item>\n    </Menu>\n  </Popover>\n</MenuTrigger>;"
+          ],
+          "description": "Menus, selects and date pickers open in a `Popover` too. Their trigger\ncomponents set its `variant` (`\"menu\"`, `\"listbox\"`, `\"datepicker\"`), which\nstyles it to match."
+        },
+        "elements-overlays-popover--standalone": {
+          "id": "elements-overlays-popover--standalone",
+          "name": "Standalone",
+          "snippet": "const Standalone = () => {\n  const triggerRef = useRef<HTMLButtonElement>(null);\n  const [isOpen, setIsOpen] = useState(true);\n  return (\n    <>\n      <Button\n        ref={triggerRef}\n        variant=\"secondary\"\n        onPress={() => setIsOpen(!isOpen)}\n      >\n        Trigger\n      </Button>\n      <Popover\n        variant=\"popup\"\n        triggerRef={triggerRef}\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n      >\n        <Text $size=\"3\">Positioned next to the trigger.</Text>\n      </Popover>\n    </>\n  );\n};",
+          "template": [
+            "const Standalone = () => {\n  const triggerRef = useRef<HTMLButtonElement>(null);\n  const [isOpen, setIsOpen] = useState(true);\n  return (\n    <>\n      <Button\n        ref={triggerRef}\n        variant=\"secondary\"\n        onPress={() => setIsOpen(!isOpen)}\n      >\n        Trigger\n      </Button>\n      <Popover",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n        variant=\"popup\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "triggerRef",
+                "isOpen",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        triggerRef={triggerRef}\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n      >\n        <Text $size=\"3\">Positioned next to the trigger.</Text>\n      </Popover>\n    </>\n  );\n};"
+          ],
+          "description": "Without a trigger wrapper, pass a `triggerRef` to position the popover and\ncontrol it with `isOpen` / `onOpenChange`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

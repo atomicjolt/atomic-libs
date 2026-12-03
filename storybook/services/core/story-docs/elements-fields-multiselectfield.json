@@ -1,0 +1,32 @@
+{
+  "components": {
+    "elements-fields-multiselectfield": {
+      "id": "elements-fields-multiselectfield",
+      "name": "MultiSelectField",
+      "path": "./packages/atomic-elements/src/components/Fields/MultiSelectField/MultiSelectField.stories.tsx",
+      "import": "import {\n  Button,\n  ErrorMessage,\n  Item,\n  Label,\n  ListBox,\n  MaterialIcon,\n  Message,\n  MultiSelectField,\n  Popover,\n} from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-multiselectfield--default": {
+          "id": "elements-fields-multiselectfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MultiSelectField>\n  <Label>Select an item</Label>\n  <Message>Choose an item from the list</Message>\n  <Button variant=\"dropdown\">\n    Select Items\n    <MaterialIcon icon=\"arrow_drop_down\" style={{ marginLeft: \"auto\" }} />\n  </Button>\n  <Popover>\n    <ListBox>\n      <Item id=\"1\">Item 1</Item>\n      <Item id=\"2\">Item 2</Item>\n      <Item id=\"3\">Item 3</Item>\n    </ListBox>\n  </Popover>\n  <ErrorMessage>Something went wrong</ErrorMessage>\n</MultiSelectField>;",
+          "template": [
+            "const Default = () => <MultiSelectField",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Select an item</Label>\n  <Message>Choose an item from the list</Message>\n  <Button variant=\"dropdown\">\n    Select Items\n    <MaterialIcon icon=\"arrow_drop_down\" style={{ marginLeft: \"auto\" }} />\n  </Button>\n  <Popover>\n    <ListBox>\n      <Item id=\"1\">Item 1</Item>\n      <Item id=\"2\">Item 2</Item>\n      <Item id=\"3\">Item 3</Item>\n    </ListBox>\n  </Popover>\n  <ErrorMessage>Something went wrong</ErrorMessage>\n</MultiSelectField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

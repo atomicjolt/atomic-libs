@@ -1,0 +1,86 @@
+{
+  "components": {
+    "elements-content-table-skeleton": {
+      "id": "elements-content-table-skeleton",
+      "name": "Table.Skeleton",
+      "path": "./packages/atomic-elements/src/components/Content/Table/Table.Skeleton.stories.tsx",
+      "import": "import { Table } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-content-table-skeleton--primary": {
+          "id": "elements-content-table-skeleton--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Table.Skeleton columns={3} aria-label=\"Loading table\" />;",
+          "template": [
+            "const Primary = () => <Table.Skeleton",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Loading table\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Ten rows, the default."
+        },
+        "elements-content-table-skeleton--few-rows": {
+          "id": "elements-content-table-skeleton--few-rows",
+          "name": "Few Rows",
+          "snippet": "const FewRows = () => (\n  <Table.Skeleton columns={5} aria-label=\"Loading table\" rows={3} />\n);",
+          "template": [
+            "const FewRows = () => (\n  <Table.Skeleton",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Loading table\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": " rows={3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "aria-label",
+                "rows"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Match the table that will replace it, so the layout doesn't jump when the\ndata arrives."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

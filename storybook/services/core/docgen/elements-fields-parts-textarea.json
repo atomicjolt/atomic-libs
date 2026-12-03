@@ -1,0 +1,207 @@
+{
+  "components": {
+    "elements-fields-parts-textarea": {
+      "id": "elements-fields-parts-textarea",
+      "path": "./packages/atomic-elements/src/components/Fields/Atoms/TextArea/TextArea.stories.tsx",
+      "name": "TextArea",
+      "description": "A wrapped `<textarea />` element",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TextArea",
+        "exportName": "TextArea",
+        "filePath": "packages/atomic-elements/src/components/Fields/Atoms/TextArea/index.tsx",
+        "props": {
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Size of the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Argument | Argument[]"
+          },
+          "table": {
+            "type": {
+              "summary": "Argument | Argument[]"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the component",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large",
+              "auto",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\""
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

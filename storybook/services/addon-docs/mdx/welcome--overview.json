@@ -1,0 +1,18 @@
+{
+  "components": {
+    "welcome--overview": {
+      "id": "welcome--overview",
+      "name": "welcome--overview",
+      "docs": {
+        "welcome--overview": {
+          "id": "welcome--overview",
+          "name": "Overview",
+          "path": "./.storybook/Welcome.mdx",
+          "title": "Welcome",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Welcome\" />\n\n# Atomic Libs Storybook\n\nLive, interactive examples for Atomic Jolt's React packages. Every story renders real components:\nuse the **Controls** panel to change props, and **Show code** under a story to copy it.\n\nThis Storybook is the component reference. Guides (installation, theming, validation, and\nmore) are on the [docs site](https://atomicjolt.github.io/atomic-libs/).\n\n## Sections\n\n- **[Elements](?path=/docs/elements-introduction--overview)**: `@atomicjolt/atomic-elements`,\n  the component library: buttons, inputs, selects, date pickers, tables, overlays, layout and\n  the design tokens behind them.\n- **[JSON Forms](?path=/docs/json-forms-introduction--overview)**: `@atomicjolt/jsonforms`,\n  forms generated from a JSON Schema and UI schema, rendered with atomic-elements.\n- **[Forms](?path=/docs/forms-introduction--overview)**: `@atomicjolt/forms`, hand-written\n  forms with react-hook-form validation, using atomic-elements inputs.\n\n## Which forms package?\n\n- Write the form yourself in JSX, with react-hook-form handling state and validation:\n  **Forms**.\n- Describe the form as data (a JSON Schema, often from a server) and render it: **JSON Forms**.\n- Just need an input, with your own state: **Elements**.\n\n## Links\n\n- [Docs site](https://atomicjolt.github.io/atomic-libs/)\n- [Source on GitHub](https://github.com/atomicjolt/atomic-libs)\n",
+          "summary": "# Atomic Libs Storybook Live, interactive examples for Atomic Jolt's React packages. Every..."
+        }
+      }
+    }
+  }
+}

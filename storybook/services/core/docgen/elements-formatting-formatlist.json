@@ -1,0 +1,265 @@
+{
+  "components": {
+    "elements-formatting-formatlist": {
+      "id": "elements-formatting-formatlist",
+      "path": "./packages/atomic-elements/src/components/Format/FormatList/FormatList.stories.tsx",
+      "name": "FormatList",
+      "description": "Language-sensitive list formatting\n\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormatList",
+        "exportName": "FormatList",
+        "filePath": "packages/atomic-elements/src/components/Format/FormatList/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "Iterable<string> | null | undefined"
+            },
+            "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "FormatterChildren<Iterable<string>>"
+            },
+            "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered when `value` is `null` or `undefined`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "localeMatcher": {
+            "name": "localeMatcher",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lookup\" | \"best fit\"",
+              "value": [
+                {
+                  "value": "\"lookup\""
+                },
+                {
+                  "value": "\"best fit\""
+                }
+              ]
+            },
+            "description": "The locale matching algorithm to use. For information about this option, see [Intl page](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl#Locale_negotiation).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ListFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"conjunction\" | \"disjunction\" | \"unit\"",
+              "value": [
+                {
+                  "value": "\"conjunction\""
+                },
+                {
+                  "value": "\"disjunction\""
+                },
+                {
+                  "value": "\"unit\""
+                }
+              ]
+            },
+            "description": "The format of output message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ListFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"long\" | \"short\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "The length of the internationalized message.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ListFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2021.intl.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<string> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<string> | null | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormatterChildren<Iterable<string>>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormatterChildren<Iterable<string>>"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Rendered when `value` is `null` or `undefined`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "localeMatcher": {
+          "name": "localeMatcher",
+          "description": "The locale matching algorithm to use. For information about this option, see [Intl page](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl#Locale_negotiation).",
+          "type": {
+            "required": false,
+            "raw": "\"lookup\" | \"best fit\"",
+            "name": "enum",
+            "value": [
+              "lookup",
+              "best fit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lookup\" | \"best fit\""
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "The format of output message.",
+          "type": {
+            "required": false,
+            "raw": "\"conjunction\" | \"disjunction\" | \"unit\"",
+            "name": "enum",
+            "value": [
+              "conjunction",
+              "disjunction",
+              "unit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"conjunction\" | \"disjunction\" | \"unit\""
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "The length of the internationalized message.",
+          "type": {
+            "required": false,
+            "raw": "\"long\" | \"short\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "long",
+              "short",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"long\" | \"short\" | \"narrow\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

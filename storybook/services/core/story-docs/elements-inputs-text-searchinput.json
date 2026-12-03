@@ -1,0 +1,105 @@
+{
+  "components": {
+    "elements-inputs-text-searchinput": {
+      "id": "elements-inputs-text-searchinput",
+      "name": "SearchInput",
+      "path": "./packages/atomic-elements/src/components/Inputs/SearchInput/SearchInput.stories.tsx",
+      "import": "import { SearchInput } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-inputs-text-searchinput--primary": {
+          "id": "elements-inputs-text-searchinput--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <SearchInput label=\"Search input label\" onChange={fn()} onSubmit={fn()} />\n);",
+          "template": [
+            "const Primary = () => (\n  <SearchInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Search input label\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onChange",
+                "onSubmit"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "elements-inputs-text-searchinput--loading": {
+          "id": "elements-inputs-text-searchinput--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <SearchInput\n    label=\"Search input label\"\n    onChange={fn()}\n    onSubmit={fn()}\n    isLoading\n    loadingLabel=\"Loading\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <SearchInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Search input label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n    onSubmit={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n    loadingLabel=\"Loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "onChange",
+                "onSubmit",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

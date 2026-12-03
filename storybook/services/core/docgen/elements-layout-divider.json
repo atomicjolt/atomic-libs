@@ -1,0 +1,340 @@
+{
+  "components": {
+    "elements-layout-divider": {
+      "id": "elements-layout-divider",
+      "path": "./packages/atomic-elements/src/components/Content/Divider/Divider.stories.tsx",
+      "name": "Divider",
+      "description": "A visual divider between two groups of content",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Divider",
+        "exportName": "Divider",
+        "filePath": "packages/atomic-elements/src/components/Content/Divider/index.tsx",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The orientation of the divider",
+            "defaultValue": {
+              "value": "\"horizontal\""
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Divider/Divider.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividerProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Divider/Divider.component.tsx"
+              }
+            ]
+          },
+          "spacing": {
+            "name": "spacing",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The margins along the primary axis of the divider.\nWhen \"horizontal\" it's the top & bottom margin and when\n\"vertical\" it's the left & right margin",
+            "defaultValue": {
+              "value": "the `--divider-margin-main` theme variable"
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Divider/Divider.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividerProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Divider/Divider.component.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "The HTML element type that will be used to render the divider.",
+            "defaultValue": {
+              "value": "\"div\""
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Divider/Divider.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividerProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Divider/Divider.component.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "The orientation of the divider",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"horizontal\""
+            }
+          }
+        },
+        "spacing": {
+          "name": "spacing",
+          "description": "The margins along the primary axis of the divider.\nWhen \"horizontal\" it's the top & bottom margin and when\n\"vertical\" it's the left & right margin",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "the `--divider-margin-main` theme variable"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The HTML element type that will be used to render the divider.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"div\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Argument | Argument[]"
+          },
+          "table": {
+            "type": {
+              "summary": "Argument | Argument[]"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

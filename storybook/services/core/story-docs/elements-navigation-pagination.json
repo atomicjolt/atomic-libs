@@ -1,0 +1,161 @@
+{
+  "components": {
+    "elements-navigation-pagination": {
+      "id": "elements-navigation-pagination",
+      "name": "Pagination",
+      "path": "./packages/atomic-elements/src/components/Pagination/Pagination/Pagination.stories.tsx",
+      "import": "import { Flex, Item, Pagination } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-navigation-pagination--primary": {
+          "id": "elements-navigation-pagination--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Pagination onPageChange={fn()} defaultPage={2} totalPages={10}>\n    <Flex $align=\"center\" $gap=\"1\">\n      <Pagination.FirstPage />\n      <Pagination.PrevPage />\n      <Pagination.CurrentPage />\n      <Pagination.NextPage />\n      <Pagination.LastPage />\n    </Flex>\n  </Pagination>\n);",
+          "template": [
+            "const Primary = () => (\n  <Pagination",
+            {
+              "kind": "attr",
+              "arg": "onPageChange",
+              "text": " onPageChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPage",
+              "text": " defaultPage={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPages",
+              "text": " totalPages={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onPageChange",
+                "defaultPage",
+                "totalPages",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Flex $align=\"center\" $gap=\"1\">\n      <Pagination.FirstPage />\n      <Pagination.PrevPage />\n      <Pagination.CurrentPage />\n      <Pagination.NextPage />\n      <Pagination.LastPage />\n    </Flex>",
+              "space": "\n    "
+            },
+            "\n  </Pagination>\n);"
+          ]
+        },
+        "elements-navigation-pagination--with-page-numbers": {
+          "id": "elements-navigation-pagination--with-page-numbers",
+          "name": "With Page Numbers",
+          "snippet": "const WithPageNumbers = () => (\n  <Pagination onPageChange={fn()} defaultPage={2} totalPages={10}>\n    <Flex $align=\"center\" $gap=\"1\">\n      <Pagination.FirstPage />\n      <Pagination.PrevPage />\n      <Pagination.PageList>\n        {(page, state) => (\n          <Pagination.Page\n            page={page}\n            variant={page === state.page ? \"primary\" : \"ghost\"}\n          >\n            {page}\n          </Pagination.Page>\n        )}\n      </Pagination.PageList>\n      <Pagination.NextPage />\n      <Pagination.LastPage />\n    </Flex>\n  </Pagination>\n);",
+          "template": [
+            "const WithPageNumbers = () => (\n  <Pagination",
+            {
+              "kind": "attr",
+              "arg": "onPageChange",
+              "text": " onPageChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPage",
+              "text": " defaultPage={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPages",
+              "text": " totalPages={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onPageChange",
+                "defaultPage",
+                "totalPages",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Flex $align=\"center\" $gap=\"1\">\n      <Pagination.FirstPage />\n      <Pagination.PrevPage />\n      <Pagination.PageList>\n        {(page, state) => (\n          <Pagination.Page\n            page={page}\n            variant={page === state.page ? \"primary\" : \"ghost\"}\n          >\n            {page}\n          </Pagination.Page>\n        )}\n      </Pagination.PageList>\n      <Pagination.NextPage />\n      <Pagination.LastPage />\n    </Flex>",
+              "space": "\n    "
+            },
+            "\n  </Pagination>\n);"
+          ]
+        },
+        "elements-navigation-pagination--with-page-size": {
+          "id": "elements-navigation-pagination--with-page-size",
+          "name": "With Page Size",
+          "snippet": "const WithPageSize = () => (\n  <Pagination\n    onPageChange={fn()}\n    defaultPage={2}\n    totalPages={10}\n    onPageSizeChange={fn()}\n  >\n    <Flex $align=\"center\" $gap=\"1\">\n      <Pagination.FirstPage />\n      <Pagination.PrevPage />\n      <Pagination.CurrentPage />\n      <Pagination.NextPage />\n      <Pagination.LastPage />\n      <Pagination.PageSize>\n        <Item id={10}>10 entries</Item>\n        <Item id={25}>25 entries</Item>\n        <Item id={50}>50 entries</Item>\n        <Item id={100}>100 entries</Item>\n      </Pagination.PageSize>\n    </Flex>\n  </Pagination>\n);",
+          "template": [
+            "const WithPageSize = () => (\n  <Pagination",
+            {
+              "kind": "attr",
+              "arg": "onPageChange",
+              "text": "\n    onPageChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPage",
+              "text": "\n    defaultPage={2}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "totalPages",
+              "text": "\n    totalPages={10}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPageSizeChange",
+              "text": "\n    onPageSizeChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onPageChange",
+                "defaultPage",
+                "totalPages",
+                "onPageSizeChange",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Flex $align=\"center\" $gap=\"1\">\n      <Pagination.FirstPage />\n      <Pagination.PrevPage />\n      <Pagination.CurrentPage />\n      <Pagination.NextPage />\n      <Pagination.LastPage />\n      <Pagination.PageSize>\n        <Item id={10}>10 entries</Item>\n        <Item id={25}>25 entries</Item>\n        <Item id={50}>50 entries</Item>\n        <Item id={100}>100 entries</Item>\n      </Pagination.PageSize>\n    </Flex>",
+              "space": "\n    "
+            },
+            "\n  </Pagination>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

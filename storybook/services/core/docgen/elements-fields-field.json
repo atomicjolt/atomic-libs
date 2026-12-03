@@ -1,0 +1,540 @@
+{
+  "components": {
+    "elements-fields-field": {
+      "id": "elements-fields-field",
+      "path": "./packages/atomic-elements/src/components/Fields/Field/Field.stories.tsx",
+      "name": "Field",
+      "description": "Provides the accessibility implementation for a\nform field and its associated label, error message, and description.\n\nNote that when using `Field` you manage the state of the input directly.\nYou may opt to use one of the other more specific field components if they suit your needs.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Field",
+        "exportName": "Field",
+        "filePath": "packages/atomic-elements/src/components/Fields/Field/index.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Size of the field and its input.",
+            "defaultValue": {
+              "value": "\"medium\""
+            },
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "packages/atomic-elements/src/components/Fields/Field/Field.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "packages/atomic-elements/src/components/Fields/Field/Field.component.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<FieldRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<FieldRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<FieldRenderProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be modified. Should be made to not look like a editable field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field must be interacted with. Should be indicated in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isInvalid": {
+            "name": "isInvalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "labelElementType": {
+            "name": "labelElementType",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "The HTML element used to render the label, e.g. 'label', or 'span'.",
+            "defaultValue": {
+              "value": "'label'"
+            },
+            "parent": {
+              "name": "LabelAriaProps",
+              "fileName": "node_modules/@react-aria/label/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LabelAriaProps",
+                "fileName": "node_modules/@react-aria/label/dist/types.d.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the Field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldDomProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldDomProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Size of the field and its input.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large",
+              "auto",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\""
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<FieldRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<FieldRenderProps>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<FieldRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<FieldRenderProps>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<FieldRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<FieldRenderProps> | undefined"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Field cannot be modified. Should be made to not look like a editable field",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Field must be interacted with. Should be indicated in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labelElementType": {
+          "name": "labelElementType",
+          "description": "The HTML element used to render the label, e.g. 'label', or 'span'.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "'label'"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the Field",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

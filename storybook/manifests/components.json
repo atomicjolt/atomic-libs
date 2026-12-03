@@ -1,0 +1,1090 @@
+{
+  "v": 1,
+  "components": {
+    "elements-layout-view": {
+      "id": "elements-layout-view",
+      "name": "View",
+      "description": "View is the fundamental layout building block.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-layout-view.json#/components/elements-layout-view"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-layout-view.json#/components/elements-layout-view"
+      }
+    },
+    "elements-layout-flex": {
+      "id": "elements-layout-flex",
+      "name": "Flex",
+      "description": "Component to create flex layouts",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-layout-flex.json#/components/elements-layout-flex"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-layout-flex.json#/components/elements-layout-flex"
+      }
+    },
+    "elements-layout-grid": {
+      "id": "elements-layout-grid",
+      "name": "Grid",
+      "description": "Component to create CSS grid layouts",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-layout-grid.json#/components/elements-layout-grid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-layout-grid.json#/components/elements-layout-grid"
+      }
+    },
+    "elements-layout-group": {
+      "id": "elements-layout-group",
+      "name": "Group",
+      "description": "Component used to logically and visually group a set of components together",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-layout-group.json#/components/elements-layout-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-layout-group.json#/components/elements-layout-group"
+      }
+    },
+    "elements-layout-scrollarea": {
+      "id": "elements-layout-scrollarea",
+      "name": "ScrollArea",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-layout-scrollarea.json#/components/elements-layout-scrollarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-layout-scrollarea.json#/components/elements-layout-scrollarea"
+      }
+    },
+    "elements-layout-divider": {
+      "id": "elements-layout-divider",
+      "name": "Divider",
+      "description": "A visual divider between two groups of content",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-layout-divider.json#/components/elements-layout-divider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-layout-divider.json#/components/elements-layout-divider"
+      }
+    },
+    "elements-typography-text": {
+      "id": "elements-typography-text",
+      "name": "Text",
+      "description": "Displays text with the typography styles. Renders a `span` by default.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-typography-text.json#/components/elements-typography-text"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-typography-text.json#/components/elements-typography-text"
+      }
+    },
+    "elements-typography-heading": {
+      "id": "elements-typography-heading",
+      "name": "Heading",
+      "description": "A section heading. Renders an `h1`–`h6` element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-typography-heading.json#/components/elements-typography-heading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-typography-heading.json#/components/elements-typography-heading"
+      }
+    },
+    "elements-typography-strong": {
+      "id": "elements-typography-strong",
+      "name": "Strong",
+      "description": "Strongly important inline text. Renders a `<strong>` element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-typography-strong.json#/components/elements-typography-strong"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-typography-strong.json#/components/elements-typography-strong"
+      }
+    },
+    "elements-typography-em": {
+      "id": "elements-typography-em",
+      "name": "Em",
+      "description": "Emphasized inline text. Renders an `<em>` element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-typography-em.json#/components/elements-typography-em"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-typography-em.json#/components/elements-typography-em"
+      }
+    },
+    "elements-typography-link": {
+      "id": "elements-typography-link",
+      "name": "Link",
+      "description": "Link component for both native browser-navigation and client-side navigation",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-typography-link.json#/components/elements-typography-link"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-typography-link.json#/components/elements-typography-link"
+      }
+    },
+    "elements-content-card": {
+      "id": "elements-content-card",
+      "name": "Card",
+      "description": "Card component groups a set of related pieces of content and actions",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-card.json#/components/elements-content-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-card.json#/components/elements-content-card"
+      }
+    },
+    "elements-content-list": {
+      "id": "elements-content-list",
+      "name": "List",
+      "description": "Displays a list of items in a vertical layout",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-list.json#/components/elements-content-list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-list.json#/components/elements-content-list"
+      }
+    },
+    "elements-content-table-table": {
+      "id": "elements-content-table-table",
+      "name": "Table",
+      "description": "Table component\n\nFeatures:\n- Column Sorting\n- Column Searching\n- Row & Cell Actions\n- Row Selection",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-table-table.json#/components/elements-content-table-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-table-table.json#/components/elements-content-table-table"
+      }
+    },
+    "elements-content-table-skeleton": {
+      "id": "elements-content-table-skeleton",
+      "name": "Table.Skeleton",
+      "description": "A placeholder table shown while data loads. Labelled \"Loading\" unless\ngiven an aria-label or aria-labelledby.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-table-skeleton.json#/components/elements-content-table-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-table-skeleton.json#/components/elements-content-table-skeleton"
+      }
+    },
+    "elements-content-disclosure-disclosure": {
+      "id": "elements-content-disclosure-disclosure",
+      "name": "Disclosure",
+      "description": "A disclosure is a collapsible section of content. It is composed of a trigger\nand a panel. The trigger is a button that controls the visibility of the panel.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-disclosure-disclosure.json#/components/elements-content-disclosure-disclosure"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-disclosure-disclosure.json#/components/elements-content-disclosure-disclosure"
+      }
+    },
+    "elements-content-disclosure-disclosuregroup": {
+      "id": "elements-content-disclosure-disclosuregroup",
+      "name": "DisclosureGroup",
+      "description": "DisclosureGroup wraps several Disclosures so that their behavior can be\ncontrolled together. This is often used to create an accordion.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-disclosure-disclosuregroup.json#/components/elements-content-disclosure-disclosuregroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-disclosure-disclosuregroup.json#/components/elements-content-disclosure-disclosuregroup"
+      }
+    },
+    "elements-content-chips-chip": {
+      "id": "elements-content-chips-chip",
+      "name": "Chip",
+      "description": "Chip component. Can be used stand-alone, or within a parent\n`ChipGroup`",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-chips-chip.json#/components/elements-content-chips-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-chips-chip.json#/components/elements-content-chips-chip"
+      }
+    },
+    "elements-content-chips-chipgroup": {
+      "id": "elements-content-chips-chipgroup",
+      "name": "ChipGroup",
+      "description": "A generic ChipGroup component that renders a group of chips with optional labels, messages, and error messages.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-chips-chipgroup.json#/components/elements-content-chips-chipgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-chips-chipgroup.json#/components/elements-content-chips-chipgroup"
+      }
+    },
+    "elements-content-icons-materialicon": {
+      "id": "elements-content-icons-materialicon",
+      "name": "MaterialIcon",
+      "description": "Small Utility component for rendering out\nmaterial-icons with some sensible defaults",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-icons-materialicon.json#/components/elements-content-icons-materialicon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-icons-materialicon.json#/components/elements-content-icons-materialicon"
+      }
+    },
+    "elements-content-icons-materialsymbol": {
+      "id": "elements-content-icons-materialsymbol",
+      "name": "MaterialSymbol",
+      "description": "Render out material-symbols with sensible defaults.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-content-icons-materialsymbol.json#/components/elements-content-icons-materialsymbol"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-content-icons-materialsymbol.json#/components/elements-content-icons-materialsymbol"
+      }
+    },
+    "elements-navigation-navbar": {
+      "id": "elements-navigation-navbar",
+      "name": "Navbar",
+      "description": "A horizontal bar for page-level navigation. Lay it out with\n`Navbar.Section`s, and use `Navbar.BackButton`, `Navbar.Title` and\n`Navbar.Subtitle` inside them.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-navigation-navbar.json#/components/elements-navigation-navbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-navigation-navbar.json#/components/elements-navigation-navbar"
+      }
+    },
+    "elements-navigation-tabs": {
+      "id": "elements-navigation-tabs",
+      "name": "Tabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-navigation-tabs.json#/components/elements-navigation-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-navigation-tabs.json#/components/elements-navigation-tabs"
+      }
+    },
+    "elements-navigation-pagination": {
+      "id": "elements-navigation-pagination",
+      "name": "Pagination",
+      "description": "Pagination component. Handles rendering buttons\nfor navigating through pages.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-navigation-pagination.json#/components/elements-navigation-pagination"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-navigation-pagination.json#/components/elements-navigation-pagination"
+      }
+    },
+    "elements-actions-button": {
+      "id": "elements-actions-button",
+      "name": "Button",
+      "description": "A button component that can be used to trigger actions or events",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-button.json#/components/elements-actions-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-button.json#/components/elements-actions-button"
+      }
+    },
+    "elements-actions-iconbutton": {
+      "id": "elements-actions-iconbutton",
+      "name": "IconButton",
+      "description": "A button designed for displaying a single icon. The button has no text content,\nso you should provide an aria-label for accessibility",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-iconbutton.json#/components/elements-actions-iconbutton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-iconbutton.json#/components/elements-actions-iconbutton"
+      }
+    },
+    "elements-actions-buttongroup": {
+      "id": "elements-actions-buttongroup",
+      "name": "ButtonGroup",
+      "description": "Group a set of buttons together & provide a common context to all buttons in the group",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-buttongroup.json#/components/elements-actions-buttongroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-buttongroup.json#/components/elements-actions-buttongroup"
+      }
+    },
+    "elements-actions-filetrigger": {
+      "id": "elements-actions-filetrigger",
+      "name": "FileTrigger",
+      "description": "FileTrigger component. Provides the ability to trigger file selection\nfor any child pressable component",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-filetrigger.json#/components/elements-actions-filetrigger"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-filetrigger.json#/components/elements-actions-filetrigger"
+      }
+    },
+    "elements-actions-menus-iconmenu": {
+      "id": "elements-actions-menus-iconmenu",
+      "name": "IconMenu",
+      "description": "An icon-only button that opens a menu of actions when pressed.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-menus-iconmenu.json#/components/elements-actions-menus-iconmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-menus-iconmenu.json#/components/elements-actions-menus-iconmenu"
+      }
+    },
+    "elements-actions-menus-menu": {
+      "id": "elements-actions-menus-menu",
+      "name": "Menu",
+      "description": "A Menu is a collection of items that the user can select.\nWhen an item in the menu is selected, an associated action is performed",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-menus-menu.json#/components/elements-actions-menus-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-menus-menu.json#/components/elements-actions-menus-menu"
+      }
+    },
+    "elements-actions-menus-menutrigger": {
+      "id": "elements-actions-menus-menutrigger",
+      "name": "MenuTrigger",
+      "description": "MenuTrigger wraps a menu target element and a menu, and manages the open state of the menu.\nWhen the target element is pressed, the menu will open.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-menus-menutrigger.json#/components/elements-actions-menus-menutrigger"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-menus-menutrigger.json#/components/elements-actions-menus-menutrigger"
+      }
+    },
+    "elements-inputs-text-textinput": {
+      "id": "elements-inputs-text-textinput",
+      "name": "TextInput",
+      "description": "A single-line text input with a label, help text and error message.\nForwards a `ref` to the input element. Use `TextAreaInput` for multi-line\ntext and `NumberInput` for numbers.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-text-textinput.json#/components/elements-inputs-text-textinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-text-textinput.json#/components/elements-inputs-text-textinput"
+      }
+    },
+    "elements-inputs-text-textareainput": {
+      "id": "elements-inputs-text-textareainput",
+      "name": "TextAreaInput",
+      "description": "Textarea Component. Accepts a `ref`",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-text-textareainput.json#/components/elements-inputs-text-textareainput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-text-textareainput.json#/components/elements-inputs-text-textareainput"
+      }
+    },
+    "elements-inputs-text-numberinput": {
+      "id": "elements-inputs-text-numberinput",
+      "name": "NumberInput",
+      "description": "Input for number values. Forwards a `ref` to the internal input element",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-text-numberinput.json#/components/elements-inputs-text-numberinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-text-numberinput.json#/components/elements-inputs-text-numberinput"
+      }
+    },
+    "elements-inputs-text-searchinput": {
+      "id": "elements-inputs-text-searchinput",
+      "name": "SearchInput",
+      "description": "A text input for search queries, with a search button that submits the\nquery. Forwards a `ref` to the input element. For a field you compose\nyourself, see `SearchField`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-text-searchinput.json#/components/elements-inputs-text-searchinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-text-searchinput.json#/components/elements-inputs-text-searchinput"
+      }
+    },
+    "elements-inputs-selection-checkbox": {
+      "id": "elements-inputs-selection-checkbox",
+      "name": "CheckBox",
+      "description": "CheckBox Component. Accepts a `ref`",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-checkbox.json#/components/elements-inputs-selection-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-checkbox.json#/components/elements-inputs-selection-checkbox"
+      }
+    },
+    "elements-inputs-selection-radiogroup": {
+      "id": "elements-inputs-selection-radiogroup",
+      "name": "RadioGroup",
+      "description": "Radio groups should be used for a choice selection of 3-5 options. There may be a few cases where you can use\nthese for more than 5, but it isn't common.\n\n- For 2 choices, use a [CheckBox](/docs/inputs-choose-state-checkbox--overview) or [ToggleSwitch](/docs/inputs-choose-state-toggleswitch--overview) instead.\n- For more than 5 options, use a [Select](/docs/dropdowns-selection-select--overview) or [CustomSelect](/docs/dropdowns-selection-customselect--overview).",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-radiogroup.json#/components/elements-inputs-selection-radiogroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-radiogroup.json#/components/elements-inputs-selection-radiogroup"
+      }
+    },
+    "elements-inputs-selection-toggleswitch": {
+      "id": "elements-inputs-selection-toggleswitch",
+      "name": "ToggleSwitch",
+      "description": "A Toggle Switch is similar to a checkbox, but represents on/off values as opposed to selection.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-toggleswitch.json#/components/elements-inputs-selection-toggleswitch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-toggleswitch.json#/components/elements-inputs-selection-toggleswitch"
+      }
+    },
+    "elements-inputs-selection-select": {
+      "id": "elements-inputs-selection-select",
+      "name": "Select",
+      "description": "Select Component. Simple wrapper around native `<select>`",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-select.json#/components/elements-inputs-selection-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-select.json#/components/elements-inputs-selection-select"
+      }
+    },
+    "elements-inputs-selection-customselect": {
+      "id": "elements-inputs-selection-customselect",
+      "name": "CustomSelect",
+      "description": "A custom version of the builtin `select` component to\nallow for consistent styling & an extended feature set",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-customselect.json#/components/elements-inputs-selection-customselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-customselect.json#/components/elements-inputs-selection-customselect"
+      }
+    },
+    "elements-inputs-selection-combobox": {
+      "id": "elements-inputs-selection-combobox",
+      "name": "ComboBox",
+      "description": "ComboBox combines a text input field with a dropdown list of options for the user to select from",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-combobox.json#/components/elements-inputs-selection-combobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-combobox.json#/components/elements-inputs-selection-combobox"
+      }
+    },
+    "elements-inputs-selection-multiselect": {
+      "id": "elements-inputs-selection-multiselect",
+      "name": "MultiSelect",
+      "description": "MultiSelect is a dropdown that allows the user to select multiple options from a list",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-multiselect.json#/components/elements-inputs-selection-multiselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-multiselect.json#/components/elements-inputs-selection-multiselect"
+      }
+    },
+    "elements-inputs-selection-listbox": {
+      "id": "elements-inputs-selection-listbox",
+      "name": "ListBox",
+      "description": "A listbox displays a list of options and allows a user to select one or more of them.\nUsed as the dropdown menu for `ComboBox` and `CustomSelect`",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-selection-listbox.json#/components/elements-inputs-selection-listbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-selection-listbox.json#/components/elements-inputs-selection-listbox"
+      }
+    },
+    "elements-inputs-date-time-calendar": {
+      "id": "elements-inputs-date-time-calendar",
+      "name": "Calendar",
+      "description": "Calendar component\n\nThe Calendar component is used to select a date from a calendar. It is built on top of the `react-aria` and `react-stately` libraries.\nThe Calendar component accepts a date object from the `@internationalized/date` library.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-date-time-calendar.json#/components/elements-inputs-date-time-calendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-date-time-calendar.json#/components/elements-inputs-date-time-calendar"
+      }
+    },
+    "elements-inputs-date-time-dateinput": {
+      "id": "elements-inputs-date-time-dateinput",
+      "name": "DateInput",
+      "description": "A field for typing a date, or a date and time, one segment at a time.\nAccepts values from the `@internationalized/date` library. To pick the date\nfrom a calendar popup as well, use `DatePicker`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-date-time-dateinput.json#/components/elements-inputs-date-time-dateinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-date-time-dateinput.json#/components/elements-inputs-date-time-dateinput"
+      }
+    },
+    "elements-inputs-date-time-datepicker": {
+      "id": "elements-inputs-date-time-datepicker",
+      "name": "DatePicker",
+      "description": "DatePicker is a combination of a `<DateInput/>` component and a dropdown `<Calendar />` component.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-date-time-datepicker.json#/components/elements-inputs-date-time-datepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-date-time-datepicker.json#/components/elements-inputs-date-time-datepicker"
+      }
+    },
+    "elements-inputs-date-time-timeinput": {
+      "id": "elements-inputs-date-time-timeinput",
+      "name": "TimeInput",
+      "description": "A field for typing a time of day, one segment at a time. Accepts a `Time`\n(or a date-time) from the `@internationalized/date` library.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-date-time-timeinput.json#/components/elements-inputs-date-time-timeinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-date-time-timeinput.json#/components/elements-inputs-date-time-timeinput"
+      }
+    },
+    "elements-inputs-files-dropzone": {
+      "id": "elements-inputs-files-dropzone",
+      "name": "DropZone",
+      "description": "DropZone component. Used to create an area\nwhere one or multiple objects can be dragged and dropped",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-files-dropzone.json#/components/elements-inputs-files-dropzone"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-files-dropzone.json#/components/elements-inputs-files-dropzone"
+      }
+    },
+    "elements-inputs-files-fileinput": {
+      "id": "elements-inputs-files-fileinput",
+      "name": "FileInput",
+      "description": "FileInput component. Used to select singular files\n\nCheck out [FileTrigger](?path=/docs/elements-actions-filetrigger--overview) for a more general file selection component",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-inputs-files-fileinput.json#/components/elements-inputs-files-fileinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-inputs-files-fileinput.json#/components/elements-inputs-files-fileinput"
+      }
+    },
+    "elements-fields-field": {
+      "id": "elements-fields-field",
+      "name": "Field",
+      "description": "Provides the accessibility implementation for a\nform field and its associated label, error message, and description.\n\nNote that when using `Field` you manage the state of the input directly.\nYou may opt to use one of the other more specific field components if they suit your needs.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-field.json#/components/elements-fields-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-field.json#/components/elements-fields-field"
+      }
+    },
+    "elements-fields-textfield": {
+      "id": "elements-fields-textfield",
+      "name": "TextField",
+      "description": "Provides the accessibility implementation for a\ntext field and its associated label, error message, and description.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-textfield.json#/components/elements-fields-textfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-textfield.json#/components/elements-fields-textfield"
+      }
+    },
+    "elements-fields-chipgroupfield": {
+      "id": "elements-fields-chipgroupfield",
+      "name": "ChipGroupField",
+      "description": "Building blocks for constructing a ChipGroup field.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-chipgroupfield.json#/components/elements-fields-chipgroupfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-chipgroupfield.json#/components/elements-fields-chipgroupfield"
+      }
+    },
+    "elements-fields-comboboxfield": {
+      "id": "elements-fields-comboboxfield",
+      "name": "ComboBoxField",
+      "description": "Provides an implementation for an accessible ComboBox\nwith an associated label, message, and error",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-comboboxfield.json#/components/elements-fields-comboboxfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-comboboxfield.json#/components/elements-fields-comboboxfield"
+      }
+    },
+    "elements-fields-comboinput": {
+      "id": "elements-fields-comboinput",
+      "name": "ComboInput",
+      "description": "ComboInput is a wrapper component designed to provide an input-like interface\nthat focuses the actual input element when clicked. It is ideal for building\ncustom input components that are not standard input elements, or inputs that\nincorporate additional elements such as icons or buttons.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-comboinput.json#/components/elements-fields-comboinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-comboinput.json#/components/elements-fields-comboinput"
+      }
+    },
+    "elements-fields-datefield": {
+      "id": "elements-fields-datefield",
+      "name": "DateField",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-datefield.json#/components/elements-fields-datefield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-datefield.json#/components/elements-fields-datefield"
+      }
+    },
+    "elements-fields-multiselectfield": {
+      "id": "elements-fields-multiselectfield",
+      "name": "MultiSelectField",
+      "description": "Building blocks for building custom & accessible multi-select components",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-multiselectfield.json#/components/elements-fields-multiselectfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-multiselectfield.json#/components/elements-fields-multiselectfield"
+      }
+    },
+    "elements-fields-numberfield": {
+      "id": "elements-fields-numberfield",
+      "name": "NumberField",
+      "description": "Provides the accessibility implementation for a number field and its associated label, error message, and description.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-numberfield.json#/components/elements-fields-numberfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-numberfield.json#/components/elements-fields-numberfield"
+      }
+    },
+    "elements-fields-searchfield": {
+      "id": "elements-fields-searchfield",
+      "name": "SearchField",
+      "description": "SearchField component - provides the foundation for search functionality.\nButtons inside it can use `slot=\"submit\"` to submit the search, or\n`slot=\"clear\"` to clear it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-searchfield.json#/components/elements-fields-searchfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-searchfield.json#/components/elements-fields-searchfield"
+      }
+    },
+    "elements-fields-selectfield": {
+      "id": "elements-fields-selectfield",
+      "name": "SelectField",
+      "description": "Building blocks for building custom & accessible select components",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-selectfield.json#/components/elements-fields-selectfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-selectfield.json#/components/elements-fields-selectfield"
+      }
+    },
+    "elements-fields-parts-errormessage": {
+      "id": "elements-fields-parts-errormessage",
+      "name": "ErrorMessage",
+      "description": "An error message for a field",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-parts-errormessage.json#/components/elements-fields-parts-errormessage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-parts-errormessage.json#/components/elements-fields-parts-errormessage"
+      }
+    },
+    "elements-fields-parts-input": {
+      "id": "elements-fields-parts-input",
+      "name": "Input",
+      "description": "The input element for a field.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-parts-input.json#/components/elements-fields-parts-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-parts-input.json#/components/elements-fields-parts-input"
+      }
+    },
+    "elements-fields-parts-label": {
+      "id": "elements-fields-parts-label",
+      "name": "Label",
+      "description": "A label for a field",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-parts-label.json#/components/elements-fields-parts-label"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-parts-label.json#/components/elements-fields-parts-label"
+      }
+    },
+    "elements-fields-parts-message": {
+      "id": "elements-fields-parts-message",
+      "name": "Message",
+      "description": "A message associated with a field. Should be used to describe the purpose of the field",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-parts-message.json#/components/elements-fields-parts-message"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-parts-message.json#/components/elements-fields-parts-message"
+      }
+    },
+    "elements-fields-parts-textarea": {
+      "id": "elements-fields-parts-textarea",
+      "name": "TextArea",
+      "description": "A wrapped `<textarea />` element",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-fields-parts-textarea.json#/components/elements-fields-parts-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-fields-parts-textarea.json#/components/elements-fields-parts-textarea"
+      }
+    },
+    "elements-overlays-popover": {
+      "id": "elements-overlays-popover",
+      "name": "Popover",
+      "description": "An overlay positioned next to a target, such as a panel that opens from a\nbutton. Put it in an `OverlayTrigger` after its trigger, or position it\nyourself with `triggerRef` and `isOpen`. Clicking outside it or pressing\nEscape closes it.\n\nFor content of your own, use `variant=\"popup\"`: a padded surface with a\nborder and shadow. Without a variant it has no visual style of its own.\nMenus, selects and date pickers style it through their own variants.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-overlays-popover.json#/components/elements-overlays-popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-overlays-popover.json#/components/elements-overlays-popover"
+      }
+    },
+    "elements-overlays-overlaytrigger": {
+      "id": "elements-overlays-overlaytrigger",
+      "name": "OverlayTrigger",
+      "description": "Connects a trigger to the overlay it opens. Its children are the trigger\n(any pressable component, like `Button`, or an element wrapped in\n`Pressable`), then the overlay (a `Popover` or `Modal`). Pressing the trigger\nopens the overlay.\n\nIt keeps the open state itself, or pass `isOpen` / `onOpenChange` to control\nit.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-overlays-overlaytrigger.json#/components/elements-overlays-overlaytrigger"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-overlays-overlaytrigger.json#/components/elements-overlays-overlaytrigger"
+      }
+    },
+    "elements-overlays-tooltip": {
+      "id": "elements-overlays-tooltip",
+      "name": "ToolTip",
+      "description": "A popup with more information about an element, shown when the element is\nhovered or focused.\n\nPut it in a `ToolTipTrigger` after its target: the trigger connects the two\nand opens the tooltip. Focusable atomic-elements components (`Button`,\n`TextInput`, …) work as targets as they are; wrap anything else in\n`ToolTipTarget`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-overlays-tooltip.json#/components/elements-overlays-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-overlays-tooltip.json#/components/elements-overlays-tooltip"
+      }
+    },
+    "elements-overlays-modals-confirmationmodal": {
+      "id": "elements-overlays-modals-confirmationmodal",
+      "name": "ConfirmationModal",
+      "description": "Confirmation Modal Component. For when you need a small modal to confirm an action, like deleting a record\n\nKeep in mind that the `ConfirmationModal` is a simple wrapper around the `Modal` component for a simple default\nIf you need a more complex modal, you can use the `Modal` component directly. [Check the ConfirmationModal implementation for a starting point](https://github.com/atomicjolt/atomic-libs/blob/main/packages/atomic-elements/src/components/Overlays/ConfirmationModal/ConfirmationModal.component.tsx)",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-overlays-modals-confirmationmodal.json#/components/elements-overlays-modals-confirmationmodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-overlays-modals-confirmationmodal.json#/components/elements-overlays-modals-confirmationmodal"
+      }
+    },
+    "elements-overlays-modals-errormodal": {
+      "id": "elements-overlays-modals-errormodal",
+      "name": "ErrorModal",
+      "description": "Error Modal Component. For displaying an error message and a button to close the modal.\n\nKeep in mind that the `ErrorModal` is a simple wrapper around the `Modal` component for a simple error message.\nIf you need a more complex error modal, you can use the `Modal` component directly. [Check the ErrorModal implementation for a starting point](https://github.com/atomicjolt/atomic-libs/blob/main/packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx)",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-overlays-modals-errormodal.json#/components/elements-overlays-modals-errormodal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-overlays-modals-errormodal.json#/components/elements-overlays-modals-errormodal"
+      }
+    },
+    "elements-overlays-modals-modal": {
+      "id": "elements-overlays-modals-modal",
+      "name": "Modal",
+      "description": "A dialog shown over the page, which blocks interaction with the page until\nit closes. Build its content from `Modal.Header`, `Modal.Title`,\n`Modal.Body` and `Modal.Footer`, or any content of your own.\n\nOpen and close it with `isOpen` / `onOpenChange`, or put it in an\n`OverlayTrigger` with the element that opens it. Escape closes it; clicking\noutside it doesn't.\n\nFor confirmations and errors, `ConfirmationModal` and `ErrorModal` are\nready-made versions.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-overlays-modals-modal.json#/components/elements-overlays-modals-modal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-overlays-modals-modal.json#/components/elements-overlays-modals-modal"
+      }
+    },
+    "elements-feedback-loading-loader": {
+      "id": "elements-feedback-loading-loader",
+      "name": "Loader",
+      "description": "Loader component. Manages the placement\nof a loading animation and an optional message.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-loading-loader.json#/components/elements-feedback-loading-loader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-loading-loader.json#/components/elements-feedback-loading-loader"
+      }
+    },
+    "elements-feedback-loading-loading": {
+      "id": "elements-feedback-loading-loading",
+      "name": "Loading",
+      "description": "Provides an ambient loading state to descendant components.\nAny component that reads its loading state with `useLoading` will\npick this up unless it is given its own local loading props, which\ntake priority over the ambient state.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-loading-loading.json#/components/elements-feedback-loading-loading"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-loading-loading.json#/components/elements-feedback-loading-loading"
+      }
+    },
+    "elements-feedback-loading-loadingstatus": {
+      "id": "elements-feedback-loading-loadingstatus",
+      "name": "LoadingStatus",
+      "description": "Renders the state of a loading resource, checked in this order:\n- When `error` is set, an error state (an `ErrorBanner` by default), even\n while loading.\n- When `isLoading` is true, a loading state (a `ThreeDotLoader` by\n default). Without `isLoading`, it follows the nearest `<Loading>`.\n- Otherwise, the `children`. With `data`, `children` is a function that\n receives it, and `fallback` renders while `data` is `null`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-loading-loadingstatus.json#/components/elements-feedback-loading-loadingstatus"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-loading-loadingstatus.json#/components/elements-feedback-loading-loadingstatus"
+      }
+    },
+    "elements-feedback-loading-progresscircle": {
+      "id": "elements-feedback-loading-progresscircle",
+      "name": "ProgressCircle",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-loading-progresscircle.json#/components/elements-feedback-loading-progresscircle"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-loading-progresscircle.json#/components/elements-feedback-loading-progresscircle"
+      }
+    },
+    "elements-feedback-loading-skeletonloader": {
+      "id": "elements-feedback-loading-skeletonloader",
+      "name": "SkeletonLoader",
+      "description": "Renders a skeleton loader component. This component is used to show a loading state for a component.\n\nYou provide svg elements as children to the component and it will animate a gradient over the top of them.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-loading-skeletonloader.json#/components/elements-feedback-loading-skeletonloader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-loading-skeletonloader.json#/components/elements-feedback-loading-skeletonloader"
+      }
+    },
+    "elements-feedback-loading-spinnerloader": {
+      "id": "elements-feedback-loading-spinnerloader",
+      "name": "SpinnerLoader",
+      "description": "SpinnerLoader component",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-loading-spinnerloader.json#/components/elements-feedback-loading-spinnerloader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-loading-spinnerloader.json#/components/elements-feedback-loading-spinnerloader"
+      }
+    },
+    "elements-feedback-loading-threedotloader": {
+      "id": "elements-feedback-loading-threedotloader",
+      "name": "ThreeDotLoader",
+      "description": "ThreeDotLoader Component",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-loading-threedotloader.json#/components/elements-feedback-loading-threedotloader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-loading-threedotloader.json#/components/elements-feedback-loading-threedotloader"
+      }
+    },
+    "elements-feedback-messages-actionbanner": {
+      "id": "elements-feedback-messages-actionbanner",
+      "name": "ActionBanner",
+      "description": "A view-spanning Banner with an associated `onPress` action",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-messages-actionbanner.json#/components/elements-feedback-messages-actionbanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-messages-actionbanner.json#/components/elements-feedback-messages-actionbanner"
+      }
+    },
+    "elements-feedback-messages-banner": {
+      "id": "elements-feedback-messages-banner",
+      "name": "Banner",
+      "description": "A view-spanning Banner. The most Basic kind of banner,\nwith no associated actions / buttons. Useful building block when constructing\nyour own banners.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-messages-banner.json#/components/elements-feedback-messages-banner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-messages-banner.json#/components/elements-feedback-messages-banner"
+      }
+    },
+    "elements-feedback-messages-dismissablebanner": {
+      "id": "elements-feedback-messages-dismissablebanner",
+      "name": "DismissableBanner",
+      "description": "A dismissable banner component that displays information with options\nfor variant styling, icons, and optional dismissal functionality.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-messages-dismissablebanner.json#/components/elements-feedback-messages-dismissablebanner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-messages-dismissablebanner.json#/components/elements-feedback-messages-dismissablebanner"
+      }
+    },
+    "elements-feedback-animations-bouncingdots": {
+      "id": "elements-feedback-animations-bouncingdots",
+      "name": "BouncingDots",
+      "description": "A row of dots that bounce in turn. Decorative unless given an\n`aria-label` or `aria-labelledby`, in which case it is exposed as an image.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-animations-bouncingdots.json#/components/elements-feedback-animations-bouncingdots"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-animations-bouncingdots.json#/components/elements-feedback-animations-bouncingdots"
+      }
+    },
+    "elements-feedback-animations-checkmark": {
+      "id": "elements-feedback-animations-checkmark",
+      "name": "Checkmark",
+      "description": "A checkmark that pops in with a short animation when it first renders.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-animations-checkmark.json#/components/elements-feedback-animations-checkmark"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-animations-checkmark.json#/components/elements-feedback-animations-checkmark"
+      }
+    },
+    "elements-feedback-animations-spinner": {
+      "id": "elements-feedback-animations-spinner",
+      "name": "Spinner",
+      "description": "An indeterminate `ProgressCircle` styled as a loading spinner.\nGive it an `aria-label` (or `aria-labelledby`) so screen readers can\nannounce it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-animations-spinner.json#/components/elements-feedback-animations-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-animations-spinner.json#/components/elements-feedback-animations-spinner"
+      }
+    },
+    "elements-feedback-errorboundary": {
+      "id": "elements-feedback-errorboundary",
+      "name": "ErrorBoundary",
+      "description": "Catches errors thrown while rendering its children and shows a\n`fallback` instead. Changing a value in `resetKeys`, or calling the\n`reset` function passed to a function `fallback`, renders the children again.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-feedback-errorboundary.json#/components/elements-feedback-errorboundary"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-feedback-errorboundary.json#/components/elements-feedback-errorboundary"
+      }
+    },
+    "elements-formatting-formatdate": {
+      "id": "elements-formatting-formatdate",
+      "name": "FormatDate",
+      "description": "Language-sensitive date and time formatting, using the current locale.\nAccepts the `Intl.DateTimeFormat` options as props.\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat)",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-formatting-formatdate.json#/components/elements-formatting-formatdate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-formatting-formatdate.json#/components/elements-formatting-formatdate"
+      }
+    },
+    "elements-formatting-formatduration": {
+      "id": "elements-formatting-formatduration",
+      "name": "FormatDuration",
+      "description": "Formats a given duration in seconds into a human-readable string.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-formatting-formatduration.json#/components/elements-formatting-formatduration"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-formatting-formatduration.json#/components/elements-formatting-formatduration"
+      }
+    },
+    "elements-formatting-formatlist": {
+      "id": "elements-formatting-formatlist",
+      "name": "FormatList",
+      "description": "Language-sensitive list formatting\n\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat)",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-formatting-formatlist.json#/components/elements-formatting-formatlist"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-formatting-formatlist.json#/components/elements-formatting-formatlist"
+      }
+    },
+    "elements-formatting-formatnumber": {
+      "id": "elements-formatting-formatnumber",
+      "name": "FormatNumber",
+      "description": "Language-sensitive number formatting, using the current locale.\nAccepts the `Intl.NumberFormat` options as props.\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-formatting-formatnumber.json#/components/elements-formatting-formatnumber"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-formatting-formatnumber.json#/components/elements-formatting-formatnumber"
+      }
+    },
+    "elements-formatting-formatoptional": {
+      "id": "elements-formatting-formatoptional",
+      "name": "FormatOptional",
+      "description": "Optionally render a potentially null value.\nIf the value is null / undefined, the `fallback` is rendered,\notherwise the given `value` is rendered",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-formatting-formatoptional.json#/components/elements-formatting-formatoptional"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-formatting-formatoptional.json#/components/elements-formatting-formatoptional"
+      }
+    },
+    "elements-formatting-formattable": {
+      "id": "elements-formatting-formattable",
+      "name": "FormatTable",
+      "description": "Renders rows of data as a table.",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-formatting-formattable.json#/components/elements-formatting-formattable"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-formatting-formattable.json#/components/elements-formatting-formattable"
+      }
+    },
+    "json-forms-usejsonform": {
+      "id": "json-forms-usejsonform",
+      "name": "UseJsonFormDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/json-forms-usejsonform.json#/components/json-forms-usejsonform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/json-forms-usejsonform.json#/components/json-forms-usejsonform"
+      }
+    },
+    "json-forms-controls": {
+      "id": "json-forms-controls",
+      "name": "JsonFormsStory",
+      "description": "A `<JsonForms>` wired up with the atomic renderers, for stories.",
+      "docgen": {
+        "$ref": "../services/core/docgen/json-forms-controls.json#/components/json-forms-controls"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/json-forms-controls.json#/components/json-forms-controls"
+      }
+    },
+    "json-forms-layouts": {
+      "id": "json-forms-layouts",
+      "name": "JsonFormsStory",
+      "description": "A `<JsonForms>` wired up with the atomic renderers, for stories.",
+      "docgen": {
+        "$ref": "../services/core/docgen/json-forms-layouts.json#/components/json-forms-layouts"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/json-forms-layouts.json#/components/json-forms-layouts"
+      }
+    },
+    "json-forms-rules": {
+      "id": "json-forms-rules",
+      "name": "JsonFormsStory",
+      "description": "A `<JsonForms>` wired up with the atomic renderers, for stories.",
+      "docgen": {
+        "$ref": "../services/core/docgen/json-forms-rules.json#/components/json-forms-rules"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/json-forms-rules.json#/components/json-forms-rules"
+      }
+    },
+    "forms-validation": {
+      "id": "forms-validation",
+      "name": "Validation",
+      "description": "Form Component",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-validation.json#/components/forms-validation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-validation.json#/components/forms-validation"
+      }
+    },
+    "forms-composed-fields": {
+      "id": "forms-composed-fields",
+      "name": "ComposedFields",
+      "description": "Form Component",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-composed-fields.json#/components/forms-composed-fields"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-composed-fields.json#/components/forms-composed-fields"
+      }
+    },
+    "forms-all-inputs": {
+      "id": "forms-all-inputs",
+      "name": "AllInputs",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-all-inputs.json#/components/forms-all-inputs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-all-inputs.json#/components/forms-all-inputs"
+      }
+    },
+    "forms-defaults-and-reset": {
+      "id": "forms-defaults-and-reset",
+      "name": "DefaultsAndReset",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-defaults-and-reset.json#/components/forms-defaults-and-reset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-defaults-and-reset.json#/components/forms-defaults-and-reset"
+      }
+    },
+    "forms-server-errors": {
+      "id": "forms-server-errors",
+      "name": "ServerErrors",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-server-errors.json#/components/forms-server-errors"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-server-errors.json#/components/forms-server-errors"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

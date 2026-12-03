@@ -1,0 +1,131 @@
+{
+  "components": {
+    "elements-fields-comboinput": {
+      "id": "elements-fields-comboinput",
+      "name": "ComboInput",
+      "path": "./packages/atomic-elements/src/components/Fields/ComboInput/ComboInput.stories.tsx",
+      "import": "import { ComboInput, Group, IconButton, Input, MaterialIcon, NumberField, Text } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-comboinput--primary": {
+          "id": "elements-fields-comboinput--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <ComboInput padding=\"both\">\n  <MaterialIcon icon=\"search\" />\n  <Input placeholder=\"Search\" />\n</ComboInput>;",
+          "template": [
+            "const Primary = () => <ComboInput",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"both\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "padding",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MaterialIcon icon=\"search\" />\n  <Input placeholder=\"Search\" />\n</ComboInput>;"
+          ]
+        },
+        "elements-fields-comboinput--loading": {
+          "id": "elements-fields-comboinput--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <ComboInput\n  padding=\"both\"\n  isLoading\n  loadingLabel=\"Loading\"\n>\n  <MaterialIcon icon=\"search\" />\n  <Input placeholder=\"Search\" />\n</ComboInput>;",
+          "template": [
+            "const Loading = () => <ComboInput",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": "\n  padding=\"both\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n  isLoading",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n  loadingLabel=\"Loading\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "padding",
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <MaterialIcon icon=\"search\" />\n  <Input placeholder=\"Search\" />\n</ComboInput>;"
+          ]
+        },
+        "elements-fields-comboinput--number-input-with-search": {
+          "id": "elements-fields-comboinput--number-input-with-search",
+          "name": "Number Input With Search",
+          "snippet": "const NumberInputWithSearch = () => <ComboInput padding=\"left\">\n  <Input />\n  <Text $size=\"3\">/10</Text>\n  <IconButton icon=\"search\" variant=\"ghost\" />\n</ComboInput>;",
+          "template": [
+            "const NumberInputWithSearch = () => <ComboInput",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "padding",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Input />\n  <Text $size=\"3\">/10</Text>\n  <IconButton icon=\"search\" variant=\"ghost\" />\n</ComboInput>;"
+          ]
+        },
+        "elements-fields-comboinput--number-field-with-buttons": {
+          "id": "elements-fields-comboinput--number-field-with-buttons",
+          "name": "Number Field With Buttons",
+          "snippet": "const NumberFieldWithButtons = () => <NumberField>\n  <ComboInput padding=\"left\">\n    <Input />\n    <Group>\n      <IconButton slot=\"decrement\" icon=\"remove\" variant=\"ghost\" />\n      <IconButton slot=\"increment\" icon=\"add\" variant=\"ghost\" />\n    </Group>\n  </ComboInput>\n</NumberField>;",
+          "template": [
+            "const NumberFieldWithButtons = () => <NumberField>\n  <ComboInput",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "padding",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Input />\n    <Group>\n      <IconButton slot=\"decrement\" icon=\"remove\" variant=\"ghost\" />\n      <IconButton slot=\"increment\" icon=\"add\" variant=\"ghost\" />\n    </Group>\n  </ComboInput>\n</NumberField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

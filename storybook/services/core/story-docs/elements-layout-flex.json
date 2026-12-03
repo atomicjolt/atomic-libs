@@ -1,0 +1,100 @@
+{
+  "components": {
+    "elements-layout-flex": {
+      "id": "elements-layout-flex",
+      "name": "Flex",
+      "path": "./packages/atomic-elements/src/components/Layout/Flex/Flex.stories.tsx",
+      "import": "import { Flex, View } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-layout-flex--primary": {
+          "id": "elements-layout-flex--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Flex {...{ \"$direction\": \"row\", \"$gap\": \"3\", \"$height\": \"64px\" }}>\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary100\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary200\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary300\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary400\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary500\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary600\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary700\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary800\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary900\" />\n</Flex>;",
+          "template": [
+            "const Primary = () => <Flex {...{ \"$direction\": ",
+            {
+              "kind": "value",
+              "arg": "$direction",
+              "text": "\"row\""
+            },
+            ", \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"3\""
+            },
+            ", \"$height\": ",
+            {
+              "kind": "value",
+              "arg": "$height",
+              "text": "\"64px\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$direction",
+                "$gap",
+                "$height",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary100\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary200\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary300\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary400\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary500\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary600\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary700\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary800\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary900\" />\n</Flex>;"
+          ]
+        },
+        "elements-layout-flex--flex-wrap": {
+          "id": "elements-layout-flex--flex-wrap",
+          "name": "Flex Wrap",
+          "snippet": "const FlexWrap = () => <Flex {...{ \"$direction\": \"row\", \"$gap\": \"16px\", \"$wrap\": \"wrap\", \"$maxWidth\": \"250px\" }}>\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary100\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary200\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary300\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary400\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary500\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary600\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary700\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary800\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary900\" />\n</Flex>;",
+          "template": [
+            "const FlexWrap = () => <Flex {...{ \"$direction\": ",
+            {
+              "kind": "value",
+              "arg": "$direction",
+              "text": "\"row\""
+            },
+            ", \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"16px\""
+            },
+            ", \"$wrap\": ",
+            {
+              "kind": "value",
+              "arg": "$wrap",
+              "text": "\"wrap\""
+            },
+            ", \"$maxWidth\": ",
+            {
+              "kind": "value",
+              "arg": "$maxWidth",
+              "text": "\"250px\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$direction",
+                "$gap",
+                "$wrap",
+                "$maxWidth",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary100\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary200\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary300\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary400\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary500\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary600\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary700\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary800\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary900\" />\n</Flex>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

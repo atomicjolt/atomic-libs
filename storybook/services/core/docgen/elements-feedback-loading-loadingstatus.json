@@ -1,0 +1,446 @@
+{
+  "components": {
+    "elements-feedback-loading-loadingstatus": {
+      "id": "elements-feedback-loading-loadingstatus",
+      "path": "./packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.stories.tsx",
+      "name": "LoadingStatus",
+      "description": "Renders the state of a loading resource, checked in this order:\n- When `error` is set, an error state (an `ErrorBanner` by default), even\n while loading.\n- When `isLoading` is true, a loading state (a `ThreeDotLoader` by\n default). Without `isLoading`, it follows the nearest `<Loading>`.\n- Otherwise, the `children`. With `data`, `children` is a function that\n receives it, and `fallback` renders while `data` is `null`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "LoadingStatus",
+        "exportName": "LoadingStatus",
+        "filePath": "packages/atomic-elements/src/components/Feedback/LoadingStatus/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ((data: unknown) => ReactNode)"
+            },
+            "description": "Content rendered when not loading and there's no error.\nMust be a function `(data) => node` when `data` is provided.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": false,
+            "type": {
+              "name": "unknown"
+            },
+            "description": "The data to be rendered by the component. When provided and `isLoading` is false,\nthe component will render the `children`. If `data` is null, the `fallback` will\nbe rendered instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Fallback if data is null",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Loading status, when true, a loading state will be rendered.\nWhen omitted, falls back to the loading state of the nearest `<Loading>` ancestor.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label announced to screen readers while loading.\nOnly used when `renderLoading` is a component, not an element.",
+            "defaultValue": {
+              "value": "the ambient `Loading` label, or \"Loading\" (translated)"
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "loadingMessage": {
+            "name": "loadingMessage",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional message to display beneath the loading animation.\nOnly used when `renderLoading` is a component, not an element.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "loadingPlacement": {
+            "name": "loadingPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"inline\" | \"block\" | \"center\" | \"absolute center\"",
+              "value": [
+                {
+                  "value": "\"inline\""
+                },
+                {
+                  "value": "\"block\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"absolute center\""
+                }
+              ]
+            },
+            "description": "Placement of the loader",
+            "defaultValue": {
+              "value": "\"center\""
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "loadingOrientation": {
+            "name": "loadingOrientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Direction of the loader and message placement",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "renderLoading": {
+            "name": "renderLoading",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ComponentType<LoaderProps>"
+            },
+            "description": "Customize what is rendered when in a loading state",
+            "defaultValue": {
+              "value": "ThreeDotLoader"
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "An error. When present, an error state will be rendered",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          },
+          "renderError": {
+            "name": "renderError",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ComponentType<ErrorStateProps>"
+            },
+            "description": "Customize what is rendered when in an error state",
+            "defaultValue": {
+              "value": "(props: ErrorStateProps) => {\n  const { error } = props;\n  return <ErrorBanner>{error}</ErrorBanner>;\n}"
+            },
+            "parent": {
+              "name": "LoadingStatusProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingStatusProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.component.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content rendered when not loading and there's no error.\nMust be a function `(data) => node` when `data` is provided.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ((data: unknown) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((data: unknown) => ReactNode)"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "The data to be rendered by the component. When provided and `isLoading` is false,\nthe component will render the `children`. If `data` is null, the `fallback` will\nbe rendered instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "unknown"
+          },
+          "table": {
+            "type": {
+              "summary": "unknown"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Fallback if data is null",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Loading status, when true, a loading state will be rendered.\nWhen omitted, falls back to the loading state of the nearest `<Loading>` ancestor.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.\nOnly used when `renderLoading` is a component, not an element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the ambient `Loading` label, or \"Loading\" (translated)"
+            }
+          }
+        },
+        "loadingMessage": {
+          "name": "loadingMessage",
+          "description": "Optional message to display beneath the loading animation.\nOnly used when `renderLoading` is a component, not an element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "loadingPlacement": {
+          "name": "loadingPlacement",
+          "description": "Placement of the loader",
+          "type": {
+            "required": false,
+            "raw": "\"inline\" | \"block\" | \"center\" | \"absolute center\"",
+            "name": "enum",
+            "value": [
+              "inline",
+              "block",
+              "center",
+              "absolute center"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"inline\" | \"block\" | \"center\" | \"absolute center\""
+            },
+            "defaultValue": {
+              "summary": "\"center\""
+            }
+          }
+        },
+        "loadingOrientation": {
+          "name": "loadingOrientation",
+          "description": "Direction of the loader and message placement",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            }
+          }
+        },
+        "renderLoading": {
+          "name": "renderLoading",
+          "description": "Customize what is rendered when in a loading state",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ComponentType<LoaderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ComponentType<LoaderProps>"
+            },
+            "defaultValue": {
+              "summary": "ThreeDotLoader"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "An error. When present, an error state will be rendered",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "renderError": {
+          "name": "renderError",
+          "description": "Customize what is rendered when in an error state",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ComponentType<ErrorStateProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ComponentType<ErrorStateProps>"
+            },
+            "defaultValue": {
+              "summary": "(props: ErrorStateProps) => {\n  const { error } = props;\n  return <ErrorBanner>{error}</ErrorBanner>;\n}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "components": {
+    "elements-fields-textfield": {
+      "id": "elements-fields-textfield",
+      "name": "TextField",
+      "path": "./packages/atomic-elements/src/components/Fields/TextField/TextField.stories.tsx",
+      "import": "import { ErrorMessage, Group, IconButton, Input, Label, Message, TextArea, TextField } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-textfield--primary": {
+          "id": "elements-fields-textfield--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <TextField size=\"large\">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;",
+          "template": [
+            "const Primary = () => <TextField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;"
+          ]
+        },
+        "elements-fields-textfield--for-text-area": {
+          "id": "elements-fields-textfield--for-text-area",
+          "name": "For Text Area",
+          "snippet": "const ForTextArea = () => <TextField size=\"large\">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <TextArea />\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;",
+          "template": [
+            "const ForTextArea = () => <TextField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <TextArea />\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;"
+          ]
+        },
+        "elements-fields-textfield--loading": {
+          "id": "elements-fields-textfield--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <TextField size=\"large\" isLoading loadingLabel=\"Loading\">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;",
+          "template": [
+            "const Loading = () => <TextField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;"
+          ]
+        },
+        "elements-fields-textfield--with-button": {
+          "id": "elements-fields-textfield--with-button",
+          "name": "With Button",
+          "snippet": "const WithButton = () => <TextField size=\"large\">\n  <Label>Username</Label>\n  <Group isMerged>\n    <Input placeholder=\"Enter a username\" />\n    <IconButton icon=\"add\" aria-label=\"add user\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;",
+          "template": [
+            "const WithButton = () => <TextField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Username</Label>\n  <Group isMerged>\n    <Input placeholder=\"Enter a username\" />\n    <IconButton icon=\"add\" aria-label=\"add user\" />\n  </Group>\n  <ErrorMessage>Error Message</ErrorMessage>\n</TextField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

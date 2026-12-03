@@ -1,0 +1,424 @@
+{
+  "components": {
+    "elements-overlays-modals-errormodal": {
+      "id": "elements-overlays-modals-errormodal",
+      "path": "./packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.stories.tsx",
+      "name": "ErrorModal",
+      "description": "Error Modal Component. For displaying an error message and a button to close the modal.\n\nKeep in mind that the `ErrorModal` is a simple wrapper around the `Modal` component for a simple error message.\nIf you need a more complex error modal, you can use the `Modal` component directly. [Check the ErrorModal implementation for a starting point](https://github.com/atomicjolt/atomic-libs/blob/main/packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ErrorModal",
+        "exportName": "ErrorModal",
+        "filePath": "packages/atomic-elements/src/components/Overlays/ErrorModal/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorModalProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorModalProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Must include a title. Titles are always in Title case.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorModalProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorModalProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+              }
+            ]
+          },
+          "buttonText": {
+            "name": "buttonText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text of the button to close the modal.",
+            "defaultValue": {
+              "value": "\"Close\""
+            },
+            "parent": {
+              "name": "ErrorModalProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorModalProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Called when the user presses the close button.\nNot called when the modal is dismissed with Escape.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorModalProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorModalProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.component.tsx"
+              }
+            ]
+          },
+          "centered": {
+            "name": "centered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Centers the modal within the viewport",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseModalProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/Modal/Modal.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseModalProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/Modal/Modal.types.ts"
+              }
+            ]
+          },
+          "isCentered": {
+            "name": "isCentered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Centers the modal within the viewport",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BaseModalProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/Modal/Modal.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseModalProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/Modal/Modal.types.ts"
+              }
+            ]
+          },
+          "ensureVisible": {
+            "name": "ensureVisible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Ensures the modal is visible by scrolling it into view.\n\nThis is typically unnecessary since modals are automatically\ncentered in the browser viewport. However, when rendering\nwithin an iframe that exceeds the parent viewport height,\nthe optimal placement cannot be determined. In this case,\nthe modal is positioned at the top of the page and\nautomatically scrolled into view.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BaseModalProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/Modal/Modal.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "BaseModalProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/Modal/Modal.types.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Handler that is called when the overlay's open state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Must include a title. Titles are always in Title case.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "buttonText": {
+          "name": "buttonText",
+          "description": "Text of the button to close the modal.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Close\""
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Called when the user presses the close button.\nNot called when the modal is dismissed with Escape.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "centered": {
+          "name": "centered",
+          "description": "Centers the modal within the viewport",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "isCentered": {
+          "name": "isCentered",
+          "description": "Centers the modal within the viewport",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "ensureVisible": {
+          "name": "ensureVisible",
+          "description": "Ensures the modal is visible by scrolling it into view.\n\nThis is typically unnecessary since modals are automatically\ncentered in the browser viewport. However, when rendering\nwithin an iframe that exceeds the parent viewport height,\nthe optimal placement cannot be determined. In this case,\nthe modal is positioned at the top of the page and\nautomatically scrolled into view.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the overlay is open by default (controlled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the overlay is open by default (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Handler that is called when the overlay's open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

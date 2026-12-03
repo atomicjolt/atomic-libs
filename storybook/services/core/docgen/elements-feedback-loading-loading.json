@@ -1,0 +1,182 @@
+{
+  "components": {
+    "elements-feedback-loading-loading": {
+      "id": "elements-feedback-loading-loading",
+      "path": "./packages/atomic-elements/src/components/Feedback/Loading/Loading.stories.tsx",
+      "name": "Loading",
+      "description": "Provides an ambient loading state to descendant components.\nAny component that reads its loading state with `useLoading` will\npick this up unless it is given its own local loading props, which\ntake priority over the ambient state.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Loading",
+        "exportName": "Loading",
+        "filePath": "packages/atomic-elements/src/components/Feedback/Loading/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProviderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/Loading/Loading.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoadingProviderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/Loading/Loading.component.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Argument | Argument[]"
+          },
+          "table": {
+            "type": {
+              "summary": "Argument | Argument[]"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

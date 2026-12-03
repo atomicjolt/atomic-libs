@@ -1,0 +1,237 @@
+{
+  "components": {
+    "elements-content-chips-chip": {
+      "id": "elements-content-chips-chip",
+      "name": "Chip",
+      "path": "./packages/atomic-elements/src/components/Chips/Chip/Chip.stories.tsx",
+      "import": "import { Chip } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-content-chips-chip--primary": {
+          "id": "elements-content-chips-chip--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Chip>Chip</Chip>;",
+          "template": [
+            "const Primary = () => <Chip",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Chip"
+            },
+            "</Chip>;"
+          ]
+        },
+        "elements-content-chips-chip--removable": {
+          "id": "elements-content-chips-chip--removable",
+          "name": "Removable",
+          "snippet": "const Removable = () => <Chip onRemove={fn()}>Chip</Chip>;",
+          "template": [
+            "const Removable = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": " onRemove={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onRemove",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Chip"
+            },
+            "</Chip>;"
+          ]
+        },
+        "elements-content-chips-chip--warning": {
+          "id": "elements-content-chips-chip--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => <Chip variant=\"warning\">Chip</Chip>;",
+          "template": [
+            "const Warning = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Chip"
+            },
+            "</Chip>;"
+          ]
+        },
+        "elements-content-chips-chip--success": {
+          "id": "elements-content-chips-chip--success",
+          "name": "Success",
+          "snippet": "const Success = () => <Chip variant=\"success\">Chip</Chip>;",
+          "template": [
+            "const Success = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Chip"
+            },
+            "</Chip>;"
+          ]
+        },
+        "elements-content-chips-chip--danger": {
+          "id": "elements-content-chips-chip--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Chip variant=\"danger\">Chip</Chip>;",
+          "template": [
+            "const Danger = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Chip"
+            },
+            "</Chip>;"
+          ]
+        },
+        "elements-content-chips-chip--disabled": {
+          "id": "elements-content-chips-chip--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Chip onRemove={fn()} isDisabled>Chip</Chip>;",
+          "template": [
+            "const Disabled = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": " onRemove={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": " isDisabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onRemove",
+                "isDisabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Chip"
+            },
+            "</Chip>;"
+          ]
+        },
+        "elements-content-chips-chip--pressable": {
+          "id": "elements-content-chips-chip--pressable",
+          "name": "Pressable",
+          "snippet": "const Pressable = () => <Chip onPress={fn()}>Chip</Chip>;",
+          "template": [
+            "const Pressable = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onPress",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Chip"
+            },
+            "</Chip>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

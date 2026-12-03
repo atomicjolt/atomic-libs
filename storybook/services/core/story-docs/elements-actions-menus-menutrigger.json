@@ -1,0 +1,51 @@
+{
+  "components": {
+    "elements-actions-menus-menutrigger": {
+      "id": "elements-actions-menus-menutrigger",
+      "name": "MenuTrigger",
+      "path": "./packages/atomic-elements/src/components/Dropdowns/Menu/MenuTrigger.stories.tsx",
+      "import": "import { Button, IconButton, Item, MaterialIcon, Menu, MenuTrigger, Popover } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-actions-menus-menutrigger--primary": {
+          "id": "elements-actions-menus-menutrigger--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <MenuTrigger>\n  <Button key=\"button\">\n    Open Me\n    <MaterialIcon icon=\"arrow_drop_down\" />\n  </Button>\n  <Popover placement=\"bottom left\" key=\"popover\">\n    <Menu>\n      <Item onAction={() => alert(\"Item 1\")}>Item 1</Item>\n      <Item onAction={() => alert(\"Item 2\")}>Item 2</Item>\n      <Item onAction={() => alert(\"Item 3\")}>Item 3</Item>\n    </Menu>\n  </Popover>\n</MenuTrigger>;",
+          "template": [
+            "const Primary = () => <MenuTrigger",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button key=\"button\">\n    Open Me\n    <MaterialIcon icon=\"arrow_drop_down\" />\n  </Button>\n  <Popover placement=\"bottom left\" key=\"popover\">\n    <Menu>\n      <Item onAction={() => alert(\"Item 1\")}>Item 1</Item>\n      <Item onAction={() => alert(\"Item 2\")}>Item 2</Item>\n      <Item onAction={() => alert(\"Item 3\")}>Item 3</Item>\n    </Menu>\n  </Popover>\n</MenuTrigger>;"
+          ]
+        },
+        "elements-actions-menus-menutrigger--icon-button-trigger": {
+          "id": "elements-actions-menus-menutrigger--icon-button-trigger",
+          "name": "Icon Button Trigger",
+          "snippet": "const IconButtonTrigger = () => <MenuTrigger>\n  <IconButton key=\"button\" icon=\"arrow_drop_down\" aria-label=\"Open menu\" />\n  <Popover placement=\"bottom left\" key=\"popover\">\n    <Menu>\n      <Item onAction={() => alert(\"Item 1\")}>Item 1</Item>\n      <Item onAction={() => alert(\"Item 2\")}>Item 2</Item>\n      <Item onAction={() => alert(\"Item 3\")}>Item 3</Item>\n    </Menu>\n  </Popover>\n</MenuTrigger>;",
+          "template": [
+            "const IconButtonTrigger = () => <MenuTrigger",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <IconButton key=\"button\" icon=\"arrow_drop_down\" aria-label=\"Open menu\" />\n  <Popover placement=\"bottom left\" key=\"popover\">\n    <Menu>\n      <Item onAction={() => alert(\"Item 1\")}>Item 1</Item>\n      <Item onAction={() => alert(\"Item 2\")}>Item 2</Item>\n      <Item onAction={() => alert(\"Item 3\")}>Item 3</Item>\n    </Menu>\n  </Popover>\n</MenuTrigger>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

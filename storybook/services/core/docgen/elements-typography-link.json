@@ -1,0 +1,1025 @@
+{
+  "components": {
+    "elements-typography-link": {
+      "id": "elements-typography-link",
+      "path": "./packages/atomic-elements/src/components/Typography/Link/Link.stories.tsx",
+      "name": "Link",
+      "description": "Link component for both native browser-navigation and client-side navigation",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Link",
+        "exportName": "Link",
+        "filePath": "packages/atomic-elements/src/components/Typography/Link/index.tsx",
+        "props": {
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"a\" | \"span\"",
+              "value": [
+                {
+                  "value": "\"a\""
+                },
+                {
+                  "value": "\"span\""
+                }
+              ]
+            },
+            "description": "Element to render. Use `span` for client-side navigation handled with\n`onPress` instead of `href`.",
+            "defaultValue": {
+              "value": "\"a\""
+            },
+            "parent": {
+              "name": "LinkProps",
+              "fileName": "packages/atomic-elements/src/components/Typography/Link/Link.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LinkProps",
+                "fileName": "packages/atomic-elements/src/components/Typography/Link/Link.component.tsx"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the element should receive focus on render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusableProps",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusableProps",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "hrefLang": {
+            "name": "hrefLang",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "HTMLAttributeAnchorTarget | undefined"
+            },
+            "description": "The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "rel": {
+            "name": "rel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "download": {
+            "name": "download",
+            "required": false,
+            "type": {
+              "name": "string | boolean | undefined"
+            },
+            "description": "Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "ping": {
+            "name": "ping",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "referrerPolicy": {
+            "name": "referrerPolicy",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+              "value": [
+                {
+                  "value": "\"\""
+                },
+                {
+                  "value": "\"no-referrer\""
+                },
+                {
+                  "value": "\"no-referrer-when-downgrade\""
+                },
+                {
+                  "value": "\"origin\""
+                },
+                {
+                  "value": "\"origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"same-origin\""
+                },
+                {
+                  "value": "\"strict-origin\""
+                },
+                {
+                  "value": "\"strict-origin-when-cross-origin\""
+                },
+                {
+                  "value": "\"unsafe-url\""
+                }
+              ]
+            },
+            "description": "How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "routerOptions": {
+            "name": "routerOptions",
+            "required": false,
+            "type": {
+              "name": "undefined"
+            },
+            "description": "Options for the configured client side router.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(isFocused: boolean) => void"
+            },
+            "description": "Handler that is called when the element's focus status changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is pressed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyUp": {
+            "name": "onKeyUp",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is released.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the link is disabled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLinkOptions",
+              "fileName": "node_modules/@react-aria/link/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLinkOptions",
+                "fileName": "node_modules/@react-aria/link/dist/types.d.ts"
+              }
+            ]
+          },
+          "onPress": {
+            "name": "onPress",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when the press is released over the target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressStart": {
+            "name": "onPressStart",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when a press interaction starts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressEnd": {
+            "name": "onPressEnd",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressChange": {
+            "name": "onPressChange",
+            "required": false,
+            "type": {
+              "name": "(isPressed: boolean) => void"
+            },
+            "description": "Handler that is called when the press state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressUp": {
+            "name": "onPressUp",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "as": {
+          "name": "as",
+          "description": "Element to render. Use `span` for client-side navigation handled with\n`onPress` instead of `href`.",
+          "type": {
+            "required": false,
+            "raw": "\"a\" | \"span\"",
+            "name": "enum",
+            "value": [
+              "a",
+              "span"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"a\" | \"span\""
+            },
+            "defaultValue": {
+              "summary": "\"a\""
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether the element should receive focus on render.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "hrefLang": {
+          "name": "hrefLang",
+          "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "HTMLAttributeAnchorTarget | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "HTMLAttributeAnchorTarget | undefined"
+            }
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "download": {
+          "name": "download",
+          "description": "Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | boolean | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | boolean | undefined"
+            }
+          }
+        },
+        "ping": {
+          "name": "ping",
+          "description": "A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "referrerPolicy": {
+          "name": "referrerPolicy",
+          "description": "How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy).",
+          "type": {
+            "required": false,
+            "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+            "name": "enum",
+            "value": [
+              "",
+              "no-referrer",
+              "no-referrer-when-downgrade",
+              "origin",
+              "origin-when-cross-origin",
+              "same-origin",
+              "strict-origin",
+              "strict-origin-when-cross-origin",
+              "unsafe-url"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\""
+            }
+          }
+        },
+        "routerOptions": {
+          "name": "routerOptions",
+          "description": "Options for the configured client side router.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "undefined"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Handler that is called when the element receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Handler that is called when the element loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the element's focus status changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isFocused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isFocused: boolean) => void"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Handler that is called when a key is pressed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "onKeyUp": {
+          "name": "onKeyUp",
+          "description": "Handler that is called when a key is released.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the link is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onPress": {
+          "name": "onPress",
+          "description": "Handler that is called when the press is released over the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "onPressStart": {
+          "name": "onPressStart",
+          "description": "Handler that is called when a press interaction starts.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "onPressEnd": {
+          "name": "onPressEnd",
+          "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "onPressChange": {
+          "name": "onPressChange",
+          "description": "Handler that is called when the press state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isPressed: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isPressed: boolean) => void"
+            }
+          }
+        },
+        "onPressUp": {
+          "name": "onPressUp",
+          "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

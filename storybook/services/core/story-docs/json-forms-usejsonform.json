@@ -1,0 +1,30 @@
+{
+  "components": {
+    "json-forms-usejsonform": {
+      "id": "json-forms-usejsonform",
+      "name": "UseJsonFormDemo",
+      "path": "./packages/jsonforms/src/stories/UseJsonForm.stories.tsx",
+      "import": "import { Button, Flex, Text } from '@atomicjolt/atomic-elements';\nimport { JsonForms } from '@jsonforms/react';",
+      "stories": {
+        "json-forms-usejsonform--example": {
+          "id": "json-forms-usejsonform--example",
+          "name": "Example",
+          "snippet": "const Example = () => <UseJsonFormDemo />;",
+          "template": [
+            "const Example = () => <UseJsonFormDemo",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

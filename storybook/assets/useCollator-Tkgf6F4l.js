@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t,t as n}from"./context-Dg7Loue_.js";function r(e){let{locale:t}=n(),r=t+(e?Object.entries(e).sort((e,t)=>e[0]<t[0]?-1:1).join():``);if(i.has(r))return i.get(r);let a=new Intl.Collator(t,e);return i.set(r,a),a}var i;function a(){return(a=e((()=>{t(),i=new Map})))()}export{a as n,r as t};

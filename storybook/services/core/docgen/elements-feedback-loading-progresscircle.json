@@ -1,0 +1,529 @@
+{
+  "components": {
+    "elements-feedback-loading-progresscircle": {
+      "id": "elements-feedback-loading-progresscircle",
+      "path": "./packages/atomic-elements/src/components/Feedback/ProgressCircle/ProgressCircle.stories.tsx",
+      "name": "ProgressCircle",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ProgressCircle",
+        "exportName": "ProgressCircle",
+        "filePath": "packages/atomic-elements/src/components/Feedback/ProgressCircle/index.tsx",
+        "props": {
+          "showValueLabel": {
+            "name": "showValueLabel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether or not to display a label in the center of the circle representing the value",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressCircleProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/ProgressCircle/ProgressCircle.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressCircleProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/ProgressCircle/ProgressCircle.component.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The current value (controlled).",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ProgressBaseProps",
+              "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBaseProps",
+                "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+              }
+            ]
+          },
+          "minValue": {
+            "name": "minValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The smallest value allowed for the input.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ProgressBaseProps",
+              "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBaseProps",
+                "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+              }
+            ]
+          },
+          "maxValue": {
+            "name": "maxValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The largest value allowed for the input.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "ProgressBaseProps",
+              "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBaseProps",
+                "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+              }
+            ]
+          },
+          "formatOptions": {
+            "name": "formatOptions",
+            "required": false,
+            "type": {
+              "name": "NumberFormatOptions"
+            },
+            "description": "The display format of the value label.",
+            "defaultValue": {
+              "value": "{style: 'percent'}"
+            },
+            "parent": {
+              "name": "ProgressBarBaseProps",
+              "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarBaseProps",
+                "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+              }
+            ]
+          },
+          "valueLabel": {
+            "name": "valueLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content to display as the value's label (e.g. 1 of 4).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarBaseProps",
+              "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarBaseProps",
+                "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+              }
+            ]
+          },
+          "isIndeterminate": {
+            "name": "isIndeterminate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether presentation is indeterminate when progress isn't known.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "node_modules/@react-types/progress/src/index.d.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "showValueLabel": {
+          "name": "showValueLabel",
+          "description": "Whether or not to display a label in the center of the circle representing the value",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The current value (controlled).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "minValue": {
+          "name": "minValue",
+          "description": "The smallest value allowed for the input.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "maxValue": {
+          "name": "maxValue",
+          "description": "The largest value allowed for the input.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "formatOptions": {
+          "name": "formatOptions",
+          "description": "The display format of the value label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "NumberFormatOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "NumberFormatOptions"
+            },
+            "defaultValue": {
+              "summary": "{ style: 'percent' }"
+            }
+          }
+        },
+        "valueLabel": {
+          "name": "valueLabel",
+          "description": "The content to display as the value's label (e.g. 1 of 4).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isIndeterminate": {
+          "name": "isIndeterminate",
+          "description": "Whether presentation is indeterminate when progress isn't known.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

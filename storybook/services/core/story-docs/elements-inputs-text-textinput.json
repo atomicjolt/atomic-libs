@@ -1,0 +1,109 @@
+{
+  "components": {
+    "elements-inputs-text-textinput": {
+      "id": "elements-inputs-text-textinput",
+      "name": "TextInput",
+      "path": "./packages/atomic-elements/src/components/Inputs/TextInput/TextInput.stories.tsx",
+      "import": "import { TextInput } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-text-textinput--primary": {
+          "id": "elements-inputs-text-textinput--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <TextInput label=\"Text input label\" />;",
+          "template": [
+            "const Primary = () => <TextInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Text input label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-inputs-text-textinput--floating": {
+          "id": "elements-inputs-text-textinput--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => (\n  <TextInput label=\"Text input label\" variant=\"floating\" />\n);",
+          "template": [
+            "const Floating = () => (\n  <TextInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Text input label\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"floating\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "elements-inputs-text-textinput--loading": {
+          "id": "elements-inputs-text-textinput--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <TextInput label=\"Text input label\" isLoading loadingLabel=\"Loading\" />\n);",
+          "template": [
+            "const Loading = () => (\n  <TextInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Text input label\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

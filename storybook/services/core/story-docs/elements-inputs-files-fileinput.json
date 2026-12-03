@@ -1,0 +1,180 @@
+{
+  "components": {
+    "elements-inputs-files-fileinput": {
+      "id": "elements-inputs-files-fileinput",
+      "name": "FileInput",
+      "path": "./packages/atomic-elements/src/components/Inputs/FileInput/FileInput.stories.tsx",
+      "import": "import { FileInput } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-files-fileinput--primary": {
+          "id": "elements-inputs-files-fileinput--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <FileInput label=\"Choose a file...\" />;",
+          "template": [
+            "const Primary = () => <FileInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Choose a file...\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-inputs-files-fileinput--with-file": {
+          "id": "elements-inputs-files-fileinput--with-file",
+          "name": "With File",
+          "snippet": "const WithFile = () => (\n  <FileInput label=\"Choose a file...\" file={new File([\"test\"], \"test.txt\")} />\n);",
+          "template": [
+            "const WithFile = () => (\n  <FileInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Choose a file...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "file",
+              "text": " file={new File([\"test\"], \"test.txt\")}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "file"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "elements-inputs-files-fileinput--with-error": {
+          "id": "elements-inputs-files-fileinput--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <FileInput label=\"Choose a file...\" isInvalid error=\"Please choose a file\" />\n);",
+          "template": [
+            "const WithError = () => (\n  <FileInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Choose a file...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": " isInvalid",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error=\"Please choose a file\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isInvalid",
+                "error"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "elements-inputs-files-fileinput--disabled": {
+          "id": "elements-inputs-files-fileinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <FileInput label=\"Choose a file...\" isDisabled />;",
+          "template": [
+            "const Disabled = () => <FileInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Choose a file...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": " isDisabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isDisabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-inputs-files-fileinput--loading": {
+          "id": "elements-inputs-files-fileinput--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <FileInput label=\"Choose a file...\" isLoading loadingLabel=\"Loading\" />\n);",
+          "template": [
+            "const Loading = () => (\n  <FileInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Choose a file...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

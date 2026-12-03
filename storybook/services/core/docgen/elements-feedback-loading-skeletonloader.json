@@ -1,0 +1,201 @@
+{
+  "components": {
+    "elements-feedback-loading-skeletonloader": {
+      "id": "elements-feedback-loading-skeletonloader",
+      "path": "./packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.stories.tsx",
+      "name": "SkeletonLoader",
+      "description": "Renders a skeleton loader component. This component is used to show a loading state for a component.\n\nYou provide svg elements as children to the component and it will animate a gradient over the top of them.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "SkeletonLoader",
+        "exportName": "SkeletonLoader",
+        "filePath": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/index.tsx",
+        "props": {
+          "isAnimated": {
+            "name": "isAnimated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether or not to animate the skeleton",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
+          "gradientRatio": {
+            "name": "gradientRatio",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Width of the animated gradient with respect to the viewBox width",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Length in seconds that the animation should take",
+            "defaultValue": {
+              "value": "1.2"
+            },
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Used to describe the element for accessibility",
+            "defaultValue": {
+              "value": "\"\""
+            },
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "defaultValue": null,
+            "parent": {
+              "name": "HasClassName",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasClassName",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isAnimated": {
+          "name": "isAnimated",
+          "description": "Whether or not to animate the skeleton",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "gradientRatio": {
+          "name": "gradientRatio",
+          "description": "Width of the animated gradient with respect to the viewBox width",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Length in seconds that the animation should take",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1.2"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Used to describe the element for accessibility",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"\""
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Argument | Argument[]"
+          },
+          "table": {
+            "type": {
+              "summary": "Argument | Argument[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

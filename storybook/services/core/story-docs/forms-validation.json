@@ -1,0 +1,37 @@
+{
+  "components": {
+    "forms-validation": {
+      "id": "forms-validation",
+      "name": "Validation",
+      "path": "./packages/forms/lib/stories/Validation.stories.tsx",
+      "import": "import { Form } from '@atomicjolt/forms';",
+      "stories": {
+        "forms-validation--required": {
+          "id": "forms-validation--required",
+          "name": "Required",
+          "snippet": "const Required = function Render({ mode }) {\n  return (\n    <Form mode={mode} onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"name\"\n        label=\"Name\"\n        isRequired=\"Name is required\"\n      />\n      <Form.CustomSelect\n        name=\"role\"\n        label=\"Role\"\n        placeholder=\"Choose a role\"\n        isRequired=\"Pick a role\"\n      >\n        <Form.Item id=\"teacher\">Teacher</Form.Item>\n        <Form.Item id=\"student\">Student</Form.Item>\n      </Form.CustomSelect>\n      <Form.CheckBox name=\"terms\" isRequired=\"You must accept the terms\">\n        I accept the terms\n      </Form.CheckBox>\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};",
+          "template": [
+            "const Required = function Render({ mode }) {\n  return (\n    <Form mode={mode} onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"name\"\n        label=\"Name\"\n        isRequired=\"Name is required\"\n      />\n      <Form.CustomSelect\n        name=\"role\"\n        label=\"Role\"\n        placeholder=\"Choose a role\"\n        isRequired=\"Pick a role\"\n      >\n        <Form.Item id=\"teacher\">Teacher</Form.Item>\n        <Form.Item id=\"student\">Student</Form.Item>\n      </Form.CustomSelect>\n      <Form.CheckBox name=\"terms\" isRequired=\"You must accept the terms\">\n        I accept the terms\n      </Form.CheckBox>\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};"
+          ]
+        },
+        "forms-validation--rules": {
+          "id": "forms-validation--rules",
+          "name": "Rules",
+          "snippet": "const Rules = function Render({ mode }) {\n  return (\n    <Form mode={mode} onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"username\"\n        label=\"Username\"\n        message=\"3–16 lowercase letters or numbers\"\n        minLength={{ value: 3, message: \"At least 3 characters\" }}\n        maxLength={{ value: 16, message: \"At most 16 characters\" }}\n        pattern={{\n          value: /^[a-z0-9]*$/,\n          message: \"Only lowercase letters and numbers\",\n        }}\n      />\n      <Form.NumberInput\n        name=\"age\"\n        label=\"Age\"\n        minValue={{ value: 13, message: \"You must be 13 or older\" }}\n        maxValue={{ value: 120, message: \"That doesn't look right\" }}\n      />\n      <Form.TextInput\n        name=\"email\"\n        label=\"Email\"\n        validate={(value?: string) =>\n          !value ||\n          value.endsWith(\".edu\") ||\n          \"Use your school email (ending in .edu)\"\n        }\n      />\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};",
+          "template": [
+            "const Rules = function Render({ mode }) {\n  return (\n    <Form mode={mode} onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"username\"\n        label=\"Username\"\n        message=\"3–16 lowercase letters or numbers\"\n        minLength={{ value: 3, message: \"At least 3 characters\" }}\n        maxLength={{ value: 16, message: \"At most 16 characters\" }}\n        pattern={{\n          value: /^[a-z0-9]*$/,\n          message: \"Only lowercase letters and numbers\",\n        }}\n      />\n      <Form.NumberInput\n        name=\"age\"\n        label=\"Age\"\n        minValue={{ value: 13, message: \"You must be 13 or older\" }}\n        maxValue={{ value: 120, message: \"That doesn't look right\" }}\n      />\n      <Form.TextInput\n        name=\"email\"\n        label=\"Email\"\n        validate={(value?: string) =>\n          !value ||\n          value.endsWith(\".edu\") ||\n          \"Use your school email (ending in .edu)\"\n        }\n      />\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};"
+          ]
+        },
+        "forms-validation--cross-field": {
+          "id": "forms-validation--cross-field",
+          "name": "Cross Field",
+          "snippet": "const CrossField = function Render({ mode }) {\n  return (\n    <Form mode={mode} onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"password\"\n        label=\"Password\"\n        type=\"password\"\n        isRequired=\"Enter a password\"\n        deps={[\"confirm\"]}\n      />\n      <Form.TextInput\n        name=\"confirm\"\n        label=\"Confirm password\"\n        type=\"password\"\n        validate={(value: string | undefined, values) =>\n          value === values.password || \"Passwords don't match\"\n        }\n      />\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};",
+          "template": [
+            "const CrossField = function Render({ mode }) {\n  return (\n    <Form mode={mode} onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"password\"\n        label=\"Password\"\n        type=\"password\"\n        isRequired=\"Enter a password\"\n        deps={[\"confirm\"]}\n      />\n      <Form.TextInput\n        name=\"confirm\"\n        label=\"Confirm password\"\n        type=\"password\"\n        validate={(value: string | undefined, values) =>\n          value === values.password || \"Passwords don't match\"\n        }\n      />\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

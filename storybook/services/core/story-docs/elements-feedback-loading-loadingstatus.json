@@ -1,0 +1,357 @@
+{
+  "components": {
+    "elements-feedback-loading-loadingstatus": {
+      "id": "elements-feedback-loading-loadingstatus",
+      "name": "LoadingStatus",
+      "path": "./packages/atomic-elements/src/components/Feedback/LoadingStatus/LoadingStatus.stories.tsx",
+      "import": "import { Button, Flex, Loading, LoadingStatus, SpinnerLoader, Text } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-loading-loadingstatus--primary": {
+          "id": "elements-feedback-loading-loadingstatus--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <LoadingStatus isLoading loadingMessage=\"Loading...\">\n    <Text $size=\"4\">This is the content</Text>\n  </LoadingStatus>\n);",
+          "template": [
+            "const Primary = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingMessage",
+              "text": " loadingMessage=\"Loading...\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingMessage",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text $size=\"4\">This is the content</Text>",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "While `isLoading` is true, a loader shows instead of the children, with\n`loadingMessage` beneath it. Turn off `isLoading` to see the children."
+        },
+        "elements-feedback-loading-loadingstatus--error": {
+          "id": "elements-feedback-loading-loadingstatus--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <LoadingStatus error=\"An error occurred\">\n    <Text $size=\"4\">This is the content</Text>\n  </LoadingStatus>\n);",
+          "template": [
+            "const Error = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": " error=\"An error occurred\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "error",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text $size=\"4\">This is the content</Text>",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "When `error` is set, an `ErrorBanner` containing it shows instead of the\nchildren. `error` is checked first, so it shows even while `isLoading`."
+        },
+        "elements-feedback-loading-loadingstatus--with-data": {
+          "id": "elements-feedback-loading-loadingstatus--with-data",
+          "name": "With Data",
+          "snippet": "const WithData = () => (\n  <LoadingStatus data=\"This is the data!\">\n    {(data: any) => <Text $size=\"4\">{data}</Text>}\n  </LoadingStatus>\n);",
+          "template": [
+            "const WithData = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": " data=\"This is the data!\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {(data: any) => <Text $size=\"4\">{data}</Text>}",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "To render something that depends on loaded data, pass the data as `data`\nand `children` as a function. The function receives the data, and is only\ncalled once loading has finished, so it never sees missing data."
+        },
+        "elements-feedback-loading-loadingstatus--no-data-fallback": {
+          "id": "elements-feedback-loading-loadingstatus--no-data-fallback",
+          "name": "No Data Fallback",
+          "snippet": "const NoDataFallback = () => (\n  <LoadingStatus\n    data={null}\n    fallback={<Text $size=\"4\" $color=\"error-clr\">\n      No data available\n    </Text>}\n  >\n    {(data: any) => <Text $size=\"4\">{data}</Text>}\n  </LoadingStatus>\n);",
+          "template": [
+            "const NoDataFallback = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={null}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": "\n    fallback={<Text $size=\"4\" $color=\"error-clr\">\n      No data available\n    </Text>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "data",
+                "fallback",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {(data: any) => <Text $size=\"4\">{data}</Text>}",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "When `data` is `null`, `fallback` renders instead of the children, for\nexample when a request finished but found nothing."
+        },
+        "elements-feedback-loading-loadingstatus--inside-loading": {
+          "id": "elements-feedback-loading-loadingstatus--inside-loading",
+          "name": "Inside Loading",
+          "snippet": "const InsideLoading = function InsideLoadingStory() {\n  const [isLoading, setIsLoading] = useState(true);\n  return (\n    <Flex $direction=\"column\" $align=\"center\" $gap=\"4\">\n      <Button onPress={() => setIsLoading(!isLoading)}>\n        {isLoading ? \"Finish loading\" : \"Start loading\"}\n      </Button>\n      <Loading isLoading={isLoading}>\n        <Flex $gap=\"6\">\n          <LoadingStatus>\n            <Text $size=\"4\">Profile</Text>\n          </LoadingStatus>\n          <LoadingStatus>\n            <Text $size=\"4\">Settings</Text>\n          </LoadingStatus>\n        </Flex>\n      </Loading>\n    </Flex>\n  );\n};",
+          "template": [
+            "const InsideLoading = function InsideLoadingStory() {\n  const [isLoading, setIsLoading] = useState(true);\n  return (\n    <Flex $direction=\"column\" $align=\"center\" $gap=\"4\">\n      <Button onPress={() => setIsLoading(!isLoading)}>\n        {isLoading ? \"Finish loading\" : \"Start loading\"}\n      </Button>\n      <Loading isLoading={isLoading}>\n        <Flex $gap=\"6\">\n          <LoadingStatus>\n            <Text $size=\"4\">Profile</Text>\n          </LoadingStatus>\n          <LoadingStatus>\n            <Text $size=\"4\">Settings</Text>\n          </LoadingStatus>\n        </Flex>\n      </Loading>\n    </Flex>\n  );\n};"
+          ],
+          "description": "Without `isLoading`, a `LoadingStatus` follows the nearest `<Loading>`, so\none provider can drive several sections. A `LoadingStatus` with its own\n`isLoading` ignores the provider."
+        },
+        "elements-feedback-loading-loadingstatus--inline-loading": {
+          "id": "elements-feedback-loading-loadingstatus--inline-loading",
+          "name": "Inline Loading",
+          "snippet": "const InlineLoading = () => (\n  <LoadingStatus\n    isLoading\n    loadingPlacement=\"inline\"\n    loadingOrientation=\"horizontal\"\n    loadingMessage=\"Saving...\"\n  >\n    <Text $size=\"4\">Saved</Text>\n  </LoadingStatus>\n);",
+          "template": [
+            "const InlineLoading = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingPlacement",
+              "text": "\n    loadingPlacement=\"inline\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingOrientation",
+              "text": "\n    loadingOrientation=\"horizontal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingMessage",
+              "text": "\n    loadingMessage=\"Saving...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingPlacement",
+                "loadingOrientation",
+                "loadingMessage",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text $size=\"4\">Saved</Text>",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "`loadingPlacement=\"inline\"` keeps the loader in the flow of the content,\nand `loadingOrientation=\"horizontal\"` puts the message beside it: for a\nsmall status next to other content rather than a centered block."
+        },
+        "elements-feedback-loading-loadingstatus--customize-loading-state": {
+          "id": "elements-feedback-loading-loadingstatus--customize-loading-state",
+          "name": "Customize Loading State",
+          "snippet": "const CustomizeLoadingState = () => (\n  <LoadingStatus\n    isLoading\n    renderLoading={<SpinnerLoader aria-label=\"Loading\" />}\n  >\n    <Text $size=\"4\">This is the content</Text>\n  </LoadingStatus>\n);",
+          "template": [
+            "const CustomizeLoadingState = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderLoading",
+              "text": "\n    renderLoading={<SpinnerLoader aria-label=\"Loading\" />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "renderLoading",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text $size=\"4\">This is the content</Text>",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "`renderLoading` replaces the loader. An element, like this one, renders as\nis. A component receives the loading props (`aria-label`, `message`,\n`placement`, `orientation`), so `loadingMessage` and `loadingLabel` only\napply to a component."
+        },
+        "elements-feedback-loading-loadingstatus--custom-loader-component": {
+          "id": "elements-feedback-loading-loadingstatus--custom-loader-component",
+          "name": "Custom Loader Component",
+          "snippet": "const CustomLoaderComponent = () => (\n  <LoadingStatus\n    isLoading\n    loadingMessage=\"Fetching results...\"\n    renderLoading={SpinnerLoader}\n  >\n    <Text $size=\"4\">This is the content</Text>\n  </LoadingStatus>\n);",
+          "template": [
+            "const CustomLoaderComponent = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingMessage",
+              "text": "\n    loadingMessage=\"Fetching results...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderLoading",
+              "text": "\n    renderLoading={SpinnerLoader}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingMessage",
+                "renderLoading",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text $size=\"4\">This is the content</Text>",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "Pass a component to `renderLoading`, like `SpinnerLoader` here, and it\nreceives the loading props, so `loadingMessage` and the placement props\nstill apply."
+        },
+        "elements-feedback-loading-loadingstatus--customize-error-state": {
+          "id": "elements-feedback-loading-loadingstatus--customize-error-state",
+          "name": "Customize Error State",
+          "snippet": "const CustomizeErrorState = () => (\n  <LoadingStatus\n    error=\"An error occurred\"\n    renderError={<Text $size=\"4\" $color=\"error-clr\" $weight=\"bold\">\n      Error!\n    </Text>}\n  >\n    <Text $size=\"4\">This is the content</Text>\n  </LoadingStatus>\n);",
+          "template": [
+            "const CustomizeErrorState = () => (\n  <LoadingStatus",
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"An error occurred\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderError",
+              "text": "\n    renderError={<Text $size=\"4\" $color=\"error-clr\" $weight=\"bold\">\n      Error!\n    </Text>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "error",
+                "renderError",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text $size=\"4\">This is the content</Text>",
+              "space": "\n    "
+            },
+            "\n  </LoadingStatus>\n);"
+          ],
+          "description": "`renderError` replaces the error banner. An element, like this one, renders\nas is. A component receives `{ error }`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

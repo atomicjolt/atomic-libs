@@ -1,0 +1,38 @@
+{
+  "components": {
+    "elements-fields-parts-message": {
+      "id": "elements-fields-parts-message",
+      "name": "Message",
+      "path": "./packages/atomic-elements/src/components/Fields/Atoms/Message/Message.stories.tsx",
+      "import": "import { Message } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-parts-message--primary": {
+          "id": "elements-fields-parts-message--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Message>Message</Message>;",
+          "template": [
+            "const Primary = () => <Message",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Message"
+            },
+            "</Message>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,487 @@
+{
+  "components": {
+    "elements-layout-scrollarea": {
+      "id": "elements-layout-scrollarea",
+      "path": "./packages/atomic-elements/src/components/Layout/ScrollArea/ScrollArea.stories.tsx",
+      "name": "ScrollArea",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ScrollArea",
+        "exportName": "ScrollArea",
+        "filePath": "packages/atomic-elements/src/components/Layout/ScrollArea/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "ScrollArea.Viewport": {
+          "name": "ScrollArea.Viewport",
+          "path": "./packages/atomic-elements/src/components/Layout/ScrollArea/index.tsx",
+          "import": "import { ScrollArea } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ScrollArea.Viewport",
+            "exportName": "ScrollArea",
+            "filePath": "packages/atomic-elements/src/components/Layout/ScrollArea/index.tsx",
+            "props": {
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<never>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        },
+        "ScrollArea.Bar": {
+          "name": "ScrollArea.Bar",
+          "path": "./packages/atomic-elements/src/components/Layout/ScrollArea/index.tsx",
+          "import": "import { ScrollArea } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "ScrollArea.Bar",
+            "exportName": "ScrollArea",
+            "filePath": "packages/atomic-elements/src/components/Layout/ScrollArea/index.tsx",
+            "props": {
+              "orientation": {
+                "name": "orientation",
+                "required": true,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"horizontal\" | \"vertical\"",
+                  "value": [
+                    {
+                      "value": "\"horizontal\""
+                    },
+                    {
+                      "value": "\"vertical\""
+                    }
+                  ]
+                },
+                "description": "Which axis of the viewport the scrollbar controls.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ScrollbarProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ScrollbarProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                  }
+                ]
+              },
+              "size": {
+                "name": "size",
+                "required": false,
+                "type": {
+                  "name": "SuggestStrings<\"auto\" | \"viewport\"> | undefined"
+                },
+                "description": "Length of the scrollbar: `viewport` matches the viewport, `auto` sizes to\nits content, or pass a CSS length.",
+                "defaultValue": {
+                  "value": "\"viewport\""
+                },
+                "parent": {
+                  "name": "ScrollbarProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ScrollbarProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                  }
+                ]
+              },
+              "show": {
+                "name": "show",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"always\" | \"auto\"",
+                  "value": [
+                    {
+                      "value": "\"always\""
+                    },
+                    {
+                      "value": "\"auto\""
+                    }
+                  ]
+                },
+                "description": "`auto` hides the scrollbar when the viewport can't scroll; `always` keeps\nit visible.",
+                "defaultValue": {
+                  "value": "\"auto\""
+                },
+                "parent": {
+                  "name": "ScrollbarProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ScrollbarProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                  }
+                ]
+              },
+              "reserveSpace": {
+                "name": "reserveSpace",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Keep the space of a hidden scrollbar, so the layout doesn't shift when it\nappears.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "ScrollbarProps",
+                  "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ScrollbarProps",
+                    "fileName": "packages/atomic-elements/src/components/Layout/ScrollArea/components/Scrollbar.tsx"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "orientation": {
+              "name": "orientation",
+              "description": "Which axis of the viewport the scrollbar controls.",
+              "type": {
+                "required": true,
+                "raw": "\"horizontal\" | \"vertical\"",
+                "name": "enum",
+                "value": [
+                  "horizontal",
+                  "vertical"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"horizontal\" | \"vertical\""
+                }
+              }
+            },
+            "size": {
+              "name": "size",
+              "description": "Length of the scrollbar: `viewport` matches the viewport, `auto` sizes to\nits content, or pass a CSS length.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "SuggestStrings<\"auto\" | \"viewport\"> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "SuggestStrings<\"auto\" | \"viewport\"> | undefined"
+                },
+                "defaultValue": {
+                  "summary": "\"viewport\""
+                }
+              }
+            },
+            "show": {
+              "name": "show",
+              "description": "`auto` hides the scrollbar when the viewport can't scroll; `always` keeps\nit visible.",
+              "type": {
+                "required": false,
+                "raw": "\"always\" | \"auto\"",
+                "name": "enum",
+                "value": [
+                  "always",
+                  "auto"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"always\" | \"auto\""
+                },
+                "defaultValue": {
+                  "summary": "\"auto\""
+                }
+              }
+            },
+            "reserveSpace": {
+              "name": "reserveSpace",
+              "description": "Keep the space of a hidden scrollbar, so the layout doesn't shift when it\nappears.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

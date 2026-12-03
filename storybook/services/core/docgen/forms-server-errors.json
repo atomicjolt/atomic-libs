@@ -1,0 +1,14 @@
+{
+  "components": {
+    "forms-server-errors": {
+      "id": "forms-server-errors",
+      "path": "./packages/forms/lib/stories/ServerErrors.stories.tsx",
+      "name": "ServerErrors",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n\n./packages/forms/lib/stories/ServerErrors.stories.tsx:\nimport preview from \"#.storybook/preview\";\nimport { ServerErrorsExample } from \"./examples/ServerErrorsExample.js\";\nimport source from \"./examples/ServerErrorsExample.tsx?raw\";\nimport {\n  DOCS_URL,\n  exampleSource,\n  FormsDocsPage,\n  useStorySubmit,\n  withSubmittedValues,\n} from \"./FormStory.js\";\n\nconst meta = preview.meta({\n  title: \"Server Errors\",\n  decorators: [withSubmittedValues],\n  parameters: {\n    docs: {\n      page: FormsDocsPage,\n      description: {\n        component:\n          \"Errors from your API go on fields with `setError`, and clear when the field is edited \" +\n          \"and re-validated. Try the username `admin`, which this fake API says is taken. \" +\n          `See [Usage](${DOCS_URL}/Usage).`,\n      },\n    },\n  },\n});\n\nexport const ServerErrors = meta.story({\n  render: function Render() {\n    return <ServerErrorsExample onSubmit={useStorySubmit()} />;\n  },\n  parameters: { docs: exampleSource(source) },\n});\n"
+      }
+    }
+  }
+}

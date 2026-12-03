@@ -1,0 +1,91 @@
+{
+  "components": {
+    "elements-actions-iconbutton": {
+      "id": "elements-actions-iconbutton",
+      "name": "IconButton",
+      "path": "./packages/atomic-elements/src/components/Buttons/IconButton/IconButton.stories.tsx",
+      "import": "import { IconButton } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-actions-iconbutton--primary": {
+          "id": "elements-actions-iconbutton--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <IconButton icon=\"more_vert\" aria-label=\"More options\" />;",
+          "template": [
+            "const Primary = () => <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"more_vert\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"More options\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-actions-iconbutton--loading": {
+          "id": "elements-actions-iconbutton--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <IconButton\n    icon=\"more_vert\"\n    aria-label=\"More options\"\n    isLoading\n    loadingLabel=\"Loading...\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <IconButton",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"more_vert\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"More options\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n    loadingLabel=\"Loading...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "aria-label",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

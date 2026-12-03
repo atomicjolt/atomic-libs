@@ -1,0 +1,311 @@
+{
+  "components": {
+    "elements-formatting-formatduration": {
+      "id": "elements-formatting-formatduration",
+      "path": "./packages/atomic-elements/src/components/Format/FormatDuration/FormatDuration.stories.tsx",
+      "name": "FormatDuration",
+      "description": "Formats a given duration in seconds into a human-readable string.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormatDuration",
+        "exportName": "FormatDuration",
+        "filePath": "packages/atomic-elements/src/components/Format/FormatDuration/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number | null | undefined"
+            },
+            "description": "The duration to format, in seconds. When `null` or `undefined`, `fallback` is rendered instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatDurationProps",
+              "fileName": "packages/atomic-elements/src/components/Format/FormatDuration/FormatDuration.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FormatDurationProps",
+                "fileName": "packages/atomic-elements/src/components/Format/FormatDuration/FormatDuration.component.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "FormatterChildren<string>"
+            },
+            "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered when `value` is `null` or `undefined`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "minUnit": {
+            "name": "minUnit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"year\" | \"month\" | \"week\" | \"day\" | \"hour\" | \"minute\" | \"second\"",
+              "value": [
+                {
+                  "value": "\"year\""
+                },
+                {
+                  "value": "\"month\""
+                },
+                {
+                  "value": "\"week\""
+                },
+                {
+                  "value": "\"day\""
+                },
+                {
+                  "value": "\"hour\""
+                },
+                {
+                  "value": "\"minute\""
+                },
+                {
+                  "value": "\"second\""
+                }
+              ]
+            },
+            "description": "The smallest unit to display\nIf the duration is smaller than this unit, it will output \"0 \\<unit\\>\"",
+            "defaultValue": {
+              "value": "\"second\""
+            },
+            "parent": {
+              "name": "FormatDurationOptions",
+              "fileName": "packages/atomic-elements/src/hooks/useDurationFormatter.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatDurationOptions",
+                "fileName": "packages/atomic-elements/src/hooks/useDurationFormatter.ts"
+              }
+            ]
+          },
+          "maxUnit": {
+            "name": "maxUnit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"year\" | \"month\" | \"week\" | \"day\" | \"hour\" | \"minute\" | \"second\"",
+              "value": [
+                {
+                  "value": "\"year\""
+                },
+                {
+                  "value": "\"month\""
+                },
+                {
+                  "value": "\"week\""
+                },
+                {
+                  "value": "\"day\""
+                },
+                {
+                  "value": "\"hour\""
+                },
+                {
+                  "value": "\"minute\""
+                },
+                {
+                  "value": "\"second\""
+                }
+              ]
+            },
+            "description": "The largest unit to display",
+            "defaultValue": {
+              "value": "\"year\""
+            },
+            "parent": {
+              "name": "FormatDurationOptions",
+              "fileName": "packages/atomic-elements/src/hooks/useDurationFormatter.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatDurationOptions",
+                "fileName": "packages/atomic-elements/src/hooks/useDurationFormatter.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"long\" | \"short\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "The style of the duration\n- long: \"1 year 2 months 3 weeks 4 days 5 hours 6 minutes 7 seconds\"\n- short: \"1 yr 2 mo 3 wk 4 days 5 hr 6 min 7 sec\"\n- narrow: \"1y 2mo 3w 4d 5h 6m 7s\"",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatDurationOptions",
+              "fileName": "packages/atomic-elements/src/hooks/useDurationFormatter.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatDurationOptions",
+                "fileName": "packages/atomic-elements/src/hooks/useDurationFormatter.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The duration to format, in seconds. When `null` or `undefined`, `fallback` is rendered instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormatterChildren<string>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormatterChildren<string>"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Rendered when `value` is `null` or `undefined`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "minUnit": {
+          "name": "minUnit",
+          "description": "The smallest unit to display\nIf the duration is smaller than this unit, it will output \"0 \\<unit\\>\"",
+          "type": {
+            "required": false,
+            "raw": "\"year\" | \"month\" | \"week\" | \"day\" | \"hour\" | \"minute\" | \"second\"",
+            "name": "enum",
+            "value": [
+              "year",
+              "month",
+              "week",
+              "day",
+              "hour",
+              "minute",
+              "second"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"year\" | \"month\" | \"week\" | \"day\" | \"hour\" | \"minute\" | \"second\""
+            },
+            "defaultValue": {
+              "summary": "\"second\""
+            }
+          }
+        },
+        "maxUnit": {
+          "name": "maxUnit",
+          "description": "The largest unit to display",
+          "type": {
+            "required": false,
+            "raw": "\"year\" | \"month\" | \"week\" | \"day\" | \"hour\" | \"minute\" | \"second\"",
+            "name": "enum",
+            "value": [
+              "year",
+              "month",
+              "week",
+              "day",
+              "hour",
+              "minute",
+              "second"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"year\" | \"month\" | \"week\" | \"day\" | \"hour\" | \"minute\" | \"second\""
+            },
+            "defaultValue": {
+              "summary": "\"year\""
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "The style of the duration\n- long: \"1 year 2 months 3 weeks 4 days 5 hours 6 minutes 7 seconds\"\n- short: \"1 yr 2 mo 3 wk 4 days 5 hr 6 min 7 sec\"\n- narrow: \"1y 2mo 3w 4d 5h 6m 7s\"",
+          "type": {
+            "required": false,
+            "raw": "\"long\" | \"short\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "long",
+              "short",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"long\" | \"short\" | \"narrow\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

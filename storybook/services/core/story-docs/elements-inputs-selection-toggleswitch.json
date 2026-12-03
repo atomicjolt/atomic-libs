@@ -1,0 +1,176 @@
+{
+  "components": {
+    "elements-inputs-selection-toggleswitch": {
+      "id": "elements-inputs-selection-toggleswitch",
+      "name": "ToggleSwitch",
+      "path": "./packages/atomic-elements/src/components/Inputs/ToggleSwitch/ToggleSwitch.stories.tsx",
+      "import": "import { ToggleSwitch } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-selection-toggleswitch--primary": {
+          "id": "elements-inputs-selection-toggleswitch--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <ToggleSwitch>Toggle switch</ToggleSwitch>;",
+          "template": [
+            "const Primary = () => <ToggleSwitch",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Toggle switch"
+            },
+            "</ToggleSwitch>;"
+          ]
+        },
+        "elements-inputs-selection-toggleswitch--selected": {
+          "id": "elements-inputs-selection-toggleswitch--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => (\n  <ToggleSwitch defaultSelected>\n    Toggle switch\n  </ToggleSwitch>\n);",
+          "template": [
+            "const Selected = () => (\n  <ToggleSwitch",
+            {
+              "kind": "attr",
+              "arg": "defaultSelected",
+              "text": " defaultSelected",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultSelected",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Toggle switch",
+              "space": "\n    "
+            },
+            "\n  </ToggleSwitch>\n);"
+          ]
+        },
+        "elements-inputs-selection-toggleswitch--disabled": {
+          "id": "elements-inputs-selection-toggleswitch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <ToggleSwitch isDisabled>Toggle switch</ToggleSwitch>;",
+          "template": [
+            "const Disabled = () => <ToggleSwitch",
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": " isDisabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isDisabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Toggle switch"
+            },
+            "</ToggleSwitch>;"
+          ]
+        },
+        "elements-inputs-selection-toggleswitch--children-on-right": {
+          "id": "elements-inputs-selection-toggleswitch--children-on-right",
+          "name": "Children On Right",
+          "snippet": "const ChildrenOnRight = () => (\n  <ToggleSwitch childrenPosition=\"right\">\n    Toggle switch\n  </ToggleSwitch>\n);",
+          "template": [
+            "const ChildrenOnRight = () => (\n  <ToggleSwitch",
+            {
+              "kind": "attr",
+              "arg": "childrenPosition",
+              "text": " childrenPosition=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "childrenPosition",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Toggle switch",
+              "space": "\n    "
+            },
+            "\n  </ToggleSwitch>\n);"
+          ]
+        },
+        "elements-inputs-selection-toggleswitch--loading": {
+          "id": "elements-inputs-selection-toggleswitch--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <ToggleSwitch isLoading loadingLabel=\"Loading\">\n    Toggle switch\n  </ToggleSwitch>\n);",
+          "template": [
+            "const Loading = () => (\n  <ToggleSwitch",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Toggle switch",
+              "space": "\n    "
+            },
+            "\n  </ToggleSwitch>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

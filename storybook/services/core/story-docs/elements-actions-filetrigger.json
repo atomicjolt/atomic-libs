@@ -1,0 +1,174 @@
+{
+  "components": {
+    "elements-actions-filetrigger": {
+      "id": "elements-actions-filetrigger",
+      "name": "FileTrigger",
+      "path": "./packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.stories.tsx",
+      "import": "import { Button, DropZone, FileTrigger } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-actions-filetrigger--primary": {
+          "id": "elements-actions-filetrigger--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <FileTrigger onSelect={fn()}>\n    <Button>Upload File</Button>\n  </FileTrigger>\n);",
+          "template": [
+            "const Primary = () => (\n  <FileTrigger",
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": " onSelect={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelect",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button>Upload File</Button>",
+              "space": "\n    "
+            },
+            "\n  </FileTrigger>\n);"
+          ]
+        },
+        "elements-actions-filetrigger--allow-multiple-files": {
+          "id": "elements-actions-filetrigger--allow-multiple-files",
+          "name": "Allow Multiple Files",
+          "snippet": "const AllowMultipleFiles = () => (\n  <FileTrigger onSelect={fn()} allowsMultiple>\n    <Button>Upload File</Button>\n  </FileTrigger>\n);",
+          "template": [
+            "const AllowMultipleFiles = () => (\n  <FileTrigger",
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": " onSelect={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "allowsMultiple",
+              "text": " allowsMultiple",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelect",
+                "allowsMultiple",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button>Upload File</Button>",
+              "space": "\n    "
+            },
+            "\n  </FileTrigger>\n);"
+          ]
+        },
+        "elements-actions-filetrigger--with-drag-and-drop": {
+          "id": "elements-actions-filetrigger--with-drag-and-drop",
+          "name": "With Drag And Drop",
+          "snippet": "const WithDragAndDrop = (args) => {\n  // Dropped and selected files go through the same handler.\n  const handleFiles = (files: File[]) => logFiles(files);\n\n  return (\n    <DropZone\n      onDrop={async (e) => {\n        const items = e.items.filter(\n          (item) => item.kind === \"file\"\n        ) as FileDropItem[];\n        handleFiles(await Promise.all(items.map((item) => item.getFile())));\n      }}\n    >\n      {({ isDropTarget }) => (\n        <div style={dropZoneStyle(isDropTarget)}>\n          <FileTrigger\n            {...args}\n            onSelect={(files) => {\n              args.onSelect?.(files);\n              handleFiles(Array.from(files));\n            }}\n          />\n        </div>\n      )}\n    </DropZone>\n  );\n};",
+          "template": [
+            "const WithDragAndDrop = (args) => {\n  // Dropped and selected files go through the same handler.\n  const handleFiles = (files: File[]) => logFiles(files);\n\n  return (\n    <DropZone\n      onDrop={async (e) => {\n        const items = e.items.filter(\n          (item) => item.kind === \"file\"\n        ) as FileDropItem[];\n        handleFiles(await Promise.all(items.map((item) => item.getFile())));\n      }}\n    >\n      {({ isDropTarget }) => (\n        <div style={dropZoneStyle(isDropTarget)}>\n          <FileTrigger\n            {...args}\n            onSelect={(files) => {\n              args.onSelect?.(files);\n              handleFiles(Array.from(files));\n            }}\n          />\n        </div>\n      )}\n    </DropZone>\n  );\n};"
+          ]
+        },
+        "elements-actions-filetrigger--accepted-file-types": {
+          "id": "elements-actions-filetrigger--accepted-file-types",
+          "name": "Accepted File Types",
+          "snippet": "const AcceptedFileTypes = () => (\n  <FileTrigger onSelect={fn()} acceptedFileTypes={[\"image/png\", \"image/jpeg\"]}>\n    <Button>Upload Image</Button>\n  </FileTrigger>\n);",
+          "template": [
+            "const AcceptedFileTypes = () => (\n  <FileTrigger",
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": " onSelect={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "acceptedFileTypes",
+              "text": " acceptedFileTypes={[\"image/png\", \"image/jpeg\"]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelect",
+                "acceptedFileTypes",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button>Upload Image</Button>",
+              "space": "\n    "
+            },
+            "\n  </FileTrigger>\n);"
+          ]
+        },
+        "elements-actions-filetrigger--directories": {
+          "id": "elements-actions-filetrigger--directories",
+          "name": "Directories",
+          "snippet": "const Directories = () => (\n  <FileTrigger onSelect={fn()} accept=\"directories\">\n    <Button>Upload Folder</Button>\n  </FileTrigger>\n);",
+          "template": [
+            "const Directories = () => (\n  <FileTrigger",
+            {
+              "kind": "attr",
+              "arg": "onSelect",
+              "text": " onSelect={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": " accept=\"directories\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelect",
+                "accept",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Button>Upload Folder</Button>",
+              "space": "\n    "
+            },
+            "\n  </FileTrigger>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

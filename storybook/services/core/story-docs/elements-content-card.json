@@ -1,0 +1,127 @@
+{
+  "components": {
+    "elements-content-card": {
+      "id": "elements-content-card",
+      "name": "Card",
+      "path": "./packages/atomic-elements/src/components/Content/Card/Card.stories.tsx",
+      "import": "import { Card, Divider, Flex, IconButton, Text } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-content-card--primary": {
+          "id": "elements-content-card--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Card>\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n</Card>;",
+          "template": [
+            "const Primary = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n</Card>;"
+          ]
+        },
+        "elements-content-card--with-columns": {
+          "id": "elements-content-card--with-columns",
+          "name": "With Columns",
+          "snippet": "const WithColumns = () => <Card>\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Columns>\n    <Card.Panel>\n      <Text $size=\"3\">Column 1</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Column 2</Text>\n    </Card.Panel>\n  </Card.Columns>\n</Card>;",
+          "template": [
+            "const WithColumns = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Columns>\n    <Card.Panel>\n      <Text $size=\"3\">Column 1</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Column 2</Text>\n    </Card.Panel>\n  </Card.Columns>\n</Card>;"
+          ]
+        },
+        "elements-content-card--with-stack": {
+          "id": "elements-content-card--with-stack",
+          "name": "With Stack",
+          "snippet": "const WithStack = () => <Card>\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Stack>\n    <Card.Panel>\n      <Text $size=\"3\">Stack 1</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Stack 2</Text>\n    </Card.Panel>\n  </Card.Stack>\n</Card>;",
+          "template": [
+            "const WithStack = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Stack>\n    <Card.Panel>\n      <Text $size=\"3\">Stack 1</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Stack 2</Text>\n    </Card.Panel>\n  </Card.Stack>\n</Card>;"
+          ]
+        },
+        "elements-content-card--with-grid": {
+          "id": "elements-content-card--with-grid",
+          "name": "With Grid",
+          "snippet": "const WithGrid = () => <Card>\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Grid $columns=\"2\" $rows=\"2\">\n    <Card.Panel>\n      <Text $size=\"3\">Panel 1</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Panel 2</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Panel 3</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Panel 4</Text>\n    </Card.Panel>\n  </Card.Grid>\n</Card>;",
+          "template": [
+            "const WithGrid = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Card.Header>\n    <Card.Title>Card Title</Card.Title>\n  </Card.Header>\n  <Card.Grid $columns=\"2\" $rows=\"2\">\n    <Card.Panel>\n      <Text $size=\"3\">Panel 1</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Panel 2</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Panel 3</Text>\n    </Card.Panel>\n    <Card.Panel>\n      <Text $size=\"3\">Panel 4</Text>\n    </Card.Panel>\n  </Card.Grid>\n</Card>;"
+          ]
+        },
+        "elements-content-card--with-divider": {
+          "id": "elements-content-card--with-divider",
+          "name": "With Divider",
+          "snippet": "const WithDivider = () => <Card>\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n  <Divider />\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n</Card>;",
+          "template": [
+            "const WithDivider = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n  <Divider />\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n</Card>;"
+          ]
+        },
+        "elements-content-card--with-actions": {
+          "id": "elements-content-card--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => <Card>\n  <Card.Header $justify=\"space-between\">\n    <Card.Title>Card Title</Card.Title>\n    <Flex $gap=\"2\">\n      <IconButton icon=\"add\" aria-label=\"Add\" />\n      <IconButton icon=\"delete\" aria-label=\"Delete\" />\n    </Flex>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n</Card>;",
+          "template": [
+            "const WithActions = () => <Card",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Card.Header $justify=\"space-between\">\n    <Card.Title>Card Title</Card.Title>\n    <Flex $gap=\"2\">\n      <IconButton icon=\"add\" aria-label=\"Add\" />\n      <IconButton icon=\"delete\" aria-label=\"Delete\" />\n    </Flex>\n  </Card.Header>\n  <Card.Panel>\n    <Text $size=\"3\">Here is some content within a panel</Text>\n  </Card.Panel>\n</Card>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

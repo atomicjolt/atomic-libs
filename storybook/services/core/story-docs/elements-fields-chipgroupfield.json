@@ -1,0 +1,117 @@
+{
+  "components": {
+    "elements-fields-chipgroupfield": {
+      "id": "elements-fields-chipgroupfield",
+      "name": "ChipGroupField",
+      "path": "./packages/atomic-elements/src/components/Fields/ChipGroupField/ChipGroupField.stories.tsx",
+      "import": "import { Chip, ChipGroupField, ErrorMessage, Label, Message } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-fields-chipgroupfield--primary": {
+          "id": "elements-fields-chipgroupfield--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <ChipGroupField>\n  <Label>Label</Label>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n</ChipGroupField>;",
+          "template": [
+            "const Primary = () => <ChipGroupField",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n</ChipGroupField>;"
+          ]
+        },
+        "elements-fields-chipgroupfield--removable": {
+          "id": "elements-fields-chipgroupfield--removable",
+          "name": "Removable",
+          "snippet": "const Removable = () => <ChipGroupField onRemove={fn()}>\n  <Label>Label</Label>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n</ChipGroupField>;",
+          "template": [
+            "const Removable = () => <ChipGroupField",
+            {
+              "kind": "attr",
+              "arg": "onRemove",
+              "text": " onRemove={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onRemove",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n</ChipGroupField>;"
+          ]
+        },
+        "elements-fields-chipgroupfield--selectable": {
+          "id": "elements-fields-chipgroupfield--selectable",
+          "name": "Selectable",
+          "snippet": "const Selectable = () => <ChipGroupField\n  selectionMode=\"multiple\"\n  defaultSelectedKeys={[\"news\", \"gaming\"]}\n>\n  <Label>Interests</Label>\n  <Message>Pick the topics you want to follow</Message>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n</ChipGroupField>;",
+          "template": [
+            "const Selectable = () => <ChipGroupField",
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n  selectionMode=\"multiple\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelectedKeys",
+              "text": "\n  defaultSelectedKeys={[\"news\", \"gaming\"]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "selectionMode",
+                "defaultSelectedKeys",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Interests</Label>\n  <Message>Pick the topics you want to follow</Message>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n</ChipGroupField>;"
+          ]
+        },
+        "elements-fields-chipgroupfield--invalid": {
+          "id": "elements-fields-chipgroupfield--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <ChipGroupField isInvalid>\n  <Label>Interests</Label>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n  <ErrorMessage>Pick at least one topic</ErrorMessage>\n</ChipGroupField>;",
+          "template": [
+            "const Invalid = () => <ChipGroupField",
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": " isInvalid",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isInvalid",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Interests</Label>\n  <ChipGroupField.List>\n    <Chip id=\"news\">News</Chip>\n    <Chip id=\"travel\">Travel</Chip>\n    <Chip id=\"gaming\">Gaming</Chip>\n    <Chip id=\"shopping\">Shopping</Chip>\n  </ChipGroupField.List>\n  <ErrorMessage>Pick at least one topic</ErrorMessage>\n</ChipGroupField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

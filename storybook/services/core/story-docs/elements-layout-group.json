@@ -1,0 +1,99 @@
+{
+  "components": {
+    "elements-layout-group": {
+      "id": "elements-layout-group",
+      "name": "Group",
+      "path": "./packages/atomic-elements/src/components/Layout/Group/Group.stories.tsx",
+      "import": "import { Button, Group, TextInput } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-layout-group--buttons": {
+          "id": "elements-layout-group--buttons",
+          "name": "Buttons",
+          "snippet": "const Buttons = () => <Group isMerged>\n  <Button variant=\"secondary\">Button 1</Button>\n  <Button variant=\"secondary\">Button 2</Button>\n  <Button variant=\"secondary\">Button 3</Button>\n</Group>;",
+          "template": [
+            "const Buttons = () => <Group",
+            {
+              "kind": "attr",
+              "arg": "isMerged",
+              "text": " isMerged",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isMerged",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button variant=\"secondary\">Button 1</Button>\n  <Button variant=\"secondary\">Button 2</Button>\n  <Button variant=\"secondary\">Button 3</Button>\n</Group>;"
+          ]
+        },
+        "elements-layout-group--inputs-and-button": {
+          "id": "elements-layout-group--inputs-and-button",
+          "name": "Inputs And Button",
+          "snippet": "const InputsAndButton = () => <Group isMerged>\n  <TextInput aria-label=\"Username\" placeholder=\"Username\" />\n  <TextInput aria-label=\"Password\" placeholder=\"Password\" />\n  <Button variant=\"primary\">Login</Button>\n</Group>;",
+          "template": [
+            "const InputsAndButton = () => <Group",
+            {
+              "kind": "attr",
+              "arg": "isMerged",
+              "text": " isMerged",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isMerged",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TextInput aria-label=\"Username\" placeholder=\"Username\" />\n  <TextInput aria-label=\"Password\" placeholder=\"Password\" />\n  <Button variant=\"primary\">Login</Button>\n</Group>;"
+          ]
+        },
+        "elements-layout-group--vertical": {
+          "id": "elements-layout-group--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <Group isMerged {...{ \"$direction\": \"column\" }}>\n  <Button variant=\"secondary\">Button 1</Button>\n  <Button variant=\"secondary\">Button 2</Button>\n  <Button variant=\"secondary\">Button 3</Button>\n</Group>;",
+          "template": [
+            "const Vertical = () => <Group",
+            {
+              "kind": "attr",
+              "arg": "isMerged",
+              "text": " isMerged",
+              "space": " "
+            },
+            " {...{ \"$direction\": ",
+            {
+              "kind": "value",
+              "arg": "$direction",
+              "text": "\"column\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isMerged",
+                "$direction",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button variant=\"secondary\">Button 1</Button>\n  <Button variant=\"secondary\">Button 2</Button>\n  <Button variant=\"secondary\">Button 3</Button>\n</Group>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

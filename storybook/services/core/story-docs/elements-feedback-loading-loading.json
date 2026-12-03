@@ -1,0 +1,160 @@
+{
+  "components": {
+    "elements-feedback-loading-loading": {
+      "id": "elements-feedback-loading-loading",
+      "name": "Loading",
+      "path": "./packages/atomic-elements/src/components/Feedback/Loading/Loading.stories.tsx",
+      "import": "import { Button, CheckBox, Loading, NumberInput, SearchInput, TextInput } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-loading-loading--primary": {
+          "id": "elements-feedback-loading-loading--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Loading isLoading loadingLabel=\"Loading\">\n    <TextInput label=\"Name\" placeholder=\"Jane Doe\" />\n  </Loading>\n);",
+          "template": [
+            "const Primary = () => (\n  <Loading",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <TextInput label=\"Name\" placeholder=\"Jane Doe\" />",
+              "space": "\n    "
+            },
+            "\n  </Loading>\n);"
+          ]
+        },
+        "elements-feedback-loading-loading--not-loading": {
+          "id": "elements-feedback-loading-loading--not-loading",
+          "name": "Not Loading",
+          "snippet": "const NotLoading = () => (\n  <Loading isLoading={false} loadingLabel=\"Loading\">\n    <TextInput label=\"Name\" placeholder=\"Jane Doe\" />\n  </Loading>\n);",
+          "template": [
+            "const NotLoading = () => (\n  <Loading",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <TextInput label=\"Name\" placeholder=\"Jane Doe\" />",
+              "space": "\n    "
+            },
+            "\n  </Loading>\n);"
+          ]
+        },
+        "elements-feedback-loading-loading--wrapping-multiple-components": {
+          "id": "elements-feedback-loading-loading--wrapping-multiple-components",
+          "name": "Wrapping Multiple Components",
+          "snippet": "const WrappingMultipleComponents = () => <Loading\n  isLoading\n  loadingLabel=\"Loading\"\n>\n  <Button>Submit</Button>\n  <CheckBox>Subscribe to updates</CheckBox>\n</Loading>;",
+          "template": [
+            "const WrappingMultipleComponents = () => <Loading",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n  isLoading",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n  loadingLabel=\"Loading\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Button>Submit</Button>\n  <CheckBox>Subscribe to updates</CheckBox>\n</Loading>;"
+          ]
+        },
+        "elements-feedback-loading-loading--example-form": {
+          "id": "elements-feedback-loading-loading--example-form",
+          "name": "Example Form",
+          "snippet": "const ExampleForm = () => <Loading isLoading loadingLabel=\"Loading\">\n  <TextInput label=\"Name\" isRequired />\n\n  <br />\n\n  <TextInput label=\"Email\" isRequired />\n\n  <br />\n\n  <NumberInput label=\"Age\" minValue={0} maxValue={120} />\n\n  <br />\n\n  <SearchInput label=\"Search contacts\" onSubmit={() => {}} />\n\n  <br />\n\n  <CheckBox>Subscribe to updates</CheckBox>\n\n  <br />\n  <br />\n\n  <Button>Save</Button>\n</Loading>;",
+          "template": [
+            "const ExampleForm = () => <Loading",
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <TextInput label=\"Name\" isRequired />\n\n  <br />\n\n  <TextInput label=\"Email\" isRequired />\n\n  <br />\n\n  <NumberInput label=\"Age\" minValue={0} maxValue={120} />\n\n  <br />\n\n  <SearchInput label=\"Search contacts\" onSubmit={() => {}} />\n\n  <br />\n\n  <CheckBox>Subscribe to updates</CheckBox>\n\n  <br />\n  <br />\n\n  <Button>Save</Button>\n</Loading>;"
+          ],
+          "description": "A more realistic example: a form with several different field types, all wrapped\nin a single `Loading` provider. None of the fields are passed `isLoading` directly -\nthey all pick up the ambient state from context. Toggle the `isLoading` control to see every\nfield switch to its loading skeleton at once."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

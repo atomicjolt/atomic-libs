@@ -1,0 +1,77 @@
+{
+  "components": {
+    "elements-formatting-formatlist": {
+      "id": "elements-formatting-formatlist",
+      "name": "FormatList",
+      "path": "./packages/atomic-elements/src/components/Format/FormatList/FormatList.stories.tsx",
+      "import": "import { FormatList } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-formatting-formatlist--primary": {
+          "id": "elements-formatting-formatlist--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <FormatList value={[\"Motorcycle\", \"Bus\", \"Car\"]} type=\"conjunction\" />\n);",
+          "template": [
+            "const Primary = () => (\n  <FormatList",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={[\"Motorcycle\", \"Bus\", \"Car\"]}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"conjunction\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "type"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "elements-formatting-formatlist--fallback": {
+          "id": "elements-formatting-formatlist--fallback",
+          "name": "Fallback",
+          "snippet": "const Fallback = () => <FormatList value={null} fallback=\"No items\" />;",
+          "template": [
+            "const Fallback = () => <FormatList",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={null}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": " fallback=\"No items\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "fallback"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

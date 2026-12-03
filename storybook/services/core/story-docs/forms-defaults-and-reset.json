@@ -1,0 +1,21 @@
+{
+  "components": {
+    "forms-defaults-and-reset": {
+      "id": "forms-defaults-and-reset",
+      "name": "DefaultsAndReset",
+      "path": "./packages/forms/lib/stories/DefaultsAndReset.stories.tsx",
+      "import": "import { DefaultsAndResetExample } from '@atomicjolt/forms';",
+      "stories": {
+        "forms-defaults-and-reset--defaults-and-reset": {
+          "id": "forms-defaults-and-reset--defaults-and-reset",
+          "name": "Defaults And Reset",
+          "snippet": "const DefaultsAndReset = function Render() {\n  return <DefaultsAndResetExample onSubmit={useStorySubmit()} />;\n};",
+          "template": [
+            "const DefaultsAndReset = function Render() {\n  return <DefaultsAndResetExample onSubmit={useStorySubmit()} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

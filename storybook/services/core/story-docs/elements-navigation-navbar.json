@@ -1,0 +1,146 @@
+{
+  "components": {
+    "elements-navigation-navbar": {
+      "id": "elements-navigation-navbar",
+      "name": "Navbar",
+      "path": "./packages/atomic-elements/src/components/Layout/Navbar/Navbar.stories.tsx",
+      "import": "import { Button, Flex, IconButton, Navbar } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-navigation-navbar--primary": {
+          "id": "elements-navigation-navbar--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Navbar>\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n    <Navbar.Title>Title</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <Button>Save</Button>\n    <IconButton icon=\"settings\" aria-label=\"Settings\" />\n  </Navbar.Section>\n</Navbar>;",
+          "template": [
+            "const Primary = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n    <Navbar.Title>Title</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <Button>Save</Button>\n    <IconButton icon=\"settings\" aria-label=\"Settings\" />\n  </Navbar.Section>\n</Navbar>;"
+          ]
+        },
+        "elements-navigation-navbar--with-subtitle": {
+          "id": "elements-navigation-navbar--with-subtitle",
+          "name": "With Subtitle",
+          "snippet": "const WithSubtitle = () => <Navbar>\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n    <Flex $gap=\"1\" $direction=\"column\">\n      <Navbar.Subtitle>Page subtitle</Navbar.Subtitle>\n      <Navbar.Title>Page Title</Navbar.Title>\n    </Flex>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <IconButton icon=\"more_vert\" aria-label=\"More options\" />\n  </Navbar.Section>\n</Navbar>;",
+          "template": [
+            "const WithSubtitle = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n    <Flex $gap=\"1\" $direction=\"column\">\n      <Navbar.Subtitle>Page subtitle</Navbar.Subtitle>\n      <Navbar.Title>Page Title</Navbar.Title>\n    </Flex>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <IconButton icon=\"more_vert\" aria-label=\"More options\" />\n  </Navbar.Section>\n</Navbar>;"
+          ]
+        },
+        "elements-navigation-navbar--simple-title": {
+          "id": "elements-navigation-navbar--simple-title",
+          "name": "Simple Title",
+          "snippet": "const SimpleTitle = () => <Navbar>\n  <Navbar.Section side=\"left\">\n    <Navbar.Title>Dashboard</Navbar.Title>\n  </Navbar.Section>\n</Navbar>;",
+          "template": [
+            "const SimpleTitle = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Navbar.Section side=\"left\">\n    <Navbar.Title>Dashboard</Navbar.Title>\n  </Navbar.Section>\n</Navbar>;"
+          ]
+        },
+        "elements-navigation-navbar--with-multiple-actions": {
+          "id": "elements-navigation-navbar--with-multiple-actions",
+          "name": "With Multiple Actions",
+          "snippet": "const WithMultipleActions = () => <Navbar>\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n    <Navbar.Title>Edit Profile</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <Button variant=\"outlined\">Cancel</Button>\n    <Button>Save Changes</Button>\n    <IconButton icon=\"share\" aria-label=\"Share\" />\n    <IconButton icon=\"bookmark\" aria-label=\"Bookmark\" />\n  </Navbar.Section>\n</Navbar>;",
+          "template": [
+            "const WithMultipleActions = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n    <Navbar.Title>Edit Profile</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <Button variant=\"outlined\">Cancel</Button>\n    <Button>Save Changes</Button>\n    <IconButton icon=\"share\" aria-label=\"Share\" />\n    <IconButton icon=\"bookmark\" aria-label=\"Bookmark\" />\n  </Navbar.Section>\n</Navbar>;"
+          ]
+        },
+        "elements-navigation-navbar--centered-title": {
+          "id": "elements-navigation-navbar--centered-title",
+          "name": "Centered Title",
+          "snippet": "const CenteredTitle = () => <Navbar>\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n  </Navbar.Section>\n  <Navbar.Section side=\"center\">\n    <Navbar.Title>Centered Title</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <IconButton icon=\"search\" aria-label=\"Search\" />\n  </Navbar.Section>\n</Navbar>;",
+          "template": [
+            "const CenteredTitle = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n  </Navbar.Section>\n  <Navbar.Section side=\"center\">\n    <Navbar.Title>Centered Title</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <IconButton icon=\"search\" aria-label=\"Search\" />\n  </Navbar.Section>\n</Navbar>;"
+          ]
+        },
+        "elements-navigation-navbar--navigation-only": {
+          "id": "elements-navigation-navbar--navigation-only",
+          "name": "Navigation Only",
+          "snippet": "const NavigationOnly = () => <Navbar>\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <IconButton icon=\"close\" aria-label=\"Close\" />\n  </Navbar.Section>\n</Navbar>;",
+          "template": [
+            "const NavigationOnly = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton />\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <IconButton icon=\"close\" aria-label=\"Close\" />\n  </Navbar.Section>\n</Navbar>;"
+          ]
+        },
+        "elements-navigation-navbar--with-custom-back-button": {
+          "id": "elements-navigation-navbar--with-custom-back-button",
+          "name": "With Custom Back Button",
+          "snippet": "const WithCustomBackButton = () => <Navbar>\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton icon=\"chevron_left\" variant=\"ghost\" />\n    <Navbar.Title>Custom Back Icon</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <Button>Save</Button>\n  </Navbar.Section>\n</Navbar>;",
+          "template": [
+            "const WithCustomBackButton = () => <Navbar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Navbar.Section side=\"left\">\n    <Navbar.BackButton icon=\"chevron_left\" variant=\"ghost\" />\n    <Navbar.Title>Custom Back Icon</Navbar.Title>\n  </Navbar.Section>\n  <Navbar.Section side=\"right\">\n    <Button>Save</Button>\n  </Navbar.Section>\n</Navbar>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

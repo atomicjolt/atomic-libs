@@ -1,0 +1,1398 @@
+{
+  "components": {
+    "elements-actions-button": {
+      "id": "elements-actions-button",
+      "path": "./packages/atomic-elements/src/components/Buttons/Button/Button.stories.tsx",
+      "name": "Button",
+      "description": "A button component that can be used to trigger actions or events",
+      "jsDocTags": {
+        "example": [
+          "<Button onPress={() => alert(\"Hello, world!\")}>Click me</Button>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "packages/atomic-elements/src/components/Buttons/Button/index.tsx",
+        "props": {
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"button\" | \"a\"",
+              "value": [
+                {
+                  "value": "\"button\""
+                },
+                {
+                  "value": "\"a\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/atomic-elements/src/components/Internal/BaseButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "packages/atomic-elements/src/components/Internal/BaseButton.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/atomic-elements/src/components/Internal/BaseButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "packages/atomic-elements/src/components/Internal/BaseButton.tsx"
+              }
+            ]
+          },
+          "loadingComplete": {
+            "name": "loadingComplete",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Transitions the loading spinner to a checkmark",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "packages/atomic-elements/src/components/Internal/BaseButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "packages/atomic-elements/src/components/Internal/BaseButton.tsx"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the element should receive focus on render.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusableProps",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusableProps",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "href": {
+            "name": "href",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "A URL to link to if elementType=\"a\".",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "target": {
+            "name": "target",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The target window for the link.",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "rel": {
+            "name": "rel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel).",
+            "defaultValue": null,
+            "parent": {
+              "name": "LinkButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LinkButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-expanded": {
+            "name": "aria-expanded",
+            "required": false,
+            "type": {
+              "name": "boolean | \"true\" | \"false\" | undefined"
+            },
+            "description": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaBaseButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaBaseButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-haspopup": {
+            "name": "aria-haspopup",
+            "required": false,
+            "type": {
+              "name": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+            },
+            "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaBaseButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaBaseButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-controls": {
+            "name": "aria-controls",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaBaseButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaBaseButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-pressed": {
+            "name": "aria-pressed",
+            "required": false,
+            "type": {
+              "name": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+            },
+            "description": "Indicates the current \"pressed\" state of toggle buttons.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaBaseButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaBaseButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-current": {
+            "name": "aria-current",
+            "required": false,
+            "type": {
+              "name": "boolean | \"location\" | \"time\" | \"date\" | \"true\" | \"false\" | \"page\" | \"step\" | undefined"
+            },
+            "description": "Indicates whether this element represents the current item within a container or set of related elements.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaBaseButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaBaseButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"button\" | \"submit\" | \"reset\"",
+              "value": [
+                {
+                  "value": "\"button\""
+                },
+                {
+                  "value": "\"submit\""
+                },
+                {
+                  "value": "\"reset\""
+                }
+              ]
+            },
+            "description": "The behavior of the button when used in an HTML form.",
+            "defaultValue": {
+              "value": "'button'"
+            },
+            "parent": {
+              "name": "AriaBaseButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaBaseButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "preventFocusOnPress": {
+            "name": "preventFocusOnPress",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to prevent focus from moving to the button when pressing it.\n\nCaution, this can make the button inaccessible and should only be used when alternative keyboard interaction is provided,\nsuch as ComboBox's MenuTrigger or a NumberField's increment/decrement control.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaBaseButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaBaseButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(isFocused: boolean) => void"
+            },
+            "description": "Handler that is called when the element's focus status changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyDown": {
+            "name": "onKeyDown",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is pressed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onKeyUp": {
+            "name": "onKeyUp",
+            "required": false,
+            "type": {
+              "name": "(e: KeyboardEvent) => void"
+            },
+            "description": "Handler that is called when a key is released.",
+            "defaultValue": null,
+            "parent": {
+              "name": "KeyboardEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "KeyboardEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "elementType": {
+            "name": "elementType",
+            "required": false,
+            "type": {
+              "name": "JSXElementConstructor<any> | \"button\" | undefined"
+            },
+            "description": "The HTML element or React element used to render the button, e.g. 'div', 'a', or `RouterLink`.",
+            "defaultValue": {
+              "value": "'button'"
+            },
+            "parent": {
+              "name": "AriaButtonElementTypeProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaButtonElementTypeProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the button is disabled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "node_modules/@react-types/button/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "node_modules/@react-types/button/src/index.d.ts"
+              }
+            ]
+          },
+          "onPress": {
+            "name": "onPress",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when the press is released over the target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressStart": {
+            "name": "onPressStart",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when a press interaction starts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressEnd": {
+            "name": "onPressEnd",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressChange": {
+            "name": "onPressChange",
+            "required": false,
+            "type": {
+              "name": "(isPressed: boolean) => void"
+            },
+            "description": "Handler that is called when the press state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onPressUp": {
+            "name": "onPressUp",
+            "required": false,
+            "type": {
+              "name": "(e: PressEvent) => void"
+            },
+            "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PressEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PressEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "excludeFromTabOrder": {
+            "name": "excludeFromTabOrder",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusableDOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusableDOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<ButtonRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<ButtonRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<ButtonRenderProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "SuggestStrings<ButtonVariants> | undefined"
+            },
+            "description": "Visual style of the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HasVariant",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasVariant",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "slot": {
+            "name": "slot",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "SlotProps",
+              "fileName": "packages/atomic-elements/src/hooks/useSlottedContext.ts"
+            },
+            "declarations": [
+              {
+                "name": "SlotProps",
+                "fileName": "packages/atomic-elements/src/hooks/useSlottedContext.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLButtonElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"button\" | \"a\"",
+            "name": "enum",
+            "value": [
+              "button",
+              "a"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\" | \"a\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large",
+              "auto",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\""
+            }
+          }
+        },
+        "loadingComplete": {
+          "name": "loadingComplete",
+          "description": "Transitions the loading spinner to a checkmark",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether the element should receive focus on render.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "href": {
+          "name": "href",
+          "description": "A URL to link to if elementType=\"a\".",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "target": {
+          "name": "target",
+          "description": "The target window for the link.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "rel": {
+          "name": "rel",
+          "description": "The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-expanded": {
+          "name": "aria-expanded",
+          "description": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"true\" | \"false\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"true\" | \"false\" | undefined"
+            }
+          }
+        },
+        "aria-haspopup": {
+          "name": "aria-haspopup",
+          "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+            }
+          }
+        },
+        "aria-controls": {
+          "name": "aria-controls",
+          "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-pressed": {
+          "name": "aria-pressed",
+          "description": "Indicates the current \"pressed\" state of toggle buttons.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+            }
+          }
+        },
+        "aria-current": {
+          "name": "aria-current",
+          "description": "Indicates whether this element represents the current item within a container or set of related elements.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"location\" | \"time\" | \"date\" | \"true\" | \"false\" | \"page\" | \"step\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"location\" | \"time\" | \"date\" | \"true\" | \"false\" | \"page\" | \"step\" | undefined"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "The behavior of the button when used in an HTML form.",
+          "type": {
+            "required": false,
+            "raw": "\"button\" | \"submit\" | \"reset\"",
+            "name": "enum",
+            "value": [
+              "button",
+              "submit",
+              "reset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"button\" | \"submit\" | \"reset\""
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            }
+          }
+        },
+        "preventFocusOnPress": {
+          "name": "preventFocusOnPress",
+          "description": "Whether to prevent focus from moving to the button when pressing it.\n\nCaution, this can make the button inaccessible and should only be used when alternative keyboard interaction is provided,\nsuch as ComboBox's MenuTrigger or a NumberField's increment/decrement control.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Handler that is called when the element receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Handler that is called when the element loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the element's focus status changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isFocused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isFocused: boolean) => void"
+            }
+          }
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Handler that is called when a key is pressed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "onKeyUp": {
+          "name": "onKeyUp",
+          "description": "Handler that is called when a key is released.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            }
+          }
+        },
+        "elementType": {
+          "name": "elementType",
+          "description": "The HTML element or React element used to render the button, e.g. 'div', 'a', or `RouterLink`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "JSXElementConstructor<any> | \"button\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "JSXElementConstructor<any> | \"button\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the button is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onPress": {
+          "name": "onPress",
+          "description": "Handler that is called when the press is released over the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "onPressStart": {
+          "name": "onPressStart",
+          "description": "Handler that is called when a press interaction starts.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "onPressEnd": {
+          "name": "onPressEnd",
+          "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "onPressChange": {
+          "name": "onPressChange",
+          "description": "Handler that is called when the press state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isPressed: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isPressed: boolean) => void"
+            }
+          }
+        },
+        "onPressUp": {
+          "name": "onPressUp",
+          "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            }
+          }
+        },
+        "excludeFromTabOrder": {
+          "name": "excludeFromTabOrder",
+          "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<ButtonRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<ButtonRenderProps>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<ButtonRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<ButtonRenderProps>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<ButtonRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<ButtonRenderProps> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SuggestStrings<ButtonVariants> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SuggestStrings<ButtonVariants> | undefined"
+            }
+          }
+        },
+        "slot": {
+          "name": "slot",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "components": {
+    "elements-fields-parts-input": {
+      "id": "elements-fields-parts-input",
+      "name": "Input",
+      "path": "./packages/atomic-elements/src/components/Fields/Atoms/Input/Input.stories.tsx",
+      "import": "import { Input } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-parts-input--primary": {
+          "id": "elements-fields-parts-input--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Input placeholder=\"Type something...\" type=\"text\" />;",
+          "template": [
+            "const Primary = () => <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Type something...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": " type=\"text\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "type"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-fields-parts-input--loading": {
+          "id": "elements-fields-parts-input--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <Input\n    placeholder=\"Type something...\"\n    type=\"text\"\n    isLoading\n    loadingLabel=\"Loading\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Type something...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"text\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n    loadingLabel=\"Loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "type",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

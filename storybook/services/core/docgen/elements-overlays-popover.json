@@ -1,0 +1,985 @@
+{
+  "components": {
+    "elements-overlays-popover": {
+      "id": "elements-overlays-popover",
+      "path": "./packages/atomic-elements/src/components/Overlays/Popover/Popover.stories.tsx",
+      "name": "Popover",
+      "description": "An overlay positioned next to a target, such as a panel that opens from a\nbutton. Put it in an `OverlayTrigger` after its trigger, or position it\nyourself with `triggerRef` and `isOpen`. Clicking outside it or pressing\nEscape closes it.\n\nFor content of your own, use `variant=\"popup\"`: a padded surface with a\nborder and shadow. Without a variant it has no visual style of its own.\nMenus, selects and date pickers style it through their own variants.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Popover",
+        "exportName": "Popover",
+        "filePath": "packages/atomic-elements/src/components/Overlays/Popover/index.tsx",
+        "props": {
+          "triggerRef": {
+            "name": "triggerRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null>"
+            },
+            "description": "A ref to the element that triggers the popover to appear. Not necessary when used with trigger wrapper",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id applied to the popover element",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "packages/atomic-elements/src/components/Overlays/Popover/Popover.component.tsx"
+              }
+            ]
+          },
+          "arrowSize": {
+            "name": "arrowSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Cross size of the overlay arrow in pixels.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "AriaPositionProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPositionProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "boundaryElement": {
+            "name": "boundaryElement",
+            "required": false,
+            "type": {
+              "name": "Element"
+            },
+            "description": "Element that that serves as the positioning boundary.",
+            "defaultValue": {
+              "value": "document.body"
+            },
+            "parent": {
+              "name": "AriaPositionProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPositionProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "scrollRef": {
+            "name": "scrollRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<Element | null>"
+            },
+            "description": "A ref for the scrollable region within the overlay.",
+            "defaultValue": {
+              "value": "overlayRef"
+            },
+            "parent": {
+              "name": "AriaPositionProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPositionProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "shouldUpdatePosition": {
+            "name": "shouldUpdatePosition",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay should update its position automatically.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AriaPositionProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPositionProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maxHeight specified for the overlay element.\nBy default, it will take all space up to the current viewport height.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaPositionProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPositionProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "arrowBoundaryOffset": {
+            "name": "arrowBoundaryOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "AriaPositionProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPositionProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom\" | \"bottom left\" | \"bottom right\" | \"bottom start\" | \"bottom end\" | \"top\" | \"top left\" | \"top right\" | \"top start\" | \"top end\" | \"left\" | \"left top\" | \"left bottom\" | \"start\" | \"start top\" | \"start bottom\" | \"right\" | \"right top\" | \"right bottom\" | \"end\" | \"end top\" | \"end bottom\"",
+              "value": [
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"bottom left\""
+                },
+                {
+                  "value": "\"bottom right\""
+                },
+                {
+                  "value": "\"bottom start\""
+                },
+                {
+                  "value": "\"bottom end\""
+                },
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"top left\""
+                },
+                {
+                  "value": "\"top right\""
+                },
+                {
+                  "value": "\"top start\""
+                },
+                {
+                  "value": "\"top end\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"left top\""
+                },
+                {
+                  "value": "\"left bottom\""
+                },
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"start top\""
+                },
+                {
+                  "value": "\"start bottom\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"right top\""
+                },
+                {
+                  "value": "\"right bottom\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"end top\""
+                },
+                {
+                  "value": "\"end bottom\""
+                }
+              ]
+            },
+            "description": "The placement of the element with respect to its anchor element.",
+            "defaultValue": {
+              "value": "'bottom'"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "containerPadding": {
+            "name": "containerPadding",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
+            "defaultValue": {
+              "value": "12"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "offset": {
+            "name": "offset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "crossOffset": {
+            "name": "crossOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "shouldFlip": {
+            "name": "shouldFlip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PositionProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "PositionProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "groupRef": {
+            "name": "groupRef",
+            "required": false,
+            "type": {
+              "name": "RefObject<Element | null>"
+            },
+            "description": "An optional ref for a group of popovers, e.g. submenus.\nWhen provided, this element is used to detect outside interactions\nand hiding elements from assistive technologies instead of the popoverRef.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaPopoverProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPopoverProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "isNonModal": {
+            "name": "isNonModal",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover is non-modal, i.e. elements outside the popover may be\ninteracted with by assistive technologies.\n\nMost popovers should not use this option as it may negatively impact the screen\nreader experience. Only use with components such as combobox, which are designed\nto handle this situation carefully.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaPopoverProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPopoverProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "isKeyboardDismissDisabled": {
+            "name": "isKeyboardDismissDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether pressing the escape key to close the popover should be disabled.\n\nMost popovers should not use this option. When set to true, an alternative\nway to close the popover with a keyboard must be provided.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AriaPopoverProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPopoverProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "shouldCloseOnInteractOutside": {
+            "name": "shouldCloseOnInteractOutside",
+            "required": false,
+            "type": {
+              "name": "(element: Element) => boolean"
+            },
+            "description": "When user interacts with the argument element outside of the popover ref,\nreturn true if onClose should be called. This gives you a chance to filter\nout interaction with elements that should not dismiss the popover.\nBy default, onClose will always be called on interaction outside the popover ref.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaPopoverProps",
+              "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaPopoverProps",
+                "fileName": "node_modules/@react-aria/overlays/dist/types.d.ts"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Handler that is called when the overlay's open state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<PopoverRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<PopoverRenderProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<PopoverRenderProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "SuggestStrings<\"menu\" | \"listbox\" | \"popup\" | \"datepicker\"> | undefined"
+            },
+            "description": "Visual style of the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HasVariant",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasVariant",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "triggerRef": {
+          "name": "triggerRef",
+          "description": "A ref to the element that triggers the popover to appear. Not necessary when used with trigger wrapper",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null>"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id applied to the popover element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "arrowSize": {
+          "name": "arrowSize",
+          "description": "Cross size of the overlay arrow in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "boundaryElement": {
+          "name": "boundaryElement",
+          "description": "Element that that serves as the positioning boundary.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Element"
+          },
+          "table": {
+            "type": {
+              "summary": "Element"
+            },
+            "defaultValue": {
+              "summary": "document.body"
+            }
+          }
+        },
+        "scrollRef": {
+          "name": "scrollRef",
+          "description": "A ref for the scrollable region within the overlay.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<Element | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<Element | null>"
+            },
+            "defaultValue": {
+              "summary": "overlayRef"
+            }
+          }
+        },
+        "shouldUpdatePosition": {
+          "name": "shouldUpdatePosition",
+          "description": "Whether the overlay should update its position automatically.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "The maxHeight specified for the overlay element.\nBy default, it will take all space up to the current viewport height.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "arrowBoundaryOffset": {
+          "name": "arrowBoundaryOffset",
+          "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "The placement of the element with respect to its anchor element.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom\" | \"bottom left\" | \"bottom right\" | \"bottom start\" | \"bottom end\" | \"top\" | \"top left\" | \"top right\" | \"top start\" | \"top end\" | \"left\" | \"left top\" | \"left bottom\" | \"start\" | \"start top\" | \"start bottom\" | \"right\" | \"right top\" | \"right bottom\" | \"end\" | \"end top\" | \"end bottom\"",
+            "name": "enum",
+            "value": [
+              "bottom",
+              "bottom left",
+              "bottom right",
+              "bottom start",
+              "bottom end",
+              "top",
+              "top left",
+              "top right",
+              "top start",
+              "top end",
+              "left",
+              "left top",
+              "left bottom",
+              "start",
+              "start top",
+              "start bottom",
+              "right",
+              "right top",
+              "right bottom",
+              "end",
+              "end top",
+              "end bottom"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom\" | \"bottom left\" | \"bottom right\" | \"bottom start\" | \"bottom end\" | \"top\" | \"top left\" | \"top right\" | \"top start\" | \"top end\" | \"left\" | \"left top\" | \"left bottom\" | \"start\" | \"start top\" | \"start bottom\" | \"right\" | \"right top\" | \"right bottom\" | \"end\" | \"end top\" | \"end bottom\""
+            },
+            "defaultValue": {
+              "summary": "'bottom'"
+            }
+          }
+        },
+        "containerPadding": {
+          "name": "containerPadding",
+          "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "12"
+            }
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "crossOffset": {
+          "name": "crossOffset",
+          "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "shouldFlip": {
+          "name": "shouldFlip",
+          "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "groupRef": {
+          "name": "groupRef",
+          "description": "An optional ref for a group of popovers, e.g. submenus.\nWhen provided, this element is used to detect outside interactions\nand hiding elements from assistive technologies instead of the popoverRef.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<Element | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<Element | null>"
+            }
+          }
+        },
+        "isNonModal": {
+          "name": "isNonModal",
+          "description": "Whether the popover is non-modal, i.e. elements outside the popover may be\ninteracted with by assistive technologies.\n\nMost popovers should not use this option as it may negatively impact the screen\nreader experience. Only use with components such as combobox, which are designed\nto handle this situation carefully.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isKeyboardDismissDisabled": {
+          "name": "isKeyboardDismissDisabled",
+          "description": "Whether pressing the escape key to close the popover should be disabled.\n\nMost popovers should not use this option. When set to true, an alternative\nway to close the popover with a keyboard must be provided.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "shouldCloseOnInteractOutside": {
+          "name": "shouldCloseOnInteractOutside",
+          "description": "When user interacts with the argument element outside of the popover ref,\nreturn true if onClose should be called. This gives you a chance to filter\nout interaction with elements that should not dismiss the popover.\nBy default, onClose will always be called on interaction outside the popover ref.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(element: Element) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(element: Element) => boolean"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the overlay is open by default (controlled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the overlay is open by default (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Handler that is called when the overlay's open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<PopoverRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<PopoverRenderProps>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<PopoverRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<PopoverRenderProps>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<PopoverRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<PopoverRenderProps> | undefined"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SuggestStrings<\"menu\" | \"listbox\" | \"popup\" | \"datepicker\"> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SuggestStrings<\"menu\" | \"listbox\" | \"popup\" | \"datepicker\"> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

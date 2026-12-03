@@ -1,0 +1,119 @@
+{
+  "components": {
+    "elements-formatting-formatoptional": {
+      "id": "elements-formatting-formatoptional",
+      "path": "./packages/atomic-elements/src/components/Format/FormatOptional/FormatOptional.stories.tsx",
+      "name": "FormatOptional",
+      "description": "Optionally render a potentially null value.\nIf the value is null / undefined, the `fallback` is rendered,\notherwise the given `value` is rendered",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormatOptional",
+        "exportName": "FormatOptional",
+        "filePath": "packages/atomic-elements/src/components/Format/FormatOptional/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "T | null | undefined"
+            },
+            "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "FormatterChildren<T>"
+            },
+            "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered when `value` is `null` or `undefined`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "T | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "T | null | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormatterChildren<T>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormatterChildren<T>"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Rendered when `value` is `null` or `undefined`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

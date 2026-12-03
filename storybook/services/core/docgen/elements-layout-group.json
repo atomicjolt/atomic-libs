@@ -1,0 +1,197 @@
+{
+  "components": {
+    "elements-layout-group": {
+      "id": "elements-layout-group",
+      "path": "./packages/atomic-elements/src/components/Layout/Group/Group.stories.tsx",
+      "name": "Group",
+      "description": "Component used to logically and visually group a set of components together",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Group",
+        "exportName": "Group",
+        "filePath": "packages/atomic-elements/src/components/Layout/Group/index.tsx",
+        "props": {
+          "isMerged": {
+            "name": "isMerged",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Visually joins the children into one control: removes the gap between\nthem and the borders and corner radii where they meet.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "packages/atomic-elements/src/components/Layout/Group/Group.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupProps",
+                "fileName": "packages/atomic-elements/src/components/Layout/Group/Group.component.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"span\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"span\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "packages/atomic-elements/src/components/Layout/Flex/Flex.component.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isMerged": {
+          "name": "isMerged",
+          "description": "Visually joins the children into one control: removes the gap between\nthem and the borders and corner radii where they meet.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"span\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "span"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"span\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

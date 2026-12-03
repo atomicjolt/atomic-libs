@@ -1,0 +1,353 @@
+{
+  "components": {
+    "elements-navigation-tabs": {
+      "id": "elements-navigation-tabs",
+      "path": "./packages/atomic-elements/src/components/Content/Tabs/Tabs.stories.tsx",
+      "name": "Tabs",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tabs",
+        "exportName": "Tabs",
+        "filePath": "packages/atomic-elements/src/components/Content/Tabs/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A `Tabs.List` followed by one `Tabs.Panel` per tab, matched by `id`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Tabs/Tabs.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Tabs/Tabs.types.ts"
+              }
+            ]
+          },
+          "disabledKeys": {
+            "name": "disabledKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "Keys of the tabs that are disabled and can't be selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Tabs/Tabs.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Tabs/Tabs.types.ts"
+              }
+            ]
+          },
+          "selectedKey": {
+            "name": "selectedKey",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "The currently selected key in the collection (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SingleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SingleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "defaultSelectedKey": {
+            "name": "defaultSelectedKey",
+            "required": false,
+            "type": {
+              "name": "Key | undefined"
+            },
+            "description": "The initial selected key in the collection (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SingleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SingleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "onSelectionChange": {
+            "name": "onSelectionChange",
+            "required": false,
+            "type": {
+              "name": "(key: Key) => void"
+            },
+            "description": "Handler that is called when the selection changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SingleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "SingleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "SuggestStrings<TabVariant> | undefined"
+            },
+            "description": "Visual style of the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HasVariant",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasVariant",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLDivElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "A `Tabs.List` followed by one `Tabs.Panel` per tab, matched by `id`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "disabledKeys": {
+          "name": "disabledKeys",
+          "description": "Keys of the tabs that are disabled and can't be selected.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            }
+          }
+        },
+        "selectedKey": {
+          "name": "selectedKey",
+          "description": "The currently selected key in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Key | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Key | null | undefined"
+            }
+          }
+        },
+        "defaultSelectedKey": {
+          "name": "defaultSelectedKey",
+          "description": "The initial selected key in the collection (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Key | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Key | undefined"
+            }
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Handler that is called when the selection changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual style of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "SuggestStrings<TabVariant> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "SuggestStrings<TabVariant> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

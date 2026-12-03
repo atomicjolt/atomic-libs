@@ -1,0 +1,103 @@
+{
+  "components": {
+    "elements-formatting-formatoptional": {
+      "id": "elements-formatting-formatoptional",
+      "name": "FormatOptional",
+      "path": "./packages/atomic-elements/src/components/Format/FormatOptional/FormatOptional.stories.tsx",
+      "import": "import { FormatOptional } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-formatting-formatoptional--primary": {
+          "id": "elements-formatting-formatoptional--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <FormatOptional value=\"Hello World\" />;",
+          "template": [
+            "const Primary = () => <FormatOptional",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"Hello World\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-formatting-formatoptional--fallback": {
+          "id": "elements-formatting-formatoptional--fallback",
+          "name": "Fallback",
+          "snippet": "const Fallback = () => <FormatOptional value={null} fallback=\"No value\" />;",
+          "template": [
+            "const Fallback = () => <FormatOptional",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={null}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": " fallback=\"No value\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "fallback"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-formatting-formatoptional--customize-render": {
+          "id": "elements-formatting-formatoptional--customize-render",
+          "name": "Customize Render",
+          "snippet": "const CustomizeRender = () => (\n  <FormatOptional value=\"Hello World\">\n    {(v: any) => <strong>{v}</strong>}\n  </FormatOptional>\n);",
+          "template": [
+            "const CustomizeRender = () => (\n  <FormatOptional",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"Hello World\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {(v: any) => <strong>{v}</strong>}",
+              "space": "\n    "
+            },
+            "\n  </FormatOptional>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

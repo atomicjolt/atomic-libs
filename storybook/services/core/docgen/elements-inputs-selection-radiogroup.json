@@ -1,0 +1,1455 @@
+{
+  "components": {
+    "elements-inputs-selection-radiogroup": {
+      "id": "elements-inputs-selection-radiogroup",
+      "path": "./packages/atomic-elements/src/components/Inputs/RadioGroup/RadioGroup.stories.tsx",
+      "name": "RadioGroup",
+      "description": "Radio groups should be used for a choice selection of 3-5 options. There may be a few cases where you can use\nthese for more than 5, but it isn't common.\n\n- For 2 choices, use a [CheckBox](/docs/inputs-choose-state-checkbox--overview) or [ToggleSwitch](/docs/inputs-choose-state-toggleswitch--overview) instead.\n- For more than 5 options, use a [Select](/docs/dropdowns-selection-select--overview) or [CustomSelect](/docs/dropdowns-selection-customselect--overview).",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "RadioGroup",
+        "exportName": "RadioGroup",
+        "filePath": "packages/atomic-elements/src/components/Inputs/RadioGroup/index.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the radio inputs, submitted with form data",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "packages/atomic-elements/src/components/Inputs/RadioGroup/RadioGroup.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "packages/atomic-elements/src/components/Inputs/RadioGroup/RadioGroup.component.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "The current value (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "The default value (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Handler that is called when the value changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-errormessage": {
+            "name": "aria-errormessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element that provides an error message for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaValidationProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaValidationProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(isFocused: boolean) => void"
+            },
+            "description": "Handler that is called when the element's focus status changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The axis the Radio Button(s) should align with.",
+            "defaultValue": {
+              "value": "'vertical'"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "node_modules/@react-types/radio/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "node_modules/@react-types/radio/src/index.d.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpTextProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpTextProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "For additional information (ex. date format mm/dd/yy)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Error message for the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isReadOnly": {
+            "name": "isReadOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be modified. Should be made to not look like a editable field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field must be interacted with. Should be indicated in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isInvalid": {
+            "name": "isInvalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<FieldStatusProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<FieldStatusProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<FieldStatusProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "Radio": {
+          "name": "Radio",
+          "path": "./packages/atomic-elements/src/components/Inputs/RadioGroup/index.tsx",
+          "description": "Radio Elements, must be a descendant of a `<RadioGroup>`",
+          "import": "import { Radio } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Radio",
+            "exportName": "Radio",
+            "filePath": "packages/atomic-elements/src/components/Inputs/RadioGroup/index.tsx",
+            "props": {
+              "autoFocus": {
+                "name": "autoFocus",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the element should receive focus on render.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FocusableProps",
+                  "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "FocusableProps",
+                    "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                  }
+                ]
+              },
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "aria-label": {
+                "name": "aria-label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Defines a string value that labels the current element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AriaLabelingProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "AriaLabelingProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "aria-labelledby": {
+                "name": "aria-labelledby",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Identifies the element (or elements) that labels the current element.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AriaLabelingProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "AriaLabelingProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "aria-describedby": {
+                "name": "aria-describedby",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Identifies the element (or elements) that describes the object.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AriaLabelingProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "AriaLabelingProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "aria-details": {
+                "name": "aria-details",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "AriaLabelingProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "AriaLabelingProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "onFocus": {
+                "name": "onFocus",
+                "required": false,
+                "type": {
+                  "name": "(e: FocusEvent<Element, Element>) => void"
+                },
+                "description": "Handler that is called when the element receives focus.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FocusEvents",
+                  "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "FocusEvents",
+                    "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                  }
+                ]
+              },
+              "onBlur": {
+                "name": "onBlur",
+                "required": false,
+                "type": {
+                  "name": "(e: FocusEvent<Element, Element>) => void"
+                },
+                "description": "Handler that is called when the element loses focus.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FocusEvents",
+                  "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "FocusEvents",
+                    "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                  }
+                ]
+              },
+              "onFocusChange": {
+                "name": "onFocusChange",
+                "required": false,
+                "type": {
+                  "name": "(isFocused: boolean) => void"
+                },
+                "description": "Handler that is called when the element's focus status changes.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "FocusEvents",
+                  "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "FocusEvents",
+                    "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                  }
+                ]
+              },
+              "onKeyDown": {
+                "name": "onKeyDown",
+                "required": false,
+                "type": {
+                  "name": "(e: KeyboardEvent) => void"
+                },
+                "description": "Handler that is called when a key is pressed.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "KeyboardEvents",
+                  "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "KeyboardEvents",
+                    "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                  }
+                ]
+              },
+              "onKeyUp": {
+                "name": "onKeyUp",
+                "required": false,
+                "type": {
+                  "name": "(e: KeyboardEvent) => void"
+                },
+                "description": "Handler that is called when a key is released.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "KeyboardEvents",
+                  "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "KeyboardEvents",
+                    "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+                  }
+                ]
+              },
+              "value": {
+                "name": "value",
+                "required": true,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The value of the radio button, used when submitting an HTML form.\nSee [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio#Value).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RadioProps",
+                  "fileName": "node_modules/@react-types/radio/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RadioProps",
+                    "fileName": "node_modules/@react-types/radio/src/index.d.ts"
+                  }
+                ]
+              },
+              "isDisabled": {
+                "name": "isDisabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the radio button is disabled or not.\nShows that a selection exists, but is not available in that circumstance.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RadioProps",
+                  "fileName": "node_modules/@react-types/radio/src/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RadioProps",
+                    "fileName": "node_modules/@react-types/radio/src/index.d.ts"
+                  }
+                ]
+              },
+              "message": {
+                "name": "message",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "For additional information (ex. date format mm/dd/yy)",
+                "defaultValue": null,
+                "parent": {
+                  "name": "HelpMessageProps",
+                  "fileName": "packages/atomic-elements/src/types/fields.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "HelpMessageProps",
+                    "fileName": "packages/atomic-elements/src/types/fields.ts"
+                  }
+                ]
+              },
+              "error": {
+                "name": "error",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Error message for the field",
+                "defaultValue": null,
+                "parent": {
+                  "name": "HelpMessageProps",
+                  "fileName": "packages/atomic-elements/src/types/fields.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "HelpMessageProps",
+                    "fileName": "packages/atomic-elements/src/types/fields.ts"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<RadioRenderProps>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<RadioRenderProps>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<RadioRenderProps> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "autoFocus": {
+              "name": "autoFocus",
+              "description": "Whether the element should receive focus on render.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "aria-label": {
+              "name": "aria-label",
+              "description": "Defines a string value that labels the current element.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "aria-labelledby": {
+              "name": "aria-labelledby",
+              "description": "Identifies the element (or elements) that labels the current element.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "aria-describedby": {
+              "name": "aria-describedby",
+              "description": "Identifies the element (or elements) that describes the object.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "aria-details": {
+              "name": "aria-details",
+              "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "onFocus": {
+              "name": "onFocus",
+              "description": "Handler that is called when the element receives focus.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(e: FocusEvent<Element, Element>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(e: FocusEvent<Element, Element>) => void"
+                }
+              }
+            },
+            "onBlur": {
+              "name": "onBlur",
+              "description": "Handler that is called when the element loses focus.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(e: FocusEvent<Element, Element>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(e: FocusEvent<Element, Element>) => void"
+                }
+              }
+            },
+            "onFocusChange": {
+              "name": "onFocusChange",
+              "description": "Handler that is called when the element's focus status changes.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(isFocused: boolean) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(isFocused: boolean) => void"
+                }
+              }
+            },
+            "onKeyDown": {
+              "name": "onKeyDown",
+              "description": "Handler that is called when a key is pressed.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(e: KeyboardEvent) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(e: KeyboardEvent) => void"
+                }
+              }
+            },
+            "onKeyUp": {
+              "name": "onKeyUp",
+              "description": "Handler that is called when a key is released.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(e: KeyboardEvent) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(e: KeyboardEvent) => void"
+                }
+              }
+            },
+            "value": {
+              "name": "value",
+              "description": "The value of the radio button, used when submitting an HTML form.\nSee [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio#Value).",
+              "type": {
+                "required": true,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "isDisabled": {
+              "name": "isDisabled",
+              "description": "Whether the radio button is disabled or not.\nShows that a selection exists, but is not available in that circumstance.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "message": {
+              "name": "message",
+              "description": "For additional information (ex. date format mm/dd/yy)",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "error": {
+              "name": "error",
+              "description": "Error message for the field",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<RadioRenderProps>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<RadioRenderProps>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<RadioRenderProps>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<RadioRenderProps>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<RadioRenderProps> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<RadioRenderProps> | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "Name of the radio inputs, submitted with form data",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The current value (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The default value (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Handler that is called when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-errormessage": {
+          "name": "aria-errormessage",
+          "description": "Identifies the element that provides an error message for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Handler that is called when the element receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Handler that is called when the element loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            }
+          }
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the element's focus status changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isFocused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isFocused: boolean) => void"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "The axis the Radio Button(s) should align with.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "'vertical'"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "For additional information (ex. date format mm/dd/yy)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message for the field",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Field cannot be modified. Should be made to not look like a editable field",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Field must be interacted with. Should be indicated in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<FieldStatusProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<FieldStatusProps>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<FieldStatusProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<FieldStatusProps>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<FieldStatusProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<FieldStatusProps> | undefined"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

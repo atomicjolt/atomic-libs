@@ -1,0 +1,103 @@
+{
+  "components": {
+    "elements-formatting-formatduration": {
+      "id": "elements-formatting-formatduration",
+      "name": "FormatDuration",
+      "path": "./packages/atomic-elements/src/components/Format/FormatDuration/FormatDuration.stories.tsx",
+      "import": "import { FormatDuration } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-formatting-formatduration--primary": {
+          "id": "elements-formatting-formatduration--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <FormatDuration value={3892} />;",
+          "template": [
+            "const Primary = () => <FormatDuration",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={3892}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-formatting-formatduration--no-duration": {
+          "id": "elements-formatting-formatduration--no-duration",
+          "name": "No Duration",
+          "snippet": "const NoDuration = () => <FormatDuration value={null} fallback=\"No duration\" />;",
+          "template": [
+            "const NoDuration = () => <FormatDuration",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={null}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": " fallback=\"No duration\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "fallback"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-formatting-formatduration--customize-render": {
+          "id": "elements-formatting-formatduration--customize-render",
+          "name": "Customize Render",
+          "snippet": "const CustomizeRender = () => (\n  <FormatDuration value={3892}>\n    {(value) => <strong>Duration: {value}</strong>}\n  </FormatDuration>\n);",
+          "template": [
+            "const CustomizeRender = () => (\n  <FormatDuration",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={3892}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {(value) => <strong>Duration: {value}</strong>}",
+              "space": "\n    "
+            },
+            "\n  </FormatDuration>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

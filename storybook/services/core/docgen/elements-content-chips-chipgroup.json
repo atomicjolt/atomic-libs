@@ -1,0 +1,972 @@
+{
+  "components": {
+    "elements-content-chips-chipgroup": {
+      "id": "elements-content-chips-chipgroup",
+      "path": "./packages/atomic-elements/src/components/Chips/ChipGroup/ChipGroup.stories.tsx",
+      "name": "ChipGroup",
+      "description": "A generic ChipGroup component that renders a group of chips with optional labels, messages, and error messages.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ChipGroup",
+        "exportName": "ChipGroup",
+        "filePath": "packages/atomic-elements/src/components/Chips/ChipGroup/index.tsx",
+        "props": {
+          "labelPlacement": {
+            "name": "labelPlacement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"above\" | \"inline\"",
+              "value": [
+                {
+                  "value": "\"above\""
+                },
+                {
+                  "value": "\"inline\""
+                }
+              ]
+            },
+            "description": "Whether the label is placed above the\ngroup, or inline with the chips",
+            "defaultValue": {
+              "value": "\"above\""
+            },
+            "parent": {
+              "name": "ChipGroupProps",
+              "fileName": "packages/atomic-elements/src/components/Chips/ChipGroup/ChipGroup.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipGroupProps",
+                "fileName": "packages/atomic-elements/src/components/Chips/ChipGroup/ChipGroup.component.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "CollectionChildren<object>"
+            },
+            "description": "The contents of the collection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "Iterable<object>"
+            },
+            "description": "Item objects in the collection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "disabledKeys": {
+            "name": "disabledKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "selectionMode": {
+            "name": "selectionMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"single\" | \"multiple\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"single\""
+                },
+                {
+                  "value": "\"multiple\""
+                }
+              ]
+            },
+            "description": "The type of selection that is allowed in the collection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "disallowEmptySelection": {
+            "name": "disallowEmptySelection",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the collection allows empty selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "selectedKeys": {
+            "name": "selectedKeys",
+            "required": false,
+            "type": {
+              "name": "\"all\" | Iterable<Key> | undefined"
+            },
+            "description": "The currently selected keys in the collection (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "defaultSelectedKeys": {
+            "name": "defaultSelectedKeys",
+            "required": false,
+            "type": {
+              "name": "\"all\" | Iterable<Key> | undefined"
+            },
+            "description": "The initial selected keys in the collection (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "onSelectionChange": {
+            "name": "onSelectionChange",
+            "required": false,
+            "type": {
+              "name": "(keys: Selection) => void"
+            },
+            "description": "Handler that is called when the selection changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MultipleSelection",
+              "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MultipleSelection",
+                "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
+              }
+            ]
+          },
+          "selectionBehavior": {
+            "name": "selectionBehavior",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"toggle\" | \"replace\"",
+              "value": [
+                {
+                  "value": "\"toggle\""
+                },
+                {
+                  "value": "\"replace\""
+                }
+              ]
+            },
+            "description": "How multiple selection should behave in the collection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTagGroupProps",
+              "fileName": "node_modules/@react-aria/tag/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTagGroupProps",
+                "fileName": "node_modules/@react-aria/tag/dist/types.d.ts"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "(keys: Set<Key>) => void"
+            },
+            "description": "Handler that is called when a user deletes a tag.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaTagGroupProps",
+              "fileName": "node_modules/@react-aria/tag/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaTagGroupProps",
+                "fileName": "node_modules/@react-aria/tag/dist/types.d.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Size of the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "PresentationProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "PresentationProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the Field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldDomProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldDomProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpTextProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpTextProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isRequired": {
+            "name": "isRequired",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field must be interacted with. Should be indicated in the UI",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isInvalid": {
+            "name": "isInvalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldStatusProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldStatusProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "For additional information (ex. date format mm/dd/yy)",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Error message for the field",
+            "defaultValue": null,
+            "parent": {
+              "name": "HelpMessageProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "HelpMessageProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "loadingLabel": {
+            "name": "loadingLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoadingProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "labelPlacement": {
+          "name": "labelPlacement",
+          "description": "Whether the label is placed above the\ngroup, or inline with the chips",
+          "type": {
+            "required": false,
+            "raw": "\"above\" | \"inline\"",
+            "name": "enum",
+            "value": [
+              "above",
+              "inline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"above\" | \"inline\""
+            },
+            "defaultValue": {
+              "summary": "\"above\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The contents of the collection.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "CollectionChildren<object>"
+          },
+          "table": {
+            "type": {
+              "summary": "CollectionChildren<object>"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Item objects in the collection.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<object>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<object>"
+            }
+          }
+        },
+        "disabledKeys": {
+          "name": "disabledKeys",
+          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "selectionMode": {
+          "name": "selectionMode",
+          "description": "The type of selection that is allowed in the collection.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"single\" | \"multiple\""
+            }
+          }
+        },
+        "disallowEmptySelection": {
+          "name": "disallowEmptySelection",
+          "description": "Whether the collection allows empty selection.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "selectedKeys": {
+          "name": "selectedKeys",
+          "description": "The currently selected keys in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            }
+          }
+        },
+        "defaultSelectedKeys": {
+          "name": "defaultSelectedKeys",
+          "description": "The initial selected keys in the collection (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            }
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Handler that is called when the selection changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Selection) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Selection) => void"
+            }
+          }
+        },
+        "selectionBehavior": {
+          "name": "selectionBehavior",
+          "description": "How multiple selection should behave in the collection.",
+          "type": {
+            "required": false,
+            "raw": "\"toggle\" | \"replace\"",
+            "name": "enum",
+            "value": [
+              "toggle",
+              "replace"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"toggle\" | \"replace\""
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Handler that is called when a user deletes a tag.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Set<Key>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Set<Key>) => void"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Argument | Argument[]"
+          },
+          "table": {
+            "type": {
+              "summary": "Argument | Argument[]"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the component",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large",
+              "auto",
+              "full"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\""
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the Field",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Field must be interacted with. Should be indicated in the UI",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "For additional information (ex. date format mm/dd/yy)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message for the field",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "aria accessibility label to inform screen-readers that it is loading",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

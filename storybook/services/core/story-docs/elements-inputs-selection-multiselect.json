@@ -1,0 +1,112 @@
+{
+  "components": {
+    "elements-inputs-selection-multiselect": {
+      "id": "elements-inputs-selection-multiselect",
+      "name": "MultiSelect",
+      "path": "./packages/atomic-elements/src/components/Dropdowns/MultiSelect/MultiSelect.stories.tsx",
+      "import": "import { Item, MultiSelect } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-selection-multiselect--default": {
+          "id": "elements-inputs-selection-multiselect--default",
+          "name": "Default",
+          "snippet": "const Default = () => <MultiSelect label=\"Multiselect Label\">\n  <Item key=\"val1\">Option 1</Item>\n  <Item key=\"val2\">Option 2</Item>\n  <Item key=\"val3\">Option 3</Item>\n</MultiSelect>;",
+          "template": [
+            "const Default = () => <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Multiselect Label\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item key=\"val1\">Option 1</Item>\n  <Item key=\"val2\">Option 2</Item>\n  <Item key=\"val3\">Option 3</Item>\n</MultiSelect>;"
+          ]
+        },
+        "elements-inputs-selection-multiselect--floating": {
+          "id": "elements-inputs-selection-multiselect--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => <MultiSelect\n  label=\"Multiselect Label\"\n  variant=\"floating\"\n>\n  <Item key=\"val1\">Option 1</Item>\n  <Item key=\"val2\">Option 2</Item>\n  <Item key=\"val3\">Option 3</Item>\n</MultiSelect>;",
+          "template": [
+            "const Floating = () => <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Multiselect Label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"floating\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Item key=\"val1\">Option 1</Item>\n  <Item key=\"val2\">Option 2</Item>\n  <Item key=\"val3\">Option 3</Item>\n</MultiSelect>;"
+          ]
+        },
+        "elements-inputs-selection-multiselect--loading": {
+          "id": "elements-inputs-selection-multiselect--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <MultiSelect\n  label=\"Multiselect Label\"\n  isLoading\n  loadingLabel=\"Loading\"\n>\n  <Item key=\"val1\">Option 1</Item>\n  <Item key=\"val2\">Option 2</Item>\n  <Item key=\"val3\">Option 3</Item>\n</MultiSelect>;",
+          "template": [
+            "const Loading = () => <MultiSelect",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Multiselect Label\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n  isLoading",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n  loadingLabel=\"Loading\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Item key=\"val1\">Option 1</Item>\n  <Item key=\"val2\">Option 2</Item>\n  <Item key=\"val3\">Option 3</Item>\n</MultiSelect>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

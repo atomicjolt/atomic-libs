@@ -1,0 +1,201 @@
+{
+  "components": {
+    "elements-actions-menus-menutrigger": {
+      "id": "elements-actions-menus-menutrigger",
+      "path": "./packages/atomic-elements/src/components/Dropdowns/Menu/MenuTrigger.stories.tsx",
+      "name": "MenuTrigger",
+      "description": "MenuTrigger wraps a menu target element and a menu, and manages the open state of the menu.\nWhen the target element is pressed, the menu will open.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MenuTrigger",
+        "exportName": "MenuTrigger",
+        "filePath": "packages/atomic-elements/src/components/Dropdowns/Menu/MenuTrigger.tsx",
+        "props": {
+          "trigger": {
+            "name": "trigger",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"press\" | \"longPress\"",
+              "value": [
+                {
+                  "value": "\"press\""
+                },
+                {
+                  "value": "\"longPress\""
+                }
+              ]
+            },
+            "description": "How the menu is triggered.",
+            "defaultValue": {
+              "value": "'press'"
+            },
+            "parent": {
+              "name": "MenuTriggerProps",
+              "fileName": "node_modules/@react-types/menu/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "MenuTriggerProps",
+                "fileName": "node_modules/@react-types/menu/src/index.d.ts"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the overlay is open by default (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Handler that is called when the overlay's open state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "OverlayTriggerProps",
+              "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "OverlayTriggerProps",
+                "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "HasChildren",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "HasChildren",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "trigger": {
+          "name": "trigger",
+          "description": "How the menu is triggered.",
+          "type": {
+            "required": false,
+            "raw": "\"press\" | \"longPress\"",
+            "name": "enum",
+            "value": [
+              "press",
+              "longPress"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"press\" | \"longPress\""
+            },
+            "defaultValue": {
+              "summary": "'press'"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the overlay is open by default (controlled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the overlay is open by default (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Handler that is called when the overlay's open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

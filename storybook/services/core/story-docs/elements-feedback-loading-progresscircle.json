@@ -1,0 +1,297 @@
+{
+  "components": {
+    "elements-feedback-loading-progresscircle": {
+      "id": "elements-feedback-loading-progresscircle",
+      "name": "ProgressCircle",
+      "path": "./packages/atomic-elements/src/components/Feedback/ProgressCircle/ProgressCircle.stories.tsx",
+      "import": "import { ProgressCircle } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-loading-progresscircle--primary": {
+          "id": "elements-feedback-loading-progresscircle--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <ProgressCircle\n    aria-label=\"Upload progress\"\n    value={35}\n    {...{ \"$size\": \"100\" }}\n  />\n);",
+          "template": [
+            "const Primary = () => (\n  <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Upload progress\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={35}",
+              "space": "\n    "
+            },
+            "\n    {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"100\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "value",
+                "$size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-feedback-loading-progresscircle--value-label": {
+          "id": "elements-feedback-loading-progresscircle--value-label",
+          "name": "Value Label",
+          "snippet": "const ValueLabel = () => (\n  <ProgressCircle\n    aria-label=\"Upload progress\"\n    value={35}\n    showValueLabel\n    {...{ \"$size\": \"100\", \"$trackWidth\": \"5\" }}\n  />\n);",
+          "template": [
+            "const ValueLabel = () => (\n  <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Upload progress\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={35}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValueLabel",
+              "text": "\n    showValueLabel",
+              "space": "\n    "
+            },
+            "\n    {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"100\""
+            },
+            ", \"$trackWidth\": ",
+            {
+              "kind": "value",
+              "arg": "$trackWidth",
+              "text": "\"5\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "value",
+                "$size",
+                "$trackWidth",
+                "showValueLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-feedback-loading-progresscircle--value-label-format-options": {
+          "id": "elements-feedback-loading-progresscircle--value-label-format-options",
+          "name": "Value Label Format Options",
+          "snippet": "const ValueLabelFormatOptions = () => (\n  <ProgressCircle\n    aria-label=\"Upload progress\"\n    value={35}\n    showValueLabel\n    formatOptions={{\n      style: \"currency\",\n      currency: \"JPY\",\n    }}\n    {...{ \"$size\": \"100\", \"$trackWidth\": \"5\" }}\n  />\n);",
+          "template": [
+            "const ValueLabelFormatOptions = () => (\n  <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Upload progress\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={35}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValueLabel",
+              "text": "\n    showValueLabel",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "formatOptions",
+              "text": "\n    formatOptions={{\n      style: \"currency\",\n      currency: \"JPY\",\n    }}",
+              "space": "\n    "
+            },
+            "\n    {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"100\""
+            },
+            ", \"$trackWidth\": ",
+            {
+              "kind": "value",
+              "arg": "$trackWidth",
+              "text": "\"5\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "value",
+                "$size",
+                "$trackWidth",
+                "showValueLabel",
+                "formatOptions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-feedback-loading-progresscircle--indeterminate": {
+          "id": "elements-feedback-loading-progresscircle--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "const Indeterminate = () => (\n  <ProgressCircle\n    aria-label=\"Loading\"\n    isIndeterminate\n    {...{ \"$trackColor\": \"transparent\", \"$linecap\": \"round\", \"$size\": \"100\", \"$trackWidth\": \"5\" }}\n  />\n);",
+          "template": [
+            "const Indeterminate = () => (\n  <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isIndeterminate",
+              "text": "\n    isIndeterminate",
+              "space": "\n    "
+            },
+            "\n    {...{ \"$trackColor\": ",
+            {
+              "kind": "value",
+              "arg": "$trackColor",
+              "text": "\"transparent\""
+            },
+            ", \"$linecap\": ",
+            {
+              "kind": "value",
+              "arg": "$linecap",
+              "text": "\"round\""
+            },
+            ", \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"100\""
+            },
+            ", \"$trackWidth\": ",
+            {
+              "kind": "value",
+              "arg": "$trackWidth",
+              "text": "\"5\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "isIndeterminate",
+                "$trackColor",
+                "$linecap",
+                "$size",
+                "$trackWidth"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-feedback-loading-progresscircle--custom-range": {
+          "id": "elements-feedback-loading-progresscircle--custom-range",
+          "name": "Custom Range",
+          "snippet": "const CustomRange = () => (\n  <ProgressCircle\n    aria-label=\"Progress\"\n    value={50}\n    minValue={20}\n    maxValue={80}\n    showValueLabel\n    {...{ \"$trackWidth\": \"5\", \"$size\": \"100\" }}\n  />\n);",
+          "template": [
+            "const CustomRange = () => (\n  <ProgressCircle",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Progress\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={50}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "minValue",
+              "text": "\n    minValue={20}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxValue",
+              "text": "\n    maxValue={80}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showValueLabel",
+              "text": "\n    showValueLabel",
+              "space": "\n    "
+            },
+            "\n    {...{ \"$trackWidth\": ",
+            {
+              "kind": "value",
+              "arg": "$trackWidth",
+              "text": "\"5\""
+            },
+            ", \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"100\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "value",
+                "minValue",
+                "maxValue",
+                "$trackWidth",
+                "$size",
+                "showValueLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

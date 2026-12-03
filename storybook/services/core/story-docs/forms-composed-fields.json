@@ -1,0 +1,29 @@
+{
+  "components": {
+    "forms-composed-fields": {
+      "id": "forms-composed-fields",
+      "name": "ComposedFields",
+      "path": "./packages/forms/lib/stories/ComposedFields.stories.tsx",
+      "import": "import { Form } from '@atomicjolt/forms';",
+      "stories": {
+        "forms-composed-fields--side-by-side": {
+          "id": "forms-composed-fields--side-by-side",
+          "name": "Side By Side",
+          "snippet": "const SideBySide = function Render() {\n  return (\n    <Form onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"allInOne\"\n        label=\"All-in-one\"\n        message=\"Form.TextInput\"\n        isRequired=\"This field is required\"\n      />\n      <Form.TextField name=\"composed\" isRequired=\"This field is required\">\n        <Form.Label>Composed</Form.Label>\n        <Form.Message>\n          Form.TextField, with the message above the input\n        </Form.Message>\n        <Form.Input />\n        <Form.ErrorMessage />\n      </Form.TextField>\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};",
+          "template": [
+            "const SideBySide = function Render() {\n  return (\n    <Form onSubmit={useStorySubmit()}>\n      <Form.TextInput\n        name=\"allInOne\"\n        label=\"All-in-one\"\n        message=\"Form.TextInput\"\n        isRequired=\"This field is required\"\n      />\n      <Form.TextField name=\"composed\" isRequired=\"This field is required\">\n        <Form.Label>Composed</Form.Label>\n        <Form.Message>\n          Form.TextField, with the message above the input\n        </Form.Message>\n        <Form.Input />\n        <Form.ErrorMessage />\n      </Form.TextField>\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};"
+          ]
+        },
+        "forms-composed-fields--custom-error-text": {
+          "id": "forms-composed-fields--custom-error-text",
+          "name": "Custom Error Text",
+          "snippet": "const CustomErrorText = function Render() {\n  return (\n    <Form onSubmit={useStorySubmit()}>\n      <Form.NumberField\n        name=\"seats\"\n        isRequired=\"Seats is required\"\n        minValue={{ value: 1, message: \"At least 1\" }}\n      >\n        <Form.Label>Seats</Form.Label>\n        <Form.Input />\n        <Form.ErrorMessage>\n          Enter how many seats you need (1 or more)\n        </Form.ErrorMessage>\n      </Form.NumberField>\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};",
+          "template": [
+            "const CustomErrorText = function Render() {\n  return (\n    <Form onSubmit={useStorySubmit()}>\n      <Form.NumberField\n        name=\"seats\"\n        isRequired=\"Seats is required\"\n        minValue={{ value: 1, message: \"At least 1\" }}\n      >\n        <Form.Label>Seats</Form.Label>\n        <Form.Input />\n        <Form.ErrorMessage>\n          Enter how many seats you need (1 or more)\n        </Form.ErrorMessage>\n      </Form.NumberField>\n      <Form.SubmitButton>Submit</Form.SubmitButton>\n    </Form>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

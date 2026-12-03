@@ -1,0 +1,356 @@
+{
+  "components": {
+    "elements-actions-filetrigger": {
+      "id": "elements-actions-filetrigger",
+      "path": "./packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.stories.tsx",
+      "name": "FileTrigger",
+      "description": "FileTrigger component. Provides the ability to trigger file selection\nfor any child pressable component",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FileTrigger",
+        "exportName": "FileTrigger",
+        "filePath": "packages/atomic-elements/src/components/Buttons/FileTrigger/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Pressable element (e.g. `<Button>`) that opens the file picker",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Id applied to the underlying file input.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"files\" | \"directories\"",
+              "value": [
+                {
+                  "value": "\"files\""
+                },
+                {
+                  "value": "\"directories\""
+                }
+              ]
+            },
+            "description": "Configure if the input should accept files or directories\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/webkitdirectory)",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+              }
+            ]
+          },
+          "allowsMultiple": {
+            "name": "allowsMultiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether or not the input allows multiple files to be selected\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/multiple)",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+              }
+            ]
+          },
+          "acceptedFileTypes": {
+            "name": "acceptedFileTypes",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Array of accepted file types\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept)",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "FileTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+              }
+            ]
+          },
+          "captureMode": {
+            "name": "captureMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"user\" | \"environment\"",
+              "value": [
+                {
+                  "value": "\"user\""
+                },
+                {
+                  "value": "\"environment\""
+                }
+              ]
+            },
+            "description": "Specifies that a new file should be captured from the device camera\nTypically only works on mobile devices\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/capture)",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+              }
+            ]
+          },
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(files: FileList) => void"
+            },
+            "description": "Callback function that is called when a file is selected",
+            "defaultValue": null,
+            "parent": {
+              "name": "FileTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FileTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Buttons/FileTrigger/FileTrigger.component.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the Field",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldDomProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldDomProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
+              }
+            ]
+          },
+          "ref": {
+            "name": "ref",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+            "defaultValue": null,
+            "parent": {
+              "name": "RefAttributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "RefAttributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          },
+          "key": {
+            "name": "key",
+            "required": false,
+            "type": {
+              "name": "Key | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "Attributes",
+              "fileName": "node_modules/@types/react/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "Attributes",
+                "fileName": "node_modules/@types/react/index.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Pressable element (e.g. `<Button>`) that opens the file picker",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "id": {
+          "name": "id",
+          "description": "Id applied to the underlying file input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "Configure if the input should accept files or directories\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/webkitdirectory)",
+          "type": {
+            "required": false,
+            "raw": "\"files\" | \"directories\"",
+            "name": "enum",
+            "value": [
+              "files",
+              "directories"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"files\" | \"directories\""
+            }
+          }
+        },
+        "allowsMultiple": {
+          "name": "allowsMultiple",
+          "description": "Whether or not the input allows multiple files to be selected\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/multiple)",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "acceptedFileTypes": {
+          "name": "acceptedFileTypes",
+          "description": "Array of accepted file types\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept)",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "captureMode": {
+          "name": "captureMode",
+          "description": "Specifies that a new file should be captured from the device camera\nTypically only works on mobile devices\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/capture)",
+          "type": {
+            "required": false,
+            "raw": "\"user\" | \"environment\"",
+            "name": "enum",
+            "value": [
+              "user",
+              "environment"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"user\" | \"environment\""
+            }
+          }
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Callback function that is called when a file is selected",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(files: FileList) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(files: FileList) => void"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name of the Field",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "components": {
+    "elements-content-list": {
+      "id": "elements-content-list",
+      "name": "List",
+      "path": "./packages/atomic-elements/src/components/Content/List/List.stories.tsx",
+      "import": "import { CheckBox, Flex, IconButton, List, Text, View } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-content-list--primary": {
+          "id": "elements-content-list--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <List>\n  <List.Item>\n    <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n      Medicine\n    </Text>\n    <Text $size=\"2\" $color=\"neutral500\">\n      Description for medicine. Lorem ipsum dolor sit amet, consectetur\n      adipiscing elit.\n    </Text>\n  </List.Item>\n  <List.Item>\n    <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n      Travelling\n    </Text>\n    <Text $size=\"2\" $color=\"neutral500\">\n      Description for travelling. Lorem ipsum dolor sit amet, consectetur\n      adipiscing elit.\n    </Text>\n  </List.Item>\n  <List.Item>\n    <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n      Gaming\n    </Text>\n    <Text $size=\"2\" $color=\"neutral500\">\n      Description for gaming. Lorem ipsum dolor sit amet, consectetur\n      adipiscing elit.\n    </Text>\n  </List.Item>\n</List>;",
+          "template": [
+            "const Primary = () => <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <List.Item>\n    <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n      Medicine\n    </Text>\n    <Text $size=\"2\" $color=\"neutral500\">\n      Description for medicine. Lorem ipsum dolor sit amet, consectetur\n      adipiscing elit.\n    </Text>\n  </List.Item>\n  <List.Item>\n    <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n      Travelling\n    </Text>\n    <Text $size=\"2\" $color=\"neutral500\">\n      Description for travelling. Lorem ipsum dolor sit amet, consectetur\n      adipiscing elit.\n    </Text>\n  </List.Item>\n  <List.Item>\n    <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n      Gaming\n    </Text>\n    <Text $size=\"2\" $color=\"neutral500\">\n      Description for gaming. Lorem ipsum dolor sit amet, consectetur\n      adipiscing elit.\n    </Text>\n  </List.Item>\n</List>;"
+          ]
+        },
+        "elements-content-list--with-actions": {
+          "id": "elements-content-list--with-actions",
+          "name": "With Actions",
+          "snippet": "const WithActions = () => <List>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Medicine\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for medicine. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n      <IconButton icon=\"edit\" variant=\"ghost\" aria-label=\"Edit\" />\n      <IconButton icon=\"close\" variant=\"ghost\" aria-label=\"Remove\" />\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Travelling\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for travelling. Lorem ipsum dolor sit amet,\n          consectetur adipiscing elit.\n        </Text>\n      </View>\n      <IconButton icon=\"edit\" variant=\"ghost\" aria-label=\"Edit\" />\n      <IconButton icon=\"close\" variant=\"ghost\" aria-label=\"Remove\" />\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Gaming\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for gaming. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n      <IconButton icon=\"edit\" variant=\"ghost\" aria-label=\"Edit\" />\n      <IconButton icon=\"close\" variant=\"ghost\" aria-label=\"Remove\" />\n    </Flex>\n  </List.Item>\n</List>;",
+          "template": [
+            "const WithActions = () => <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Medicine\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for medicine. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n      <IconButton icon=\"edit\" variant=\"ghost\" aria-label=\"Edit\" />\n      <IconButton icon=\"close\" variant=\"ghost\" aria-label=\"Remove\" />\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Travelling\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for travelling. Lorem ipsum dolor sit amet,\n          consectetur adipiscing elit.\n        </Text>\n      </View>\n      <IconButton icon=\"edit\" variant=\"ghost\" aria-label=\"Edit\" />\n      <IconButton icon=\"close\" variant=\"ghost\" aria-label=\"Remove\" />\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Gaming\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for gaming. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n      <IconButton icon=\"edit\" variant=\"ghost\" aria-label=\"Edit\" />\n      <IconButton icon=\"close\" variant=\"ghost\" aria-label=\"Remove\" />\n    </Flex>\n  </List.Item>\n</List>;"
+          ]
+        },
+        "elements-content-list--with-selection": {
+          "id": "elements-content-list--with-selection",
+          "name": "With Selection",
+          "snippet": "const WithSelection = () => <List>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <CheckBox aria-label=\"Select medicine\" defaultSelected />\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Medicine\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for medicine. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <CheckBox aria-label=\"Select travelling\" />\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Travelling\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for travelling. Lorem ipsum dolor sit amet,\n          consectetur adipiscing elit.\n        </Text>\n      </View>\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <CheckBox aria-label=\"Select gaming\" defaultSelected />\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Gaming\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for gaming. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n    </Flex>\n  </List.Item>\n</List>;",
+          "template": [
+            "const WithSelection = () => <List",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <CheckBox aria-label=\"Select medicine\" defaultSelected />\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Medicine\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for medicine. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <CheckBox aria-label=\"Select travelling\" />\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Travelling\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for travelling. Lorem ipsum dolor sit amet,\n          consectetur adipiscing elit.\n        </Text>\n      </View>\n    </Flex>\n  </List.Item>\n  <List.Item>\n    <Flex $gap=\"2\" $align=\"center\">\n      <CheckBox aria-label=\"Select gaming\" defaultSelected />\n      <View $flexGrow=\"1\">\n        <Text as=\"div\" $size=\"3\" $weight=\"bold\">\n          Gaming\n        </Text>\n        <Text $size=\"2\" $color=\"neutral500\">\n          Description for gaming. Lorem ipsum dolor sit amet, consectetur\n          adipiscing elit.\n        </Text>\n      </View>\n    </Flex>\n  </List.Item>\n</List>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

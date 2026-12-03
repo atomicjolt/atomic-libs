@@ -1,0 +1,217 @@
+{
+  "components": {
+    "elements-content-table-skeleton": {
+      "id": "elements-content-table-skeleton",
+      "path": "./packages/atomic-elements/src/components/Content/Table/Table.Skeleton.stories.tsx",
+      "name": "Table.Skeleton",
+      "description": "A placeholder table shown while data loads. Labelled \"Loading\" unless\ngiven an aria-label or aria-labelledby.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Table.Skeleton",
+        "exportName": "Table",
+        "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of columns in the table",
+            "defaultValue": null,
+            "parent": {
+              "name": "TableSkeletonProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableSkeletonProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.component.tsx"
+              }
+            ]
+          },
+          "rows": {
+            "name": "rows",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Number of rows in the table",
+            "defaultValue": {
+              "value": "10"
+            },
+            "parent": {
+              "name": "TableSkeletonProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Table/Table.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableSkeletonProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Table/Table.component.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "Number of columns in the table",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "rows": {
+          "name": "rows",
+          "description": "Number of rows in the table",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "10"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "components": {
+    "elements-fields-selectfield": {
+      "id": "elements-fields-selectfield",
+      "name": "SelectField",
+      "path": "./packages/atomic-elements/src/components/Fields/SelectField/SelectField.stories.tsx",
+      "import": "import {\n  Button,\n  ErrorMessage,\n  Item,\n  Label,\n  ListBox,\n  MaterialIcon,\n  Message,\n  Popover,\n  Section,\n  SelectField,\n} from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-fields-selectfield--primary": {
+          "id": "elements-fields-selectfield--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <SelectField onSelectionChange={fn()} onOpenChange={fn()}>\n  <Label>Select an item</Label>\n  <Message>Choose an item from the list</Message>\n  <Button variant=\"dropdown\">\n    <SelectField.Value placeholder=\"Select an option\" />\n    <MaterialIcon icon=\"arrow_drop_down\" style={{ marginLeft: \"auto\" }} />\n  </Button>\n  <Popover>\n    <ListBox>\n      <Item id=\"1\">Item 1</Item>\n      <Item id=\"2\">Item 2</Item>\n      <Item id=\"3\">Item 3</Item>\n    </ListBox>\n  </Popover>\n  <ErrorMessage>Something went wrong</ErrorMessage>\n</SelectField>;",
+          "template": [
+            "const Primary = () => <SelectField",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": " onSelectionChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": " onOpenChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelectionChange",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Select an item</Label>\n  <Message>Choose an item from the list</Message>\n  <Button variant=\"dropdown\">\n    <SelectField.Value placeholder=\"Select an option\" />\n    <MaterialIcon icon=\"arrow_drop_down\" style={{ marginLeft: \"auto\" }} />\n  </Button>\n  <Popover>\n    <ListBox>\n      <Item id=\"1\">Item 1</Item>\n      <Item id=\"2\">Item 2</Item>\n      <Item id=\"3\">Item 3</Item>\n    </ListBox>\n  </Popover>\n  <ErrorMessage>Something went wrong</ErrorMessage>\n</SelectField>;"
+          ]
+        },
+        "elements-fields-selectfield--with-sections": {
+          "id": "elements-fields-selectfield--with-sections",
+          "name": "With Sections",
+          "snippet": "const WithSections = () => <SelectField\n  onSelectionChange={fn()}\n  onOpenChange={fn()}\n>\n  <Label>Select an item</Label>\n  <Message>Choose an item from the list</Message>\n  <Button variant=\"dropdown\">\n    <SelectField.Value placeholder=\"Select an option\" />\n    <MaterialIcon icon=\"arrow_drop_down\" style={{ marginLeft: \"auto\" }} />\n  </Button>\n  <Popover>\n    <ListBox>\n      <Section title=\"Section 1\">\n        <Item id=\"1\">Item 1</Item>\n        <Item id=\"2\">Item 2</Item>\n      </Section>\n      <Section title=\"Section 2\">\n        <Item id=\"3\">Item 3</Item>\n        <Item id=\"4\">Item 4</Item>\n      </Section>\n    </ListBox>\n  </Popover>\n</SelectField>;",
+          "template": [
+            "const WithSections = () => <SelectField",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onSelectionChange",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Select an item</Label>\n  <Message>Choose an item from the list</Message>\n  <Button variant=\"dropdown\">\n    <SelectField.Value placeholder=\"Select an option\" />\n    <MaterialIcon icon=\"arrow_drop_down\" style={{ marginLeft: \"auto\" }} />\n  </Button>\n  <Popover>\n    <ListBox>\n      <Section title=\"Section 1\">\n        <Item id=\"1\">Item 1</Item>\n        <Item id=\"2\">Item 2</Item>\n      </Section>\n      <Section title=\"Section 2\">\n        <Item id=\"3\">Item 3</Item>\n        <Item id=\"4\">Item 4</Item>\n      </Section>\n    </ListBox>\n  </Popover>\n</SelectField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

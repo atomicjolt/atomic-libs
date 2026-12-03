@@ -1,0 +1,124 @@
+{
+  "components": {
+    "elements-feedback-messages-banner": {
+      "id": "elements-feedback-messages-banner",
+      "name": "Banner",
+      "path": "./packages/atomic-elements/src/components/Banners/Banner/Banner.stories.tsx",
+      "import": "import { Banner } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-messages-banner--primary": {
+          "id": "elements-feedback-messages-banner--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <Banner variant=\"info\">\n    <Banner.Content $ml=\"2\">This is a banner</Banner.Content>\n  </Banner>\n);",
+          "template": [
+            "const Primary = () => (\n  <Banner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Banner.Content $ml=\"2\">This is a banner</Banner.Content>",
+              "space": "\n    "
+            },
+            "\n  </Banner>\n);"
+          ]
+        },
+        "elements-feedback-messages-banner--with-icon": {
+          "id": "elements-feedback-messages-banner--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => <Banner variant=\"info\">\n  <Banner.Icon icon=\"info\" />\n  <Banner.Content>This is a banner</Banner.Content>\n</Banner>;",
+          "template": [
+            "const WithIcon = () => <Banner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Banner.Icon icon=\"info\" />\n  <Banner.Content>This is a banner</Banner.Content>\n</Banner>;"
+          ]
+        },
+        "elements-feedback-messages-banner--with-icon-button": {
+          "id": "elements-feedback-messages-banner--with-icon-button",
+          "name": "With Icon Button",
+          "snippet": "const WithIconButton = () => <Banner variant=\"info\">\n  <Banner.Icon icon=\"info\" />\n  <Banner.Content>This is a banner</Banner.Content>\n  <Banner.IconButton icon=\"close\" />\n</Banner>;",
+          "template": [
+            "const WithIconButton = () => <Banner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Banner.Icon icon=\"info\" />\n  <Banner.Content>This is a banner</Banner.Content>\n  <Banner.IconButton icon=\"close\" />\n</Banner>;"
+          ]
+        },
+        "elements-feedback-messages-banner--with-button": {
+          "id": "elements-feedback-messages-banner--with-button",
+          "name": "With Button",
+          "snippet": "const WithButton = () => <Banner variant=\"info\">\n  <Banner.Icon icon=\"info\" />\n  <Banner.Content>This is a banner</Banner.Content>\n  <Banner.Button>Click Me</Banner.Button>\n</Banner>;",
+          "template": [
+            "const WithButton = () => <Banner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Banner.Icon icon=\"info\" />\n  <Banner.Content>This is a banner</Banner.Content>\n  <Banner.Button>Click Me</Banner.Button>\n</Banner>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "forms-all-inputs": {
+      "id": "forms-all-inputs",
+      "name": "AllInputs",
+      "path": "./packages/forms/lib/stories/AllInputs.stories.tsx",
+      "import": "import { AllInputsExample } from '@atomicjolt/forms';",
+      "stories": {
+        "forms-all-inputs--all-inputs": {
+          "id": "forms-all-inputs--all-inputs",
+          "name": "All Inputs",
+          "snippet": "const AllInputs = function Render() {\n  return <AllInputsExample onSubmit={useStorySubmit()} />;\n};",
+          "template": [
+            "const AllInputs = function Render() {\n  return <AllInputsExample onSubmit={useStorySubmit()} />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

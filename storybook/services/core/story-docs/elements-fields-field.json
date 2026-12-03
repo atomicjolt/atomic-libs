@@ -1,0 +1,32 @@
+{
+  "components": {
+    "elements-fields-field": {
+      "id": "elements-fields-field",
+      "name": "Field",
+      "path": "./packages/atomic-elements/src/components/Fields/Field/Field.stories.tsx",
+      "import": "import { ErrorMessage, Field, Input, Label, Message } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-field--default": {
+          "id": "elements-fields-field--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Field>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</Field>;",
+          "template": [
+            "const Default = () => <Field",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</Field>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

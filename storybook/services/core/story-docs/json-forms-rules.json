@@ -1,0 +1,380 @@
+{
+  "components": {
+    "json-forms-rules": {
+      "id": "json-forms-rules",
+      "name": "JsonFormsStory",
+      "path": "./packages/jsonforms/src/stories/Rules.stories.tsx",
+      "import": "import { JsonFormsStory } from '@atomicjolt/jsonforms';\nimport { control, when } from './JsonFormsStory.js';",
+      "stories": {
+        "json-forms-rules--show-when-checked": {
+          "id": "json-forms-rules--show-when-checked",
+          "name": "Show When Checked",
+          "snippet": "const ShowWhenChecked = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: {\n        hasPet: { type: \"boolean\", title: \"I have a pet\" },\n        petName: { type: \"string\", title: \"Pet's name\" },\n      },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"hasPet\"),\n        control(\"petName\", when(\"SHOW\", \"hasPet\", { const: true })),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const ShowWhenChecked = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        hasPet: { type: \"boolean\", title: \"I have a pet\" },\n        petName: { type: \"string\", title: \"Pet's name\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"hasPet\"),\n        control(\"petName\", when(\"SHOW\", \"hasPet\", { const: true })),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--switch-on-choice": {
+          "id": "json-forms-rules--switch-on-choice",
+          "name": "Switch On Choice",
+          "snippet": "const SwitchOnChoice = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: {\n        method: {\n          type: \"string\",\n          title: \"Contact me by\",\n          enum: [\"Email\", \"Phone\"],\n        },\n        email: { type: \"string\", title: \"Email\" },\n        phone: { type: \"string\", title: \"Phone\" },\n      },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"method\", { options: { format: \"radio\" } }),\n        control(\"email\", when(\"SHOW\", \"method\", { const: \"Email\" })),\n        control(\"phone\", when(\"SHOW\", \"method\", { const: \"Phone\" })),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const SwitchOnChoice = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        method: {\n          type: \"string\",\n          title: \"Contact me by\",\n          enum: [\"Email\", \"Phone\"],\n        },\n        email: { type: \"string\", title: \"Email\" },\n        phone: { type: \"string\", title: \"Phone\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"method\", { options: { format: \"radio\" } }),\n        control(\"email\", when(\"SHOW\", \"method\", { const: \"Email\" })),\n        control(\"phone\", when(\"SHOW\", \"method\", { const: \"Phone\" })),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--enable-field": {
+          "id": "json-forms-rules--enable-field",
+          "name": "Enable Field",
+          "snippet": "const EnableField = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: {\n        customDomain: { type: \"boolean\", title: \"Use a custom domain\" },\n        domain: { type: \"string\", title: \"Domain\" },\n      },\n    }}\n    data={{ domain: \"example.atomicjolt.com\" }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"customDomain\", { options: { toggle: true } }),\n        control(\"domain\", when(\"ENABLE\", \"customDomain\", { const: true })),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const EnableField = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        customDomain: { type: \"boolean\", title: \"Use a custom domain\" },\n        domain: { type: \"string\", title: \"Domain\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={{ domain: \"example.atomicjolt.com\" }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"customDomain\", { options: { toggle: true } }),\n        control(\"domain\", when(\"ENABLE\", \"customDomain\", { const: true })),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "data",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--rule-on-a-layout": {
+          "id": "json-forms-rules--rule-on-a-layout",
+          "name": "Rule On A Layout",
+          "snippet": "const RuleOnALayout = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: {\n        amount: { type: \"number\", title: \"Amount\" },\n        approver: { type: \"string\", title: \"Approver\" },\n      },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"amount\"),\n        {\n          type: \"Group\",\n          label: \"Manager approval\",\n          options: { headingLevel: \"h3\", headingSize: \"4\" },\n          ...when(\"SHOW\", \"amount\", { minimum: 1000 }),\n          elements: [control(\"approver\")],\n        },\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const RuleOnALayout = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        amount: { type: \"number\", title: \"Amount\" },\n        approver: { type: \"string\", title: \"Approver\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"amount\"),\n        {\n          type: \"Group\",\n          label: \"Manager approval\",\n          options: { headingLevel: \"h3\", headingSize: \"4\" },\n          ...when(\"SHOW\", \"amount\", { minimum: 1000 }),\n          elements: [control(\"approver\")],\n        },\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--fail-when-undefined": {
+          "id": "json-forms-rules--fail-when-undefined",
+          "name": "Fail When Undefined",
+          "snippet": "const FailWhenUndefined = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: {\n        allergy: {\n          type: \"string\",\n          title: \"Allergies\",\n          enum: [\"None\", \"Peanuts\", \"Dairy\", \"Other\"],\n        },\n        severity: {\n          type: \"string\",\n          title: \"Severity\",\n          enum: [\"Mild\", \"Moderate\", \"Severe\"],\n        },\n      },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"allergy\"),\n        control(\"severity\", {\n          options: { format: \"radio\" },\n          ...when(\n            \"SHOW\",\n            \"allergy\",\n            { not: { const: \"None\" } },\n            { failWhenUndefined: true }\n          ),\n        }),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const FailWhenUndefined = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        allergy: {\n          type: \"string\",\n          title: \"Allergies\",\n          enum: [\"None\", \"Peanuts\", \"Dairy\", \"Other\"],\n        },\n        severity: {\n          type: \"string\",\n          title: \"Severity\",\n          enum: [\"Mild\", \"Moderate\", \"Severe\"],\n        },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"allergy\"),\n        control(\"severity\", {\n          options: { format: \"radio\" },\n          ...when(\n            \"SHOW\",\n            \"allergy\",\n            { not: { const: \"None\" } },\n            { failWhenUndefined: true }\n          ),\n        }),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--and-or": {
+          "id": "json-forms-rules--and-or",
+          "name": "And Or",
+          "snippet": "const AndOr = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: {\n        product: {\n          type: \"string\",\n          title: \"Product\",\n          enum: [\"E-book\", \"Paperback\", \"Hardcover\"],\n        },\n        pickup: { type: \"boolean\", title: \"Pick up in store\" },\n        address: { type: \"string\", title: \"Shipping address\" },\n      },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"product\"),\n        control(\n          \"pickup\",\n          when(\n            \"SHOW\",\n            \"product\",\n            { enum: [\"Paperback\", \"Hardcover\"] },\n            { failWhenUndefined: true }\n          )\n        ),\n        control(\"address\", {\n          rule: {\n            effect: \"SHOW\",\n            condition: {\n              type: \"AND\",\n              conditions: [\n                {\n                  type: \"OR\",\n                  conditions: [\n                    {\n                      scope: \"#/properties/product\",\n                      schema: { const: \"Paperback\" },\n                    },\n                    {\n                      scope: \"#/properties/product\",\n                      schema: { const: \"Hardcover\" },\n                    },\n                  ],\n                },\n                {\n                  scope: \"#/properties/pickup\",\n                  schema: { not: { const: true } },\n                },\n              ],\n            },\n          },\n        }),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const AndOr = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        product: {\n          type: \"string\",\n          title: \"Product\",\n          enum: [\"E-book\", \"Paperback\", \"Hardcover\"],\n        },\n        pickup: { type: \"boolean\", title: \"Pick up in store\" },\n        address: { type: \"string\", title: \"Shipping address\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"product\"),\n        control(\n          \"pickup\",\n          when(\n            \"SHOW\",\n            \"product\",\n            { enum: [\"Paperback\", \"Hardcover\"] },\n            { failWhenUndefined: true }\n          )\n        ),\n        control(\"address\", {\n          rule: {\n            effect: \"SHOW\",\n            condition: {\n              type: \"AND\",\n              conditions: [\n                {\n                  type: \"OR\",\n                  conditions: [\n                    {\n                      scope: \"#/properties/product\",\n                      schema: { const: \"Paperback\" },\n                    },\n                    {\n                      scope: \"#/properties/product\",\n                      schema: { const: \"Hardcover\" },\n                    },\n                  ],\n                },\n                {\n                  scope: \"#/properties/pickup\",\n                  schema: { not: { const: true } },\n                },\n              ],\n            },\n          },\n        }),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--array-contains": {
+          "id": "json-forms-rules--array-contains",
+          "name": "Array Contains",
+          "snippet": "const ArrayContains = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: {\n        topics: {\n          type: \"array\",\n          title: \"Topics\",\n          uniqueItems: true,\n          items: { type: \"string\", enum: [\"News\", \"Sports\", \"Other\"] },\n        },\n        otherTopic: { type: \"string\", title: \"Other topic\" },\n      },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"topics\"),\n        control(\n          \"otherTopic\",\n          when(\n            \"SHOW\",\n            \"topics\",\n            { contains: { const: \"Other\" } },\n            { failWhenUndefined: true }\n          )\n        ),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const ArrayContains = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        topics: {\n          type: \"array\",\n          title: \"Topics\",\n          uniqueItems: true,\n          items: { type: \"string\", enum: [\"News\", \"Sports\", \"Other\"] },\n        },\n        otherTopic: { type: \"string\", title: \"Other topic\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"topics\"),\n        control(\n          \"otherTopic\",\n          when(\n            \"SHOW\",\n            \"topics\",\n            { contains: { const: \"Other\" } },\n            { failWhenUndefined: true }\n          )\n        ),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--validate-function": {
+          "id": "json-forms-rules--validate-function",
+          "name": "Validate Function",
+          "snippet": "const ValidateFunction = () => (\n  <JsonFormsStory\n    validationMode=\"NoValidation\"\n    schema={{\n      type: \"object\",\n      properties: { email: { type: \"string\", title: \"Email\" } },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"email\"),\n        {\n          type: \"Label\",\n          text: \"Use your school email (ending in .edu).\",\n          options: { color: \"text-clr-secondary\" },\n          rule: {\n            effect: \"SHOW\",\n            condition: {\n              scope: \"#/properties/email\",\n              validate: ({ data }: { data: unknown }) =>\n                typeof data === \"string\" &&\n                data.includes(\"@\") &&\n                !data.endsWith(\".edu\"),\n            },\n          },\n        },\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const ValidateFunction = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"NoValidation\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: { email: { type: \"string\", title: \"Email\" } },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"email\"),\n        {\n          type: \"Label\",\n          text: \"Use your school email (ending in .edu).\",\n          options: { color: \"text-clr-secondary\" },\n          rule: {\n            effect: \"SHOW\",\n            condition: {\n              scope: \"#/properties/email\",\n              validate: ({ data }: { data: unknown }) =>\n                typeof data === \"string\" &&\n                data.includes(\"@\") &&\n                !data.endsWith(\".edu\"),\n            },\n          },\n        },\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-rules--rules-and-validation": {
+          "id": "json-forms-rules--rules-and-validation",
+          "name": "Rules And Validation",
+          "snippet": "const RulesAndValidation = () => (\n  <JsonFormsStory\n    validationMode=\"ValidateAndShow\"\n    schema={{\n      type: \"object\",\n      properties: {\n        employed: { type: \"boolean\", title: \"Currently employed\" },\n        employer: { type: \"string\", title: \"Employer\" },\n      },\n      if: { properties: { employed: { const: true } }, required: [\"employed\"] },\n      then: { required: [\"employer\"] },\n    }}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"employed\"),\n        control(\"employer\", when(\"SHOW\", \"employed\", { const: true })),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const RulesAndValidation = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "validationMode",
+              "text": "\n    validationMode=\"ValidateAndShow\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        employed: { type: \"boolean\", title: \"Currently employed\" },\n        employer: { type: \"string\", title: \"Employer\" },\n      },\n      if: { properties: { employed: { const: true } }, required: [\"employed\"] },\n      then: { required: [\"employer\"] },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        control(\"employed\"),\n        control(\"employer\", when(\"SHOW\", \"employed\", { const: true })),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "validationMode",
+                "schema",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

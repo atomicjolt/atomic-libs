@@ -1,0 +1,373 @@
+{
+  "components": {
+    "json-forms-layouts": {
+      "id": "json-forms-layouts",
+      "name": "JsonFormsStory",
+      "path": "./packages/jsonforms/src/stories/Layouts.stories.tsx",
+      "import": "import { JsonFormsStory } from '@atomicjolt/jsonforms';\nimport { control } from './JsonFormsStory.js';",
+      "stories": {
+        "json-forms-layouts--vertical": {
+          "id": "json-forms-layouts--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [control(\"first\"), control(\"last\"), control(\"email\")],\n    })}\n  />\n);",
+          "template": [
+            "const Vertical = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [control(\"first\"), control(\"last\"), control(\"email\")],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--horizontal": {
+          "id": "json-forms-layouts--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"HorizontalLayout\",\n      elements: [control(\"first\"), control(\"last\")],\n    })}\n  />\n);",
+          "template": [
+            "const Horizontal = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"HorizontalLayout\",\n      elements: [control(\"first\"), control(\"last\")],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--group": {
+          "id": "json-forms-layouts--group",
+          "name": "Group",
+          "snippet": "const Group = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"Group\",\n      label: \"Contact\",\n      elements: [control(\"first\"), control(\"email\")],\n    })}\n  />\n);",
+          "template": [
+            "const Group = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"Group\",\n      label: \"Contact\",\n      elements: [control(\"first\"), control(\"email\")],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--group-heading-options": {
+          "id": "json-forms-layouts--group-heading-options",
+          "name": "Group Heading Options",
+          "snippet": "const GroupHeadingOptions = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"Group\",\n      label: \"Contact\",\n      options: { headingLevel: \"h3\", headingSize: \"7\" },\n      elements: [control(\"first\"), control(\"email\")],\n    })}\n  />\n);",
+          "template": [
+            "const GroupHeadingOptions = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"Group\",\n      label: \"Contact\",\n      options: { headingLevel: \"h3\", headingSize: \"7\" },\n      elements: [control(\"first\"), control(\"email\")],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--nested-groups": {
+          "id": "json-forms-layouts--nested-groups",
+          "name": "Nested Groups",
+          "snippet": "const NestedGroups = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"Group\",\n      label: \"Profile\",\n      elements: [\n        {\n          type: \"Group\",\n          label: \"Name\",\n          options: { headingLevel: \"h3\", headingSize: \"4\" },\n          elements: [\n            {\n              type: \"HorizontalLayout\",\n              elements: [control(\"first\"), control(\"last\")],\n            },\n          ],\n        },\n        {\n          type: \"Group\",\n          label: \"Address\",\n          options: { headingLevel: \"h3\", headingSize: \"4\" },\n          elements: [control(\"street\"), control(\"city\")],\n        },\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const NestedGroups = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"Group\",\n      label: \"Profile\",\n      elements: [\n        {\n          type: \"Group\",\n          label: \"Name\",\n          options: { headingLevel: \"h3\", headingSize: \"4\" },\n          elements: [\n            {\n              type: \"HorizontalLayout\",\n              elements: [control(\"first\"), control(\"last\")],\n            },\n          ],\n        },\n        {\n          type: \"Group\",\n          label: \"Address\",\n          options: { headingLevel: \"h3\", headingSize: \"4\" },\n          elements: [control(\"street\"), control(\"city\")],\n        },\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--card": {
+          "id": "json-forms-layouts--card",
+          "name": "Card",
+          "snippet": "const Card = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"Card\",\n      label: \"Contact\",\n      elements: [\n        {\n          type: \"HorizontalLayout\",\n          elements: [control(\"first\"), control(\"last\")],\n        },\n        control(\"email\"),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const Card = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"Card\",\n      label: \"Contact\",\n      elements: [\n        {\n          type: \"HorizontalLayout\",\n          elements: [control(\"first\"), control(\"last\")],\n        },\n        control(\"email\"),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--card-panels": {
+          "id": "json-forms-layouts--card-panels",
+          "name": "Card Panels",
+          "snippet": "const CardPanels = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"Card\",\n      label: \"Profile\",\n      options: { panels: \"columns\" },\n      elements: [\n        {\n          type: \"VerticalLayout\",\n          elements: [\n            { type: \"Label\", text: \"Name\", options: { weight: \"bold\" } },\n            control(\"first\"),\n            control(\"last\"),\n          ],\n        },\n        {\n          type: \"VerticalLayout\",\n          elements: [\n            { type: \"Label\", text: \"Address\", options: { weight: \"bold\" } },\n            control(\"street\"),\n            control(\"city\"),\n          ],\n        },\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const CardPanels = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"Card\",\n      label: \"Profile\",\n      options: { panels: \"columns\" },\n      elements: [\n        {\n          type: \"VerticalLayout\",\n          elements: [\n            { type: \"Label\", text: \"Name\", options: { weight: \"bold\" } },\n            control(\"first\"),\n            control(\"last\"),\n          ],\n        },\n        {\n          type: \"VerticalLayout\",\n          elements: [\n            { type: \"Label\", text: \"Address\", options: { weight: \"bold\" } },\n            control(\"street\"),\n            control(\"city\"),\n          ],\n        },\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--label": {
+          "id": "json-forms-layouts--label",
+          "name": "Label",
+          "snippet": "const Label = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        {\n          type: \"Label\",\n          text: \"Tell us how to reach you. We never share your email.\",\n        },\n        control(\"email\"),\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const Label = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        {\n          type: \"Label\",\n          text: \"Tell us how to reach you. We never share your email.\",\n        },\n        control(\"email\"),\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        },
+        "json-forms-layouts--label-options": {
+          "id": "json-forms-layouts--label-options",
+          "name": "Label Options",
+          "snippet": "const LabelOptions = () => (\n  <JsonFormsStory\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}\n    showData={false}\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        {\n          type: \"Label\",\n          text: \"Create your account\",\n          options: { size: \"6\", weight: \"bold\", as: \"p\" },\n        },\n        control(\"email\"),\n        {\n          type: \"Label\",\n          text: \"We'll only use your email to send receipts and important account notices.\",\n          options: {\n            size: \"2\",\n            color: \"text-clr-secondary\",\n            wrap: \"pretty\",\n            as: \"p\",\n          },\n        },\n        {\n          type: \"Label\",\n          text: \"All fields are optional\",\n          options: {\n            align: \"center\",\n            color: \"text-clr-secondary\",\n            props: { $transform: \"uppercase\" },\n          },\n        },\n      ],\n    })}\n  />\n);",
+          "template": [
+            "const LabelOptions = () => (\n  <JsonFormsStory",
+            {
+              "kind": "attr",
+              "arg": "schema",
+              "text": "\n    schema={{\n      type: \"object\",\n      properties: {\n        first: { type: \"string\", title: \"First name\" },\n        last: { type: \"string\", title: \"Last name\" },\n        email: { type: \"string\", title: \"Email\" },\n        street: { type: \"string\", title: \"Street\" },\n        city: { type: \"string\", title: \"City\" },\n      },\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showData",
+              "text": "\n    showData={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "uischema",
+              "text": "\n    uischema={ui({\n      type: \"VerticalLayout\",\n      elements: [\n        {\n          type: \"Label\",\n          text: \"Create your account\",\n          options: { size: \"6\", weight: \"bold\", as: \"p\" },\n        },\n        control(\"email\"),\n        {\n          type: \"Label\",\n          text: \"We'll only use your email to send receipts and important account notices.\",\n          options: {\n            size: \"2\",\n            color: \"text-clr-secondary\",\n            wrap: \"pretty\",\n            as: \"p\",\n          },\n        },\n        {\n          type: \"Label\",\n          text: \"All fields are optional\",\n          options: {\n            align: \"center\",\n            color: \"text-clr-secondary\",\n            props: { $transform: \"uppercase\" },\n          },\n        },\n      ],\n    })}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "schema",
+                "showData",
+                "uischema"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `ui` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

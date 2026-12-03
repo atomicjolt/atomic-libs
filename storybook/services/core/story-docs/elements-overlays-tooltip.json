@@ -1,0 +1,67 @@
+{
+  "components": {
+    "elements-overlays-tooltip": {
+      "id": "elements-overlays-tooltip",
+      "name": "ToolTip",
+      "path": "./packages/atomic-elements/src/components/Overlays/ToolTip/ToolTip.stories.tsx",
+      "import": "import { Button, MaterialIcon, TextInput, ToolTip, ToolTipTarget, ToolTipTrigger } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-overlays-tooltip--primary": {
+          "id": "elements-overlays-tooltip--primary",
+          "name": "Primary",
+          "snippet": "const Primary = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};",
+          "template": [
+            "const Primary = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};"
+          ],
+          "description": "Hover or focus the button. A `ToolTipTrigger` takes two children: the\ntarget, then the `ToolTip`. Controls marked \"Set on `ToolTipTrigger`\" are\nthe trigger's props."
+        },
+        "elements-overlays-tooltip--default-open": {
+          "id": "elements-overlays-tooltip--default-open",
+          "name": "Default Open",
+          "snippet": "const DefaultOpen = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};",
+          "template": [
+            "const DefaultOpen = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};"
+          ],
+          "description": "`defaultOpen` on `ToolTipTrigger` opens the tooltip on the first render.\nAfter that it opens and closes as usual."
+        },
+        "elements-overlays-tooltip--input-target": {
+          "id": "elements-overlays-tooltip--input-target",
+          "name": "Input Target",
+          "snippet": "const InputTarget = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};",
+          "template": [
+            "const InputTarget = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};"
+          ],
+          "description": "Inputs work as targets too: the tooltip opens when the field is hovered or\nfocused. `placement=\"bottom\"` keeps it clear of the label."
+        },
+        "elements-overlays-tooltip--with-custom-target": {
+          "id": "elements-overlays-tooltip--with-custom-target",
+          "name": "With Custom Target",
+          "snippet": "const WithCustomTarget = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};",
+          "template": [
+            "const WithCustomTarget = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};"
+          ],
+          "description": "To use an element that isn't focusable, like this heading, wrap it in\n`ToolTipTarget`. It makes the element focusable, so keyboard users can open\nthe tooltip too."
+        },
+        "elements-overlays-tooltip--icon-with-tooltip": {
+          "id": "elements-overlays-tooltip--icon-with-tooltip",
+          "name": "Icon With Tooltip",
+          "snippet": "const IconWithTooltip = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};",
+          "template": [
+            "const IconWithTooltip = (args) => {\n  const {\n    isOpen,\n    defaultOpen,\n    delay,\n    closeDelay,\n    onOpenChange,\n    isDisabled,\n    trigger,\n    target,\n    ...rest\n  } = args;\n\n  return (\n    <ToolTipTrigger\n      isOpen={isOpen}\n      defaultOpen={defaultOpen}\n      delay={delay}\n      closeDelay={closeDelay}\n      isDisabled={isDisabled}\n      trigger={trigger}\n      onOpenChange={onOpenChange}\n    >\n      {target}\n      <ToolTip {...rest} />\n    </ToolTipTrigger>\n  );\n};"
+          ],
+          "description": "An icon on its own isn't focusable. Set `isFocusable` on `MaterialIcon` so\nkeyboard users can reach its tooltip."
+        },
+        "elements-overlays-tooltip--warmup-and-cooldown": {
+          "id": "elements-overlays-tooltip--warmup-and-cooldown",
+          "name": "Warmup And Cooldown",
+          "snippet": "const WarmupAndCooldown = ({ delay, closeDelay }) => (\n  <div style={{ display: \"flex\", gap: \"12px\" }}>\n    <ToolTipTrigger delay={delay} closeDelay={closeDelay}>\n      <Button>Hover me first</Button>\n      <ToolTip>I wait for the delay.</ToolTip>\n    </ToolTipTrigger>\n    <ToolTipTrigger delay={delay} closeDelay={closeDelay}>\n      <Button>Then me</Button>\n      <ToolTip>I open right away while tooltips are warm.</ToolTip>\n    </ToolTipTrigger>\n  </div>\n);",
+          "template": [
+            "const WarmupAndCooldown = ({ delay, closeDelay }) => (\n  <div style={{ display: \"flex\", gap: \"12px\" }}>\n    <ToolTipTrigger delay={delay} closeDelay={closeDelay}>\n      <Button>Hover me first</Button>\n      <ToolTip>I wait for the delay.</ToolTip>\n    </ToolTipTrigger>\n    <ToolTipTrigger delay={delay} closeDelay={closeDelay}>\n      <Button>Then me</Button>\n      <ToolTip>I open right away while tooltips are warm.</ToolTip>\n    </ToolTipTrigger>\n  </div>\n);"
+          ],
+          "description": "With a `delay`, the first tooltip waits before opening. Once one has\nopened, tooltips are \"warmed up\": hover another target and its tooltip\nopens immediately. They stay warm until 500ms (or `closeDelay`, if longer)\nafter the last one closes. Here, hover the first button, wait for its\ntooltip, then move to the second.\n\n`delay` and `closeDelay` are 0 by default, so this only applies when you set\na delay. Keyboard focus always opens a tooltip immediately."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "forms-introduction--overview": {
+      "id": "forms-introduction--overview",
+      "name": "forms-introduction--overview",
+      "docs": {
+        "forms-introduction--overview": {
+          "id": "forms-introduction--overview",
+          "name": "Overview",
+          "path": "./packages/forms/lib/stories/Introduction.mdx",
+          "title": "Forms/Introduction",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Introduction\" />\n\n# Forms\n\n`@atomicjolt/forms` connects atomic-elements inputs to\n[react-hook-form](https://react-hook-form.com). Write the form in JSX: `Form` manages values and\nvalidation, and each `Form.*` input registers itself and shows its own errors.\n\n```sh\nnpm install @atomicjolt/forms react-hook-form @atomicjolt/atomic-elements\n```\n\n```tsx\nimport { Form } from \"@atomicjolt/forms\";\n\n<Form onSubmit={save}>\n  <Form.TextInput name=\"name\" label=\"Name\" isRequired=\"Name is required\" />\n  <Form.SubmitButton>Save</Form.SubmitButton>\n</Form>;\n```\n\n## In this section\n\nEach story shows the values the form submits next to it.\n\n- **[Validation](?path=/docs/forms-validation--overview):** required fields, rules, cross-field\n  checks, and when errors appear (`mode`).\n- **[Composed Fields](?path=/docs/forms-composed-fields--overview):** all-in-one inputs vs\n  fields you arrange yourself.\n- **[All Inputs](?path=/docs/forms-all-inputs--overview):** every `Form.*` input and what it\n  stores.\n- **[Defaults And Reset](?path=/docs/forms-defaults-and-reset--overview):** default values,\n  `useForm` and `FormProvider`.\n- **[Server Errors](?path=/docs/forms-server-errors--overview):** putting API errors on fields.\n\nFor each input's own props, see its page under **Elements**: `Form.TextInput` wraps `TextInput`,\nand so on.\n\n## Guides\n\nUsage, every component, and validation are covered on the\n[Forms docs](https://atomicjolt.github.io/atomic-libs/forms).\n\n## Links\n\n- [Docs](https://atomicjolt.github.io/atomic-libs/forms)\n- [npm](https://www.npmjs.com/package/@atomicjolt/forms)\n- [Source](https://github.com/atomicjolt/atomic-libs/tree/main/packages/forms)\n",
+          "summary": "# Forms `@atomicjolt/forms` connects atomic-elements inputs to [react-hook-form](https://r..."
+        }
+      }
+    }
+  }
+}

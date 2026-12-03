@@ -1,0 +1,825 @@
+{
+  "components": {
+    "elements-inputs-date-time-calendar": {
+      "id": "elements-inputs-date-time-calendar",
+      "path": "./packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.stories.tsx",
+      "name": "Calendar",
+      "description": "Calendar component\n\nThe Calendar component is used to select a date from a calendar. It is built on top of the `react-aria` and `react-stately` libraries.\nThe Calendar component accepts a date object from the `@internationalized/date` library.",
+      "jsDocTags": {
+        "example": [
+          "import React, { useState } from \"react\";\nimport { parseDate } from \"@internationalized/date\";\n\nconst [date, setDate] = useState(parseDate(\"2021-01-01\"));\n\n<Calendar value={date} onChange={setDate}>\n  <Calendar.Title />\n  <Calendar.Grid>\n    {(date) => <Calendar.Cell date={date} />}\n  </Calendar.Grid>\n</Calendar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Calendar",
+        "exportName": "Calendar",
+        "filePath": "packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/index.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"full\" | \"large\" | \"medium\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"full\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "Size of the calendar.",
+            "defaultValue": {
+              "value": "\"medium\""
+            },
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.component.tsx"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.component.tsx"
+              }
+            ]
+          },
+          "isInvalid": {
+            "name": "isInvalid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarProps",
+              "fileName": "packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarProps",
+                "fileName": "packages/atomic-elements/src/components/Inputs/DateAndTimes/Calendar/Calendar.component.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined"
+            },
+            "description": "The current value (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined"
+            },
+            "description": "The default value (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: CalendarDate | CalendarDateTime | ZonedDateTime) => void"
+            },
+            "description": "Handler that is called when the value changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ValueBase",
+              "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ValueBase",
+                "fileName": "node_modules/@react-types/shared/src/inputs.d.ts"
+              }
+            ]
+          },
+          "minValue": {
+            "name": "minValue",
+            "required": false,
+            "type": {
+              "name": "DateValue | null | undefined"
+            },
+            "description": "The minimum allowed date that a user may select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "maxValue": {
+            "name": "maxValue",
+            "required": false,
+            "type": {
+              "name": "DateValue | null | undefined"
+            },
+            "description": "The maximum allowed date that a user may select.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "isDateUnavailable": {
+            "name": "isDateUnavailable",
+            "required": false,
+            "type": {
+              "name": "(date: DateValue) => boolean"
+            },
+            "description": "Callback that is called for each date of the calendar. If it returns true, then the date is unavailable.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to automatically focus the calendar when it mounts.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "focusedValue": {
+            "name": "focusedValue",
+            "required": false,
+            "type": {
+              "name": "DateValue | null | undefined"
+            },
+            "description": "Controls the currently focused date within the calendar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "defaultFocusedValue": {
+            "name": "defaultFocusedValue",
+            "required": false,
+            "type": {
+              "name": "DateValue | null | undefined"
+            },
+            "description": "The date that is focused when the calendar first mounts (uncountrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(date: CalendarDate) => void"
+            },
+            "description": "Handler that is called when the focused date changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "pageBehavior": {
+            "name": "pageBehavior",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"single\" | \"visible\"",
+              "value": [
+                {
+                  "value": "\"single\""
+                },
+                {
+                  "value": "\"visible\""
+                }
+              ]
+            },
+            "description": "Controls the behavior of paging. Pagination either works by advancing the visible page by visibleDuration (default) or one unit of visibleDuration.",
+            "defaultValue": {
+              "value": "visible"
+            },
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "firstDayOfWeek": {
+            "name": "firstDayOfWeek",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+              "value": [
+                {
+                  "value": "\"sun\""
+                },
+                {
+                  "value": "\"mon\""
+                },
+                {
+                  "value": "\"tue\""
+                },
+                {
+                  "value": "\"wed\""
+                },
+                {
+                  "value": "\"thu\""
+                },
+                {
+                  "value": "\"fri\""
+                },
+                {
+                  "value": "\"sat\""
+                }
+              ]
+            },
+            "description": "The day that starts the week.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarPropsBase",
+              "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CalendarPropsBase",
+                "fileName": "node_modules/@react-types/calendar/src/index.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Size of the calendar.",
+          "type": {
+            "required": false,
+            "raw": "\"full\" | \"large\" | \"medium\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "full",
+              "large",
+              "medium",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"full\" | \"large\" | \"medium\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The current value (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The default value (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Handler that is called when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: CalendarDate | CalendarDateTime | ZonedDateTime) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: CalendarDate | CalendarDateTime | ZonedDateTime) => void"
+            }
+          }
+        },
+        "minValue": {
+          "name": "minValue",
+          "description": "The minimum allowed date that a user may select.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateValue | null | undefined"
+            }
+          }
+        },
+        "maxValue": {
+          "name": "maxValue",
+          "description": "The maximum allowed date that a user may select.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateValue | null | undefined"
+            }
+          }
+        },
+        "isDateUnavailable": {
+          "name": "isDateUnavailable",
+          "description": "Callback that is called for each date of the calendar. If it returns true, then the date is unavailable.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: DateValue) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: DateValue) => boolean"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether to automatically focus the calendar when it mounts.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "focusedValue": {
+          "name": "focusedValue",
+          "description": "Controls the currently focused date within the calendar.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateValue | null | undefined"
+            }
+          }
+        },
+        "defaultFocusedValue": {
+          "name": "defaultFocusedValue",
+          "description": "The date that is focused when the calendar first mounts (uncountrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateValue | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateValue | null | undefined"
+            }
+          }
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the focused date changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: CalendarDate) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: CalendarDate) => void"
+            }
+          }
+        },
+        "pageBehavior": {
+          "name": "pageBehavior",
+          "description": "Controls the behavior of paging. Pagination either works by advancing the visible page by visibleDuration (default) or one unit of visibleDuration.",
+          "type": {
+            "required": false,
+            "raw": "\"single\" | \"visible\"",
+            "name": "enum",
+            "value": [
+              "single",
+              "visible"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"single\" | \"visible\""
+            },
+            "defaultValue": {
+              "summary": "visible"
+            }
+          }
+        },
+        "firstDayOfWeek": {
+          "name": "firstDayOfWeek",
+          "description": "The day that starts the week.",
+          "type": {
+            "required": false,
+            "raw": "\"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\"",
+            "name": "enum",
+            "value": [
+              "sun",
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sun\" | \"mon\" | \"tue\" | \"wed\" | \"thu\" | \"fri\" | \"sat\""
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

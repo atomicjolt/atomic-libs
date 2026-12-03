@@ -1,0 +1,30 @@
+{
+  "components": {
+    "elements-feedback-animations-bouncingdots": {
+      "id": "elements-feedback-animations-bouncingdots",
+      "name": "BouncingDots",
+      "path": "./packages/atomic-elements/src/components/Animations/BouncingDots/BouncingDots.stories.tsx",
+      "import": "import { BouncingDots } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-animations-bouncingdots--primary": {
+          "id": "elements-feedback-animations-bouncingdots--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <BouncingDots />;",
+          "template": [
+            "const Primary = () => <BouncingDots",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,55 @@
+{
+  "components": {
+    "elements-layout-divider": {
+      "id": "elements-layout-divider",
+      "name": "Divider",
+      "path": "./packages/atomic-elements/src/components/Content/Divider/Divider.stories.tsx",
+      "import": "import { Divider } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-layout-divider--default": {
+          "id": "elements-layout-divider--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Divider />;",
+          "template": [
+            "const Default = () => <Divider",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "elements-layout-divider--vertical": {
+          "id": "elements-layout-divider--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <Divider orientation=\"vertical\" />;",
+          "template": [
+            "const Vertical = () => <Divider",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,61 @@
+{
+  "components": {
+    "elements-typography-link": {
+      "id": "elements-typography-link",
+      "name": "Link",
+      "path": "./packages/atomic-elements/src/components/Typography/Link/Link.stories.tsx",
+      "import": "import { Link } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-typography-link--default": {
+          "id": "elements-typography-link--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Link href=\"https://atomicjolt.com\" target=\"_blank\" {...{ \"$size\": \"4\" }}>\n    Link\n  </Link>\n);",
+          "template": [
+            "const Default = () => (\n  <Link",
+            {
+              "kind": "attr",
+              "arg": "href",
+              "text": " href=\"https://atomicjolt.com\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "target",
+              "text": " target=\"_blank\"",
+              "space": " "
+            },
+            " {...{ \"$size\": ",
+            {
+              "kind": "value",
+              "arg": "$size",
+              "text": "\"4\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "href",
+                "target",
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Link",
+              "space": "\n    "
+            },
+            "\n  </Link>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,38 @@
+{
+  "components": {
+    "elements-feedback-animations-spinner": {
+      "id": "elements-feedback-animations-spinner",
+      "name": "Spinner",
+      "path": "./packages/atomic-elements/src/components/Animations/Spinner/Spinner.stories.tsx",
+      "import": "import { Spinner } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-animations-spinner--primary": {
+          "id": "elements-feedback-animations-spinner--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Spinner aria-label=\"Loading\" />;",
+          "template": [
+            "const Primary = () => <Spinner",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

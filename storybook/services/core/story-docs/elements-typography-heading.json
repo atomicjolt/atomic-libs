@@ -1,0 +1,234 @@
+{
+  "components": {
+    "elements-typography-heading": {
+      "id": "elements-typography-heading",
+      "name": "Heading",
+      "path": "./packages/atomic-elements/src/components/Typography/Heading/Heading.stories.tsx",
+      "import": "import { Flex, Heading } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-typography-heading--primary": {
+          "id": "elements-typography-heading--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Heading>Heading</Heading>;",
+          "template": [
+            "const Primary = () => <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Heading"
+            },
+            "</Heading>;"
+          ]
+        },
+        "elements-typography-heading--sizes": {
+          "id": "elements-typography-heading--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <Flex $direction=\"column\" $gap=\"2\">\n  <Heading $size=\"9\">\n    Size 9\n  </Heading>\n  <Heading $size=\"8\">\n    Size 8\n  </Heading>\n  <Heading $size=\"7\">\n    Size 7\n  </Heading>\n  <Heading $size=\"6\">\n    Size 6\n  </Heading>\n  <Heading $size=\"5\">\n    Size 5\n  </Heading>\n  <Heading $size=\"4\">\n    Size 4\n  </Heading>\n  <Heading $size=\"3\">\n    Size 3\n  </Heading>\n  <Heading $size=\"2\">\n    Size 2\n  </Heading>\n  <Heading $size=\"1\">\n    Size 1\n  </Heading>\n</Flex>;",
+          "template": [
+            "const Sizes = () => <Flex $direction=\"column\" $gap=\"2\">\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"9\">\n    Size 9\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"8\">\n    Size 8\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"7\">\n    Size 7\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"6\">\n    Size 6\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"5\">\n    Size 5\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"4\">\n    Size 4\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"3\">\n    Size 3\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"2\">\n    Size 2\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " $size=\"1\">\n    Size 1\n  </Heading>\n</Flex>;"
+          ]
+        },
+        "elements-typography-heading--levels": {
+          "id": "elements-typography-heading--levels",
+          "name": "Levels",
+          "snippet": "const Levels = () => <Flex $direction=\"column\" $gap=\"2\">\n  <Heading as=\"h1\">\n    Heading h1\n  </Heading>\n  <Heading as=\"h2\">\n    Heading h2\n  </Heading>\n  <Heading as=\"h3\">\n    Heading h3\n  </Heading>\n  <Heading as=\"h4\">\n    Heading h4\n  </Heading>\n  <Heading as=\"h5\">\n    Heading h5\n  </Heading>\n  <Heading as=\"h6\">\n    Heading h6\n  </Heading>\n</Flex>;",
+          "template": [
+            "const Levels = () => <Flex $direction=\"column\" $gap=\"2\">\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " as=\"h1\">\n    Heading h1\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " as=\"h2\">\n    Heading h2\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " as=\"h3\">\n    Heading h3\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " as=\"h4\">\n    Heading h4\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " as=\"h5\">\n    Heading h5\n  </Heading>\n  <Heading",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "as",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " as=\"h6\">\n    Heading h6\n  </Heading>\n</Flex>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

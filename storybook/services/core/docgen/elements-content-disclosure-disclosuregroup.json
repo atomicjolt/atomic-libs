@@ -1,0 +1,216 @@
+{
+  "components": {
+    "elements-content-disclosure-disclosuregroup": {
+      "id": "elements-content-disclosure-disclosuregroup",
+      "path": "./packages/atomic-elements/src/components/Content/Disclosure/DisclosureGroup.stories.tsx",
+      "name": "DisclosureGroup",
+      "description": "DisclosureGroup wraps several Disclosures so that their behavior can be\ncontrolled together. This is often used to create an accordion.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DisclosureGroup",
+        "exportName": "DisclosureGroup",
+        "filePath": "packages/atomic-elements/src/components/Content/Disclosure/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureGroupProps",
+              "fileName": "packages/atomic-elements/src/components/Content/Disclosure/Disclosure.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureGroupProps",
+                "fileName": "packages/atomic-elements/src/components/Content/Disclosure/Disclosure.component.tsx"
+              }
+            ]
+          },
+          "allowsMultipleExpanded": {
+            "name": "allowsMultipleExpanded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether multiple items can be expanded at the same time.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureGroupProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureGroupProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          },
+          "isDisabled": {
+            "name": "isDisabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether all items are disabled.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureGroupProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureGroupProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          },
+          "expandedKeys": {
+            "name": "expandedKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The currently expanded keys in the group (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureGroupProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureGroupProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          },
+          "defaultExpandedKeys": {
+            "name": "defaultExpandedKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The initial expanded keys in the group (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureGroupProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureGroupProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          },
+          "onExpandedChange": {
+            "name": "onExpandedChange",
+            "required": false,
+            "type": {
+              "name": "(keys: Set<Key>) => any"
+            },
+            "description": "Handler that is called when items are expanded or collapsed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DisclosureGroupProps",
+              "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DisclosureGroupProps",
+                "fileName": "node_modules/@react-stately/disclosure/dist/types.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "allowsMultipleExpanded": {
+          "name": "allowsMultipleExpanded",
+          "description": "Whether multiple items can be expanded at the same time.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether all items are disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "expandedKeys": {
+          "name": "expandedKeys",
+          "description": "The currently expanded keys in the group (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            }
+          }
+        },
+        "defaultExpandedKeys": {
+          "name": "defaultExpandedKeys",
+          "description": "The initial expanded keys in the group (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            }
+          }
+        },
+        "onExpandedChange": {
+          "name": "onExpandedChange",
+          "description": "Handler that is called when items are expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Set<Key>) => any"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Set<Key>) => any"
+            }
+          }
+        }
+      }
+    }
+  }
+}

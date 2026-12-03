@@ -1,0 +1,569 @@
+{
+  "components": {
+    "elements-content-table-table": {
+      "id": "elements-content-table-table",
+      "name": "Table",
+      "path": "./packages/atomic-elements/src/components/Content/Table/Table.stories.tsx",
+      "import": "import { Button, Flex, MaterialIcon, Pagination, Table, Text } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-content-table-table--primary": {
+          "id": "elements-content-table-table--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Table\n  aria-label=\"Pokemon\"\n  onCellAction={fn()}\n  onRowAction={fn()}\n  onSortChange={fn()}\n  onSearchChange={fn()}\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const Primary = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Pokemon\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCellAction",
+              "text": "\n  onCellAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRowAction",
+              "text": "\n  onRowAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n  onSortChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSearchChange",
+              "text": "\n  onSearchChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onCellAction",
+                "onRowAction",
+                "onSortChange",
+                "onSearchChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--nested-columns": {
+          "id": "elements-content-table-table--nested-columns",
+          "name": "Nested Columns",
+          "snippet": "const NestedColumns = () => <Table aria-label=\"Pokemon stats\">\n  <Table.Header>\n    <Table.Column title=\"Basic Info\" showDivider>\n      <Table.Column id=\"name\" isRowHeader>\n        Name\n      </Table.Column>\n      <Table.Column id=\"type\" showDivider>\n        Type\n      </Table.Column>\n    </Table.Column>\n    <Table.Column title=\"Stats\">\n      <Table.Column id=\"hp\" showDivider>\n        HP\n      </Table.Column>\n      <Table.Column id=\"attack\" showDivider>\n        Attack\n      </Table.Column>\n      <Table.Column id=\"defense\">Defense</Table.Column>\n    </Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n      <Table.Cell>84</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>79</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>80</Table.Cell>\n      <Table.Cell>82</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>35</Table.Cell>\n      <Table.Cell>55</Table.Cell>\n      <Table.Cell>40</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const NestedColumns = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Pokemon stats\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Table.Header>\n    <Table.Column title=\"Basic Info\" showDivider>\n      <Table.Column id=\"name\" isRowHeader>\n        Name\n      </Table.Column>\n      <Table.Column id=\"type\" showDivider>\n        Type\n      </Table.Column>\n    </Table.Column>\n    <Table.Column title=\"Stats\">\n      <Table.Column id=\"hp\" showDivider>\n        HP\n      </Table.Column>\n      <Table.Column id=\"attack\" showDivider>\n        Attack\n      </Table.Column>\n      <Table.Column id=\"defense\">Defense</Table.Column>\n    </Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n      <Table.Cell>84</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>79</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>80</Table.Cell>\n      <Table.Cell>82</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>35</Table.Cell>\n      <Table.Cell>55</Table.Cell>\n      <Table.Cell>40</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--multiple-selection": {
+          "id": "elements-content-table-table--multiple-selection",
+          "name": "Multiple Selection",
+          "snippet": "const MultipleSelection = () => <Table\n  aria-label=\"Pokemon\"\n  onCellAction={fn()}\n  onRowAction={fn()}\n  onSortChange={fn()}\n  onSearchChange={fn()}\n  selectionMode=\"multiple\"\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const MultipleSelection = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Pokemon\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCellAction",
+              "text": "\n  onCellAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRowAction",
+              "text": "\n  onRowAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n  onSortChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSearchChange",
+              "text": "\n  onSearchChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n  selectionMode=\"multiple\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onCellAction",
+                "onRowAction",
+                "onSortChange",
+                "onSearchChange",
+                "selectionMode",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--single-selection": {
+          "id": "elements-content-table-table--single-selection",
+          "name": "Single Selection",
+          "snippet": "const SingleSelection = () => <Table\n  aria-label=\"Pokemon\"\n  onCellAction={fn()}\n  onRowAction={fn()}\n  onSortChange={fn()}\n  onSearchChange={fn()}\n  selectionMode=\"single\"\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const SingleSelection = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Pokemon\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCellAction",
+              "text": "\n  onCellAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRowAction",
+              "text": "\n  onRowAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n  onSortChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSearchChange",
+              "text": "\n  onSearchChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n  selectionMode=\"single\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onCellAction",
+                "onRowAction",
+                "onSortChange",
+                "onSearchChange",
+                "selectionMode",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--sortable-headers": {
+          "id": "elements-content-table-table--sortable-headers",
+          "name": "Sortable Headers",
+          "snippet": "const SortableHeaders = () => {\n  const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({\n    column: \"name\",\n    direction: \"descending\",\n  });\n\n  const pokemons: Record<string, string>[] = [\n    { name: \"Charizard\", type: \"Fire, Flying\", level: \"67\" },\n    { name: \"Blastoise\", type: \"Water\", level: \"56\" },\n    { name: \"Venusaur\", type: \"Grass, Poison\", level: \"83\" },\n    { name: \"Pikachu\", type: \"Electric\", level: \"100\" },\n  ];\n\n  const sortedPokemon = [...pokemons].sort((a, b) => {\n    const column = sortDescriptor.column as string;\n    const order = a[column].localeCompare(b[column], undefined, {\n      numeric: true,\n    });\n    return sortDescriptor.direction === \"descending\" ? -order : order;\n  });\n\n  return (\n    <Table\n      aria-label=\"Sortable Pokemon\"\n      sortDescriptor={sortDescriptor}\n      onSortChange={setSortDescriptor}\n    >\n      <Table.Header>\n        <Table.Column id=\"name\" isRowHeader allowsSorting>\n          Name\n        </Table.Column>\n        <Table.Column id=\"type\" allowsSorting>\n          Type\n        </Table.Column>\n        <Table.Column id=\"level\" allowsSorting>\n          Level\n        </Table.Column>\n      </Table.Header>\n      <Table.Body items={sortedPokemon}>\n        {(pokemon) => (\n          <Table.Row id={pokemon.name}>\n            <Table.Cell>{pokemon.name}</Table.Cell>\n            <Table.Cell>{pokemon.type}</Table.Cell>\n            <Table.Cell>{pokemon.level}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const SortableHeaders = () => {\n  const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({\n    column: \"name\",\n    direction: \"descending\",\n  });\n\n  const pokemons: Record<string, string>[] = [\n    { name: \"Charizard\", type: \"Fire, Flying\", level: \"67\" },\n    { name: \"Blastoise\", type: \"Water\", level: \"56\" },\n    { name: \"Venusaur\", type: \"Grass, Poison\", level: \"83\" },\n    { name: \"Pikachu\", type: \"Electric\", level: \"100\" },\n  ];\n\n  const sortedPokemon = [...pokemons].sort((a, b) => {\n    const column = sortDescriptor.column as string;\n    const order = a[column].localeCompare(b[column], undefined, {\n      numeric: true,\n    });\n    return sortDescriptor.direction === \"descending\" ? -order : order;\n  });\n\n  return (\n    <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n      aria-label=\"Sortable Pokemon\"",
+              "space": "\n      "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sortDescriptor",
+                "onSortChange",
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n      sortDescriptor={sortDescriptor}\n      onSortChange={setSortDescriptor}\n    >\n      <Table.Header>\n        <Table.Column id=\"name\" isRowHeader allowsSorting>\n          Name\n        </Table.Column>\n        <Table.Column id=\"type\" allowsSorting>\n          Type\n        </Table.Column>\n        <Table.Column id=\"level\" allowsSorting>\n          Level\n        </Table.Column>\n      </Table.Header>\n      <Table.Body items={sortedPokemon}>\n        {(pokemon) => (\n          <Table.Row id={pokemon.name}>\n            <Table.Cell>{pokemon.name}</Table.Cell>\n            <Table.Cell>{pokemon.type}</Table.Cell>\n            <Table.Cell>{pokemon.level}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "elements-content-table-table--searchable-columns": {
+          "id": "elements-content-table-table--searchable-columns",
+          "name": "Searchable Columns",
+          "snippet": "const SearchableColumns = (props) => {\n  const [searchDescriptor, setSearchDescriptor] = useState<SearchDescriptor>({\n    column: \"name\",\n    search: \"Chariz\",\n  });\n\n  const pokemons: Record<string, string>[] = [\n    {\n      name: \"Charizard\",\n      type: \"Fire, Flying\",\n      level: \"67\",\n    },\n    {\n      name: \"Blastoise\",\n      type: \"Water\",\n      level: \"56\",\n    },\n    {\n      name: \"Venusaur\",\n      type: \"Grass, Poison\",\n      level: \"83\",\n    },\n    {\n      name: \"Pikachu\",\n      type: \"Electric\",\n      level: \"100\",\n    },\n  ];\n\n  const filteredPokemon = pokemons.filter((pokemon) => {\n    if (!searchDescriptor.search || !searchDescriptor.column) return true;\n\n    return pokemon[searchDescriptor.column]\n      .toLowerCase()\n      .includes(searchDescriptor.search.toLowerCase());\n  });\n\n  return (\n    <Table\n      searchDescriptor={searchDescriptor}\n      onSearchChange={setSearchDescriptor}\n      {...props}\n    >\n      <Table.Header>\n        <Table.Column id=\"name\" allowsSearching isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id=\"type\" allowsSearching width={200}>\n          Type\n        </Table.Column>\n        <Table.Column id=\"level\" width={100}>\n          Level\n        </Table.Column>\n      </Table.Header>\n      <Table.Body items={filteredPokemon}>\n        {(pokemon) => (\n          <Table.Row id={pokemon.name}>\n            <Table.Cell>{pokemon.name}</Table.Cell>\n            <Table.Cell>{pokemon.type}</Table.Cell>\n            <Table.Cell>{pokemon.level}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  );\n};",
+          "template": [
+            "const SearchableColumns = (props) => {\n  const [searchDescriptor, setSearchDescriptor] = useState<SearchDescriptor>({\n    column: \"name\",\n    search: \"Chariz\",\n  });\n\n  const pokemons: Record<string, string>[] = [\n    {\n      name: \"Charizard\",\n      type: \"Fire, Flying\",\n      level: \"67\",\n    },\n    {\n      name: \"Blastoise\",\n      type: \"Water\",\n      level: \"56\",\n    },\n    {\n      name: \"Venusaur\",\n      type: \"Grass, Poison\",\n      level: \"83\",\n    },\n    {\n      name: \"Pikachu\",\n      type: \"Electric\",\n      level: \"100\",\n    },\n  ];\n\n  const filteredPokemon = pokemons.filter((pokemon) => {\n    if (!searchDescriptor.search || !searchDescriptor.column) return true;\n\n    return pokemon[searchDescriptor.column]\n      .toLowerCase()\n      .includes(searchDescriptor.search.toLowerCase());\n  });\n\n  return (\n    <Table\n      searchDescriptor={searchDescriptor}\n      onSearchChange={setSearchDescriptor}\n      {...props}\n    >\n      <Table.Header>\n        <Table.Column id=\"name\" allowsSearching isRowHeader>\n          Name\n        </Table.Column>\n        <Table.Column id=\"type\" allowsSearching width={200}>\n          Type\n        </Table.Column>\n        <Table.Column id=\"level\" width={100}>\n          Level\n        </Table.Column>\n      </Table.Header>\n      <Table.Body items={filteredPokemon}>\n        {(pokemon) => (\n          <Table.Row id={pokemon.name}>\n            <Table.Cell>{pokemon.name}</Table.Cell>\n            <Table.Cell>{pokemon.type}</Table.Cell>\n            <Table.Cell>{pokemon.level}</Table.Cell>\n          </Table.Row>\n        )}\n      </Table.Body>\n    </Table>\n  );\n};"
+          ]
+        },
+        "elements-content-table-table--customize-icons": {
+          "id": "elements-content-table-table--customize-icons",
+          "name": "Customize Icons",
+          "snippet": "const CustomizeIcons = () => <Table\n  aria-label=\"Pokemon\"\n  sortDescriptor={{\n    column: \"name\",\n    direction: \"descending\",\n  }}\n  sortVisibility=\"always\"\n  icons={{\n    searchClose: \"close\",\n    searchOpen: \"search\",\n    sortAscending: \"arrow_upward\",\n    sortDescending: \"arrow_downward\",\n    sortNeutral: \"sort\",\n  }}\n>\n  <Table.Header>\n    <Table.Column id=\"name\" isRowHeader allowsSorting>\n      Name\n    </Table.Column>\n    <Table.Column id=\"type\" allowsSorting>\n      Type\n    </Table.Column>\n    <Table.Column id=\"level\" allowsSorting>\n      Level\n    </Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const CustomizeIcons = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Pokemon\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sortDescriptor",
+              "text": "\n  sortDescriptor={{\n    column: \"name\",\n    direction: \"descending\",\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sortVisibility",
+              "text": "\n  sortVisibility=\"always\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "icons",
+              "text": "\n  icons={{\n    searchClose: \"close\",\n    searchOpen: \"search\",\n    sortAscending: \"arrow_upward\",\n    sortDescending: \"arrow_downward\",\n    sortNeutral: \"sort\",\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "sortDescriptor",
+                "sortVisibility",
+                "icons",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Table.Header>\n    <Table.Column id=\"name\" isRowHeader allowsSorting>\n      Name\n    </Table.Column>\n    <Table.Column id=\"type\" allowsSorting>\n      Type\n    </Table.Column>\n    <Table.Column id=\"level\" allowsSorting>\n      Level\n    </Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--loading-state": {
+          "id": "elements-content-table-table--loading-state",
+          "name": "Loading State",
+          "snippet": "const LoadingState = () => <Table aria-label=\"Pokemon\">\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body isLoading loadingRows={8} />\n</Table>;",
+          "template": [
+            "const LoadingState = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Pokemon\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body isLoading loadingRows={8} />\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--render-empty-table": {
+          "id": "elements-content-table-table--render-empty-table",
+          "name": "Render Empty Table",
+          "snippet": "const RenderEmptyTable = () => <Table aria-label=\"Empty table\">\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body\n    renderEmpty={\n      <Flex $justify=\"center\">There are no rows available!</Flex>\n    }\n  />\n</Table>;",
+          "template": [
+            "const RenderEmptyTable = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Empty table\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body\n    renderEmpty={\n      <Flex $justify=\"center\">There are no rows available!</Flex>\n    }\n  />\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--with-table-bottom": {
+          "id": "elements-content-table-table--with-table-bottom",
+          "name": "With Table Bottom",
+          "snippet": "const WithTableBottom = () => <>\n  <Table aria-label=\"Pokemon\" hasBottom>\n    <Table.Header>\n      <Table.Column isRowHeader>Name</Table.Column>\n      <Table.Column>Type</Table.Column>\n      <Table.Column>Level</Table.Column>\n    </Table.Header>\n    <Table.Body>\n      <Table.Row>\n        <Table.Cell>Charizard</Table.Cell>\n        <Table.Cell>Fire, Flying</Table.Cell>\n        <Table.Cell>67</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Blastoise</Table.Cell>\n        <Table.Cell>Water</Table.Cell>\n        <Table.Cell>56</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Venusaur</Table.Cell>\n        <Table.Cell>Grass, Poison</Table.Cell>\n        <Table.Cell>83</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Pikachu</Table.Cell>\n        <Table.Cell>Electric</Table.Cell>\n        <Table.Cell>100</Table.Cell>\n      </Table.Row>\n    </Table.Body>\n  </Table>\n  <Table.Bottom>\n    <Flex $align=\"center\" $height=\"100%\" $pl=\"var(--table-padding-horz)\">\n      <Button variant=\"secondary\">\n        <MaterialIcon icon=\"add\" />\n        Add Pokemon\n      </Button>\n    </Flex>\n  </Table.Bottom>\n</>;",
+          "template": [
+            "const WithTableBottom = () => <>\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Pokemon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasBottom",
+              "text": " hasBottom",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "hasBottom",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Table.Header>\n      <Table.Column isRowHeader>Name</Table.Column>\n      <Table.Column>Type</Table.Column>\n      <Table.Column>Level</Table.Column>\n    </Table.Header>\n    <Table.Body>\n      <Table.Row>\n        <Table.Cell>Charizard</Table.Cell>\n        <Table.Cell>Fire, Flying</Table.Cell>\n        <Table.Cell>67</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Blastoise</Table.Cell>\n        <Table.Cell>Water</Table.Cell>\n        <Table.Cell>56</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Venusaur</Table.Cell>\n        <Table.Cell>Grass, Poison</Table.Cell>\n        <Table.Cell>83</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Pikachu</Table.Cell>\n        <Table.Cell>Electric</Table.Cell>\n        <Table.Cell>100</Table.Cell>\n      </Table.Row>\n    </Table.Body>\n  </Table>\n  <Table.Bottom>\n    <Flex $align=\"center\" $height=\"100%\" $pl=\"var(--table-padding-horz)\">\n      <Button variant=\"secondary\">\n        <MaterialIcon icon=\"add\" />\n        Add Pokemon\n      </Button>\n    </Flex>\n  </Table.Bottom>\n</>;"
+          ]
+        },
+        "elements-content-table-table--with-pagination": {
+          "id": "elements-content-table-table--with-pagination",
+          "name": "With Pagination",
+          "snippet": "const WithPagination = () => <>\n  <Table aria-label=\"Pokemon\" hasBottom>\n    <Table.Header>\n      <Table.Column isRowHeader>Name</Table.Column>\n      <Table.Column>Type</Table.Column>\n      <Table.Column>Level</Table.Column>\n    </Table.Header>\n    <Table.Body>\n      <Table.Row>\n        <Table.Cell>Charizard</Table.Cell>\n        <Table.Cell>Fire, Flying</Table.Cell>\n        <Table.Cell>67</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Blastoise</Table.Cell>\n        <Table.Cell>Water</Table.Cell>\n        <Table.Cell>56</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Venusaur</Table.Cell>\n        <Table.Cell>Grass, Poison</Table.Cell>\n        <Table.Cell>83</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Pikachu</Table.Cell>\n        <Table.Cell>Electric</Table.Cell>\n        <Table.Cell>100</Table.Cell>\n      </Table.Row>\n    </Table.Body>\n  </Table>\n  <Table.Bottom>\n    <Flex\n      $align=\"center\"\n      $justify=\"end\"\n      $height=\"100%\"\n      $pr=\"var(--table-padding-horz)\"\n    >\n      <Pagination>\n        <Flex $align=\"center\">\n          <Pagination.FirstPage />\n          <Pagination.PrevPage />\n          <Pagination.CurrentPage />\n          <Pagination.NextPage />\n          <Pagination.LastPage />\n        </Flex>\n      </Pagination>\n    </Flex>\n  </Table.Bottom>\n</>;",
+          "template": [
+            "const WithPagination = () => <>\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Pokemon\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hasBottom",
+              "text": " hasBottom",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "hasBottom",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Table.Header>\n      <Table.Column isRowHeader>Name</Table.Column>\n      <Table.Column>Type</Table.Column>\n      <Table.Column>Level</Table.Column>\n    </Table.Header>\n    <Table.Body>\n      <Table.Row>\n        <Table.Cell>Charizard</Table.Cell>\n        <Table.Cell>Fire, Flying</Table.Cell>\n        <Table.Cell>67</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Blastoise</Table.Cell>\n        <Table.Cell>Water</Table.Cell>\n        <Table.Cell>56</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Venusaur</Table.Cell>\n        <Table.Cell>Grass, Poison</Table.Cell>\n        <Table.Cell>83</Table.Cell>\n      </Table.Row>\n      <Table.Row>\n        <Table.Cell>Pikachu</Table.Cell>\n        <Table.Cell>Electric</Table.Cell>\n        <Table.Cell>100</Table.Cell>\n      </Table.Row>\n    </Table.Body>\n  </Table>\n  <Table.Bottom>\n    <Flex\n      $align=\"center\"\n      $justify=\"end\"\n      $height=\"100%\"\n      $pr=\"var(--table-padding-horz)\"\n    >\n      <Pagination>\n        <Flex $align=\"center\">\n          <Pagination.FirstPage />\n          <Pagination.PrevPage />\n          <Pagination.CurrentPage />\n          <Pagination.NextPage />\n          <Pagination.LastPage />\n        </Flex>\n      </Pagination>\n    </Flex>\n  </Table.Bottom>\n</>;"
+          ]
+        },
+        "elements-content-table-table--sticky-row-header": {
+          "id": "elements-content-table-table--sticky-row-header",
+          "name": "Sticky Row Header",
+          "snippet": "const StickyRowHeader = () => <Table\n  aria-label=\"Pokemon\"\n  isSticky\n  style={{\n    width: \"1000px\",\n  }}\n>\n  <Table.Header>\n    <Table.Column isRowHeader showDivider width={100}>\n      Name\n    </Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n    <Table.Column>HP</Table.Column>\n    <Table.Column>Attack</Table.Column>\n    <Table.Column>Defense</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n      <Table.Cell>84</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n      <Table.Cell>79</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n      <Table.Cell>80</Table.Cell>\n      <Table.Cell>82</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n      <Table.Cell>35</Table.Cell>\n      <Table.Cell>55</Table.Cell>\n      <Table.Cell>40</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const StickyRowHeader = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Pokemon\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isSticky",
+              "text": "\n  isSticky",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n  style={{\n    width: \"1000px\",\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "isSticky",
+                "style",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Table.Header>\n    <Table.Column isRowHeader showDivider width={100}>\n      Name\n    </Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n    <Table.Column>HP</Table.Column>\n    <Table.Column>Attack</Table.Column>\n    <Table.Column>Defense</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n      <Table.Cell>84</Table.Cell>\n      <Table.Cell>78</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n      <Table.Cell>79</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n      <Table.Cell>80</Table.Cell>\n      <Table.Cell>82</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n      <Table.Cell>35</Table.Cell>\n      <Table.Cell>55</Table.Cell>\n      <Table.Cell>40</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--with-striped-rows": {
+          "id": "elements-content-table-table--with-striped-rows",
+          "name": "With Striped Rows",
+          "snippet": "const WithStripedRows = () => <Table\n  aria-label=\"Pokemon\"\n  onCellAction={fn()}\n  onRowAction={fn()}\n  onSortChange={fn()}\n  onSearchChange={fn()}\n  striped=\"odd\"\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const WithStripedRows = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Pokemon\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCellAction",
+              "text": "\n  onCellAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRowAction",
+              "text": "\n  onRowAction={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSortChange",
+              "text": "\n  onSortChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSearchChange",
+              "text": "\n  onSearchChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "striped",
+              "text": "\n  striped=\"odd\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "onCellAction",
+                "onRowAction",
+                "onSortChange",
+                "onSearchChange",
+                "striped",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column>Type</Table.Column>\n    <Table.Column>Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row id=\"charizard\">\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"blastoise\">\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"venusaur\">\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row id=\"pikachu\">\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--with-right-aligned-columns": {
+          "id": "elements-content-table-table--with-right-aligned-columns",
+          "name": "With Right Aligned Columns",
+          "snippet": "const WithRightAlignedColumns = () => <Table aria-label=\"Pokemon\">\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column align=\"right\">Type</Table.Column>\n    <Table.Column align=\"right\">Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const WithRightAlignedColumns = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Pokemon\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Table.Header>\n    <Table.Column isRowHeader>Name</Table.Column>\n    <Table.Column align=\"right\">Type</Table.Column>\n    <Table.Column align=\"right\">Level</Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        },
+        "elements-content-table-table--upper-case-column-headers": {
+          "id": "elements-content-table-table--upper-case-column-headers",
+          "name": "Upper Case Column Headers",
+          "snippet": "const UpperCaseColumnHeaders = () => <Table aria-label=\"Pokemon\">\n  <Table.Header>\n    <Table.Column isRowHeader>\n      <Text $transform=\"uppercase\">Name</Text>\n    </Table.Column>\n    <Table.Column>\n      <Text $transform=\"uppercase\">Type</Text>\n    </Table.Column>\n    <Table.Column>\n      <Text $transform=\"uppercase\">Level</Text>\n    </Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;",
+          "template": [
+            "const UpperCaseColumnHeaders = () => <Table",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Pokemon\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Table.Header>\n    <Table.Column isRowHeader>\n      <Text $transform=\"uppercase\">Name</Text>\n    </Table.Column>\n    <Table.Column>\n      <Text $transform=\"uppercase\">Type</Text>\n    </Table.Column>\n    <Table.Column>\n      <Text $transform=\"uppercase\">Level</Text>\n    </Table.Column>\n  </Table.Header>\n  <Table.Body>\n    <Table.Row>\n      <Table.Cell>Charizard</Table.Cell>\n      <Table.Cell>Fire, Flying</Table.Cell>\n      <Table.Cell>67</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Blastoise</Table.Cell>\n      <Table.Cell>Water</Table.Cell>\n      <Table.Cell>56</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Venusaur</Table.Cell>\n      <Table.Cell>Grass, Poison</Table.Cell>\n      <Table.Cell>83</Table.Cell>\n    </Table.Row>\n    <Table.Row>\n      <Table.Cell>Pikachu</Table.Cell>\n      <Table.Cell>Electric</Table.Cell>\n      <Table.Cell>100</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

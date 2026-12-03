@@ -1,0 +1,95 @@
+{
+  "components": {
+    "elements-overlays-overlaytrigger": {
+      "id": "elements-overlays-overlaytrigger",
+      "name": "OverlayTrigger",
+      "path": "./packages/atomic-elements/src/components/Overlays/OverlayTrigger/OverlayTrigger.stories.tsx",
+      "import": "import { Button, Flex, IconButton, Modal, OverlayTrigger, Popover, Pressable, Text } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-overlays-overlaytrigger--primary": {
+          "id": "elements-overlays-overlaytrigger--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <OverlayTrigger>\n  <Button variant=\"secondary\">What's new?</Button>\n  <Popover variant=\"popup\" style={{ width: \"280px\" }}>\n    <Flex $direction=\"column\" $gap=\"2\">\n      <Text $size=\"4\" $weight=\"bold\">\n        New this week\n      </Text>\n      <Text $size=\"3\" $color=\"text-clr-secondary\">\n        Search is faster, and you can now pin your favorite projects.\n      </Text>\n    </Flex>\n  </Popover>\n</OverlayTrigger>;",
+          "template": [
+            "const Primary = () => <OverlayTrigger",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button variant=\"secondary\">What's new?</Button>\n  <Popover variant=\"popup\" style={{ width: \"280px\" }}>\n    <Flex $direction=\"column\" $gap=\"2\">\n      <Text $size=\"4\" $weight=\"bold\">\n        New this week\n      </Text>\n      <Text $size=\"3\" $color=\"text-clr-secondary\">\n        Search is faster, and you can now pin your favorite projects.\n      </Text>\n    </Flex>\n  </Popover>\n</OverlayTrigger>;"
+          ],
+          "description": "`OverlayTrigger` takes two children: the trigger, then the overlay. Pressing\nthe trigger opens the overlay; it closes on Escape, or for a popover, a\nclick outside. The trigger can be any component that handles presses, like\n`Button` or `IconButton`."
+        },
+        "elements-overlays-overlaytrigger--with-modal": {
+          "id": "elements-overlays-overlaytrigger--with-modal",
+          "name": "With Modal",
+          "snippet": "const WithModal = () => <OverlayTrigger>\n  <Button>Delete project</Button>\n  <Modal $width=\"420px\">\n    {(close) => (\n      <>\n        <Modal.Header>\n          <Modal.Title>Delete project?</Modal.Title>\n          <IconButton\n            icon=\"close\"\n            variant=\"ghost\"\n            aria-label=\"Close\"\n            onPress={close}\n          />\n        </Modal.Header>\n        <Modal.Body>\n          <Text $size=\"3\">\n            This deletes the project and everything in it. You can't undo\n            this.\n          </Text>\n        </Modal.Body>\n        <Modal.Footer>\n          <Button variant=\"secondary\" onPress={close}>\n            Cancel\n          </Button>\n          <Button variant=\"error\" onPress={close}>\n            Delete\n          </Button>\n        </Modal.Footer>\n      </>\n    )}\n  </Modal>\n</OverlayTrigger>;",
+          "template": [
+            "const WithModal = () => <OverlayTrigger",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button>Delete project</Button>\n  <Modal $width=\"420px\">\n    {(close) => (\n      <>\n        <Modal.Header>\n          <Modal.Title>Delete project?</Modal.Title>\n          <IconButton\n            icon=\"close\"\n            variant=\"ghost\"\n            aria-label=\"Close\"\n            onPress={close}\n          />\n        </Modal.Header>\n        <Modal.Body>\n          <Text $size=\"3\">\n            This deletes the project and everything in it. You can't undo\n            this.\n          </Text>\n        </Modal.Body>\n        <Modal.Footer>\n          <Button variant=\"secondary\" onPress={close}>\n            Cancel\n          </Button>\n          <Button variant=\"error\" onPress={close}>\n            Delete\n          </Button>\n        </Modal.Footer>\n      </>\n    )}\n  </Modal>\n</OverlayTrigger>;"
+          ],
+          "description": "The same trigger opens a `Modal`. Pass the modal's children as a function\nto get `close`, and call it from the modal's buttons."
+        },
+        "elements-overlays-overlaytrigger--controlled": {
+          "id": "elements-overlays-overlaytrigger--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <Flex $direction=\"column\" $align=\"center\" $gap=\"3\">\n      <OverlayTrigger isOpen={isOpen} onOpenChange={setIsOpen}>\n        <Button variant=\"secondary\">Toggle details</Button>\n        <Popover variant=\"popup\">\n          <Text $size=\"3\">Details go here.</Text>\n        </Popover>\n      </OverlayTrigger>\n      <Text $size=\"3\" $color=\"text-clr-secondary\">\n        The popover is {isOpen ? \"open\" : \"closed\"}.\n      </Text>\n    </Flex>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <Flex $direction=\"column\" $align=\"center\" $gap=\"3\">\n      <OverlayTrigger",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " isOpen={isOpen} onOpenChange={setIsOpen}>\n        <Button variant=\"secondary\">Toggle details</Button>\n        <Popover variant=\"popup\">\n          <Text $size=\"3\">Details go here.</Text>\n        </Popover>\n      </OverlayTrigger>\n      <Text $size=\"3\" $color=\"text-clr-secondary\">\n        The popover is {isOpen ? \"open\" : \"closed\"}.\n      </Text>\n    </Flex>\n  );\n};"
+          ],
+          "description": "By default the trigger keeps the open state itself. To control it, pass\n`isOpen` and `onOpenChange`, here so the page can show whether it's open.\n`defaultOpen` opens it on the first render instead."
+        },
+        "elements-overlays-overlaytrigger--custom-trigger-target": {
+          "id": "elements-overlays-overlaytrigger--custom-trigger-target",
+          "name": "Custom Trigger Target",
+          "snippet": "const CustomTriggerTarget = () => <OverlayTrigger>\n  <Pressable>\n    <span\n      role=\"button\"\n      tabIndex={0}\n      aria-label=\"Account\"\n      style={{\n        display: \"grid\",\n        placeItems: \"center\",\n        width: \"40px\",\n        height: \"40px\",\n        borderRadius: \"50%\",\n        background: \"var(--accent-clr)\",\n        color: \"var(--text-clr-on-accent)\",\n        fontWeight: \"bold\",\n        cursor: \"pointer\",\n      }}\n    >\n      AL\n    </span>\n  </Pressable>\n  <Popover variant=\"popup\">\n    <Flex $direction=\"column\" $gap=\"1\">\n      <Text $size=\"4\" $weight=\"bold\">\n        Ada Lovelace\n      </Text>\n      <Text $size=\"3\" $color=\"text-clr-secondary\">\n        ada@example.com\n      </Text>\n    </Flex>\n  </Popover>\n</OverlayTrigger>;",
+          "template": [
+            "const CustomTriggerTarget = () => <OverlayTrigger",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Pressable>\n    <span\n      role=\"button\"\n      tabIndex={0}\n      aria-label=\"Account\"\n      style={{\n        display: \"grid\",\n        placeItems: \"center\",\n        width: \"40px\",\n        height: \"40px\",\n        borderRadius: \"50%\",\n        background: \"var(--accent-clr)\",\n        color: \"var(--text-clr-on-accent)\",\n        fontWeight: \"bold\",\n        cursor: \"pointer\",\n      }}\n    >\n      AL\n    </span>\n  </Pressable>\n  <Popover variant=\"popup\">\n    <Flex $direction=\"column\" $gap=\"1\">\n      <Text $size=\"4\" $weight=\"bold\">\n        Ada Lovelace\n      </Text>\n      <Text $size=\"3\" $color=\"text-clr-secondary\">\n        ada@example.com\n      </Text>\n    </Flex>\n  </Popover>\n</OverlayTrigger>;"
+          ],
+          "description": "To use an element that isn't a component like `Button` as the trigger,\nwrap it in `Pressable`. The element must still be focusable and have an\ninteractive role, as this one does with `tabIndex={0}` and `role=\"button\"`,\nso keyboard and screen reader users can use it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

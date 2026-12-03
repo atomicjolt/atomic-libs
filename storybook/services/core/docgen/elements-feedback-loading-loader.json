@@ -1,0 +1,482 @@
+{
+  "components": {
+    "elements-feedback-loading-loader": {
+      "id": "elements-feedback-loading-loader",
+      "path": "./packages/atomic-elements/src/components/Feedback/Loader/Loader.stories.tsx",
+      "name": "Loader",
+      "description": "Loader component. Manages the placement\nof a loading animation and an optional message.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Loader",
+        "exportName": "Loader",
+        "filePath": "packages/atomic-elements/src/components/Feedback/Loader/index.tsx",
+        "props": {
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the loader is in a loading state, when true,\nchildren is rendered, when false, a checkmark animation\nis displayed",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+              }
+            ]
+          },
+          "message": {
+            "name": "message",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "An optional message to display with the loader",
+            "defaultValue": null,
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "Size of the loader. Also sets the size of the checkmark shown when\nloading finishes",
+            "defaultValue": {
+              "value": "\"medium\""
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+              }
+            ]
+          },
+          "placement": {
+            "name": "placement",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"inline\" | \"block\" | \"center\" | \"absolute center\"",
+              "value": [
+                {
+                  "value": "\"inline\""
+                },
+                {
+                  "value": "\"block\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"absolute center\""
+                }
+              ]
+            },
+            "description": "Placement of the loader\n- `inline` - Loader is displayed inline with the content\n- `block` - Loader is displayed as a block element\n- `center` - Loader spans the full width of the parent container.\n  If the parent is a flex container, the loader will take up available space on the main axis\n- `absolute center` - Loader is absolutely positioned of its nearest relative parent",
+            "defaultValue": {
+              "value": "\"center\""
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The orientation of the loader and the message relative to each other",
+            "defaultValue": {
+              "value": "\"vertical\""
+            },
+            "parent": {
+              "name": "LoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "LoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/Loader/Loader.component.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<{ isLoading: boolean; }>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<{ isLoading: boolean; }>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<{ isLoading: boolean; }> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelProps",
+              "fileName": "packages/atomic-elements/src/types/common.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the loader is in a loading state, when true,\nchildren is rendered, when false, a checkmark animation\nis displayed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "An optional message to display with the loader",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the loader. Also sets the size of the checkmark shown when\nloading finishes",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "\"medium\""
+            }
+          }
+        },
+        "placement": {
+          "name": "placement",
+          "description": "Placement of the loader\n- `inline` - Loader is displayed inline with the content\n- `block` - Loader is displayed as a block element\n- `center` - Loader spans the full width of the parent container.\n  If the parent is a flex container, the loader will take up available space on the main axis\n- `absolute center` - Loader is absolutely positioned of its nearest relative parent",
+          "type": {
+            "required": false,
+            "raw": "\"inline\" | \"block\" | \"center\" | \"absolute center\"",
+            "name": "enum",
+            "value": [
+              "inline",
+              "block",
+              "center",
+              "absolute center"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"inline\" | \"block\" | \"center\" | \"absolute center\""
+            },
+            "defaultValue": {
+              "summary": "\"center\""
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "The orientation of the loader and the message relative to each other",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "\"vertical\""
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<{ isLoading: boolean; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<{ isLoading: boolean; }>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<{ isLoading: boolean; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<{ isLoading: boolean; }>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<{ isLoading: boolean; }> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<{ isLoading: boolean; }> | undefined"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

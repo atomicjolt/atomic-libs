@@ -1,0 +1,192 @@
+{
+  "components": {
+    "elements-feedback-errorboundary": {
+      "id": "elements-feedback-errorboundary",
+      "path": "./packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.stories.tsx",
+      "name": "ErrorBoundary",
+      "description": "Catches errors thrown while rendering its children and shows a\n`fallback` instead. Changing a value in `resetKeys`, or calling the\n`reset` function passed to a function `fallback`, renders the children again.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ErrorBoundary",
+        "exportName": "ErrorBoundary",
+        "filePath": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content to render. If it throws while rendering, `fallback` is shown instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorBoundaryProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorBoundaryProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": true,
+            "type": {
+              "name": "ReactNode | ((error: Error, reset: () => void) => ReactNode)"
+            },
+            "description": "Fallback UI to display when an error is caught. Can be a ReactNode or a function that receives the error and a reset function.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorBoundaryProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorBoundaryProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+              }
+            ]
+          },
+          "onError": {
+            "name": "onError",
+            "required": false,
+            "type": {
+              "name": "(error: Error, errorInfo: ErrorInfo) => void"
+            },
+            "description": "Callback invoked when an error is caught.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorBoundaryProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorBoundaryProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+              }
+            ]
+          },
+          "onReset": {
+            "name": "onReset",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback invoked when the error boundary is reset.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorBoundaryProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorBoundaryProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+              }
+            ]
+          },
+          "resetKeys": {
+            "name": "resetKeys",
+            "required": false,
+            "type": {
+              "name": "any[]",
+              "element": {
+                "name": "any"
+              }
+            },
+            "description": "An array of values that, when changed, will reset the error boundary.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorBoundaryProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorBoundaryProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.component.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content to render. If it throws while rendering, `fallback` is shown instead.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Fallback UI to display when an error is caught. Can be a ReactNode or a function that receives the error and a reset function.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode | ((error: Error, reset: () => void) => ReactNode)"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ((error: Error, reset: () => void) => ReactNode)"
+            }
+          }
+        },
+        "onError": {
+          "name": "onError",
+          "description": "Callback invoked when an error is caught.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: Error, errorInfo: ErrorInfo) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: Error, errorInfo: ErrorInfo) => void"
+            }
+          }
+        },
+        "onReset": {
+          "name": "onReset",
+          "description": "Callback invoked when the error boundary is reset.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "resetKeys": {
+          "name": "resetKeys",
+          "description": "An array of values that, when changed, will reset the error boundary.",
+          "type": {
+            "required": false,
+            "raw": "any[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "any"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "any[]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

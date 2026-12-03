@@ -1,0 +1,119 @@
+{
+  "components": {
+    "elements-inputs-text-textareainput": {
+      "id": "elements-inputs-text-textareainput",
+      "name": "TextAreaInput",
+      "path": "./packages/atomic-elements/src/components/Inputs/TextAreaInput/TextAreaInput.stories.tsx",
+      "import": "import { TextAreaInput } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-inputs-text-textareainput--primary": {
+          "id": "elements-inputs-text-textareainput--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <TextAreaInput\n    defaultValue=\"Textarea content\"\n    size=\"full\"\n    label=\"Textarea label\"\n    message=\"1000 characters\"\n  />\n);",
+          "template": [
+            "const Primary = () => (\n  <TextAreaInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"Textarea content\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Textarea label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n    message=\"1000 characters\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "size",
+                "label",
+                "message"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-text-textareainput--loading": {
+          "id": "elements-inputs-text-textareainput--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <TextAreaInput\n    defaultValue=\"Textarea content\"\n    size=\"full\"\n    label=\"Textarea label\"\n    message=\"1000 characters\"\n    isLoading\n    loadingLabel=\"Loading\"\n  />\n);",
+          "template": [
+            "const Loading = () => (\n  <TextAreaInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"Textarea content\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"full\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Textarea label\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n    message=\"1000 characters\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n    loadingLabel=\"Loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "size",
+                "label",
+                "message",
+                "isLoading",
+                "loadingLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

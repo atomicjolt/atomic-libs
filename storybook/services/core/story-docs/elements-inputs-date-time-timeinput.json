@@ -1,0 +1,197 @@
+{
+  "components": {
+    "elements-inputs-date-time-timeinput": {
+      "id": "elements-inputs-date-time-timeinput",
+      "name": "TimeInput",
+      "path": "./packages/atomic-elements/src/components/Inputs/DateAndTimes/TimeInput/TimeInput.stories.tsx",
+      "import": "import { TimeInput } from '@atomicjolt/atomic-elements';\nimport { now, getLocalTimeZone } from '@internationalized/date';",
+      "stories": {
+        "elements-inputs-date-time-timeinput--primary": {
+          "id": "elements-inputs-date-time-timeinput--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Time input\"\n    hideTimeZone\n  />\n);",
+          "template": [
+            "const Primary = () => (\n  <TimeInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Time input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n    hideTimeZone",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "label",
+                "hideTimeZone"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-date-time-timeinput--second-granularity": {
+          "id": "elements-inputs-date-time-timeinput--second-granularity",
+          "name": "Second Granularity",
+          "snippet": "const SecondGranularity = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Time input\"\n    hideTimeZone\n    granularity=\"second\"\n  />\n);",
+          "template": [
+            "const SecondGranularity = () => (\n  <TimeInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Time input\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n    hideTimeZone",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "granularity",
+              "text": "\n    granularity=\"second\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "label",
+                "hideTimeZone",
+                "granularity"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-date-time-timeinput--hour-cycle-24": {
+          "id": "elements-inputs-date-time-timeinput--hour-cycle-24",
+          "name": "Hour Cycle 24",
+          "snippet": "const HourCycle24 = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"24-Hour Format\"\n    hideTimeZone\n    hourCycle={24}\n  />\n);",
+          "template": [
+            "const HourCycle24 = () => (\n  <TimeInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"24-Hour Format\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n    hideTimeZone",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hourCycle",
+              "text": "\n    hourCycle={24}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "label",
+                "hideTimeZone",
+                "hourCycle"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "elements-inputs-date-time-timeinput--with-error": {
+          "id": "elements-inputs-date-time-timeinput--with-error",
+          "name": "With Error",
+          "snippet": "const WithError = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Start Time\"\n    hideTimeZone\n    isInvalid\n    error=\"Please enter a valid time\"\n  />\n);",
+          "template": [
+            "const WithError = () => (\n  <TimeInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Start Time\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "hideTimeZone",
+              "text": "\n    hideTimeZone",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": "\n    isInvalid",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error=\"Please enter a valid time\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "label",
+                "hideTimeZone",
+                "isInvalid",
+                "error"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

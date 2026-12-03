@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{Dt as t,R as n,dt as r,z as i}from"./iframe-C6lAKzM7.js";import{n as a,t as o}from"./Label.component-DwnVbu0j.js";import{n as s,t as c}from"./Message.component-CmpHmzOA.js";import{n as l,t as u}from"./ErrorMessage.component-CWPVeq3I.js";function d(e){let{children:t,floating:n,label:r,error:i,message:a}=e;return n?(0,f.jsxs)(f.Fragment,{children:[(0,f.jsxs)(p,{children:[t,(0,f.jsx)(o,{children:r})]}),a&&(0,f.jsx)(c,{children:a}),i&&(0,f.jsx)(u,{children:i})]}):(0,f.jsxs)(f.Fragment,{children:[r&&(0,f.jsx)(o,{children:r}),a&&(0,f.jsx)(c,{children:a}),t,i&&(0,f.jsx)(u,{children:i})]})}var f,p;function m(){return(m=e((()=>{t(),l(),a(),s(),i(),f=r(),p=n.div`
+  position: relative;
+`})))()}export{m as n,d as t};

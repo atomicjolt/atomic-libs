@@ -1,0 +1,269 @@
+{
+  "components": {
+    "elements-overlays-modals-modal": {
+      "id": "elements-overlays-modals-modal",
+      "name": "Modal",
+      "path": "./packages/atomic-elements/src/components/Overlays/Modal/Modal.stories.tsx",
+      "import": "import {\n  Button,\n  Flex,\n  Heading,\n  IconButton,\n  MaterialIcon,\n  Modal,\n  OverlayTrigger,\n  Text,\n  TextAreaInput,\n  TextInput,\n  View,\n} from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-overlays-modals-modal--primary": {
+          "id": "elements-overlays-modals-modal--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Modal isOpen>\n  <Modal.Header>\n    <Modal.Title>Title</Modal.Title>\n    <IconButton icon=\"close\" variant=\"ghost\" />\n  </Modal.Header>\n  <Modal.Body>\n    <Text $size=\"3\">This is the content of the modal</Text>\n  </Modal.Body>\n  <Modal.Footer>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"primary\">Save</Button>\n  </Modal.Footer>\n</Modal>;",
+          "template": [
+            "const Primary = () => <Modal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Modal.Header>\n    <Modal.Title>Title</Modal.Title>\n    <IconButton icon=\"close\" variant=\"ghost\" />\n  </Modal.Header>\n  <Modal.Body>\n    <Text $size=\"3\">This is the content of the modal</Text>\n  </Modal.Body>\n  <Modal.Footer>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"primary\">Save</Button>\n  </Modal.Footer>\n</Modal>;"
+          ],
+          "description": "A modal built from its parts: `Modal.Header` (a row; `Modal.Title` grows\nto push the close button to the end), `Modal.Body` (adds space above and\nbelow) and `Modal.Footer` (right-aligns its buttons). Each part is\noptional. `isOpen` keeps this one open."
+        },
+        "elements-overlays-modals-modal--with-overlay-trigger": {
+          "id": "elements-overlays-modals-modal--with-overlay-trigger",
+          "name": "With Overlay Trigger",
+          "snippet": "const WithOverlayTrigger = () => {\n  return (\n    <OverlayTrigger>\n      <Button>Open Modal</Button>\n      <Modal>\n        {(close) => (\n          <>\n            <Modal.Header>\n              <Modal.Title>Modal Title</Modal.Title>\n              <IconButton icon=\"close\" variant=\"ghost\" onPress={close} />\n            </Modal.Header>\n            <Modal.Body>\n              <Text $size=\"3\">Modal Body</Text>\n            </Modal.Body>\n            <Modal.Footer>\n              <Button variant=\"secondary\" onPress={close}>\n                Cancel\n              </Button>\n              <Button variant=\"primary\" onPress={close}>\n                Save\n              </Button>\n            </Modal.Footer>\n          </>\n        )}\n      </Modal>\n    </OverlayTrigger>\n  );\n};",
+          "template": [
+            "const WithOverlayTrigger = () => {\n  return (\n    <OverlayTrigger>\n      <Button>Open Modal</Button>\n      <Modal",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n        {(close) => (\n          <>\n            <Modal.Header>\n              <Modal.Title>Modal Title</Modal.Title>\n              <IconButton icon=\"close\" variant=\"ghost\" onPress={close} />\n            </Modal.Header>\n            <Modal.Body>\n              <Text $size=\"3\">Modal Body</Text>\n            </Modal.Body>\n            <Modal.Footer>\n              <Button variant=\"secondary\" onPress={close}>\n                Cancel\n              </Button>\n              <Button variant=\"primary\" onPress={close}>\n                Save\n              </Button>\n            </Modal.Footer>\n          </>\n        )}\n      </Modal>\n    </OverlayTrigger>\n  );\n};"
+          ],
+          "description": "[`OverlayTrigger`](?path=/docs/elements-overlays-overlaytrigger--overview)\nmanages the open state: its first child (here a `Button`) opens the modal.\nPass the modal's children as a function to get a `close` function, and call\nit from the modal's buttons. Without a trigger, control the modal with\n`isOpen` and `onOpenChange`."
+        },
+        "elements-overlays-modals-modal--controlled": {
+          "id": "elements-overlays-modals-modal--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button onPress={() => setIsOpen(true)}>Open Modal</Button>\n      <Modal isOpen={isOpen} onOpenChange={setIsOpen}>\n        <Modal.Header>\n          <Modal.Title>Discard changes?</Modal.Title>\n          <IconButton\n            icon=\"close\"\n            variant=\"ghost\"\n            aria-label=\"Close\"\n            onPress={() => setIsOpen(false)}\n          />\n        </Modal.Header>\n        <Modal.Body>\n          <Text $size=\"3\">\n            You have unsaved changes. If you leave now, they will be lost.\n          </Text>\n        </Modal.Body>\n        <Modal.Footer>\n          <Button variant=\"secondary\" onPress={() => setIsOpen(false)}>\n            Keep editing\n          </Button>\n          <Button variant=\"error\" onPress={() => setIsOpen(false)}>\n            Discard\n          </Button>\n        </Modal.Footer>\n      </Modal>\n    </>\n  );\n};",
+          "template": [
+            "const Controlled = () => {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <>\n      <Button onPress={() => setIsOpen(true)}>Open Modal</Button>\n      <Modal",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " isOpen={isOpen} onOpenChange={setIsOpen}>\n        <Modal.Header>\n          <Modal.Title>Discard changes?</Modal.Title>\n          <IconButton\n            icon=\"close\"\n            variant=\"ghost\"\n            aria-label=\"Close\"\n            onPress={() => setIsOpen(false)}\n          />\n        </Modal.Header>\n        <Modal.Body>\n          <Text $size=\"3\">\n            You have unsaved changes. If you leave now, they will be lost.\n          </Text>\n        </Modal.Body>\n        <Modal.Footer>\n          <Button variant=\"secondary\" onPress={() => setIsOpen(false)}>\n            Keep editing\n          </Button>\n          <Button variant=\"error\" onPress={() => setIsOpen(false)}>\n            Discard\n          </Button>\n        </Modal.Footer>\n      </Modal>\n    </>\n  );\n};"
+          ],
+          "description": "Without `OverlayTrigger`, keep the open state yourself: pass it as\n`isOpen`, and update it from `onOpenChange` (called when the user presses\nEscape) and from your own buttons."
+        },
+        "elements-overlays-modals-modal--with-form": {
+          "id": "elements-overlays-modals-modal--with-form",
+          "name": "With Form",
+          "snippet": "const WithForm = () => <OverlayTrigger>\n  <Button>Edit profile</Button>\n  <Modal $width=\"480px\">\n    {(close) => (\n      <>\n        <Modal.Header>\n          <Modal.Title>Edit profile</Modal.Title>\n          <IconButton\n            icon=\"close\"\n            variant=\"ghost\"\n            aria-label=\"Close\"\n            onPress={close}\n          />\n        </Modal.Header>\n        <Modal.Body>\n          <Flex $direction=\"column\" $gap=\"3\">\n            <TextInput label=\"Name\" defaultValue=\"Ada Lovelace\" autoFocus />\n            <TextInput\n              label=\"Email\"\n              type=\"email\"\n              defaultValue=\"ada@example.com\"\n            />\n            <TextAreaInput label=\"Bio\" />\n          </Flex>\n        </Modal.Body>\n        <Modal.Footer>\n          <Button variant=\"secondary\" onPress={close}>\n            Cancel\n          </Button>\n          <Button variant=\"primary\" onPress={close}>\n            Save\n          </Button>\n        </Modal.Footer>\n      </>\n    )}\n  </Modal>\n</OverlayTrigger>;",
+          "template": [
+            "const WithForm = () => <OverlayTrigger>\n  <Button>Edit profile</Button>\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "$width",
+              "text": " $width=\"480px\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    {(close) => (\n      <>\n        <Modal.Header>\n          <Modal.Title>Edit profile</Modal.Title>\n          <IconButton\n            icon=\"close\"\n            variant=\"ghost\"\n            aria-label=\"Close\"\n            onPress={close}\n          />\n        </Modal.Header>\n        <Modal.Body>\n          <Flex $direction=\"column\" $gap=\"3\">\n            <TextInput label=\"Name\" defaultValue=\"Ada Lovelace\" autoFocus />\n            <TextInput\n              label=\"Email\"\n              type=\"email\"\n              defaultValue=\"ada@example.com\"\n            />\n            <TextAreaInput label=\"Bio\" />\n          </Flex>\n        </Modal.Body>\n        <Modal.Footer>\n          <Button variant=\"secondary\" onPress={close}>\n            Cancel\n          </Button>\n          <Button variant=\"primary\" onPress={close}>\n            Save\n          </Button>\n        </Modal.Footer>\n      </>\n    )}\n  </Modal>\n</OverlayTrigger>;"
+          ],
+          "description": "A form in a modal. When it opens, focus moves into the modal (here, to the\nfirst field), and stays inside it until the modal closes. Then it returns to\nthe button that opened it."
+        },
+        "elements-overlays-modals-modal--long-content": {
+          "id": "elements-overlays-modals-modal--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = () => <Modal\n  isOpen\n  style={{ display: \"flex\", flexDirection: \"column\" }}\n  {...{ \"$maxHeight\": \"80vh\" }}\n>\n  <Modal.Header>\n    <Modal.Title>Terms of service</Modal.Title>\n  </Modal.Header>\n  <Modal.Body style={{ overflowY: \"auto\" }}>\n    <Flex $direction=\"column\" $gap=\"3\">\n      {Array.from({ length: 12 }, (_, i) => (\n        <Text key={i} $size=\"3\">\n          {i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n          Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris\n          nisi ut aliquip ex ea commodo consequat.\n        </Text>\n      ))}\n    </Flex>\n  </Modal.Body>\n  <Modal.Footer>\n    <Button variant=\"secondary\">Decline</Button>\n    <Button variant=\"primary\">Accept</Button>\n  </Modal.Footer>\n</Modal>;",
+          "template": [
+            "const LongContent = () => <Modal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": "\n  isOpen",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": "\n  style={{ display: \"flex\", flexDirection: \"column\" }}",
+              "space": "\n  "
+            },
+            "\n  {...{ \"$maxHeight\": ",
+            {
+              "kind": "value",
+              "arg": "$maxHeight",
+              "text": "\"80vh\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "$maxHeight",
+                "style",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Modal.Header>\n    <Modal.Title>Terms of service</Modal.Title>\n  </Modal.Header>\n  <Modal.Body style={{ overflowY: \"auto\" }}>\n    <Flex $direction=\"column\" $gap=\"3\">\n      {Array.from({ length: 12 }, (_, i) => (\n        <Text key={i} $size=\"3\">\n          {i + 1}. Lorem ipsum dolor sit amet, consectetur adipiscing elit.\n          Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris\n          nisi ut aliquip ex ea commodo consequat.\n        </Text>\n      ))}\n    </Flex>\n  </Modal.Body>\n  <Modal.Footer>\n    <Button variant=\"secondary\">Decline</Button>\n    <Button variant=\"primary\">Accept</Button>\n  </Modal.Footer>\n</Modal>;"
+          ],
+          "description": "A modal grows with its content. When it's taller than the window, the\nwhole modal scrolls, header and footer included. To keep them in view, cap\nthe modal's height and let only `Modal.Body` scroll, as here."
+        },
+        "elements-overlays-modals-modal--popup-modal": {
+          "id": "elements-overlays-modals-modal--popup-modal",
+          "name": "Popup Modal",
+          "snippet": "const PopupModal = () => (\n  <Modal isOpen {...{ \"$width\": \"400px\" }}>\n    <>\n      <Modal.Header>\n        <MaterialIcon icon=\"check\" />\n        <Modal.Title>Your Download is Ready!</Modal.Title>\n      </Modal.Header>\n      <Modal.Body>\n        <Text $size=\"3\">\n          Your download is ready! Click the button below to download your\n          file.\n        </Text>\n      </Modal.Body>\n      <Modal.Footer>\n        <Button variant=\"success\">\n          <MaterialIcon icon=\"download\" />\n          Download\n        </Button>\n      </Modal.Footer>\n    </>\n  </Modal>\n);",
+          "template": [
+            "const PopupModal = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            " {...{ \"$width\": ",
+            {
+              "kind": "value",
+              "arg": "$width",
+              "text": "\"400px\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "$width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <Modal.Header>\n        <MaterialIcon icon=\"check\" />\n        <Modal.Title>Your Download is Ready!</Modal.Title>\n      </Modal.Header>\n      <Modal.Body>\n        <Text $size=\"3\">\n          Your download is ready! Click the button below to download your\n          file.\n        </Text>\n      </Modal.Body>\n      <Modal.Footer>\n        <Button variant=\"success\">\n          <MaterialIcon icon=\"download\" />\n          Download\n        </Button>\n      </Modal.Footer>\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ],
+          "description": "The same parts work for small, single-purpose modals. Size the modal with\nstyle props, here `$width`."
+        },
+        "elements-overlays-modals-modal--with-custom-content": {
+          "id": "elements-overlays-modals-modal--with-custom-content",
+          "name": "With Custom Content",
+          "snippet": "const WithCustomContent = () => (\n  <Modal isOpen {...{ \"$width\": \"420px\" }}>\n    <Flex $direction=\"column\" $align=\"center\" $gap=\"3\">\n      <View\n        $bg=\"accent-clr-subtle\"\n        style={{\n          color: \"var(--accent-clr)\",\n          borderRadius: \"50%\",\n          width: \"64px\",\n          height: \"64px\",\n          display: \"grid\",\n          placeItems: \"center\",\n        }}\n      >\n        <MaterialIcon icon=\"rocket_launch\" size=\"large\" />\n      </View>\n      <Heading $size=\"5\" $align=\"center\">\n        Welcome to your new workspace\n      </Heading>\n      <Text $size=\"3\" $align=\"center\" $color=\"text-clr-secondary\">\n        Everything is set up. Take a quick tour to see where things are, or\n        jump straight in.\n      </Text>\n      <Flex $gap=\"2\" $mt=\"2\">\n        <Button variant=\"secondary\">Maybe later</Button>\n        <Button variant=\"primary\">Take the tour</Button>\n      </Flex>\n    </Flex>\n  </Modal>\n);",
+          "template": [
+            "const WithCustomContent = () => (\n  <Modal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            " {...{ \"$width\": ",
+            {
+              "kind": "value",
+              "arg": "$width",
+              "text": "\"420px\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "$width",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Flex $direction=\"column\" $align=\"center\" $gap=\"3\">\n      <View\n        $bg=\"accent-clr-subtle\"\n        style={{\n          color: \"var(--accent-clr)\",\n          borderRadius: \"50%\",\n          width: \"64px\",\n          height: \"64px\",\n          display: \"grid\",\n          placeItems: \"center\",\n        }}\n      >\n        <MaterialIcon icon=\"rocket_launch\" size=\"large\" />\n      </View>\n      <Heading $size=\"5\" $align=\"center\">\n        Welcome to your new workspace\n      </Heading>\n      <Text $size=\"3\" $align=\"center\" $color=\"text-clr-secondary\">\n        Everything is set up. Take a quick tour to see where things are, or\n        jump straight in.\n      </Text>\n      <Flex $gap=\"2\" $mt=\"2\">\n        <Button variant=\"secondary\">Maybe later</Button>\n        <Button variant=\"primary\">Take the tour</Button>\n      </Flex>\n    </Flex>",
+              "space": "\n    "
+            },
+            "\n  </Modal>\n);"
+          ],
+          "description": "The parts are optional: a modal can hold any content. This one lays out\nits own content with `Flex`, and sets `$width` to keep it compact."
+        },
+        "elements-overlays-modals-modal--centered": {
+          "id": "elements-overlays-modals-modal--centered",
+          "name": "Centered",
+          "snippet": "const Centered = () => <Modal isOpen isCentered>\n  <Modal.Header>\n    <Modal.Title>Title</Modal.Title>\n    <IconButton icon=\"close\" variant=\"ghost\" />\n  </Modal.Header>\n  <Modal.Body>\n    <Text $size=\"3\">This is the content of the modal</Text>\n  </Modal.Body>\n  <Modal.Footer>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"primary\">Save</Button>\n  </Modal.Footer>\n</Modal>;",
+          "template": [
+            "const Centered = () => <Modal",
+            {
+              "kind": "attr",
+              "arg": "isOpen",
+              "text": " isOpen",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isCentered",
+              "text": " isCentered",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "isCentered",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Modal.Header>\n    <Modal.Title>Title</Modal.Title>\n    <IconButton icon=\"close\" variant=\"ghost\" />\n  </Modal.Header>\n  <Modal.Body>\n    <Text $size=\"3\">This is the content of the modal</Text>\n  </Modal.Body>\n  <Modal.Footer>\n    <Button variant=\"secondary\">Cancel</Button>\n    <Button variant=\"primary\">Save</Button>\n  </Modal.Footer>\n</Modal>;"
+          ],
+          "description": "A modal sits near the top of the viewport by default. `isCentered` centers\nit vertically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

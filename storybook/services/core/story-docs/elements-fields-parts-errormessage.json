@@ -1,0 +1,45 @@
+{
+  "components": {
+    "elements-fields-parts-errormessage": {
+      "id": "elements-fields-parts-errormessage",
+      "name": "ErrorMessage",
+      "path": "./packages/atomic-elements/src/components/Fields/Atoms/ErrorMessage/ErrorMessage.stories.tsx",
+      "import": "import { ErrorMessage } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-fields-parts-errormessage--primary": {
+          "id": "elements-fields-parts-errormessage--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <ErrorMessage isInvalid>Error Message</ErrorMessage>;",
+          "template": [
+            "const Primary = () => <ErrorMessage",
+            {
+              "kind": "attr",
+              "arg": "isInvalid",
+              "text": " isInvalid",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isInvalid",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Error Message"
+            },
+            "</ErrorMessage>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

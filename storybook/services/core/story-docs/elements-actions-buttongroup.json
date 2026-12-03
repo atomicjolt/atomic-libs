@@ -1,0 +1,121 @@
+{
+  "components": {
+    "elements-actions-buttongroup": {
+      "id": "elements-actions-buttongroup",
+      "name": "ButtonGroup",
+      "path": "./packages/atomic-elements/src/components/Buttons/ButtonGroup/ButtonGroup.stories.tsx",
+      "import": "import { Button, ButtonGroup, IconButton, IconMenu, Item } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-actions-buttongroup--primary": {
+          "id": "elements-actions-buttongroup--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <ButtonGroup {...{ \"$gap\": \"5\" }}>\n  <Button>Primary</Button>\n  <Button>Secondary</Button>\n</ButtonGroup>;",
+          "template": [
+            "const Primary = () => <ButtonGroup {...{ \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"5\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Button>Primary</Button>\n  <Button>Secondary</Button>\n</ButtonGroup>;"
+          ]
+        },
+        "elements-actions-buttongroup--merged-group": {
+          "id": "elements-actions-buttongroup--merged-group",
+          "name": "Merged Group",
+          "snippet": "const MergedGroup = () => <ButtonGroup\n  variant=\"border\"\n  isMerged\n  {...{ \"$gap\": \"5\" }}\n>\n  <Button>Primary</Button>\n  <Button>Secondary</Button>\n  <IconButton icon=\"add\" />\n</ButtonGroup>;",
+          "template": [
+            "const MergedGroup = () => <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"border\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isMerged",
+              "text": "\n  isMerged",
+              "space": "\n  "
+            },
+            "\n  {...{ \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"5\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$gap",
+                "variant",
+                "isMerged",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Button>Primary</Button>\n  <Button>Secondary</Button>\n  <IconButton icon=\"add\" />\n</ButtonGroup>;"
+          ]
+        },
+        "elements-actions-buttongroup--with-icon-menu": {
+          "id": "elements-actions-buttongroup--with-icon-menu",
+          "name": "With Icon Menu",
+          "snippet": "const WithIconMenu = () => <ButtonGroup\n  variant=\"border\"\n  isMerged\n  {...{ \"$gap\": \"5\" }}\n>\n  <Button>New Item</Button>\n  <Button>Edit Item</Button>\n  <IconMenu icon=\"delete\">\n    <Item>Soft Delete</Item>\n    <Item>Hard Delete</Item>\n  </IconMenu>\n</ButtonGroup>;",
+          "template": [
+            "const WithIconMenu = () => <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"border\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isMerged",
+              "text": "\n  isMerged",
+              "space": "\n  "
+            },
+            "\n  {...{ \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"5\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$gap",
+                "variant",
+                "isMerged",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Button>New Item</Button>\n  <Button>Edit Item</Button>\n  <IconMenu icon=\"delete\">\n    <Item>Soft Delete</Item>\n    <Item>Hard Delete</Item>\n  </IconMenu>\n</ButtonGroup>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

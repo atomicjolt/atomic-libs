@@ -1,0 +1,18 @@
+{
+  "components": {
+    "json-forms-introduction--overview": {
+      "id": "json-forms-introduction--overview",
+      "name": "json-forms-introduction--overview",
+      "docs": {
+        "json-forms-introduction--overview": {
+          "id": "json-forms-introduction--overview",
+          "name": "Overview",
+          "path": "./packages/jsonforms/src/stories/Introduction.mdx",
+          "title": "JSON Forms/Introduction",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\n\n<Meta title=\"Introduction\" />\n\n# JSON Forms\n\n`@atomicjolt/jsonforms` renders [JSON Forms](https://jsonforms.io) with atomic-elements. Describe a\nform as data, with a JSON Schema for the values and a UI schema for the layout, and it renders\natomic-elements inputs, labels and errors.\n\n```sh\nnpm install @atomicjolt/jsonforms @jsonforms/core @jsonforms/react @atomicjolt/atomic-elements\n```\n\n```tsx\nimport { JsonForms } from \"@jsonforms/react\";\nimport { useJsonForm } from \"@atomicjolt/jsonforms\";\n\nconst form = useJsonForm({ schema, uischema, data, onSubmit: save });\n\n<JsonForms {...form.props} />;\n<Button onPress={form.submit}>Save</Button>;\n```\n\n## In this section\n\nEvery story renders a real form. Edit its `schema`, `uischema` and `data` in the Controls panel to\ntry your own.\n\n- **[useJsonForm](?path=/docs/json-forms-usejsonform--overview):** the hook: submit, reset,\n  custom rules and server errors.\n- **[Controls](?path=/docs/json-forms-controls--overview):** which input each schema type and\n  option renders.\n- **[Layouts](?path=/docs/json-forms-layouts--overview):** vertical, horizontal, group, card and\n  label elements, and their options.\n- **[Rules](?path=/docs/json-forms-rules--overview):** showing, hiding and disabling elements\n  based on the data.\n\n## Guides\n\nSetup, `useJsonForm`, validation, every UI schema option, and custom renderers are covered on the\n[JSON Forms docs](https://atomicjolt.github.io/atomic-libs/jsonforms).\n\n## Links\n\n- [Docs](https://atomicjolt.github.io/atomic-libs/jsonforms)\n- [npm](https://www.npmjs.com/package/@atomicjolt/jsonforms)\n- [Source](https://github.com/atomicjolt/atomic-libs/tree/main/packages/jsonforms)\n- [JSON Forms](https://jsonforms.io/docs): schemas, UI schemas and rules in depth\n",
+          "summary": "# JSON Forms `@atomicjolt/jsonforms` renders [JSON Forms](https://jsonforms.io) with atomi..."
+        }
+      }
+    }
+  }
+}

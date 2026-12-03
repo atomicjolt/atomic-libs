@@ -1,0 +1,30 @@
+{
+  "components": {
+    "elements-feedback-animations-checkmark": {
+      "id": "elements-feedback-animations-checkmark",
+      "name": "Checkmark",
+      "path": "./packages/atomic-elements/src/components/Animations/Checkmark/Checkmark.stories.tsx",
+      "import": "import { Checkmark } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-animations-checkmark--primary": {
+          "id": "elements-feedback-animations-checkmark--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Checkmark />;",
+          "template": [
+            "const Primary = () => <Checkmark",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

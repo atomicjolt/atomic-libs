@@ -1,0 +1,97 @@
+{
+  "components": {
+    "elements-feedback-errorboundary": {
+      "id": "elements-feedback-errorboundary",
+      "name": "ErrorBoundary",
+      "path": "./packages/atomic-elements/src/components/Feedback/ErrorBoundary/ErrorBoundary.stories.tsx",
+      "import": "import { Button, ErrorBanner, ErrorBoundary, Text } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-errorboundary--with-static-fallback": {
+          "id": "elements-feedback-errorboundary--with-static-fallback",
+          "name": "With Static Fallback",
+          "snippet": "const WithStaticFallback = function Render(args) {\n  const [shouldThrow, setShouldThrow] = useState(false);\n\n  return (\n    <div>\n      <Button\n        onPress={() => setShouldThrow(!shouldThrow)}\n        variant={shouldThrow ? \"success\" : \"error\"}\n      >\n        {shouldThrow ? \"Fix Component\" : \"Break Component\"}\n      </Button>\n\n      <ErrorBoundary\n        resetKeys={[shouldThrow]}\n        onError={args.onError}\n        onReset={args.onReset}\n        fallback={\n          args.fallback ?? (\n            <ErrorBanner>\n              Oops! Something went wrong. Please try refreshing the page.\n            </ErrorBanner>\n          )\n        }\n      >\n        <BuggyComponent shouldThrow={shouldThrow} />\n      </ErrorBoundary>\n    </div>\n  );\n};",
+          "template": [
+            "const WithStaticFallback = function Render(args) {\n  const [shouldThrow, setShouldThrow] = useState(false);\n\n  return (\n    <div>\n      <Button\n        onPress={() => setShouldThrow(!shouldThrow)}\n        variant={shouldThrow ? \"success\" : \"error\"}\n      >\n        {shouldThrow ? \"Fix Component\" : \"Break Component\"}\n      </Button>\n\n      <ErrorBoundary\n        resetKeys={[shouldThrow]}",
+            {
+              "kind": "attr",
+              "arg": "onError",
+              "text": "\n        onError={args.onError}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReset",
+              "text": "\n        onReset={args.onReset}",
+              "space": "\n        "
+            },
+            "\n        fallback={\n          args.fallback ?? (\n            <ErrorBanner>\n              Oops! Something went wrong. Please try refreshing the page.\n            </ErrorBanner>\n          )\n        }\n      >\n        <BuggyComponent shouldThrow={shouldThrow} />\n      </ErrorBoundary>\n    </div>\n  );\n};"
+          ]
+        },
+        "elements-feedback-errorboundary--with-function-fallback": {
+          "id": "elements-feedback-errorboundary--with-function-fallback",
+          "name": "With Function Fallback",
+          "snippet": "const WithFunctionFallback = function Render(args) {\n  const [shouldThrow, setShouldThrow] = useState(false);\n\n  return (\n    <div>\n      <Button\n        onPress={() => setShouldThrow(!shouldThrow)}\n        variant={shouldThrow ? \"success\" : \"error\"}\n      >\n        {shouldThrow ? \"Fix Component\" : \"Break Component\"}\n      </Button>\n\n      <ErrorBoundary\n        fallback={(error, reset) => (\n          <ErrorBanner>\n            <strong>Error:</strong> {error.message}\n            <br />\n            <Button\n              onPress={() => {\n                setShouldThrow(false);\n                reset();\n              }}\n              variant=\"inverted\"\n              style={{ marginTop: \"8px\" }}\n            >\n              Try Again\n            </Button>\n          </ErrorBanner>\n        )}\n        resetKeys={[shouldThrow]}\n        onError={args.onError}\n        onReset={args.onReset}\n      >\n        <BuggyComponent shouldThrow={shouldThrow} />\n      </ErrorBoundary>\n    </div>\n  );\n};",
+          "template": [
+            "const WithFunctionFallback = function Render(args) {\n  const [shouldThrow, setShouldThrow] = useState(false);\n\n  return (\n    <div>\n      <Button\n        onPress={() => setShouldThrow(!shouldThrow)}\n        variant={shouldThrow ? \"success\" : \"error\"}\n      >\n        {shouldThrow ? \"Fix Component\" : \"Break Component\"}\n      </Button>\n\n      <ErrorBoundary\n        fallback={(error, reset) => (\n          <ErrorBanner>\n            <strong>Error:</strong> {error.message}\n            <br />\n            <Button\n              onPress={() => {\n                setShouldThrow(false);\n                reset();\n              }}\n              variant=\"inverted\"\n              style={{ marginTop: \"8px\" }}\n            >\n              Try Again\n            </Button>\n          </ErrorBanner>\n        )}\n        resetKeys={[shouldThrow]}",
+            {
+              "kind": "attr",
+              "arg": "onError",
+              "text": "\n        onError={args.onError}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReset",
+              "text": "\n        onReset={args.onReset}",
+              "space": "\n        "
+            },
+            "\n      >\n        <BuggyComponent shouldThrow={shouldThrow} />\n      </ErrorBoundary>\n    </div>\n  );\n};"
+          ]
+        },
+        "elements-feedback-errorboundary--with-reset-keys": {
+          "id": "elements-feedback-errorboundary--with-reset-keys",
+          "name": "With Reset Keys",
+          "snippet": "const WithResetKeys = function Render(args) {\n  const [resetKey, setResetKey] = useState(0);\n  const [userId, setUserId] = useState(\"user1\");\n\n  return (\n    <div>\n      <div style={{ marginBottom: \"16px\" }}>\n        <p>\n          Reset key: {resetKey} | User ID: {userId}\n        </p>\n        <div style={{ display: \"flex\", gap: \"8px\" }}>\n          <Button onPress={() => setResetKey(resetKey + 1)}>\n            Change Reset Key\n          </Button>\n          <Button\n            onPress={() => setUserId(userId === \"user1\" ? \"user2\" : \"user1\")}\n          >\n            Change User ID\n          </Button>\n        </div>\n        <p style={{ fontSize: \"12px\", color: \"#666\" }}>\n          Changing either value will reset the error boundary\n        </p>\n      </div>\n\n      <ErrorBoundary\n        fallback={\n          args.fallback ?? (\n            <ErrorBanner>\n              Component crashed! Change the reset key or user ID above to\n              recover.\n            </ErrorBanner>\n          )\n        }\n        resetKeys={[resetKey, userId]}\n        onError={args.onError}\n        onReset={args.onReset}\n      >\n        <BuggyCounter />\n      </ErrorBoundary>\n    </div>\n  );\n};",
+          "template": [
+            "const WithResetKeys = function Render(args) {\n  const [resetKey, setResetKey] = useState(0);\n  const [userId, setUserId] = useState(\"user1\");\n\n  return (\n    <div>\n      <div style={{ marginBottom: \"16px\" }}>\n        <p>\n          Reset key: {resetKey} | User ID: {userId}\n        </p>\n        <div style={{ display: \"flex\", gap: \"8px\" }}>\n          <Button onPress={() => setResetKey(resetKey + 1)}>\n            Change Reset Key\n          </Button>\n          <Button\n            onPress={() => setUserId(userId === \"user1\" ? \"user2\" : \"user1\")}\n          >\n            Change User ID\n          </Button>\n        </div>\n        <p style={{ fontSize: \"12px\", color: \"#666\" }}>\n          Changing either value will reset the error boundary\n        </p>\n      </div>\n\n      <ErrorBoundary\n        fallback={\n          args.fallback ?? (\n            <ErrorBanner>\n              Component crashed! Change the reset key or user ID above to\n              recover.\n            </ErrorBanner>\n          )\n        }\n        resetKeys={[resetKey, userId]}",
+            {
+              "kind": "attr",
+              "arg": "onError",
+              "text": "\n        onError={args.onError}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReset",
+              "text": "\n        onReset={args.onReset}",
+              "space": "\n        "
+            },
+            "\n      >\n        <BuggyCounter />\n      </ErrorBoundary>\n    </div>\n  );\n};"
+          ]
+        },
+        "elements-feedback-errorboundary--nested-error-boundaries": {
+          "id": "elements-feedback-errorboundary--nested-error-boundaries",
+          "name": "Nested Error Boundaries",
+          "snippet": "const NestedErrorBoundaries = function Render(args) {\n  const [outerError, setOuterError] = useState(false);\n  const [innerError, setInnerError] = useState(false);\n\n  return (\n    <div>\n      <div style={{ display: \"flex\", gap: \"8px\", marginBottom: \"16px\" }}>\n        <Button\n          onPress={() => setOuterError(!outerError)}\n          variant={outerError ? \"success\" : \"error\"}\n        >\n          {outerError ? \"Fix\" : \"Break\"} Outer Component\n        </Button>\n        <Button\n          onPress={() => setInnerError(!innerError)}\n          variant={innerError ? \"success\" : \"error\"}\n        >\n          {innerError ? \"Fix\" : \"Break\"} Inner Component\n        </Button>\n      </div>\n\n      <ErrorBoundary\n        resetKeys={[outerError]}\n        onError={args.onError}\n        onReset={args.onReset}\n        fallback={\n          <ErrorBanner>Outer error boundary caught an error!</ErrorBanner>\n        }\n      >\n        <div\n          style={{ padding: \"16px\", border: \"2px solid blue\", margin: \"8px\" }}\n        >\n          <Text as=\"div\" $weight=\"bold\">\n            Outer Component\n          </Text>\n          <BuggyComponent shouldThrow={outerError} />\n\n          <ErrorBoundary\n            fallback={\n              <ErrorBanner>Inner error boundary caught an error!</ErrorBanner>\n            }\n            resetKeys={[innerError]}\n          >\n            <div\n              style={{\n                padding: \"16px\",\n                border: \"2px solid green\",\n                margin: \"8px\",\n              }}\n            >\n              <Text as=\"div\" $weight=\"bold\">\n                Inner Component\n              </Text>\n              <BuggyComponent shouldThrow={innerError} />\n            </div>\n          </ErrorBoundary>\n        </div>\n      </ErrorBoundary>\n    </div>\n  );\n};",
+          "template": [
+            "const NestedErrorBoundaries = function Render(args) {\n  const [outerError, setOuterError] = useState(false);\n  const [innerError, setInnerError] = useState(false);\n\n  return (\n    <div>\n      <div style={{ display: \"flex\", gap: \"8px\", marginBottom: \"16px\" }}>\n        <Button\n          onPress={() => setOuterError(!outerError)}\n          variant={outerError ? \"success\" : \"error\"}\n        >\n          {outerError ? \"Fix\" : \"Break\"} Outer Component\n        </Button>\n        <Button\n          onPress={() => setInnerError(!innerError)}\n          variant={innerError ? \"success\" : \"error\"}\n        >\n          {innerError ? \"Fix\" : \"Break\"} Inner Component\n        </Button>\n      </div>\n\n      <ErrorBoundary\n        resetKeys={[outerError]}",
+            {
+              "kind": "attr",
+              "arg": "onError",
+              "text": "\n        onError={args.onError}",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "onReset",
+              "text": "\n        onReset={args.onReset}",
+              "space": "\n        "
+            },
+            "\n        fallback={\n          <ErrorBanner>Outer error boundary caught an error!</ErrorBanner>\n        }\n      >\n        <div\n          style={{ padding: \"16px\", border: \"2px solid blue\", margin: \"8px\" }}\n        >\n          <Text as=\"div\" $weight=\"bold\">\n            Outer Component\n          </Text>\n          <BuggyComponent shouldThrow={outerError} />\n\n          <ErrorBoundary\n            fallback={\n              <ErrorBanner>Inner error boundary caught an error!</ErrorBanner>\n            }\n            resetKeys={[innerError]}\n          >\n            <div\n              style={{\n                padding: \"16px\",\n                border: \"2px solid green\",\n                margin: \"8px\",\n              }}\n            >\n              <Text as=\"div\" $weight=\"bold\">\n                Inner Component\n              </Text>\n              <BuggyComponent shouldThrow={innerError} />\n            </div>\n          </ErrorBoundary>\n        </div>\n      </ErrorBoundary>\n    </div>\n  );\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

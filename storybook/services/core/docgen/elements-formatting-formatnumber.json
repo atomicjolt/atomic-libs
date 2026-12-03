@@ -1,0 +1,811 @@
+{
+  "components": {
+    "elements-formatting-formatnumber": {
+      "id": "elements-formatting-formatnumber",
+      "path": "./packages/atomic-elements/src/components/Format/FormatNumber/FormatNumber.stories.tsx",
+      "name": "FormatNumber",
+      "description": "Language-sensitive number formatting, using the current locale.\nAccepts the `Intl.NumberFormat` options as props.\n\n[MDN Docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FormatNumber",
+        "exportName": "FormatNumber",
+        "filePath": "packages/atomic-elements/src/components/Format/FormatNumber/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number | bigint | null | undefined"
+            },
+            "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "FormatterChildren<string>"
+            },
+            "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Rendered when `value` is `null` or `undefined`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FormatterProps",
+              "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "FormatterProps",
+                "fileName": "packages/atomic-elements/src/components/Format/Format.types.ts"
+              }
+            ]
+          },
+          "localeMatcher": {
+            "name": "localeMatcher",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"lookup\" | \"best fit\"",
+              "value": [
+                {
+                  "value": "\"lookup\""
+                },
+                {
+                  "value": "\"best fit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"currency\" | \"decimal\" | \"percent\" | \"unit\"",
+              "value": [
+                {
+                  "value": "\"currency\""
+                },
+                {
+                  "value": "\"decimal\""
+                },
+                {
+                  "value": "\"percent\""
+                },
+                {
+                  "value": "\"unit\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "currency": {
+            "name": "currency",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "currencyDisplay": {
+            "name": "currencyDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"code\" | \"name\" | \"narrowSymbol\" | \"symbol\"",
+              "value": [
+                {
+                  "value": "\"code\""
+                },
+                {
+                  "value": "\"name\""
+                },
+                {
+                  "value": "\"narrowSymbol\""
+                },
+                {
+                  "value": "\"symbol\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "useGrouping": {
+            "name": "useGrouping",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "minimumIntegerDigits": {
+            "name": "minimumIntegerDigits",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "minimumFractionDigits": {
+            "name": "minimumFractionDigits",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "maximumFractionDigits": {
+            "name": "maximumFractionDigits",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "minimumSignificantDigits": {
+            "name": "minimumSignificantDigits",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "maximumSignificantDigits": {
+            "name": "maximumSignificantDigits",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es5.d.ts"
+              }
+            ]
+          },
+          "numberingSystem": {
+            "name": "numberingSystem",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "compactDisplay": {
+            "name": "compactDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"short\" | \"long\"",
+              "value": [
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"long\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "notation": {
+            "name": "notation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"standard\" | \"scientific\" | \"engineering\" | \"compact\"",
+              "value": [
+                {
+                  "value": "\"standard\""
+                },
+                {
+                  "value": "\"scientific\""
+                },
+                {
+                  "value": "\"engineering\""
+                },
+                {
+                  "value": "\"compact\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "signDisplay": {
+            "name": "signDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"always\" | \"auto\" | \"exceptZero\" | \"never\"",
+              "value": [
+                {
+                  "value": "\"always\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"exceptZero\""
+                },
+                {
+                  "value": "\"never\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "unit": {
+            "name": "unit",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "unitDisplay": {
+            "name": "unitDisplay",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"short\" | \"long\" | \"narrow\"",
+              "value": [
+                {
+                  "value": "\"short\""
+                },
+                {
+                  "value": "\"long\""
+                },
+                {
+                  "value": "\"narrow\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          },
+          "currencySign": {
+            "name": "currencySign",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"standard\" | \"accounting\"",
+              "value": [
+                {
+                  "value": "\"standard\""
+                },
+                {
+                  "value": "\"accounting\""
+                }
+              ]
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "NumberFormatOptions",
+              "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "NumberFormatOptions",
+                "fileName": "node_modules/typescript/lib/lib.es2020.intl.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value to format. When `null` or `undefined`, `fallback` is rendered instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | bigint | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | bigint | null | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Render function that receives the formatted value. By default the formatted value is rendered as text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormatterChildren<string>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormatterChildren<string>"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Rendered when `value` is `null` or `undefined`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "localeMatcher": {
+          "name": "localeMatcher",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"lookup\" | \"best fit\"",
+            "name": "enum",
+            "value": [
+              "lookup",
+              "best fit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"lookup\" | \"best fit\""
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"currency\" | \"decimal\" | \"percent\" | \"unit\"",
+            "name": "enum",
+            "value": [
+              "currency",
+              "decimal",
+              "percent",
+              "unit"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"currency\" | \"decimal\" | \"percent\" | \"unit\""
+            }
+          }
+        },
+        "currency": {
+          "name": "currency",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "currencyDisplay": {
+          "name": "currencyDisplay",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"code\" | \"name\" | \"narrowSymbol\" | \"symbol\"",
+            "name": "enum",
+            "value": [
+              "code",
+              "name",
+              "narrowSymbol",
+              "symbol"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"code\" | \"name\" | \"narrowSymbol\" | \"symbol\""
+            }
+          }
+        },
+        "useGrouping": {
+          "name": "useGrouping",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "minimumIntegerDigits": {
+          "name": "minimumIntegerDigits",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "minimumFractionDigits": {
+          "name": "minimumFractionDigits",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "maximumFractionDigits": {
+          "name": "maximumFractionDigits",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "minimumSignificantDigits": {
+          "name": "minimumSignificantDigits",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "maximumSignificantDigits": {
+          "name": "maximumSignificantDigits",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "numberingSystem": {
+          "name": "numberingSystem",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "compactDisplay": {
+          "name": "compactDisplay",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"short\" | \"long\"",
+            "name": "enum",
+            "value": [
+              "short",
+              "long"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"short\" | \"long\""
+            }
+          }
+        },
+        "notation": {
+          "name": "notation",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"standard\" | \"scientific\" | \"engineering\" | \"compact\"",
+            "name": "enum",
+            "value": [
+              "standard",
+              "scientific",
+              "engineering",
+              "compact"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"scientific\" | \"engineering\" | \"compact\""
+            }
+          }
+        },
+        "signDisplay": {
+          "name": "signDisplay",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"always\" | \"auto\" | \"exceptZero\" | \"never\"",
+            "name": "enum",
+            "value": [
+              "always",
+              "auto",
+              "exceptZero",
+              "never"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"always\" | \"auto\" | \"exceptZero\" | \"never\""
+            }
+          }
+        },
+        "unit": {
+          "name": "unit",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "unitDisplay": {
+          "name": "unitDisplay",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"short\" | \"long\" | \"narrow\"",
+            "name": "enum",
+            "value": [
+              "short",
+              "long",
+              "narrow"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"short\" | \"long\" | \"narrow\""
+            }
+          }
+        },
+        "currencySign": {
+          "name": "currencySign",
+          "description": "",
+          "type": {
+            "required": false,
+            "raw": "\"standard\" | \"accounting\"",
+            "name": "enum",
+            "value": [
+              "standard",
+              "accounting"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"standard\" | \"accounting\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

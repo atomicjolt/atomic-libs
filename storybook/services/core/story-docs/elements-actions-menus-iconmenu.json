@@ -1,0 +1,124 @@
+{
+  "components": {
+    "elements-actions-menus-iconmenu": {
+      "id": "elements-actions-menus-iconmenu",
+      "name": "IconMenu",
+      "path": "./packages/atomic-elements/src/components/Dropdowns/IconMenu/IconMenu.stories.tsx",
+      "import": "import { IconMenu, Item, MaterialIcon, Section } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-actions-menus-iconmenu--primary": {
+          "id": "elements-actions-menus-iconmenu--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <IconMenu aria-label=\"More options\">\n  <Item id=\"item1\" key=\"item1\" onAction={() => alert(\"Item 1\")}>\n    Item 1\n  </Item>\n  <Item id=\"item2\" key=\"item2\" onAction={() => alert(\"Item 2\")}>\n    Item 2\n  </Item>\n  <Item id=\"item3\" key=\"item3\" onAction={() => alert(\"Item 3\")}>\n    Item 3\n  </Item>\n</IconMenu>;",
+          "template": [
+            "const Primary = () => <IconMenu",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"More options\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item id=\"item1\" key=\"item1\" onAction={() => alert(\"Item 1\")}>\n    Item 1\n  </Item>\n  <Item id=\"item2\" key=\"item2\" onAction={() => alert(\"Item 2\")}>\n    Item 2\n  </Item>\n  <Item id=\"item3\" key=\"item3\" onAction={() => alert(\"Item 3\")}>\n    Item 3\n  </Item>\n</IconMenu>;"
+          ]
+        },
+        "elements-actions-menus-iconmenu--with-sections": {
+          "id": "elements-actions-menus-iconmenu--with-sections",
+          "name": "With Sections",
+          "snippet": "const WithSections = () => <IconMenu aria-label=\"More options\">\n  <Item key=\"item1\">Item 1</Item>\n  <Item key=\"item2\">Item 2</Item>\n  <Section key=\"section\">\n    <Item key=\"item3\">Item 3</Item>\n    <Item key=\"item4\">Item 4</Item>\n  </Section>\n</IconMenu>;",
+          "template": [
+            "const WithSections = () => <IconMenu",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"More options\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item key=\"item1\">Item 1</Item>\n  <Item key=\"item2\">Item 2</Item>\n  <Section key=\"section\">\n    <Item key=\"item3\">Item 3</Item>\n    <Item key=\"item4\">Item 4</Item>\n  </Section>\n</IconMenu>;"
+          ]
+        },
+        "elements-actions-menus-iconmenu--with-icons": {
+          "id": "elements-actions-menus-iconmenu--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => <IconMenu aria-label=\"More options\">\n  <Item key=\"item1\">\n    <MaterialIcon icon=\"edit\" />\n    Edit\n  </Item>\n  <Item key=\"item2\">\n    <MaterialIcon icon=\"delete\" />\n    Delete\n  </Item>\n  <Item key=\"item3\">\n    <MaterialIcon icon=\"archive\" />\n    Archive\n  </Item>\n</IconMenu>;",
+          "template": [
+            "const WithIcons = () => <IconMenu",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"More options\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Item key=\"item1\">\n    <MaterialIcon icon=\"edit\" />\n    Edit\n  </Item>\n  <Item key=\"item2\">\n    <MaterialIcon icon=\"delete\" />\n    Delete\n  </Item>\n  <Item key=\"item3\">\n    <MaterialIcon icon=\"archive\" />\n    Archive\n  </Item>\n</IconMenu>;"
+          ]
+        },
+        "elements-actions-menus-iconmenu--disabled-items": {
+          "id": "elements-actions-menus-iconmenu--disabled-items",
+          "name": "Disabled Items",
+          "snippet": "const DisabledItems = () => <IconMenu\n  aria-label=\"More options\"\n  disabledKeys={[\"item2\"]}\n>\n  <Item id=\"item1\" key=\"item1\" onAction={() => alert(\"Item 1\")}>\n    Item 1\n  </Item>\n  <Item id=\"item2\" key=\"item2\" onAction={() => alert(\"Item 2\")}>\n    Item 2\n  </Item>\n  <Item id=\"item3\" key=\"item3\" onAction={() => alert(\"Item 3\")}>\n    Item 3\n  </Item>\n</IconMenu>;",
+          "template": [
+            "const DisabledItems = () => <IconMenu",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"More options\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabledKeys",
+              "text": "\n  disabledKeys={[\"item2\"]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "disabledKeys",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Item id=\"item1\" key=\"item1\" onAction={() => alert(\"Item 1\")}>\n    Item 1\n  </Item>\n  <Item id=\"item2\" key=\"item2\" onAction={() => alert(\"Item 2\")}>\n    Item 2\n  </Item>\n  <Item id=\"item3\" key=\"item3\" onAction={() => alert(\"Item 3\")}>\n    Item 3\n  </Item>\n</IconMenu>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,133 @@
+{
+  "components": {
+    "elements-fields-searchfield": {
+      "id": "elements-fields-searchfield",
+      "name": "SearchField",
+      "path": "./packages/atomic-elements/src/components/Fields/SearchField/SearchField.stories.tsx",
+      "import": "import { ComboInput, ErrorMessage, IconButton, Input, Label, Message, SearchField } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-fields-searchfield--primary": {
+          "id": "elements-fields-searchfield--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <SearchField size=\"large\" onChange={fn()} onSubmit={fn()}>\n  <Label>Search</Label>\n  <Message>Enter your search terms</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</SearchField>;",
+          "template": [
+            "const Primary = () => <SearchField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": " onSubmit={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "onChange",
+                "onSubmit",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Label>Search</Label>\n  <Message>Enter your search terms</Message>\n  <Input />\n  <ErrorMessage>Error Message</ErrorMessage>\n</SearchField>;"
+          ]
+        },
+        "elements-fields-searchfield--with-submit-button": {
+          "id": "elements-fields-searchfield--with-submit-button",
+          "name": "With Submit Button",
+          "snippet": "const WithSubmitButton = () => <SearchField\n  size=\"large\"\n  onChange={fn()}\n  onSubmit={fn()}\n>\n  <Label>Search</Label>\n  <Message>Enter your search terms</Message>\n  <ComboInput padding=\"both\">\n    <Input />\n    <IconButton\n      slot=\"submit\"\n      icon=\"search\"\n      variant=\"content\"\n      aria-label=\"search\"\n    />\n  </ComboInput>\n  <ErrorMessage>Error Message</ErrorMessage>\n</SearchField>;",
+          "template": [
+            "const WithSubmitButton = () => <SearchField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"large\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n  onSubmit={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "onChange",
+                "onSubmit",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Search</Label>\n  <Message>Enter your search terms</Message>\n  <ComboInput padding=\"both\">\n    <Input />\n    <IconButton\n      slot=\"submit\"\n      icon=\"search\"\n      variant=\"content\"\n      aria-label=\"search\"\n    />\n  </ComboInput>\n  <ErrorMessage>Error Message</ErrorMessage>\n</SearchField>;"
+          ]
+        },
+        "elements-fields-searchfield--with-additional-action": {
+          "id": "elements-fields-searchfield--with-additional-action",
+          "name": "With Additional Action",
+          "snippet": "const WithAdditionalAction = () => <SearchField\n  size=\"large\"\n  onChange={fn()}\n  onSubmit={fn()}\n>\n  <Label>Search</Label>\n  <Message>Enter your search terms</Message>\n  <ComboInput padding=\"both\">\n    <Input />\n    <IconButton slot=\"clear\" icon=\"close\" variant=\"content\" />\n    <IconButton\n      slot=\"submit\"\n      icon=\"search\"\n      variant=\"content\"\n      aria-label=\"search\"\n    />\n  </ComboInput>\n  <ErrorMessage>Error Message</ErrorMessage>\n</SearchField>;",
+          "template": [
+            "const WithAdditionalAction = () => <SearchField",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"large\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n  onChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onSubmit",
+              "text": "\n  onSubmit={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "onChange",
+                "onSubmit",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Label>Search</Label>\n  <Message>Enter your search terms</Message>\n  <ComboInput padding=\"both\">\n    <Input />\n    <IconButton slot=\"clear\" icon=\"close\" variant=\"content\" />\n    <IconButton\n      slot=\"submit\"\n      icon=\"search\"\n      variant=\"content\"\n      aria-label=\"search\"\n    />\n  </ComboInput>\n  <ErrorMessage>Error Message</ErrorMessage>\n</SearchField>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

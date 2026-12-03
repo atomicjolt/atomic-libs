@@ -1,0 +1,126 @@
+{
+  "components": {
+    "elements-feedback-loading-skeletonloader": {
+      "id": "elements-feedback-loading-skeletonloader",
+      "name": "SkeletonLoader",
+      "path": "./packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.stories.tsx",
+      "import": "import { SkeletonLoader } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-feedback-loading-skeletonloader--list": {
+          "id": "elements-feedback-loading-skeletonloader--list",
+          "name": "List",
+          "snippet": "const List = () => <SkeletonLoader duration={2} width={400} height={160}>\n  <rect x=\"50\" y=\"6\" rx=\"4\" ry=\"4\" width=\"343\" height=\"38\" />\n  <rect x=\"8\" y=\"6\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"55\" rx=\"4\" ry=\"4\" width=\"343\" height=\"38\" />\n  <rect x=\"8\" y=\"55\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"104\" rx=\"4\" ry=\"4\" width=\"343\" height=\"38\" />\n  <rect x=\"8\" y=\"104\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n</SkeletonLoader>;",
+          "template": [
+            "const List = () => <SkeletonLoader",
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": " duration={2}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={400}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={160}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "duration",
+                "width",
+                "height",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <rect x=\"50\" y=\"6\" rx=\"4\" ry=\"4\" width=\"343\" height=\"38\" />\n  <rect x=\"8\" y=\"6\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"55\" rx=\"4\" ry=\"4\" width=\"343\" height=\"38\" />\n  <rect x=\"8\" y=\"55\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"104\" rx=\"4\" ry=\"4\" width=\"343\" height=\"38\" />\n  <rect x=\"8\" y=\"104\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n</SkeletonLoader>;"
+          ]
+        },
+        "elements-feedback-loading-skeletonloader--profile": {
+          "id": "elements-feedback-loading-skeletonloader--profile",
+          "name": "Profile",
+          "snippet": "const Profile = () => <SkeletonLoader width={380} height={70}>\n  <circle cx=\"30\" cy=\"30\" r=\"30\" />\n  <rect x=\"80\" y=\"17\" rx=\"4\" ry=\"4\" width=\"300\" height=\"13\" />\n  <rect x=\"80\" y=\"40\" rx=\"3\" ry=\"3\" width=\"250\" height=\"10\" />\n</SkeletonLoader>;",
+          "template": [
+            "const Profile = () => <SkeletonLoader",
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": " width={380}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height={70}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "width",
+                "height",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <circle cx=\"30\" cy=\"30\" r=\"30\" />\n  <rect x=\"80\" y=\"17\" rx=\"4\" ry=\"4\" width=\"300\" height=\"13\" />\n  <rect x=\"80\" y=\"40\" rx=\"3\" ry=\"3\" width=\"250\" height=\"10\" />\n</SkeletonLoader>;"
+          ]
+        },
+        "elements-feedback-loading-skeletonloader--responsive-list": {
+          "id": "elements-feedback-loading-skeletonloader--responsive-list",
+          "name": "Responsive List",
+          "snippet": "const ResponsiveList = () => <SkeletonLoader\n  duration={2}\n  width=\"100%\"\n  height={160}\n>\n  <rect x=\"50\" y=\"6\" rx=\"4\" ry=\"4\" width=\"95%\" height=\"38\" />\n  <rect x=\"8\" y=\"6\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"55\" rx=\"4\" ry=\"4\" width=\"95%\" height=\"38\" />\n  <rect x=\"8\" y=\"55\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"104\" rx=\"4\" ry=\"4\" width=\"95%\" height=\"38\" />\n  <rect x=\"8\" y=\"104\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n</SkeletonLoader>;",
+          "template": [
+            "const ResponsiveList = () => <SkeletonLoader",
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": "\n  duration={2}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n  width=\"100%\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n  height={160}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "duration",
+                "width",
+                "height",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <rect x=\"50\" y=\"6\" rx=\"4\" ry=\"4\" width=\"95%\" height=\"38\" />\n  <rect x=\"8\" y=\"6\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"55\" rx=\"4\" ry=\"4\" width=\"95%\" height=\"38\" />\n  <rect x=\"8\" y=\"55\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n  <rect x=\"50\" y=\"104\" rx=\"4\" ry=\"4\" width=\"95%\" height=\"38\" />\n  <rect x=\"8\" y=\"104\" rx=\"4\" ry=\"4\" width=\"35\" height=\"38\" />\n</SkeletonLoader>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
