@@ -128,8 +128,9 @@ export function TableShared<T extends object>(props: TableSharedProps<T>) {
         {...mergeProps(gridProps, collectionProps)}
         {...renderProps}
         data-striped={striped}
+        // gridProps carries the id (props.id, or a generated one) that
+        // drop indicators label themselves with
         ref={ref}
-        id={props.id}
       >
         <CollectionRenderer collection={state.collection} />
       </StyledTable>

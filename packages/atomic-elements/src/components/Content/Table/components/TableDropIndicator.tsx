@@ -11,12 +11,14 @@ interface TableItemDropIndicatorProps {
   /** A drop onto the row itself: the indicator only carries the drop
    * target's accessible button, so it takes up no space */
   isHiddenRow?: boolean;
+  /** Extra content from `renderDropIndicator` */
+  children?: React.ReactNode;
 }
 
 /** Where a dragged row will land: a line between rows, or a drop onto a
  * row. Keyboard and screen reader users reach it as a button. */
 export function TableItemDropIndicator(props: TableItemDropIndicatorProps) {
-  const { target, isHiddenRow = false } = props;
+  const { target, isHiddenRow = false, children } = props;
   const state = useContext(TableStateContext)!;
   const { dragAndDropHooks, dropState } = useContext(DragAndDropContext);
   const buttonRef = useRef<HTMLDivElement>(null);
@@ -41,6 +43,43 @@ export function TableItemDropIndicator(props: TableItemDropIndicatorProps) {
           {...dropIndicatorProps}
           ref={buttonRef}
         />
+        {children}
+      </td>
+    </StyledDropIndicatorRow>
+  );
+}
+
+/** A drop onto the table as a whole, such as an empty table. It takes up no
+ * space: keyboard and screen reader users reach it as a button. */
+export function TableRootDropIndicator() {
+  const state = useContext(TableStateContext)!;
+  const { dragAndDropHooks, dropState } = useContext(DragAndDropContext);
+  const buttonRef = useRef<HTMLDivElement>(null);
+  const { visuallyHiddenProps } = useVisuallyHidden();
+
+  const { dropIndicatorProps } = dragAndDropHooks!.useDropIndicator!(
+    { target: { type: "root" } },
+    dropState!,
+    buttonRef
+  );
+  const isDropTarget = dropState!.isDropTarget({ type: "root" });
+
+  if (!isDropTarget && dropIndicatorProps["aria-hidden"]) return null;
+
+  return (
+    <StyledDropIndicatorRow
+      role="row"
+      className="aje-table__drop-indicator"
+      aria-hidden={dropIndicatorProps["aria-hidden"]}
+      data-hidden-row
+    >
+      <td role="gridcell" colSpan={state.collection.columnCount}>
+        <div
+          role="button"
+          {...visuallyHiddenProps}
+          {...dropIndicatorProps}
+          ref={buttonRef}
+        />
       </td>
     </StyledDropIndicatorRow>
   );
@@ -55,13 +94,13 @@ export function useRenderDropIndicator() {
   const isVirtualDragging = dragAndDropHooks.isVirtualDragging?.() ?? false;
   return (target: ItemDropTarget) => {
     if (!isVirtualDragging && !dropState.isDropTarget(target)) return null;
-    return dragAndDropHooks.renderDropIndicator ? (
-      dragAndDropHooks.renderDropIndicator(target)
-    ) : (
+    return (
       <TableItemDropIndicator
         key={`${String(target.key)}-${target.dropPosition}`}
         target={target}
-      />
+      >
+        {dragAndDropHooks.renderDropIndicator?.(target)}
+      </TableItemDropIndicator>
     );
   };
 }

@@ -101,7 +101,8 @@ export interface DragAndDropOptions
   /** Renders the preview shown under the pointer while dragging. By default,
    * the browser shows a copy of the dragged element. */
   renderDragPreview?: (items: DragItem[]) => JSX.Element;
-  /** Renders the indicator shown between items where a drop will land */
+  /** Renders extra content, such as a label, inside the indicator shown
+   * where a drop will land. The indicator keeps its accessible button. */
   renderDropIndicator?: (target: DropTarget) => JSX.Element;
   /** Provides drop targets for pointer coordinates within the collection */
   dropTargetDelegate?: DropTargetDelegate;
@@ -160,6 +161,11 @@ export function useDragAndDrop(options: DragAndDropOptions): DragAndDrop {
       hooks.useDraggableItem = useDraggableItem;
       hooks.DragPreview = DragPreview;
       hooks.renderDragPreview = renderDragPreview;
+    }
+
+    // Also for collections that only receive drops, so keyboard and screen
+    // reader users dragging in from elsewhere get every drop position
+    if (isDraggable || isDroppable) {
       hooks.isVirtualDragging = isVirtualDragging;
     }
 

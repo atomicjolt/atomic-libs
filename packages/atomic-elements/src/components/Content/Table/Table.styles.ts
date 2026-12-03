@@ -225,7 +225,12 @@ export const SearchInput = styled(Input)``;
 
 // TABLE BODY
 
-export const StyledTBody = styled.tbody``;
+export const StyledTBody = styled.tbody`
+  &[data-drop-target] {
+    outline: 2px solid var(--accent-clr);
+    outline-offset: -2px;
+  }
+`;
 
 export const RowHeader = styled.th`
   border: solid var(--table-border-clr);

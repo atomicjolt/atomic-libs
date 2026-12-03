@@ -124,6 +124,10 @@ export const TableRow = createBranchComponent(
             drag: {
               ...draggableItem.dragButtonProps,
               variant: "ghost",
+              // The pointer drags the row itself: a button inside it can
+              // swallow the gesture (Firefox won't start a drag from one).
+              // Keyboard and screen reader users still reach the button.
+              style: { pointerEvents: "none" },
             },
           },
         }}

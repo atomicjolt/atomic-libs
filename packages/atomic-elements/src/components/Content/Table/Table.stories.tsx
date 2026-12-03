@@ -656,10 +656,17 @@ export const ReorderableRows: Story = {
         [...keys].map((key) => ({ "text/plain": String(key) })),
       onReorder: (event) => {
         setRows((current) => {
-          const dragged = current.filter((row) => event.keys.has(row.id));
-          const rest = current.filter((row) => !event.keys.has(row.id));
-          const index = rest.findIndex((row) => row.id === event.target.key);
-          const at = event.target.dropPosition === "before" ? index : index + 1;
+          // Find the boundary in the original rows, since the target can be
+          // one of the dragged rows (dropping right next to itself)
+          const index = current.findIndex((row) => row.id === event.target.key);
+          const boundary =
+            event.target.dropPosition === "before" ? index : index + 1;
+          const isDragged = (row: { id: string }) => event.keys.has(row.id);
+          const dragged = current.filter(isDragged);
+          const rest = current.filter((row) => !isDragged(row));
+          const at = current
+            .slice(0, boundary)
+            .filter((row) => !isDragged(row)).length;
           return [...rest.slice(0, at), ...dragged, ...rest.slice(at)];
         });
       },

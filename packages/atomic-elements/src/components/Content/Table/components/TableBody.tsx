@@ -11,7 +11,11 @@ import { TableStateContext } from "../Table.context";
 import { useCollectionRenderer } from "@hooks/useCollectionRenderer";
 import { useLoading } from "@components/Feedback/Loading";
 import { useTranslations } from "@hooks/useTranslations";
-import { useRenderDropIndicator } from "./TableDropIndicator";
+import { DragAndDropContext } from "../../../DragAndDrop/useDragAndDrop";
+import {
+  TableRootDropIndicator,
+  useRenderDropIndicator,
+} from "./TableDropIndicator";
 
 export interface TableBodyProps<T> extends LoadingProps {
   renderEmpty?: (() => React.ReactNode) | React.ReactNode;
@@ -32,12 +36,15 @@ export const TableBody = createBranchComponent(
     const { loadingRows = 10 } = props;
     const { isLoading, loadingLabel } = useLoading(props);
     const t = useTranslations();
+    const { dropState } = useContext(DragAndDropContext);
+    const isRootDropTarget = !!dropState?.isDropTarget({ type: "root" });
 
     const renderProps = useRenderProps({
       componentClassName: "aje-table__body",
       selectors: {
         "data-empty": !body.hasChildNodes,
         "data-loading": isLoading,
+        "data-drop-target": isRootDropTarget,
       },
     });
 
@@ -51,6 +58,8 @@ export const TableBody = createBranchComponent(
         aria-busy={isLoading || undefined}
         {...renderProps}
       >
+        {renderDropIndicator && !isLoading && <TableRootDropIndicator />}
+
         {!body.hasChildNodes && !isLoading && (
           <EmptyTable state={state} renderEmpty={props.renderEmpty} />
         )}

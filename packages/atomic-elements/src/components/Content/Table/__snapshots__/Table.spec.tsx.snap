@@ -13,6 +13,7 @@ exports[`Table > Snapshots > Should match the snapshot when searchable 1`] = `
         aria-label="table"
         class="sc-fKwzVe dukBdT aje-table"
         data-collection="react-aria-:re:"
+        id="react-aria-:rd:"
         role="grid"
         tabindex="0"
       >
@@ -88,7 +89,7 @@ exports[`Table > Snapshots > Should match the snapshot when searchable 1`] = `
           </tr>
         </thead>
         <tbody
-          class="sc-jJwPsw aje-table__body"
+          class="sc-jJwPsw ksujDb aje-table__body"
           role="rowgroup"
         >
           <tr
@@ -162,6 +163,7 @@ exports[`Table > Snapshots > Should match the snapshot when searchable 1`] = `
       aria-label="table"
       class="sc-fKwzVe dukBdT aje-table"
       data-collection="react-aria-:re:"
+      id="react-aria-:rd:"
       role="grid"
       tabindex="0"
     >
@@ -237,7 +239,7 @@ exports[`Table > Snapshots > Should match the snapshot when searchable 1`] = `
         </tr>
       </thead>
       <tbody
-        class="sc-jJwPsw aje-table__body"
+        class="sc-jJwPsw ksujDb aje-table__body"
         role="rowgroup"
       >
         <tr
@@ -368,6 +370,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
         aria-label="table"
         class="sc-fKwzVe dukBdT aje-table"
         data-collection="react-aria-:r1:"
+        id="react-aria-:r0:"
         role="grid"
         tabindex="0"
       >
@@ -456,7 +459,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
           </tr>
         </thead>
         <tbody
-          class="sc-jJwPsw aje-table__body"
+          class="sc-jJwPsw ksujDb aje-table__body"
           role="rowgroup"
         >
           <tr
@@ -530,6 +533,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
       aria-label="table"
       class="sc-fKwzVe dukBdT aje-table"
       data-collection="react-aria-:r1:"
+      id="react-aria-:r0:"
       role="grid"
       tabindex="0"
     >
@@ -618,7 +622,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
         </tr>
       </thead>
       <tbody
-        class="sc-jJwPsw aje-table__body"
+        class="sc-jJwPsw ksujDb aje-table__body"
         role="rowgroup"
       >
         <tr
@@ -749,6 +753,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
         aria-label="table"
         class="sc-fKwzVe dukBdT aje-table"
         data-collection="react-aria-:rr:"
+        id="react-aria-:rq:"
         role="grid"
         tabindex="0"
       >
@@ -838,7 +843,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
         </thead>
         <tbody
           aria-busy="true"
-          class="sc-jJwPsw aje-table__body"
+          class="sc-jJwPsw ksujDb aje-table__body"
           data-loading="true"
           role="rowgroup"
         >
@@ -2059,6 +2064,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
       aria-label="table"
       class="sc-fKwzVe dukBdT aje-table"
       data-collection="react-aria-:rr:"
+      id="react-aria-:rq:"
       role="grid"
       tabindex="0"
     >
@@ -2148,7 +2154,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
       </thead>
       <tbody
         aria-busy="true"
-        class="sc-jJwPsw aje-table__body"
+        class="sc-jJwPsw ksujDb aje-table__body"
         data-loading="true"
         role="rowgroup"
       >
