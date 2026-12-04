@@ -1,0 +1,19 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { IconGallery } from "../../../../.storybook/utils/IconGallery";
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+Every icon name the library's types accept. Search by name, then click an icon to copy its code.
+
+There are two icon sets, each a font loaded from Google Fonts:
+
+| Set | Used by | Variants |
+| --- | --- | --- |
+| **Material Symbols** | `MaterialSymbol` (`symbol` prop) | `outlined`, `rounded`, `sharp`. Variable: also takes `fill`, `weight`, `grade` and `opticalSize`. |
+| **Material Icons** | `MaterialIcon`, and every `icon` prop (`IconButton`, `Banner.Icon`, …) | `default`, `outlined`, `round`, `sharp`, `two-tone` |
+
+The names mostly overlap, but not entirely: pick the set your component uses.
+
+<IconGallery />

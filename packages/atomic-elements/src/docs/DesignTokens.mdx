@@ -1,0 +1,139 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenTable, TokenGroups } from "../../../../.storybook/utils/TokenTable";
+import { palette } from "../styles/theme/palette";
+import * as foundations from "../styles/theme/foundations";
+import {
+  semanticColors,
+  deprecatedColors,
+  effects,
+} from "../styles/theme/semantic";
+import * as component from "../styles/theme/component";
+
+<Meta title="Foundations/Design Tokens" />
+
+# Design Tokens
+
+Every color, font, size and spacing value in Atomic Elements is a **token**. `ElementsProvider`
+writes each one to the page as a CSS custom property: `accent-clr` becomes `--accent-clr`. Every
+table on this page is generated from the theme source, so it always matches the library.
+
+- **CSS variable**: click a name to copy `var(--name)`.
+- **Default value**: the value as the theme writes it. A value that points at another token is
+  written as `var(--other-token)`, so it follows that token, including across color schemes.
+- **Light / Dark** (or **Resolves to**): the final value after following those references.
+  Dark is shown only where it differs.
+
+## Using tokens
+
+In your own CSS:
+
+```css
+.course-card {
+  background-color: var(--background-clr-raised);
+  color: var(--text-clr);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+}
+```
+
+In style props, by name and without `--`: `<View $bg="background-clr-subtle" $p="4" />`.
+
+To change a token, set it in a theme with `createTheme`, or override the custom property in CSS
+on any element; it applies to everything inside that element:
+
+```tsx
+import { createTheme, defaultTheme } from "@atomicjolt/atomic-elements";
+
+export const theme = createTheme({
+  base: defaultTheme, // keep every token you don't override
+  variables: { radius: "8px" },
+  colorSchemes: {
+    light: { variables: { "accent-clr": "hsl(262, 60%, 45%)" } },
+    dark: { variables: { "accent-clr": "hsl(262, 70%, 75%)" } },
+  },
+});
+```
+
+Semantic color tokens differ per color scheme, so set them under `colorSchemes`. A value set on
+`:root` in plain CSS applies to every scheme. See
+[Theming](https://atomicjolt.github.io/atomic-libs/elements/Theme/Intro) and
+[Color Schemes](https://atomicjolt.github.io/atomic-libs/elements/Theme/ColorSchemes) on the
+docs site for more.
+
+## How the layers fit together
+
+Tokens come in layers. Each layer references only the ones before it, so changing a token
+changes everything built on it.
+
+1. **Palette**: raw color scales. Literal values, the same in every scheme. Don't use these
+   directly in components or app styles; use a semantic color instead, so dark mode works.
+2. **Foundations**: borders, fonts, type scale, spacing and sizes. The same in every scheme.
+3. **Semantic colors and shadows**: what a color is _for_ (`text-clr-secondary`,
+   `error-clr-subtle`). Each color scheme maps them to different palette shades. **Reach for
+   these first.**
+4. **Component tokens**: one component's knobs (`btn-height`, `card-padding`). They default to
+   semantic and foundation tokens. Set one to restyle a single component. Each component's
+   page also lists the tokens it reads, under **CSS variables**.
+
+## Semantic colors
+
+Use these for anything colored. The **Color scheme** toolbar button doesn't change this table;
+light and dark are both shown.
+
+<TokenTable tokens={semanticColors} />
+
+### Shadows
+
+Heavier in dark, where surfaces need more contrast to read.
+
+<TokenTable tokens={effects} />
+
+### Deprecated colors
+
+Kept until the next major version. Each still holds its original value, and the replacement
+references it, so a theme that overrides the old name keeps working. Use the replacement in new
+code.
+
+<TokenTable tokens={deprecatedColors} />
+
+## Palette
+
+<TokenTable tokens={palette} />
+
+## Foundations
+
+### Borders and radius
+
+<TokenTable tokens={foundations.border} />
+
+### Font
+
+<TokenTable tokens={foundations.font} />
+
+### Type scale
+
+The `$size` prop of `Text` and `Heading` picks a step from 1 to 9 and sets the font size, line
+height and letter spacing of that step together. `$lineHeight` and `$letterSpacing` override one
+of them.
+
+<TokenTable tokens={foundations.fontSize} />
+<TokenTable tokens={foundations.lineHeight} />
+<TokenTable tokens={foundations.letterSpacing} />
+
+### Spacing
+
+Spacing style props (`$p`, `$mt`, `$gap`, …) take a step from 0 to 9 and read `--space-<step>`.
+
+<TokenTable tokens={foundations.spacing} />
+
+### Sizes
+
+<TokenTable tokens={foundations.sizes} />
+<TokenTable tokens={foundations.iconSizes} />
+
+## Component tokens
+
+Grouped by component. Open a group to see its tokens.
+
+<TokenGroups groups={component} />
