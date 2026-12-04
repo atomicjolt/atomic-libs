@@ -1,4 +1,5 @@
 import { defineMain } from "@storybook/react-vite/node";
+import remarkGfm from "remark-gfm";
 import { fileURLToPath } from "node:url";
 import { mergeConfig } from "vite";
 import { dirname } from "node:path";
@@ -72,7 +73,16 @@ export default defineMain({
 
   addons: [
     getAbsolutePath("@storybook/addon-links"),
-    getAbsolutePath("@storybook/addon-docs"),
+    {
+      name: getAbsolutePath("@storybook/addon-docs"),
+      options: {
+        // GitHub-flavored markdown (tables, strikethrough, task lists) in
+        // MDX pages. MDX 3 leaves it out by default.
+        mdxPluginOptions: {
+          mdxCompileOptions: { remarkPlugins: [remarkGfm] },
+        },
+      },
+    },
   ],
 
   staticDirs: ["../public"],
@@ -128,6 +138,10 @@ export default defineMain({
         "Elements",
         [
           "Introduction",
+          "Foundations",
+          ["Design Tokens", "Style Props", "Icons"],
+          "Theming",
+          ["Theme Playground", "Light & Dark"],
           "Layout",
           ["View", "Flex", "Grid", "Group", "ScrollArea", "Divider"],
           "Typography",
