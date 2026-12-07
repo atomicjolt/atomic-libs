@@ -1,24 +1,19 @@
 import { Meta } from "@storybook/addon-docs/blocks";
-import { TokenTable, TokenGroups } from "../../../../.storybook/utils/TokenTable";
-import { palette } from "../styles/theme/palette";
-import * as foundations from "../styles/theme/foundations";
-import {
-  semanticColors,
-  deprecatedColors,
-  effects,
-} from "../styles/theme/semantic";
-import * as component from "../styles/theme/component";
+import { CollapsibleSection } from "../../../../.storybook/utils/CollapsibleSection";
 
 <Meta title="Foundations/Design Tokens" />
 
 # Design Tokens
 
 Every color, font, size and spacing value in Atomic Elements is a **token**. `ElementsProvider`
-writes each one to the page as a CSS custom property: `accent-clr` becomes `--accent-clr`. Every
-table on this page is generated from the theme source, so it always matches the library.
+writes each one to the page as a CSS custom property: `accent-clr` becomes `--accent-clr`.
 
-- **CSS variable**: click a name to copy `var(--name)`.
-- **Default value**: the value as the theme writes it. A value that points at another token is
+The tables on this page are generated from the theme source (`styles/theme/*`) by
+`scripts/generate-storybook-docs.ts`. To change them, change the theme and run
+`npm run storybook:generate`.
+
+- **CSS variable**: the custom property. Use it as `var(--name)`.
+- **Value** or **Default value**: the value as the theme writes it. A value that points at another token is
   written as `var(--other-token)`, so it follows that token, including across color schemes.
 - **Light / Dark** (or **Resolves to**): the final value after following those references.
   Dark is shown only where it differs.
@@ -81,13 +76,93 @@ changes everything built on it.
 Use these for anything colored. The **Color scheme** toolbar button doesn't change this table;
 light and dark are both shown.
 
-<TokenTable tokens={semanticColors} />
+{/* generated:tokens semanticColors */}
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--background-clr` | `var(--neutral50)`<br/>dark: `var(--neutral900)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+| `--background-clr-subtle` | `var(--background-clr-alt)` | `hsl(220, 14%, 96%)` | `hsl(215, 28%, 17%)` |
+| `--background-clr-hover` | `var(--neutral100)`<br/>dark: `var(--neutral700)` | `hsl(220, 14%, 96%)` | `hsl(217, 19%, 27%)` |
+| `--background-clr-subtle-hover` | `var(--neutral200)`<br/>dark: `var(--neutral700)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--background-clr-active` | `var(--neutral300)`<br/>dark: `var(--neutral600)` | `hsl(216, 12%, 84%)` | `hsl(215, 14%, 36%)` |
+| `--background-clr-strong` | `var(--neutral400)`<br/>dark: `var(--neutral500)` | `hsl(218, 11%, 66%)` | `hsl(220, 9%, 44%)` |
+| `--background-clr-disabled` | `var(--neutral300)`<br/>dark: `var(--neutral700)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--background-clr-raised` | `var(--background-clr)`<br/>dark: `var(--neutral800)` | `hsl(0, 0%, 100%)` | `hsl(215, 28%, 17%)` |
+| `--background-clr-raised-subtle` | `var(--background-clr-subtle)`<br/>dark: `var(--neutral700)` | `hsl(220, 14%, 96%)` | `hsl(217, 19%, 27%)` |
+| `--background-clr-inverted` | `var(--neutral800)`<br/>dark: `var(--neutral100)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--backdrop-clr` | `hsla(0, 0%, 100%, 0.75)`<br/>dark: `hsla(221, 39%, 11%, 0.75)` | `hsla(0, 0%, 100%, 0.75)` | `hsla(221, 39%, 11%, 0.75)` |
+| `--text-clr` | `var(--neutral800)`<br/>dark: `var(--neutral100)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--text-clr-secondary` | `var(--text-clr-alt)` | `hsl(215, 14%, 36%)` | `hsl(216, 12%, 84%)` |
+| `--text-clr-disabled` | `var(--neutral400)`<br/>dark: `var(--neutral500)` | `hsl(218, 11%, 66%)` | `hsl(220, 9%, 44%)` |
+| `--text-clr-inverted` | `var(--neutral50)`<br/>dark: `var(--neutral900)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+| `--text-clr-on-accent` | `var(--text-clr-inverted)`<br/>dark: `var(--neutral50)` | `hsl(0, 0%, 100%)` | same |
+| `--icon-clr-secondary` | `var(--neutral600)`<br/>dark: `var(--neutral400)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--indicator-clr` | `var(--neutral500)`<br/>dark: `var(--neutral400)` | `hsl(220, 9%, 44%)` | `hsl(218, 11%, 66%)` |
+| `--border-clr` | `var(--border-clr-primary)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--border-clr-strong` | `var(--neutral600)`<br/>dark: `var(--neutral400)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--border-clr-focus` | `var(--outline-clr)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--outline-clr` | `var(--outline-clr-primary)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--accent-clr` | `var(--primary700)`<br/>dark: `var(--primary400)` | `hsl(191, 82%, 31%)` | `hsl(188, 86%, 53%)` |
+| `--accent-clr-hover` | `var(--accent-clr-alt)` | `hsl(192, 70%, 27%)` | `hsl(187, 92%, 75%)` |
+| `--accent-clr-fill` | `var(--accent-clr)`<br/>dark: `var(--primary700)` | `hsl(191, 82%, 31%)` | same |
+| `--accent-clr-fill-hover` | `var(--accent-clr-hover)`<br/>dark: `var(--primary800)` | `hsl(192, 70%, 27%)` | same |
+| `--accent-clr-subtle` | `var(--primary100)`<br/>dark: `var(--primary900)` | `hsl(185, 96%, 94%)` | `hsl(193, 64%, 24%)` |
+| `--accent-clr-subtle-hover` | `var(--primary200)`<br/>dark: `var(--primary800)` | `hsl(186, 94%, 88%)` | `hsl(192, 70%, 27%)` |
+| `--error-clr` | `var(--error600)`<br/>dark: `var(--error400)` | `hsl(0, 72%, 51%)` | `hsl(0, 91%, 71%)` |
+| `--error-clr-hover` | `var(--error-clr-alt)` | `hsl(0, 74%, 42%)` | `hsl(0, 94%, 82%)` |
+| `--error-clr-active` | `var(--error800)`<br/>dark: `var(--error200)` | `hsl(0, 70%, 35%)` | `hsl(0, 96%, 89%)` |
+| `--error-clr-fill` | `var(--error-clr-hover)`<br/>dark: `var(--error700)` | `hsl(0, 74%, 42%)` | same |
+| `--error-clr-fill-hover` | `var(--error-clr-active)`<br/>dark: `var(--error800)` | `hsl(0, 70%, 35%)` | same |
+| `--warning-clr` | `var(--warning600)`<br/>dark: `var(--warning400)` | `hsl(41, 96%, 40%)` | `hsl(48, 96%, 53%)` |
+| `--warning-clr-hover` | `var(--warning-clr-alt)` | `hsl(35, 92%, 33%)` | `hsl(50, 98%, 75%)` |
+| `--warning-clr-active` | `var(--warning800)`<br/>dark: `var(--warning200)` | `hsl(32, 81%, 29%)` | `hsl(53, 98%, 83%)` |
+| `--warning-clr-fill` | `var(--warning-clr-hover)`<br/>dark: `var(--warning700)` | `hsl(35, 92%, 33%)` | same |
+| `--warning-clr-fill-hover` | `var(--warning-clr-active)`<br/>dark: `var(--warning800)` | `hsl(32, 81%, 29%)` | same |
+| `--success-clr` | `var(--success600)`<br/>dark: `var(--success400)` | `hsl(105, 85%, 35%)` | `hsl(103, 78%, 55%)` |
+| `--success-clr-hover` | `var(--success-clr-alt)` | `hsl(106, 78%, 27%)` | `hsl(102, 85%, 67%)` |
+| `--success-clr-active` | `var(--success800)`<br/>dark: `var(--success200)` | `hsl(107, 69%, 23%)` | `hsl(101, 88%, 80%)` |
+| `--success-clr-fill` | `var(--success-clr-hover)`<br/>dark: `var(--success700)` | `hsl(106, 78%, 27%)` | same |
+| `--success-clr-fill-hover` | `var(--success-clr-active)`<br/>dark: `var(--success800)` | `hsl(107, 69%, 23%)` | same |
+| `--info-clr-icon` | `var(--primary700)`<br/>dark: `var(--primary400)` | `hsl(191, 82%, 31%)` | `hsl(188, 86%, 53%)` |
+| `--info-clr-fill` | `var(--primary600)`<br/>dark: `var(--primary700)` | `hsl(190, 91%, 36%)` | `hsl(191, 82%, 31%)` |
+| `--info-clr-fill-hover` | `var(--primary700)`<br/>dark: `var(--primary800)` | `hsl(191, 82%, 31%)` | `hsl(192, 70%, 27%)` |
+| `--info-clr-fill-active` | `var(--primary800)`<br/>dark: `var(--primary900)` | `hsl(192, 70%, 27%)` | `hsl(193, 64%, 24%)` |
+| `--error-clr-subtle` | `var(--error100)`<br/>dark: `var(--error900)` | `hsl(0, 93%, 94%)` | `hsl(0, 63%, 31%)` |
+| `--error-clr-subtle-hover` | `var(--error200)`<br/>dark: `var(--error800)` | `hsl(0, 96%, 89%)` | `hsl(0, 70%, 35%)` |
+| `--error-clr-subtle-active` | `var(--error300)`<br/>dark: `var(--error700)` | `hsl(0, 94%, 82%)` | `hsl(0, 74%, 42%)` |
+| `--error-clr-subtle-border` | `var(--error300)`<br/>dark: `var(--error700)` | `hsl(0, 94%, 82%)` | `hsl(0, 74%, 42%)` |
+| `--error-clr-subtle-text` | `var(--error800)`<br/>dark: `var(--error200)` | `hsl(0, 70%, 35%)` | `hsl(0, 96%, 89%)` |
+| `--warning-clr-subtle` | `var(--warning100)`<br/>dark: `var(--warning900)` | `hsl(55, 97%, 90%)` | `hsl(28, 73%, 26%)` |
+| `--warning-clr-subtle-hover` | `var(--warning200)`<br/>dark: `var(--warning800)` | `hsl(53, 98%, 83%)` | `hsl(32, 81%, 29%)` |
+| `--warning-clr-subtle-active` | `var(--warning300)`<br/>dark: `var(--warning700)` | `hsl(50, 98%, 75%)` | `hsl(35, 92%, 33%)` |
+| `--warning-clr-subtle-border` | `var(--warning300)`<br/>dark: `var(--warning700)` | `hsl(50, 98%, 75%)` | `hsl(35, 92%, 33%)` |
+| `--warning-clr-subtle-text` | `var(--warning800)`<br/>dark: `var(--warning200)` | `hsl(32, 81%, 29%)` | `hsl(53, 98%, 83%)` |
+| `--success-clr-subtle` | `var(--success100)`<br/>dark: `var(--success900)` | `hsl(100, 89%, 89%)` | `hsl(108, 61%, 20%)` |
+| `--success-clr-subtle-hover` | `var(--success200)`<br/>dark: `var(--success800)` | `hsl(101, 88%, 80%)` | `hsl(107, 69%, 23%)` |
+| `--success-clr-subtle-active` | `var(--success300)`<br/>dark: `var(--success700)` | `hsl(102, 85%, 67%)` | `hsl(106, 78%, 27%)` |
+| `--success-clr-subtle-border` | `var(--success300)`<br/>dark: `var(--success700)` | `hsl(102, 85%, 67%)` | `hsl(106, 78%, 27%)` |
+| `--success-clr-subtle-text` | `var(--success800)`<br/>dark: `var(--success200)` | `hsl(107, 69%, 23%)` | `hsl(101, 88%, 80%)` |
+| `--info-clr-subtle` | `var(--info-clr)` | `hsl(185, 96%, 94%)` | `hsl(193, 64%, 24%)` |
+| `--info-clr-subtle-hover` | `var(--info-clr-alt)` | `hsl(186, 94%, 88%)` | `hsl(192, 70%, 27%)` |
+| `--info-clr-subtle-active` | `var(--primary300)`<br/>dark: `var(--primary700)` | `hsl(187, 92%, 75%)` | `hsl(191, 82%, 31%)` |
+| `--info-clr-subtle-border` | `var(--primary300)`<br/>dark: `var(--primary700)` | `hsl(187, 92%, 75%)` | `hsl(191, 82%, 31%)` |
+| `--info-clr-subtle-text` | `var(--primary800)`<br/>dark: `var(--primary200)` | `hsl(192, 70%, 27%)` | `hsl(186, 94%, 88%)` |
+
+{/* /generated */}
 
 ### Shadows
 
 Heavier in dark, where surfaces need more contrast to read.
 
-<TokenTable tokens={effects} />
+{/* generated:tokens effects */}
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--shadow-sm` | `0 1px 3px hsla(0, 0%, 0%, 0.5)`<br/>dark: `0 1px 3px hsla(0, 0%, 0%, 0.8)` | `0 1px 3px hsla(0, 0%, 0%, 0.5)` | `0 1px 3px hsla(0, 0%, 0%, 0.8)` |
+| `--shadow-md` | `0 2px 4px 0 hsla(0, 0%, 0%, 0.1)`<br/>dark: `0 2px 6px 0 hsla(0, 0%, 0%, 0.5)` | `0 2px 4px 0 hsla(0, 0%, 0%, 0.1)` | `0 2px 6px 0 hsla(0, 0%, 0%, 0.5)` |
+| `--shadow-lg` | `0 10px 40px hsla(0, 0%, 0%, 0.25)`<br/>dark: `0 10px 40px hsla(0, 0%, 0%, 0.7)` | `0 10px 40px hsla(0, 0%, 0%, 0.25)` | `0 10px 40px hsla(0, 0%, 0%, 0.7)` |
+
+{/* /generated */}
 
 ### Deprecated colors
 
@@ -95,21 +170,109 @@ Kept until the next major version. Each still holds its original value, and the 
 references it, so a theme that overrides the old name keeps working. Use the replacement in new
 code.
 
-<TokenTable tokens={deprecatedColors} />
+{/* generated:tokens deprecatedColors */}
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--background-clr-alt` (deprecated: use `--background-clr-subtle`) | `var(--neutral100)`<br/>dark: `var(--neutral800)` | `hsl(220, 14%, 96%)` | `hsl(215, 28%, 17%)` |
+| `--text-clr-alt` (deprecated: use `--text-clr-secondary`) | `var(--neutral600)`<br/>dark: `var(--neutral300)` | `hsl(215, 14%, 36%)` | `hsl(216, 12%, 84%)` |
+| `--border-clr-primary` (deprecated: use `--border-clr`) | `var(--neutral300)`<br/>dark: `var(--neutral700)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--outline-clr-primary` (deprecated: use `--outline-clr`) | `var(--neutral600)`<br/>dark: `var(--neutral400)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--accent-clr-alt` (deprecated: use `--accent-clr-hover`) | `var(--primary800)`<br/>dark: `var(--primary300)` | `hsl(192, 70%, 27%)` | `hsl(187, 92%, 75%)` |
+| `--error-clr-alt` (deprecated: use `--error-clr-hover`) | `var(--error700)`<br/>dark: `var(--error300)` | `hsl(0, 74%, 42%)` | `hsl(0, 94%, 82%)` |
+| `--warning-clr-alt` (deprecated: use `--warning-clr-hover`) | `var(--warning700)`<br/>dark: `var(--warning300)` | `hsl(35, 92%, 33%)` | `hsl(50, 98%, 75%)` |
+| `--success-clr-alt` (deprecated: use `--success-clr-hover`) | `var(--success700)`<br/>dark: `var(--success300)` | `hsl(106, 78%, 27%)` | `hsl(102, 85%, 67%)` |
+| `--info-clr` (deprecated: use `--info-clr-subtle`) | `var(--primary100)`<br/>dark: `var(--primary900)` | `hsl(185, 96%, 94%)` | `hsl(193, 64%, 24%)` |
+| `--info-clr-alt` (deprecated: use `--info-clr-subtle-hover`) | `var(--primary200)`<br/>dark: `var(--primary800)` | `hsl(186, 94%, 88%)` | `hsl(192, 70%, 27%)` |
+
+{/* /generated */}
 
 ## Palette
 
-<TokenTable tokens={palette} />
+{/* generated:tokens palette */}
+
+| CSS variable | Value |
+| --- | --- |
+| `--neutral50` | `hsl(0, 0%, 100%)` |
+| `--neutral100` | `hsl(220, 14%, 96%)` |
+| `--neutral200` | `hsl(220, 13%, 91%)` |
+| `--neutral300` | `hsl(216, 12%, 84%)` |
+| `--neutral400` | `hsl(218, 11%, 66%)` |
+| `--neutral500` | `hsl(220, 9%, 44%)` |
+| `--neutral600` | `hsl(215, 14%, 36%)` |
+| `--neutral700` | `hsl(217, 19%, 27%)` |
+| `--neutral800` | `hsl(215, 28%, 17%)` |
+| `--neutral900` | `hsl(221, 39%, 11%)` |
+| `--error100` | `hsl(0, 93%, 94%)` |
+| `--error200` | `hsl(0, 96%, 89%)` |
+| `--error300` | `hsl(0, 94%, 82%)` |
+| `--error400` | `hsl(0, 91%, 71%)` |
+| `--error500` | `hsl(0, 84%, 60%)` |
+| `--error600` | `hsl(0, 72%, 51%)` |
+| `--error700` | `hsl(0, 74%, 42%)` |
+| `--error800` | `hsl(0, 70%, 35%)` |
+| `--error900` | `hsl(0, 63%, 31%)` |
+| `--warning100` | `hsl(55, 97%, 90%)` |
+| `--warning200` | `hsl(53, 98%, 83%)` |
+| `--warning300` | `hsl(50, 98%, 75%)` |
+| `--warning400` | `hsl(48, 96%, 53%)` |
+| `--warning500` | `hsl(45, 93%, 47%)` |
+| `--warning600` | `hsl(41, 96%, 40%)` |
+| `--warning700` | `hsl(35, 92%, 33%)` |
+| `--warning800` | `hsl(32, 81%, 29%)` |
+| `--warning900` | `hsl(28, 73%, 26%)` |
+| `--success100` | `hsl(100, 89%, 89%)` |
+| `--success200` | `hsl(101, 88%, 80%)` |
+| `--success300` | `hsl(102, 85%, 67%)` |
+| `--success400` | `hsl(103, 78%, 55%)` |
+| `--success500` | `hsl(104, 81%, 44%)` |
+| `--success600` | `hsl(105, 85%, 35%)` |
+| `--success700` | `hsl(106, 78%, 27%)` |
+| `--success800` | `hsl(107, 69%, 23%)` |
+| `--success900` | `hsl(108, 61%, 20%)` |
+| `--primary100` | `hsl(185, 96%, 94%)` |
+| `--primary200` | `hsl(186, 94%, 88%)` |
+| `--primary300` | `hsl(187, 92%, 75%)` |
+| `--primary400` | `hsl(188, 86%, 53%)` |
+| `--primary500` | `hsl(189, 94%, 43%)` |
+| `--primary600` | `hsl(190, 91%, 36%)` |
+| `--primary700` | `hsl(191, 82%, 31%)` |
+| `--primary800` | `hsl(192, 70%, 27%)` |
+| `--primary900` | `hsl(193, 64%, 24%)` |
+
+{/* /generated */}
 
 ## Foundations
 
 ### Borders and radius
 
-<TokenTable tokens={foundations.border} />
+{/* generated:tokens foundations.border */}
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--border-width` | `1px` | `1px` | same |
+| `--border-style` | `solid` | `solid` | same |
+| `--radius` | `5px` | `5px` | same |
+| `--border` | `var(--border-width) var(--border-style) var(--border-clr)` | `1px solid hsl(216, 12%, 84%)` | `1px solid hsl(217, 19%, 27%)` |
+| `--outline-width` | `2px` | `2px` | same |
+| `--outline-style` | `solid` | `solid` | same |
+| `--outline` | `var(--outline-width) var(--outline-style) var(--outline-clr)` | `2px solid hsl(215, 14%, 36%)` | `2px solid hsl(218, 11%, 66%)` |
+
+{/* /generated */}
 
 ### Font
 
-<TokenTable tokens={foundations.font} />
+{/* generated:tokens foundations.font */}
+
+| CSS variable | Value |
+| --- | --- |
+| `--font-family` | `"Lato", sans-serif` |
+| `--font-weight-light` | `300` |
+| `--font-weight-regular` | `400` |
+| `--font-weight-medium` | `400` |
+| `--font-weight-bold` | `700` |
+
+{/* /generated */}
 
 ### Type scale
 
@@ -117,23 +280,446 @@ The `$size` prop of `Text` and `Heading` picks a step from 1 to 9 and sets the f
 height and letter spacing of that step together. `$lineHeight` and `$letterSpacing` override one
 of them.
 
-<TokenTable tokens={foundations.fontSize} />
-<TokenTable tokens={foundations.lineHeight} />
-<TokenTable tokens={foundations.letterSpacing} />
+{/* generated:tokens typeScale */}
+
+| Step | `--font-size-<step>` | `--line-height-<step>` | `--letter-spacing-<step>` |
+| --- | --- | --- | --- |
+| 1 | `12px` | `16px` | `.0025em` |
+| 2 | `14px` | `20px` | `0em` |
+| 3 | `16px` | `24px` | `0em` |
+| 4 | `18px` | `26px` | `-.0025em` |
+| 5 | `20px` | `28px` | `-.005em` |
+| 6 | `24px` | `30px` | `-.00625em` |
+| 7 | `28px` | `36px` | `-.0075em` |
+| 8 | `35px` | `40px` | `-.01em` |
+| 9 | `60px` | `60px` | `-.025em` |
+
+{/* /generated */}
 
 ### Spacing
 
 Spacing style props (`$p`, `$mt`, `$gap`, …) take a step from 0 to 9 and read `--space-<step>`.
 
-<TokenTable tokens={foundations.spacing} />
+{/* generated:tokens foundations.spacing */}
+
+| CSS variable | Value |
+| --- | --- |
+| `--space-0` | `0` |
+| `--space-1` | `4px` |
+| `--space-2` | `8px` |
+| `--space-3` | `12px` |
+| `--space-4` | `16px` |
+| `--space-5` | `24px` |
+| `--space-6` | `32px` |
+| `--space-7` | `40px` |
+| `--space-8` | `48px` |
+| `--space-9` | `64px` |
+
+{/* /generated */}
 
 ### Sizes
 
-<TokenTable tokens={foundations.sizes} />
-<TokenTable tokens={foundations.iconSizes} />
+{/* generated:tokens foundations.sizes */}
+
+| CSS variable | Value |
+| --- | --- |
+| `--size-sm-x` | `100px` |
+| `--size-md-x` | `200px` |
+| `--size-lg-x` | `300px` |
+| `--size-full-x` | `100%` |
+| `--size-sm-y` | `40px` |
+| `--size-md-y` | `60px` |
+| `--size-lg-y` | `80px` |
+| `--size-full-y` | `100%` |
+
+{/* /generated */}
+
+{/* generated:tokens foundations.iconSizes */}
+
+| CSS variable | Value |
+| --- | --- |
+| `--icon-size-sm` | `18px` |
+| `--icon-size-md` | `24px` |
+| `--icon-size-lg` | `36px` |
+
+{/* /generated */}
 
 ## Component tokens
 
 Grouped by component. Open a group to see its tokens.
 
-<TokenGroups groups={component} />
+{/* generated:tokens component */}
+
+<CollapsibleSection title="Animation" count={1}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--animation-clr` | `var(--indicator-clr)` | `hsl(220, 9%, 44%)` | `hsl(218, 11%, 66%)` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Banner" count={7}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--banner-bg-clr` | `var(--background-clr-subtle)` | `hsl(220, 14%, 96%)` | `hsl(215, 28%, 17%)` |
+| `--banner-text-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--banner-icon-clr` | `var(--accent-clr)` | `hsl(191, 82%, 31%)` | `hsl(188, 86%, 53%)` |
+| `--banner-btn-hover-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--banner-btn-active-clr` | `var(--background-clr-active)` | `hsl(216, 12%, 84%)` | `hsl(215, 14%, 36%)` |
+| `--banner-btn-size` | `40px` | `40px` | same |
+| `--banner-border-radius` | `var(--radius)` | `5px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Button" count={14}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--btn-font-size` | `1.6rem` | `1.6rem` | same |
+| `--btn-icon-size` | `2.4rem` | `2.4rem` | same |
+| `--btn-icon-gap` | `8px` | `8px` | same |
+| `--btn-text-clr` | `var(--text-clr-secondary)` | `hsl(215, 14%, 36%)` | `hsl(216, 12%, 84%)` |
+| `--btn-bg-clr` | `var(--background-clr)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+| `--btn-hover-text-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--btn-hover-bg-clr` | `var(--background-clr-hover)` | `hsl(220, 14%, 96%)` | `hsl(217, 19%, 27%)` |
+| `--btn-hover-shadow` | `none` | `none` | same |
+| `--btn-border` | `none` | `none` | same |
+| `--btn-border-radius` | `var(--radius)` | `5px` | same |
+| `--btn-height` | `40px` | `40px` | same |
+| `--btn-padding-vert` | `0.25em` | `0.25em` | same |
+| `--btn-padding-horiz` | `1em` | `1em` | same |
+| `--btn-pressed-transform` | `translateY(1px)` | `translateY(1px)` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Calendar" count={3}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--calendar-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--calendar-selected-bg-clr` | `var(--accent-clr-fill)` | `hsl(191, 82%, 31%)` | same |
+| `--calendar-selected-text-clr` | `var(--text-clr-on-accent)` | `hsl(0, 0%, 100%)` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Card" count={17}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--card-bg-clr` | `var(--background-clr)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+| `--card-text-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--card-radius` | `calc(var(--radius) * 2)` | `calc(5px * 2)` | same |
+| `--card-border` | `var(--border)` | `1px solid hsl(216, 12%, 84%)` | `1px solid hsl(217, 19%, 27%)` |
+| `--card-shadow` | `none` | `none` | same |
+| `--card-padding` | `var(--space-4)` | `16px` | same |
+| `--card-gap` | `var(--space-3)` | `12px` | same |
+| `--card-panel-bg-clr` | `var(--background-clr-subtle)` | `hsl(220, 14%, 96%)` | `hsl(215, 28%, 17%)` |
+| `--card-panel-text-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--card-panel-padding` | `var(--space-3)` | `12px` | same |
+| `--card-panel-radius` | `var(--radius)` | `5px` | same |
+| `--card-divider-border` | `1px solid var(--border-clr)` | `1px solid hsl(216, 12%, 84%)` | `1px solid hsl(217, 19%, 27%)` |
+| `--card-divider-margin` | `var(--card-gap)` | `12px` | same |
+| `--card-raised-bg-clr` | `var(--background-clr-raised)` | `hsl(0, 0%, 100%)` | `hsl(215, 28%, 17%)` |
+| `--card-raised-border` | `var(--border)` | `1px solid hsl(216, 12%, 84%)` | `1px solid hsl(217, 19%, 27%)` |
+| `--card-raised-shadow` | `var(--shadow-lg)` | `0 10px 40px hsla(0, 0%, 0%, 0.25)` | `0 10px 40px hsla(0, 0%, 0%, 0.7)` |
+| `--card-raised-panel-bg-clr` | `var(--background-clr-raised-subtle)` | `hsl(220, 14%, 96%)` | `hsl(217, 19%, 27%)` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Checkbox" count={11}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--checkbox-border-radius` | `var(--radius)` | `5px` | same |
+| `--checkbox-checked` | `var(--accent-clr-fill)` | `hsl(191, 82%, 31%)` | same |
+| `--checkbox-border-clr` | `var(--border-clr-strong)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--checkbox-border-width` | `2px` | `2px` | same |
+| `--checkbox-icon-clr` | `var(--text-clr-on-accent)` | `hsl(0, 0%, 100%)` | same |
+| `--checkbox-bg-clr` | `none` | `none` | same |
+| `--checkbox-text-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--checkbox-size` | `20px` | `20px` | same |
+| `--checkbox-label-spacing` | `12px` | `12px` | same |
+| `--checkbox-label-font-size` | `1.6rem` | `1.6rem` | same |
+| `--checkbox-label-height` | `24px` | `24px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Chip" count={10}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--chip-bg-clr` | `var(--background-clr-subtle)` | `hsl(220, 14%, 96%)` | `hsl(215, 28%, 17%)` |
+| `--chip-text-clr` | `var(--text-clr-secondary)` | `hsl(215, 14%, 36%)` | `hsl(216, 12%, 84%)` |
+| `--chip-radius` | `var(--radius)` | `5px` | same |
+| `--chip-hover-bg-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--chip-selected-bg-clr` | `var(--accent-clr-fill)` | `hsl(191, 82%, 31%)` | same |
+| `--chip-selected-hover-bg-clr` | `var(--accent-clr-fill-hover)` | `hsl(192, 70%, 27%)` | same |
+| `--chip-selected-text-clr` | `var(--text-clr-on-accent)` | `hsl(0, 0%, 100%)` | same |
+| `--chip-btn-hover-bg-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--chip-border-clr` | `var(--border-clr)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--chip-border` | `1px solid var(--chip-border-clr)` | `1px solid hsl(216, 12%, 84%)` | `1px solid hsl(217, 19%, 27%)` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Divider" count={4}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--divider-bg-clr` | `var(--border-clr)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--divider-width` | `1px` | `1px` | same |
+| `--divider-margin-main` | `5px` | `5px` | same |
+| `--divider-margin-secondary` | `0px` | `0px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Dropdown" count={8}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--dropdown-bg-clr` | `var(--background-clr-raised)` | `hsl(0, 0%, 100%)` | `hsl(215, 28%, 17%)` |
+| `--dropdown-max-height` | `300px` | `300px` | same |
+| `--dropdown-text-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--dropdown-text-size` | `1.6rem` | `1.6rem` | same |
+| `--dropdown-icon-size` | `2.4rem` | `2.4rem` | same |
+| `--dropdown-icon-clr` | `var(--icon-clr-secondary)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--dropdown-box-shadow` | `var(--shadow-sm)` | `0 1px 3px hsla(0, 0%, 0%, 0.5)` | `0 1px 3px hsla(0, 0%, 0%, 0.8)` |
+| `--dropdown-border-radius` | `var(--radius)` | `5px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Input" count={15}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--input-border-clr` | `var(--border-clr)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--input-border-width` | `var(--border-width)` | `1px` | same |
+| `--input-border-style` | `var(--border-style)` | `solid` | same |
+| `--input-border-radius` | `var(--radius)` | `5px` | same |
+| `--input-border` | `1px solid var(--input-border-clr)` | `1px solid hsl(216, 12%, 84%)` | `1px solid hsl(217, 19%, 27%)` |
+| `--input-outline` | `1px solid var(--outline-clr)` | `1px solid hsl(215, 14%, 36%)` | `1px solid hsl(218, 11%, 66%)` |
+| `--input-height` | `40px` | `40px` | same |
+| `--input-padding-horiz` | `12px` | `12px` | same |
+| `--input-gap` | `12px` | `12px` | same |
+| `--input-font-size` | `1.6rem` | `1.6rem` | same |
+| `--input-icon-size` | `2.4rem` | `2.4rem` | same |
+| `--input-icon-clr` | `var(--icon-clr-secondary)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--input-text-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--input-bg-clr` | `none` | `none` | same |
+| `--input-transition` | `none` | `none` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Link" count={5}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--link-text-clr` | `var(--accent-clr)` | `hsl(191, 82%, 31%)` | `hsl(188, 86%, 53%)` |
+| `--link-bg-clr` | `transparent` | `transparent` | same |
+| `--link-hover-text-clr` | `var(--accent-clr-hover)` | `hsl(192, 70%, 27%)` | `hsl(187, 92%, 75%)` |
+| `--link-hover-bg-clr` | `transparent` | `transparent` | same |
+| `--link-text-decoration` | `underline` | `underline` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="List" count={9}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--list-bg-clr` | `transparent` | `transparent` | same |
+| `--list-border-clr` | `var(--border-clr)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--list-border-width` | `var(--border-width)` | `1px` | same |
+| `--list-border-style` | `var(--border-style)` | `solid` | same |
+| `--list-border-radius` | `var(--radius)` | `5px` | same |
+| `--list-item-padding` | `var(--space-4)` | `16px` | same |
+| `--list-divider-border-clr` | `var(--list-border-clr)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--list-divider-border-width` | `var(--list-border-width)` | `1px` | same |
+| `--list-divider-border-style` | `var(--list-border-style)` | `solid` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Listbox" count={8}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--listbox-bg-clr` | `var(--dropdown-bg-clr)` | `hsl(0, 0%, 100%)` | `hsl(215, 28%, 17%)` |
+| `--listbox-selected-clr` | `var(--text-clr-on-accent)` | `hsl(0, 0%, 100%)` | same |
+| `--listbox-box-shadow` | `var(--dropdown-box-shadow)` | `0 1px 3px hsla(0, 0%, 0%, 0.5)` | `0 1px 3px hsla(0, 0%, 0%, 0.8)` |
+| `--listbox-font-size` | `var(--dropdown-text-size)` | `1.6rem` | same |
+| `--listbox-icon-clr` | `var(--dropdown-icon-clr)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--listbox-max-height` | `var(--dropdown-max-height)` | `300px` | same |
+| `--listbox-item-height` | `36px` | `36px` | same |
+| `--listbox-border-radius` | `var(--dropdown-border-radius)` | `5px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Loader" count={2}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--loader-clr` | `var(--indicator-clr)` | `hsl(220, 9%, 44%)` | `hsl(218, 11%, 66%)` |
+| `--loader-size` | `16px` | `16px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Menu" count={8}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--menu-bg-clr` | `var(--dropdown-bg-clr)` | `hsl(0, 0%, 100%)` | `hsl(215, 28%, 17%)` |
+| `--menu-box-shadow` | `var(--dropdown-box-shadow)` | `0 1px 3px hsla(0, 0%, 0%, 0.5)` | `0 1px 3px hsla(0, 0%, 0%, 0.8)` |
+| `--menu-border-radius` | `var(--dropdown-border-radius)` | `5px` | same |
+| `--menu-item-font-size` | `var(--dropdown-text-size)` | `1.6rem` | same |
+| `--menu-item-icon-size` | `var(--dropdown-icon-size)` | `2.4rem` | same |
+| `--menu-item-border-clr` | `var(--dropdown-bg-clr, transparent)` | `hsl(0, 0%, 100%)` | `hsl(215, 28%, 17%)` |
+| `--menu-item-height` | `32px` | `32px` | same |
+| `--menu-padding-top` | `calc(var(--menu-item-height) / 8)` | `calc(32px / 8)` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Popover" count={5}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--popup-bg-clr` | `var(--background-clr-raised)` | `hsl(0, 0%, 100%)` | `hsl(215, 28%, 17%)` |
+| `--popup-border` | `var(--border)` | `1px solid hsl(216, 12%, 84%)` | `1px solid hsl(217, 19%, 27%)` |
+| `--popup-radius` | `var(--radius)` | `5px` | same |
+| `--popup-shadow` | `var(--shadow-md)` | `0 2px 4px 0 hsla(0, 0%, 0%, 0.1)` | `0 2px 6px 0 hsla(0, 0%, 0%, 0.5)` |
+| `--popup-padding` | `var(--space-4)` | `16px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="ProgressCircle" count={3}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--progress-circle-bg-clr` | `transparent` | `transparent` | same |
+| `--progress-circle-track-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--progress-circle-indicator-clr` | `var(--accent-clr)` | `hsl(191, 82%, 31%)` | `hsl(188, 86%, 53%)` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Radio" count={11}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--radio-border-radius` | `50%` | `50%` | same |
+| `--radio-checked` | `var(--accent-clr-fill)` | `hsl(191, 82%, 31%)` | same |
+| `--radio-border-clr` | `var(--border-clr-strong)` | `hsl(215, 14%, 36%)` | `hsl(218, 11%, 66%)` |
+| `--radio-border-width` | `2px` | `2px` | same |
+| `--radio-bg-clr` | `none` | `none` | same |
+| `--radio-size` | `20px` | `20px` | same |
+| `--radio-label-spacing` | `12px` | `12px` | same |
+| `--radio-label-font-size` | `1.6rem` | `1.6rem` | same |
+| `--radio-label-padding-top` | `0` | `0` | same |
+| `--radio-label-padding-left` | `32px` | `32px` | same |
+| `--radio-label-height` | `24px` | `24px` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="ScrollArea" count={4}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--scrollarea-track-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--scrollarea-thumb-clr` | `var(--background-clr-active)` | `hsl(216, 12%, 84%)` | `hsl(215, 14%, 36%)` |
+| `--scrollarea-thumb-clr-hover` | `var(--background-clr-strong)` | `hsl(218, 11%, 66%)` | `hsl(220, 9%, 44%)` |
+| `--scrollarea-btn-clr` | `var(--indicator-clr)` | `hsl(220, 9%, 44%)` | `hsl(218, 11%, 66%)` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Skeleton" count={4}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--skeleton-bg-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--skeleton-fg-clr` | `var(--background-clr-subtle)` | `hsl(220, 14%, 96%)` | `hsl(215, 28%, 17%)` |
+| `--skeleton-bg-opacity` | `1` | `1` | same |
+| `--skeleton-fg-opacity` | `1` | `1` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Tab" count={7}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--tab-border-width` | `1px` | `1px` | same |
+| `--tab-border-clr` | `transparent` | `transparent` | same |
+| `--tab-padding-hori` | `16px` | `16px` | same |
+| `--tab-padding-vert` | `8px` | `8px` | same |
+| `--tab-radius` | `var(--radius)` | `5px` | same |
+| `--tab-text-clr` | `var(--text-clr-secondary)` | `hsl(215, 14%, 36%)` | `hsl(216, 12%, 84%)` |
+| `--tab-bg-clr` | `var(--background-clr)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Table" count={15}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--table-border-clr` | `var(--border-clr)` | `hsl(216, 12%, 84%)` | `hsl(217, 19%, 27%)` |
+| `--table-border-width` | `1px` | `1px` | same |
+| `--table-bg-clr` | `var(--background-clr)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+| `--table-font-size` | `1.6rem` | `1.6rem` | same |
+| `--table-header-font-size` | `1.4rem` | `1.4rem` | same |
+| `--table-cell-font-size` | `1em` | `1em` | same |
+| `--table-border-radius` | `var(--radius)` | `5px` | same |
+| `--table-padding-vert` | `8px` | `8px` | same |
+| `--table-padding-horz` | `12px` | `12px` | same |
+| `--table-sort-icon-clr` | `var(--text-clr)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--table-sort-icon-hover-clr` | `var(--text-clr-disabled)` | `hsl(218, 11%, 66%)` | `hsl(220, 9%, 44%)` |
+| `--table-nesting-offset` | `var(--table-padding-horz)` | `12px` | same |
+| `--table-cell-height` | `48px` | `48px` | same |
+| `--table-bg-clr-striped-primary` | `var(--table-bg-clr)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+| `--table-bg-clr-striped-secondary` | `var(--background-clr-subtle)` | `hsl(220, 14%, 96%)` | `hsl(215, 28%, 17%)` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Textarea" count={3}>
+
+| CSS variable | Value |
+| --- | --- |
+| `--textarea-height-sm` | `80px` |
+| `--textarea-height-md` | `140px` |
+| `--textarea-height-lg` | `200px` |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Time" count={3}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--time-clr` | `var(--background-clr-subtle-hover)` | `hsl(220, 13%, 91%)` | `hsl(217, 19%, 27%)` |
+| `--time-selected-back-clr` | `var(--accent-clr-fill)` | `hsl(191, 82%, 31%)` | same |
+| `--time-selected-text-clr` | `var(--text-clr-on-accent)` | `hsl(0, 0%, 100%)` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Toggle" count={5}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--toggle-unchecked` | `var(--background-clr-strong)` | `hsl(218, 11%, 66%)` | `hsl(220, 9%, 44%)` |
+| `--toggle-checked` | `var(--accent-clr-fill)` | `hsl(191, 82%, 31%)` | same |
+| `--toggle-error` | `var(--error-clr)` | `hsl(0, 72%, 51%)` | `hsl(0, 91%, 71%)` |
+| `--toggle-size` | `2.4rem` | `2.4rem` | same |
+| `--toggle-travel` | `calc(var(--toggle-size) * 0.666)` | `calc(2.4rem * 0.666)` | same |
+
+</CollapsibleSection>
+
+<CollapsibleSection title="Tooltip" count={8}>
+
+| CSS variable | Default value | Light | Dark |
+| --- | --- | --- | --- |
+| `--tooltip-bg-clr` | `var(--background-clr-inverted)` | `hsl(215, 28%, 17%)` | `hsl(220, 14%, 96%)` |
+| `--tooltip-text-clr` | `var(--text-clr-inverted)` | `hsl(0, 0%, 100%)` | `hsl(221, 39%, 11%)` |
+| `--tooltip-radius` | `var(--radius)` | `5px` | same |
+| `--tooltip-arrow-radius` | `2px` | `2px` | same |
+| `--tooltip-padding-vert` | `8px` | `8px` | same |
+| `--tooltip-padding-horiz` | `8px` | `8px` | same |
+| `--tooltip-font-size` | `1.3rem` | `1.3rem` | same |
+| `--tooltip-font-weight` | `normal` | `normal` | same |
+
+</CollapsibleSection>
+
+{/* /generated */}

@@ -35,6 +35,10 @@ npm run storybook:dev
 
 # Start documentation development server
 npm run docs:start
+
+# Regenerate the token tables and icon names in Storybook's MDX
+# (runs before storybook:dev and storybook:build; CI checks it's current)
+npm run storybook:generate
 ```
 
 ### Version Management (Changesets)

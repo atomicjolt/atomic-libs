@@ -11,6 +11,7 @@ import {
 import { defaultTheme } from "../packages/atomic-elements/src/styles";
 import { ElementsProvider } from "../packages/atomic-elements/src/components/ElementsProvider";
 import { CssVariablesTable } from "./utils/CssVariablesTable";
+import { MdxCode } from "./utils/MdxCode";
 import { fixInferredArgTypes } from "./utils/argTypes";
 import { MainControls, StylePropsControls } from "./utils/StylePropsControls";
 import {
@@ -20,6 +21,14 @@ import {
 } from "./utils/ElementsDocsContainer";
 import addonLinks from "@storybook/addon-links";
 import addonDocs from "@storybook/addon-docs";
+
+/**
+ * Elements used to render MDX docs pages, merged over Storybook's defaults
+ * (its DocsRenderer reads `parameters.docs.components`). Adds color swatches
+ * to inline code that is a color value. Spread in from a variable because the
+ * docs parameter types don't list `components`.
+ */
+const mdxComponents = { components: { code: MdxCode } };
 
 export default definePreview({
   argTypesEnhancers: [fixInferredArgTypes],
@@ -93,6 +102,7 @@ export default definePreview({
     },
     docs: {
       container: ElementsDocsContainer,
+      ...mdxComponents,
       page: () => (
         <>
           <Title />

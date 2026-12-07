@@ -15,7 +15,10 @@
   ],
   "scripts": {
     "playground": "vite --config playground/vite.config.mts dev",
+    "storybook:generate": "tsx scripts/generate-storybook-docs.ts",
+    "prestorybook:dev": "npm run storybook:generate",
     "storybook:dev": "storybook dev -p 6006 ",
+    "prestorybook:build": "npm run storybook:generate",
     "storybook:build": "storybook build -o docs/build/storybook",
     "storybook:publish": "npm run storybook:build ${0} && gh-pages -d docs -m ${0}",
     "storybook:publish:next": "npm run storybook:build next && gh-pages -d docs/next -m next -e next",
