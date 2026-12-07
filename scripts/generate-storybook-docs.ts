@@ -22,7 +22,6 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import * as prettier from "prettier";
 import { defaultTheme } from "../packages/atomic-elements/src/styles/theme";
 import { toCssValue } from "../packages/atomic-elements/src/styles/theme/theme";
 import { palette } from "../packages/atomic-elements/src/styles/theme/palette";
@@ -306,27 +305,14 @@ const outputs: { path: string; content: () => string }[] = [
   { path: join(docsDir, "IconNames.mdx"), content: iconNamesPage },
 ];
 
-/**
- * Formats with the repo's Prettier config, so formatting a generated file
- * doesn't make it differ from the generator's output. Files in
- * .prettierignore (the MDX pages, whose tables Prettier would pad) are left
- * as generated.
- */
-async function format(path: string, content: string): Promise<string> {
-  const { ignored } = await prettier.getFileInfo(path, {
-    ignorePath: join(root, ".prettierignore"),
-  });
-  if (ignored) return content;
-  const config = await prettier.resolveConfig(path);
-  return prettier.format(content, { ...config, filepath: path });
-}
-
-async function main() {
+// The outputs are in .prettierignore, so they're written exactly as generated:
+// Prettier would pad the table columns, making the pages larger for agents.
+function main() {
   const check = process.argv.includes("--check");
   const stale: string[] = [];
 
   for (const output of outputs) {
-    const next = await format(output.path, output.content());
+    const next = output.content();
     const current = existsSync(output.path)
       ? readFileSync(output.path, "utf8")
       : undefined;
@@ -350,7 +336,4 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+main();
