@@ -16,6 +16,7 @@
   "scripts": {
     "playground": "vite --config playground/vite.config.mts dev",
     "storybook:generate": "tsx scripts/generate-storybook-docs.ts",
+    "icons:update": "tsx scripts/update-icon-types.ts && npm run storybook:generate",
     "prestorybook:dev": "npm run storybook:generate",
     "storybook:dev": "storybook dev -p 6006 ",
     "prestorybook:build": "npm run storybook:generate",

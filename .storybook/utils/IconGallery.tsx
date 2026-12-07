@@ -13,15 +13,14 @@ import type {
 } from "../../packages/atomic-elements/src/types";
 // The icon names only exist as TypeScript union types; read them from the
 // source so the gallery always lists exactly what the types accept.
-import iconTypes from "../../packages/atomic-elements/src/types/icons.ts?raw";
+import materialIconsSource from "../../packages/atomic-elements/src/types/icons/materialIcons.ts?raw";
+import materialSymbolsSource from "../../packages/atomic-elements/src/types/icons/materialSymbols.ts?raw";
 
-function namesOf(typeName: string): string[] {
-  const body = iconTypes.match(
-    new RegExp(`export type ${typeName} =([\\s\\S]*?);`)
-  )?.[1];
+/** The names in a generated icon name type: one string literal per member. */
+function namesOf(source: string): string[] {
   // A Set keeps the React keys unique if a name is ever listed twice.
   const names = new Set(
-    Array.from(body?.matchAll(/"([^"]+)"/g) ?? [], (m) => m[1])
+    Array.from(source.matchAll(/^\s*\| "([^"]+)"/gm), (m) => m[1])
   );
   return Array.from(names).sort();
 }
@@ -29,13 +28,13 @@ function namesOf(typeName: string): string[] {
 const SETS = {
   symbols: {
     label: "Material Symbols",
-    names: namesOf("MaterialSymbols"),
+    names: namesOf(materialSymbolsSource),
     variants: ["outlined", "rounded", "sharp"],
     snippet: (name: string) => `<MaterialSymbol symbol="${name}" />`,
   },
   icons: {
     label: "Material Icons",
-    names: namesOf("MaterialIcons"),
+    names: namesOf(materialIconsSource),
     variants: ["default", "outlined", "round", "sharp", "two-tone"],
     snippet: (name: string) => `icon="${name}"`,
   },
