@@ -93,7 +93,7 @@ Components' [style props](?path=/docs/elements-foundations-style-props--overview
 
 Because tokens are plain custom properties, you can set them in CSS instead of in a theme. Your
 CSS wins over the theme's without any extra specificity, because the theme's variables are
-written inside the library's [CSS layer](?path=/docs/elements-guides-customization-css-layers--overview):
+written inside the library's [CSS layer](?path=/docs/elements-theming-css-layers--overview):
 
 ```css
 /* Restyle every primary button in the admin area */
@@ -130,17 +130,11 @@ name.
 
 ## Color tokens
 
-Color tokens come in three layers. Each layer only references the one below it:
-
-1. **Palette**: raw color scales such as `neutral50`…`neutral900`, `primary100`…`primary900`, and
-   the `error`, `warning` and `success` scales. These hold literal values and are shared by every
-   color scheme.
-2. **Semantic**: what a color is _for_: `background-clr`, `text-clr-secondary`, `border-clr`,
-   `accent-clr-hover`, `error-clr-subtle`, and so on. Semantic tokens reference palette shades,
-   and each color scheme maps them differently.
-3. **Component**: per-component tokens such as `btn-bg-clr` or `chip-text-clr`. Component tokens
-   and component styles only reference semantic tokens. Storybook lists each component's tokens
-   on its Overview page.
+Tokens come in layers: the **palette** (raw color scales), **foundations** (borders, fonts, type
+scale, spacing, sizes), **semantic colors** (what a color is _for_, mapped per color scheme) and
+**component tokens** (one component's knobs). Each layer references only the ones before it, so
+changing a token changes everything built on it. [Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#how-the-layers-fit-together)
+explains the layers and lists every token with its value.
 
 ### Which layer to override
 
@@ -175,17 +169,11 @@ const theme = createTheme({
 Check contrast after changing the palette: in the light scheme `accent-clr` is `primary700`
 (text and links on a light background); in the dark scheme it is `primary400`.
 
-### Semantic tokens
+### Using semantic colors
 
-| Group | Tokens |
-| --- | --- |
-| Surfaces | `background-clr`, `background-clr-subtle`, `background-clr-hover`, `background-clr-subtle-hover`, `background-clr-active`, `background-clr-strong`, `background-clr-disabled`, `background-clr-raised`, `background-clr-raised-subtle`, `background-clr-inverted`, `backdrop-clr` |
-| Text & icons | `text-clr`, `text-clr-secondary`, `text-clr-disabled`, `text-clr-inverted`, `text-clr-on-accent`, `icon-clr-secondary`, `indicator-clr` |
-| Borders | `border-clr`, `border-clr-strong`, `border-clr-focus`, `outline-clr` |
-| Accent | `accent-clr`, `accent-clr-hover`, `accent-clr-fill`, `accent-clr-fill-hover`, `accent-clr-subtle`, `accent-clr-subtle-hover` |
-| Status (solid) | `error-clr`, `warning-clr`, `success-clr`, each with `-hover`, `-active`, `-fill` and `-fill-hover`; `info-clr-fill`, `info-clr-fill-hover`, `info-clr-fill-active`, `info-clr-icon` |
-| Status (subtle) | `error-`, `warning-`, `success-`, `info-` `clr-subtle`, plus `-subtle-hover`, `-subtle-active`, `-subtle-border`, `-subtle-text` |
-| Effects | `shadow-sm`, `shadow-md`, `shadow-lg` |
+Use semantic colors for anything colored, so it follows the color scheme. Every one is listed on
+[Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#semantic-colors), with its light and dark values. A few that are easy to mix
+up:
 
 - `accent-clr` is for accent text, links and icons. `accent-clr-fill` is for solid backgrounds
   behind `text-clr-on-accent` (primary buttons, selected items, checked controls). The same goes
@@ -193,27 +181,81 @@ Check contrast after changing the palette: in the light scheme `accent-clr` is `
 - `text-clr-on-accent` is for text and icons on accent or solid status fills.
 - `text-clr-inverted` is only for content on `background-clr-inverted` (tooltips).
 
-### Deprecated names
+Some older names are deprecated: they still work, and overriding them still reaches components,
+but they will be removed in the next major version. [Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#deprecated-colors) lists
+each with its replacement.
 
-These still work, and overriding them still reaches components, but they will be removed in the
-next major version:
+## Customizing foundations
 
-| Deprecated | Use instead |
-| --- | --- |
-| `background-clr-alt` | `background-clr-subtle` |
-| `text-clr-alt` | `text-clr-secondary` |
-| `border-clr-primary` | `border-clr` |
-| `outline-clr-primary` | `outline-clr` |
-| `accent-clr-alt` | `accent-clr-hover` |
-| `error-clr-alt`, `warning-clr-alt`, `success-clr-alt` | `error-clr-hover`, `warning-clr-hover`, `success-clr-hover` |
-| `info-clr` | `info-clr-subtle` (or `info-clr-fill` for a solid fill) |
-| `info-clr-alt` | `info-clr-subtle-hover` |
+Foundation tokens are shared by every color scheme, so set them in `variables`. Their default
+values are on [Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#foundations).
 
-## Other token groups
+### Spacing
 
-- [Typography](?path=/docs/elements-theming-typography--overview): `font-family`, `font-weight-*`, and the `font-size-*`,
-  `line-height-*` and `letter-spacing-*` scales.
-- [Spacing](?path=/docs/elements-theming-spacing--overview): the `space-0`…`space-9` scale.
-- Borders and sizes: `radius`, `border-width`, `border` (a composite of width, style and
-  `border-clr`), `outline`, and `size-{sm,md,lg,full}-{x,y}`, the widths and heights behind
-  components' `size` prop.
+Spacing style props (`$p`, `$gap`, ...) and `var(--space-N)` read the `space-0`…`space-9` scale.
+Steps 1 to 4 go up in 4px increments for tight UI spacing (inside controls, between related
+items); steps 5 to 9 grow faster, for spacing between sections.
+
+```ts
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    // A roomier layout: widen the larger steps
+    "space-5": "32px",
+    "space-6": "48px",
+    "space-7": "64px",
+    "space-8": "80px",
+    "space-9": "96px",
+  },
+});
+```
+
+Most component padding is set by component tokens instead (for example `btn-padding-horiz`), so
+changing the scale doesn't resize buttons or inputs.
+
+### Type scale
+
+`$size` on `Text` and `Heading` picks a step from 1 to 9 of the type scale, which sets the font
+size, line height and letter spacing together. Each step is three tokens, `font-size-N`,
+`line-height-N` and `letter-spacing-N`:
+
+```ts
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    "font-size-1": "13px",
+    "line-height-1": "18px",
+    "letter-spacing-1": "0em",
+    // ...
+  },
+});
+```
+
+### Font family and weights
+
+The default text font is [Lato](https://fonts.google.com/specimen/Lato), and icons use
+[Material Icons](https://fonts.google.com/icons). Your app has to load both; see
+[Installation](https://atomicjolt.github.io/atomic-libs/elements/Installation#2-load-the-fonts).
+
+The font family and the four weights `$weight` maps to are tokens. By default they use the
+weights Lato has: light is 300, regular 400, and bold 700. Lato has no 500, so medium is also
+400. If you switch to a font with a medium weight, set it too. Token values are strings:
+
+```ts
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    "font-family": '"Inter", Arial, sans-serif',
+    "font-weight-light": "300",
+    "font-weight-regular": "400",
+    "font-weight-medium": "500",
+    "font-weight-bold": "700",
+  },
+});
+```
+
+### Borders and sizes
+
+`radius`, `border-width`, `border` (a composite of width, style and `border-clr`) and `outline`
+set the library's borders and focus outlines. `size-{sm,md,lg,full}-{x,y}` are the widths and
+heights behind components' `size` prop.

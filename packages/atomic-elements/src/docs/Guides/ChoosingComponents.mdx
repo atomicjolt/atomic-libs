@@ -12,7 +12,7 @@ to the component's page, with its props and examples.
 Every form control comes in two forms. **Inputs** (`TextInput`, `CustomSelect`, `DatePicker`, ...)
 take `label`, `message` and `error` as props and render a fixed layout. **Fields** (`TextField`,
 `SelectField`, ...) are built from parts you place yourself. Use an Input unless you need a layout
-it can't give you. The [Fields introduction](?path=/docs/elements-guides-fields-introduction--overview#which-component-to-use)
+it can't give you. The [Fields introduction](?path=/docs/elements-guides-fields--overview#which-component-to-use)
 has a table matching each Input to its Field.
 
 ## Layout
@@ -29,6 +29,15 @@ has a table matching each Input to its Field.
 
 All of these take [style props](?path=/docs/elements-foundations-style-props--overview) (`$p`,
 `$gap`, `$width`, ...) for spacing and sizing, so most layouts need no CSS.
+
+## Text
+
+| Use | When |
+| --- | --- |
+| [Text](?path=/docs/elements-typography-text--overview) | Body text, captions and inline text. Renders a `<span>`, or a `div`, `p` or `label` with `as`. |
+| [Heading](?path=/docs/elements-typography-heading--overview) | Section headings, `h1`–`h6`. `as` sets the level for the page outline; `$size` sets how big it looks. |
+| [Strong](?path=/docs/elements-typography-strong--overview), [Em](?path=/docs/elements-typography-em--overview) | Strong importance or emphasis inside text. |
+| [Link](?path=/docs/elements-typography-link--overview) | Inline links. See [Links and routing](?path=/docs/elements-guides-links-and-routing--overview). |
 
 ## Choosing one option from a list
 

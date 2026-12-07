@@ -1,8 +1,8 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Button, TextInput } from "@atomicjolt/atomic-elements";
-import { Example } from "../../../../../../.storybook/utils/Example";
+import { Example } from "../../../../../.storybook/utils/Example";
 
-<Meta title="Guides/Customization/Variants" />
+<Meta title="Theming/Variants" />
 
 # Variants
 
@@ -103,7 +103,7 @@ so the variant follows the theme and works in the dark [color scheme](?path=/doc
 
 ### Changing a built-in variant
 
-Override the same class. Component styles live in a [CSS layer](?path=/docs/elements-guides-customization-css-layers--overview), so a plain rule
+Override the same class. Component styles live in a [CSS layer](?path=/docs/elements-theming-css-layers--overview), so a plain rule
 in your own stylesheet wins without any extra specificity:
 
 ```css
@@ -151,4 +151,4 @@ These components support `variant="floating"`:
 - `MultiSelect`
 
 For a layout that no variant provides, build the field yourself with the
-[composition API](?path=/docs/elements-guides-fields-composition-vs-props--overview).
+[composition API](?path=/docs/elements-guides-fields--overview#props-or-composition).

@@ -3,5 +3,3 @@
 # third larger for AI agents reading them through the Storybook MCP server.
 packages/atomic-elements/src/docs/DesignTokens.mdx
 packages/atomic-elements/src/docs/Icons/IconNames.mdx
-packages/atomic-elements/src/docs/Theming/Spacing.mdx
-packages/atomic-elements/src/docs/Theming/Typography.mdx

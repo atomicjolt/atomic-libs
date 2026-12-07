@@ -20,40 +20,13 @@ The tables on this page are generated from the theme source (`styles/theme/*`) b
 
 ## Using tokens
 
-In your own CSS:
+In your own CSS, as `var(--name)`: `padding: var(--space-4);`. In
+[style props](?path=/docs/elements-foundations-style-props--overview), by name and without `--`:
+`<View $bg="background-clr-subtle" $p="4" />`.
 
-```css
-.course-card {
-  background-color: var(--background-clr-raised);
-  color: var(--text-clr);
-  border: var(--border);
-  border-radius: var(--radius);
-  padding: var(--space-4);
-}
-```
-
-In style props, by name and without `--`: `<View $bg="background-clr-subtle" $p="4" />`.
-
-To change a token, set it in a theme with `createTheme`, or override the custom property in CSS
-on any element; it applies to everything inside that element:
-
-```tsx
-import { createTheme, defaultTheme } from "@atomicjolt/atomic-elements";
-
-export const theme = createTheme({
-  base: defaultTheme, // keep every token you don't override
-  variables: { radius: "8px" },
-  colorSchemes: {
-    light: { variables: { "accent-clr": "hsl(262, 60%, 45%)" } },
-    dark: { variables: { "accent-clr": "hsl(262, 70%, 75%)" } },
-  },
-});
-```
-
-Semantic color tokens differ per color scheme, so set them under `colorSchemes`. A value set on
-`:root` in plain CSS applies to every scheme. See
-[Theming](?path=/docs/elements-theming-introduction--overview) and
-[Color Schemes](?path=/docs/elements-theming-color-schemes--overview) for more.
+To change a token, set it in a theme with `createTheme`, or override the custom property in CSS.
+[Theming](?path=/docs/elements-theming-introduction--overview) shows how, and which layer to
+change for what.
 
 ## How the layers fit together
 

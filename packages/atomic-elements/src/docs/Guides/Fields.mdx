@@ -1,10 +1,10 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 import { Button, Group, IconButton, TextInput, TextField, Label, Message, Input, ErrorMessage, ComboInput, CheckBox } from "@atomicjolt/atomic-elements";
-import { Example } from "../../../../../../.storybook/utils/Example";
+import { Example } from "../../../../../.storybook/utils/Example";
 
-<Meta title="Guides/Fields/Introduction" />
+<Meta title="Guides/Fields" />
 
-# Fields introduction
+# Fields
 
 Atomic Elements gives you two ways to build a form input. Both handle labelling, help text, error
 messages and their ARIA wiring for you.
@@ -14,8 +14,6 @@ messages and their ARIA wiring for you.
 - **Field components** (`TextField`, `SelectField`, ...) are composed from parts you place
   yourself: `<Label>`, `<Input>`, `<Message>`, `<ErrorMessage>`. Use them when you need a layout
   the input components don't offer.
-
-[Composition vs. props](?path=/docs/elements-guides-fields-composition-vs-props--overview) compares the two in more detail.
 
 <Example>
   <Example.Rendered>
@@ -27,6 +25,46 @@ messages and their ARIA wiring for you.
     ```
   </Example.Code>
 </Example>
+
+## Props or composition
+
+`TextInput` is built on `TextField`, and the two have the same accessibility behavior. The
+difference is how much of the markup you control. With the composition API, `TextField` manages
+the value and the ARIA wiring between the parts, and you place them. For example, put the message
+below the input instead of above it:
+
+<Example>
+  <Example.Rendered>
+    <TextField size="full">
+      <Label>Label</Label>
+      <Input />
+      <Message>Message</Message>
+    </TextField>
+  </Example.Rendered>
+  <Example.Code>
+    ```tsx
+    <TextField>
+      <Label>Label</Label>
+      <Input />
+      <Message>Message</Message>
+    </TextField>
+    ```
+  </Example.Code>
+</Example>
+
+| | Props API | Composition API |
+| --- | --- | --- |
+| Examples | `TextInput`, `NumberInput`, `CustomSelect`, `DatePicker` | `TextField`, `NumberField`, `SelectField`, `DateField` |
+| Markup and layout | Fixed | Yours |
+| Label, help text, error | `label`, `message`, `error` props | `<Label>`, `<Message>`, `<ErrorMessage>` children |
+| Extra elements (buttons, icons) inside the field | Not supported | Any, with `Group` or `ComboInput` (see [Composing a field](#composing-a-field)) |
+| Floating label variant | `variant="floating"` | Build it yourself |
+| Used by `@atomicjolt/forms` | `Form.TextInput`, `Form.NumberInput`, ... | Composed fields with `Form.ErrorMessage` |
+
+> **Tip**
+>
+> Start with the props API. It covers most forms and keeps them consistent. Switch to the
+> composition API for a field that needs a layout the props API doesn't offer.
 
 ## Which component to use
 

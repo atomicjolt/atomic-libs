@@ -64,12 +64,12 @@ Loading them from Google Fonts in your HTML `<head>`:
 ```
 
 To use a different text font, load it instead and change the `font-family` token in your
-[theme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-typography--overview).
+[theme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview).
 
 ## 3. Wrap your app in `ElementsProvider`
 
 Render one `ElementsProvider` at the root of your app. It writes the theme's CSS variables to the
-page, places component styles in a [CSS layer](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-customization-css-layers--overview), and manages
+page, places component styles in a [CSS layer](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-css-layers--overview), and manages
 the [color scheme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview). Components rendered outside it have no theme
 variables, so they lose their colors, sizes and spacing.
 
@@ -91,7 +91,7 @@ createRoot(document.getElementById("root")!).render(
 | --- | --- | --- |
 | `theme` | `defaultTheme` | A theme from [`createTheme`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview). |
 | `applyDefaultStyles` | `false` | Adds a small set of global styles. See below. |
-| `layerName` | `"elements"` | Name of the CSS `@layer` that holds component styles. `null` turns layering off. See [CSS Layers](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-customization-css-layers--overview). |
+| `layerName` | `"elements"` | Name of the CSS `@layer` that holds component styles. `null` turns layering off. See [CSS Layers](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-css-layers--overview). |
 | `colorScheme` | | Controlled color scheme: `"light"`, `"dark"`, another scheme in your theme, or `"system"`. |
 | `defaultColorScheme` | `"light"` | Starting color scheme when `colorScheme` isn't set. |
 | `onColorSchemeChange` | | Called when `useColorScheme().setColorScheme` changes the scheme. |
@@ -168,5 +168,5 @@ A few conventions to know up front:
 
 - Browse the components in [Storybook](https://atomicjolt.github.io/atomic-libs/storybook/).
 - [Customize the theme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview) or add a [dark mode toggle](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview).
-- Building forms? Read the [Fields introduction](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-fields-introduction--overview).
+- Building forms? Read the [Fields guide](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-fields--overview).
 - Writing tests? See the [jsdom shims](./Migrating.mdx#testing) that overlay components need.

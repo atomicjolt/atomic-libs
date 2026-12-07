@@ -18,9 +18,39 @@ interface ErrorBoundaryState {
   error: Error | null;
 }
 
-/** Catches errors thrown while rendering its children and shows a
- * `fallback` instead. Changing a value in `resetKeys`, or calling the
- * `reset` function passed to a function `fallback`, renders the children again. */
+/**
+ * Catches errors thrown while rendering its children and shows a `fallback`
+ * instead, so one broken widget doesn't blank the whole page. Wrap independent
+ * regions of a page (a sidebar, a grade table, a chart) in their own boundary,
+ * rather than relying on one at the root.
+ *
+ * To render the children again, change a value in `resetKeys` (include any
+ * state that could affect whether the error occurs), or call the `reset`
+ * function a function `fallback` receives. Fix the cause first: `reset`
+ * re-renders the same children, so the error happens again if nothing changed.
+ *
+ * Report errors with `onError`:
+ *
+ * ```tsx
+ * <ErrorBoundary
+ *   onError={(error, errorInfo) => errorReporting.captureException(error, { extra: errorInfo })}
+ *   fallback={(error, reset) => (
+ *     <ErrorBanner>
+ *       Something went wrong. <Button onPress={reset}>Try again</Button>
+ *     </ErrorBanner>
+ *   )}
+ * >
+ *   <GradeTable />
+ * </ErrorBoundary>
+ * ```
+ *
+ * Like any React error boundary, it doesn't catch:
+ * - errors in the boundary itself or in its `fallback`;
+ * - errors in event handlers: use `try`/`catch` there;
+ * - errors in async code (promises, timers): handle the rejection where it
+ *   happens, or store the error in state and throw it during render to hand it
+ *   to the boundary.
+ */
 export class ErrorBoundary extends Component<
   ErrorBoundaryProps,
   ErrorBoundaryState

@@ -17,7 +17,7 @@ export interface GroupProps extends FlexProps {
  * button attached.
  *
  * Inside a field, `Group` is how you attach a button to an input; see the
- * [Fields introduction](?path=/docs/elements-guides-fields-introduction--overview#inputs-with-buttons).
+ * [Fields introduction](?path=/docs/elements-guides-fields--overview#inputs-with-buttons).
  */
 export function Group(props: GroupProps) {
   const {
