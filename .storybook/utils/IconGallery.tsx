@@ -19,7 +19,7 @@ function namesOf(typeName: string): string[] {
   const body = iconTypes.match(
     new RegExp(`export type ${typeName} =([\\s\\S]*?);`)
   )?.[1];
-  // The unions repeat a few names; a Set keeps the React keys unique.
+  // A Set keeps the React keys unique if a name is ever listed twice.
   const names = new Set(
     Array.from(body?.matchAll(/"([^"]+)"/g) ?? [], (m) => m[1])
   );
