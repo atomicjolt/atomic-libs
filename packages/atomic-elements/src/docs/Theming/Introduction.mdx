@@ -36,14 +36,17 @@ export const theme = createTheme({
   },
   colorSchemes: {
     light: {
-      variables: {
-        "accent-clr": "hsl(262, 60%, 45%)",
-        "accent-clr-hover": "hsl(262, 60%, 38%)",
-      },
+      variables: { "background-clr": "hsl(40, 30%, 98%)" },
+    },
+    dark: {
+      variables: { "background-clr": "hsl(220, 15%, 10%)" },
     },
   },
 });
 ```
+
+To change the brand color, swap the primary palette rather than setting `accent-clr` per scheme;
+see [Which layer to override](#which-layer-to-override).
 
 > **Always pass `base: defaultTheme`**
 >

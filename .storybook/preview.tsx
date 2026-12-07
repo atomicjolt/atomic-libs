@@ -21,6 +21,9 @@ import {
 } from "./utils/ElementsDocsContainer";
 import addonLinks from "@storybook/addon-links";
 import addonDocs from "@storybook/addon-docs";
+import { enablePointerCaptureWorkaround } from "./utils/pointerCapture";
+
+enablePointerCaptureWorkaround();
 
 /**
  * Elements used to render MDX docs pages, merged over Storybook's defaults

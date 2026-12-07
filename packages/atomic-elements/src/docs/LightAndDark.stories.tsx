@@ -31,7 +31,7 @@ function SchemePanel({ scheme }: { scheme: string }) {
 const meta = preview.meta({
   title: "Theming/Light & Dark",
   // Shown on the Color Schemes page, not as its own sidebar entry.
-  tags: ["!autodocs", "!dev"],
+  tags: ["!autodocs", "!dev", "!manifest"],
   parameters: { layout: "fullscreen" },
 });
 

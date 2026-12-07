@@ -82,9 +82,9 @@ export const Default = meta.story({
   },
   render: (args) => (
     <MultiSelect {...args}>
-      <Item key="val1">Option 1</Item>
-      <Item key="val2">Option 2</Item>
-      <Item key="val3">Option 3</Item>
+      <Item id="val1">Option 1</Item>
+      <Item id="val2">Option 2</Item>
+      <Item id="val3">Option 3</Item>
     </MultiSelect>
   ),
 });

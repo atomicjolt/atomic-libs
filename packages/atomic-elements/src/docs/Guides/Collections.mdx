@@ -45,6 +45,9 @@ Give every item a unique `id`. It identifies the item in selection props and is 
 handlers receive:
 
 ```tsx
+import { useState } from "react";
+import { CustomSelect, Item, type Key } from "@atomicjolt/atomic-elements";
+
 const [student, setStudent] = useState<Key | null>("sam");
 
 <CustomSelect
