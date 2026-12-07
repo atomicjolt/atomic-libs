@@ -2,4 +2,4 @@
 # Left unformatted: Prettier pads table columns, which makes the pages about a
 # third larger for AI agents reading them through the Storybook MCP server.
 packages/atomic-elements/src/docs/DesignTokens.mdx
-packages/atomic-elements/src/docs/IconNames.mdx
+packages/atomic-elements/src/docs/Icons/IconNames.mdx

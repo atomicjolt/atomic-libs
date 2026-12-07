@@ -5,7 +5,7 @@
  *
  * - Design tokens: fills the marked regions of DesignTokens.mdx from the theme
  *   source (`styles/theme/*`).
- * - Icon names: writes IconNames.mdx from the icon name types
+ * - Icon names: writes Icons/IconNames.mdx from the icon name types
  *   (`types/icons.ts`).
  *
  * Usage:
@@ -241,12 +241,12 @@ function iconNamesPage(): string {
 
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Foundations/Icon Names" />
+<Meta title="Foundations/Icons/Icon Names" />
 
 # Icon Names
 
 Every icon name the library's types accept, as plain text. To browse them visually, see
-[Icons](?path=/docs/elements-foundations-icons--overview).
+[Icon Gallery](?path=/docs/elements-foundations-icons-icon-gallery--overview).
 
 | Set | Use it with |
 | --- | --- |
@@ -302,7 +302,7 @@ const outputs: { path: string; content: () => string }[] = [
     content: () =>
       fillRegions(readFileSync(join(docsDir, "DesignTokens.mdx"), "utf8")),
   },
-  { path: join(docsDir, "IconNames.mdx"), content: iconNamesPage },
+  { path: join(docsDir, "Icons/IconNames.mdx"), content: iconNamesPage },
 ];
 
 // The outputs are in .prettierignore, so they're written exactly as generated:

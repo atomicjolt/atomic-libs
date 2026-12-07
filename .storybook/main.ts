@@ -149,7 +149,7 @@ export default defineMain({
             "Style Props",
             ["Overview", "*"],
             "Icons",
-            "Icon Names",
+            ["Icon Gallery", "Icon Names"],
           ],
           "Theming",
           ["Theme Playground", "Light & Dark"],
