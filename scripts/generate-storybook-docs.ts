@@ -3,8 +3,9 @@
  * people and AI agents (through the Storybook MCP server, which reads the MDX
  * source rather than the rendered page) see the same tables.
  *
- * - Design tokens: fills the marked regions of DesignTokens.mdx from the theme
- *   source (`styles/theme/*`).
+ * - Design tokens: fills the marked regions of the MDX pages in src/docs
+ *   (Design Tokens, and the Theming pages' scale tables) from the theme source
+ *   (`styles/theme/*`).
  * - Icon names: writes Icons/IconNames.mdx from the icon name types
  *   (`types/icons/materialIcons.ts` and `materialSymbols.ts`).
  *
@@ -19,7 +20,7 @@
  *   ...
  *   {/* /generated *\/}
  */
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defaultTheme } from "../packages/atomic-elements/src/styles/theme";
@@ -296,12 +297,17 @@ function fillRegions(source: string): string {
   );
 }
 
+/** The MDX pages in src/docs that have a generated region. */
+const regionPages = readdirSync(docsDir, { recursive: true, encoding: "utf8" })
+  .filter((file) => file.endsWith(".mdx"))
+  .map((file) => join(docsDir, file))
+  .filter((path) => readFileSync(path, "utf8").includes("{/* generated:"));
+
 const outputs: { path: string; content: () => string }[] = [
-  {
-    path: join(docsDir, "DesignTokens.mdx"),
-    content: () =>
-      fillRegions(readFileSync(join(docsDir, "DesignTokens.mdx"), "utf8")),
-  },
+  ...regionPages.map((path) => ({
+    path,
+    content: () => fillRegions(readFileSync(path, "utf8")),
+  })),
   { path: join(docsDir, "Icons/IconNames.mdx"), content: iconNamesPage },
 ];
 

@@ -1,9 +1,8 @@
----
-sidebar_position: 3
----
-
+import { Meta } from "@storybook/addon-docs/blocks";
 import { CustomSelect, Item, Section } from "@atomicjolt/atomic-elements";
-import { Example } from "../components/Example";
+import { Example } from "../../../../../.storybook/utils/Example";
+
+<Meta title="Guides/Collections" />
 
 # Collections
 
@@ -62,10 +61,10 @@ const [student, setStudent] = useState<Key | null>("sam");
 Components that allow several selections, such as `MultiSelect`, use `selectedKeys` /
 `onSelectionChange` with a set of ids instead. Menus call `onAction(id)` when an item is chosen.
 
-:::note Upgrading from v2
-Items used to be identified by React's `key` prop. Use `id` instead; see
-[Migrating](../Migrating.mdx#collection-components).
-:::
+> **Upgrading from v2**
+>
+> Items used to be identified by React's `key` prop. Use `id` instead; see
+> [Migrating](https://atomicjolt.github.io/atomic-libs/elements/Migrating#collection-components).
 
 ### Sections
 
@@ -120,19 +119,19 @@ const [animals, setAnimals] = useState([
 </CustomSelect>
 ```
 
-:::warning `items` must be objects
-The collection caches rendered items in a `WeakMap` keyed by the item, and a `WeakMap` only
-accepts objects. An array of strings throws:
-
-```tsx
-// Throws
-<CustomSelect items={["David", "Sam", "Jane"]}>
-  {(item) => <Item id={item}>{item}</Item>}
-</CustomSelect>
-```
-
-Map the strings to objects first: `names.map((name) => ({ id: name, name }))`.
-:::
+> **`items` must be objects**
+>
+> The collection caches rendered items in a `WeakMap` keyed by the item, and a `WeakMap` only
+> accepts objects. An array of strings throws:
+>
+> ```tsx
+> // Throws
+> <CustomSelect items={["David", "Sam", "Jane"]}>
+>   {(item) => <Item id={item}>{item}</Item>}
+> </CustomSelect>
+> ```
+>
+> Map the strings to objects first: `names.map((name) => ({ id: name, name }))`.
 
 ### Why not `array.map`?
 

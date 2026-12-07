@@ -64,13 +64,13 @@ Loading them from Google Fonts in your HTML `<head>`:
 ```
 
 To use a different text font, load it instead and change the `font-family` token in your
-[theme](./Theme/Typography.mdx#font-family-and-weights).
+[theme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-typography--overview).
 
 ## 3. Wrap your app in `ElementsProvider`
 
 Render one `ElementsProvider` at the root of your app. It writes the theme's CSS variables to the
-page, places component styles in a [CSS layer](./Guides/Customization/CSSLayers.mdx), and manages
-the [color scheme](./Theme/ColorSchemes.mdx). Components rendered outside it have no theme
+page, places component styles in a [CSS layer](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-customization-css-layers--overview), and manages
+the [color scheme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview). Components rendered outside it have no theme
 variables, so they lose their colors, sizes and spacing.
 
 ```tsx title="src/main.tsx"
@@ -89,14 +89,14 @@ createRoot(document.getElementById("root")!).render(
 
 | Prop | Default | Description |
 | --- | --- | --- |
-| `theme` | `defaultTheme` | A theme from [`createTheme`](./Theme/Intro.mdx). |
+| `theme` | `defaultTheme` | A theme from [`createTheme`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview). |
 | `applyDefaultStyles` | `false` | Adds a small set of global styles. See below. |
-| `layerName` | `"elements"` | Name of the CSS `@layer` that holds component styles. `null` turns layering off. See [CSS Layers](./Guides/Customization/CSSLayers.mdx). |
+| `layerName` | `"elements"` | Name of the CSS `@layer` that holds component styles. `null` turns layering off. See [CSS Layers](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-customization-css-layers--overview). |
 | `colorScheme` | | Controlled color scheme: `"light"`, `"dark"`, another scheme in your theme, or `"system"`. |
 | `defaultColorScheme` | `"light"` | Starting color scheme when `colorScheme` isn't set. |
 | `onColorSchemeChange` | | Called when `useColorScheme().setColorScheme` changes the scheme. |
 
-The color scheme props are covered in [Color Schemes](./Theme/ColorSchemes.mdx).
+The color scheme props are covered in [Color Schemes](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview).
 
 :::warning One provider per page
 The color scheme is set on `<html>`, so mount a single `ElementsProvider` at the root. Nested
@@ -161,12 +161,12 @@ A few conventions to know up front:
   the **value**, not a DOM event.
 - **Boolean states use `is*` names:** `isDisabled`, `isRequired`, `isInvalid`, `isReadOnly`, `isLoading`.
 - **Props starting with `$` are style props** (`$gap`, `$p`, `$color`). They map to CSS and accept
-  theme tokens. See [Layout and style props](./Guides/Layout.mdx).
+  theme tokens. See [Style props](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-foundations-style-props--overview).
 - **Errors show only when the field is invalid.** `error="..."` is displayed when `isInvalid` is true.
 
 ## Next steps
 
 - Browse the components in [Storybook](https://atomicjolt.github.io/atomic-libs/storybook/).
-- [Customize the theme](./Theme/Intro.mdx) or add a [dark mode toggle](./Theme/ColorSchemes.mdx#letting-users-switch).
-- Building forms? Read the [Fields introduction](./Guides/Fields/FieldsIntro.mdx).
+- [Customize the theme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview) or add a [dark mode toggle](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview).
+- Building forms? Read the [Fields introduction](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-fields-introduction--overview).
 - Writing tests? See the [jsdom shims](./Migrating.mdx#testing) that overlay components need.

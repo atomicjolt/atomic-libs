@@ -16,7 +16,14 @@ export interface ViewProps
   as?: "div" | "span";
 }
 
-/** View is the fundamental layout building block. */
+/**
+ * View is the fundamental layout building block: a `div` (or a `span`, with
+ * `as="span"`) that takes every layout style prop, plus `$bg` and `$display`.
+ * Use it for a box with its own spacing, size, position or background. To lay
+ * out children in a row, column or grid, use `Flex` or `Grid`.
+ *
+ * See [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.
+ */
 export const View = forwardRef<HTMLDivElement, ViewProps>(function View(
   props,
   ref

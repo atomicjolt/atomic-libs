@@ -1,10 +1,8 @@
----
-sidebar_position: 1
-title: Fields introduction
----
-
+import { Meta } from "@storybook/addon-docs/blocks";
 import { Button, Group, IconButton, TextInput, TextField, Label, Message, Input, ErrorMessage, ComboInput, CheckBox } from "@atomicjolt/atomic-elements";
-import { Example } from "../../components/Example";
+import { Example } from "../../../../../../.storybook/utils/Example";
+
+<Meta title="Guides/Fields/Introduction" />
 
 # Fields introduction
 
@@ -17,7 +15,7 @@ messages and their ARIA wiring for you.
   yourself: `<Label>`, `<Input>`, `<Message>`, `<ErrorMessage>`. Use them when you need a layout
   the input components don't offer.
 
-[Composition vs. props](./CompositionVsProps.mdx) compares the two in more detail.
+[Composition vs. props](?path=/docs/elements-guides-fields-composition-vs-props--overview) compares the two in more detail.
 
 <Example>
   <Example.Rendered>
@@ -49,8 +47,8 @@ messages and their ARIA wiring for you.
 | Chips | | `ChipGroupField` |
 | Anything else | | `Field` (you manage the input's state) |
 
-Each component's props are listed in
-[Storybook](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-inputs-text-textinput--overview).
+Each component's props are listed on its page, for example
+[TextInput](?path=/docs/elements-inputs-text-textinput--overview).
 
 ## Shared props
 
@@ -101,7 +99,7 @@ To make an input or field fill its container, pass `size="full"`:
 ```
 
 `"small"` and `"large"` are fixed widths too, and `"auto"` lets the content decide. The widths
-come from the `--size-{sm,md,lg,full}-x` theme variables (see [Theme](../../Theme/Intro.mdx)).
+come from the `--size-{sm,md,lg,full}-x` theme variables (see [Theme](?path=/docs/elements-theming-introduction--overview)).
 `ChipGroupField` (and `ChipGroup`) use wider steps, so a medium chip group is 30rem.
 
 ## Composing a field
@@ -158,15 +156,15 @@ The parts are:
 
 The `Field*` names are aliases for the same components. Use whichever reads better in your code.
 
-:::note
-`ErrorMessage` renders nothing unless the field's `isInvalid` is true, so you can leave it in the
-tree permanently.
-:::
+> **Note**
+>
+> `ErrorMessage` renders nothing unless the field's `isInvalid` is true, so you can leave it in the
+> tree permanently.
 
 ### Inputs with buttons
 
 Because you write the markup, you can put other elements next to the input. Wrap them in a
-[`Group`](../Layout.mdx#group) with `isMerged` to join them visually:
+[`Group`](?path=/docs/elements-layout-group--overview) with `isMerged` to join them visually:
 
 <Example>
   <Example.Rendered>
@@ -297,7 +295,7 @@ description.
 ## Building forms
 
 Atomic Elements components are form _controls_: they don't track form state or run validation
-rules across fields. For that, use [`@atomicjolt/forms`](/forms), which connects these components
+rules across fields. For that, use [`@atomicjolt/forms`](https://atomicjolt.github.io/atomic-libs/forms), which connects these components
 to [react-hook-form](https://react-hook-form.com/):
 
 ```tsx
@@ -312,7 +310,7 @@ import { Form } from "@atomicjolt/forms";
 
 Each `Form.*` input is the matching atomic-elements component, registered under its `name`, with
 validation errors passed to its `error` prop for you. For forms generated from a JSON Schema, see
-[`@atomicjolt/jsonforms`](/jsonforms).
+[`@atomicjolt/jsonforms`](https://atomicjolt.github.io/atomic-libs/jsonforms).
 
 If you manage state yourself, the components work like any controlled React input: pass `value`
 and `onChange`, compute `isInvalid`, and pass the message as `error`.

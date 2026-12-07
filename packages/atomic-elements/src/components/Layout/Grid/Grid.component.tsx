@@ -14,7 +14,16 @@ export interface GridProps
   as?: "div" | "span";
 }
 
-/** Component to create CSS grid layouts */
+/**
+ * A `display: grid` container. `$columns` and `$rows` take a number from 1
+ * to 9, for that many equal tracks (`repeat(N, minmax(0, 1fr))`), or any
+ * `grid-template-columns` / `grid-template-rows` value, such as `"240px 1fr"`.
+ *
+ * To place one child, put the grid-item props (`$gridColumn`, `$gridRow`,
+ * `$gridArea`, and their `-Start` / `-End` forms) on that child.
+ *
+ * See [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.
+ */
 export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
   props,
   ref

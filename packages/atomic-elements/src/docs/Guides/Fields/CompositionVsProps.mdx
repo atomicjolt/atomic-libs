@@ -1,10 +1,8 @@
----
-sidebar_position: 2
-title: Composition vs. props
----
-
+import { Meta } from "@storybook/addon-docs/blocks";
 import { Button, TextInput, TextField, Label, Message, Input, ErrorMessage, Group } from "@atomicjolt/atomic-elements";
-import { Example } from "../../components/Example";
+import { Example } from "../../../../../../.storybook/utils/Example";
+
+<Meta title="Guides/Fields/Composition vs. Props" />
 
 # Composition vs. props
 
@@ -100,7 +98,7 @@ Or attach a button to the input:
 | Floating label variant | `variant="floating"` | Build it yourself |
 | Used by `@atomicjolt/forms` | `Form.TextInput`, `Form.NumberInput`, ... | Composed fields with `Form.ErrorMessage` |
 
-:::tip
-Start with the props API. It covers most forms and keeps them consistent. Switch to the
-composition API for a field that needs a layout the props API doesn't offer.
-:::
+> **Tip**
+>
+> Start with the props API. It covers most forms and keeps them consistent. Switch to the
+> composition API for a field that needs a layout the props API doesn't offer.

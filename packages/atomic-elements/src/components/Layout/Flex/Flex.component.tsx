@@ -15,7 +15,16 @@ export interface FlexProps
   as?: "div" | "span";
 }
 
-/** Component to create flex layouts */
+/**
+ * A `display: flex` container. `$direction`, `$align`, `$justify`, `$wrap`
+ * and `$gap` lay out its children, and it takes every layout style prop.
+ *
+ * To size or align one child, put the flex-item props (`$flexGrow`,
+ * `$flexShrink`, `$flexBasis`, `$flexAlign`, `$flexOrder`) on that child: a
+ * `View`, `Flex`, `Grid` or other component with layout props.
+ *
+ * See [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.
+ */
 export const Flex = forwardRef<HTMLDivElement, FlexProps>(function Flex(
   props,
   ref

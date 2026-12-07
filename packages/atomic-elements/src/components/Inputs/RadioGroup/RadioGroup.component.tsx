@@ -39,8 +39,8 @@ export type RadioGroupsProps = RadioGroupProps;
  * Radio groups should be used for a choice selection of 3-5 options. There may be a few cases where you can use
  * these for more than 5, but it isn't common.
  *
- * - For 2 choices, use a [CheckBox](/docs/inputs-choose-state-checkbox--overview) or [ToggleSwitch](/docs/inputs-choose-state-toggleswitch--overview) instead.
- * - For more than 5 options, use a [Select](/docs/dropdowns-selection-select--overview) or [CustomSelect](/docs/dropdowns-selection-customselect--overview).
+ * - For 2 choices, use a [CheckBox](?path=/docs/elements-inputs-selection-checkbox--overview) or [ToggleSwitch](?path=/docs/elements-inputs-selection-toggleswitch--overview) instead.
+ * - For more than 5 options, use a [Select](?path=/docs/elements-inputs-selection-select--overview) or [CustomSelect](?path=/docs/elements-inputs-selection-customselect--overview).
  * */
 export function RadioGroup(props: RadioGroupProps) {
   const { label, message, error } = props;

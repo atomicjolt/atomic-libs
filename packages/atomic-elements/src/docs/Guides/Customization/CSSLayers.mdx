@@ -1,6 +1,6 @@
----
-sidebar_position: 2
----
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Customization/CSS Layers" />
 
 # CSS Layers
 
@@ -108,10 +108,10 @@ If you need to support older browsers, turn layering off by passing `null` or an
 ```
 
 With layering off, component styles compete on specificity again, so overrides need selectors
-more specific than the library's (see [Variants](./Variants.mdx#changing-a-built-in-variant)).
+more specific than the library's (see [Variants](?path=/docs/elements-guides-customization-variants--overview#changing-a-built-in-variant)).
 
 ## Upgrading from before 3.7.0
 
 Before `3.7.0`, component styles were unlayered. Turning layers on can change the outcome of app
 CSS that used to lose to component styles, such as a broad `a { color: inherit; }` reset now
-overriding a link-styled `Button`. See [Migrating](../../Migrating.mdx#styling-with-css-layers).
+overriding a link-styled `Button`. See [Migrating](https://atomicjolt.github.io/atomic-libs/elements/Migrating#styling-with-css-layers).

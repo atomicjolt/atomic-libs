@@ -33,23 +33,22 @@ The documentation is split across two sites:
 
 | Site | Use it for |
 | --- | --- |
-| **These docs** | Setup, theming, and guides on concepts that span many components: fields and forms, layout and style props, collections, routing, accessibility, localization. |
-| **[Storybook](https://atomicjolt.github.io/atomic-libs/storybook/)** | Reference for each component: live examples, every prop with its type and default, and the CSS variables it reads. |
+| **These docs** | Installing the package, and migrating between versions. |
+| **[Storybook](https://atomicjolt.github.io/atomic-libs/storybook/)** | Everything else: the reference for each component (live examples, every prop with its type and default, and the CSS variables it reads), the design tokens, and guides on concepts that span many components: theming, fields and forms, style props, collections, routing, accessibility, localization. |
 
-If you want to know _how a component's props work_, go to Storybook. If you want to know _how the
-pieces fit together_, stay here.
+Start here to set up the package, then use Storybook while you build.
 
 ## Where to start
 
 1. **[Installation](./Installation.mdx)**: install the package, load the fonts and wrap your app
    in `ElementsProvider`.
 2. **[Using Storybook](./Storybook.mdx)**: how the component reference is organized.
-3. **[Theming](./Theme/Intro.mdx)**: change colors, fonts and spacing, and support dark mode
-   with [color schemes](./Theme/ColorSchemes.mdx).
-4. **[Fields introduction](./Guides/Fields/FieldsIntro.mdx)**: the two ways to build form
+3. **[Theming](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview)**: change colors, fonts and spacing, and support dark mode
+   with [color schemes](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview).
+4. **[Fields introduction](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-fields-introduction--overview)**: the two ways to build form
    inputs, and when to reach for [`@atomicjolt/forms`](/forms).
-5. **[Layout and style props](./Guides/Layout.mdx)**: `View`, `Flex`, `Grid` and the `$`-prefixed
-   style props.
+5. **[Style props](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-foundations-style-props--overview)**: the `$`-prefixed props for spacing, sizing and color on
+   `View`, `Flex`, `Grid` and other components.
 
 Upgrading from v2? Read [Migrating](./Migrating.mdx).
 
@@ -61,7 +60,7 @@ Upgrading from v2? Read [Migrating](./Migrating.mdx).
   updating the dependency.
 - **Accessible by default.** Components handle labelling, focus and keyboard interaction for you.
   When a component needs something from you to be accessible (for example an `aria-label` on an
-  icon-only button), its Storybook page says so. See [Accessibility](./Guides/Accessibility.mdx).
+  icon-only button), its Storybook page says so. See [Accessibility](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-accessibility--overview).
 
 ## Related packages
 

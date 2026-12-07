@@ -1,10 +1,8 @@
----
-sidebar_position: 3
----
-
-import { Example } from '../components/Example';
-import { TypographyScaleTable } from '../components/TypographyScaleTable';
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Example } from "../../../../../.storybook/utils/Example";
 import { Heading, Text, Em, Strong, Flex } from '@atomicjolt/atomic-elements';
+
+<Meta title="Theming/Typography" />
 
 # Typography
 
@@ -17,7 +15,7 @@ from the theme, so text stays consistent across an app.
 | `Heading` | `<h1>` (or `h2`…`h6` via `as`) | Section headings |
 | `Strong` | `<strong>` | Bold emphasis inside text |
 | `Em` | `<em>` | Italic emphasis inside text |
-| `Link` | `<a>` | Inline links (see [Routing](../Guides/Routing.mdx)) |
+| `Link` | `<a>` | Inline links (see [Routing](?path=/docs/elements-guides-links-and-routing--overview)) |
 
 ## Text and Heading
 
@@ -37,7 +35,7 @@ from the theme, so text stays consistent across an app.
 | `$decoration` | `text-decoration` value, e.g. `"underline"` |
 
 They also accept margin props (`$m`, `$mt`, `$mb`, ...) and width/height props. See
-[style props](../Guides/Layout.mdx#style-props).
+[style props](?path=/docs/elements-foundations-style-props--overview).
 
 <Example>
   <Example.Rendered>
@@ -54,10 +52,10 @@ They also accept margin props (`$m`, `$mt`, `$mb`, ...) and width/height props. 
   </Example.Code>
 </Example>
 
-:::tip Semantic level vs. visual size
-`as` on `Heading` sets the semantic level (`h1`…`h6`); it does not change the size. Pick the level
-that matches the page outline, then set the size with `$size`.
-:::
+> **Semantic level vs. visual size**
+>
+> `as` on `Heading` sets the semantic level (`h1`…`h6`); it does not change the size. Pick the level
+> that matches the page outline, then set the size with `$size`.
 
 ### Formatting components
 
@@ -81,7 +79,21 @@ that matches the page outline, then set the size with `$size`.
 `$size` takes a step on a 9-step scale. Each step sets the font size, line height and letter
 spacing together.
 
-<TypographyScaleTable />
+{/* generated:tokens typeScale */}
+
+| Step | `--font-size-<step>` | `--line-height-<step>` | `--letter-spacing-<step>` |
+| --- | --- | --- | --- |
+| 1 | `12px` | `16px` | `.0025em` |
+| 2 | `14px` | `20px` | `0em` |
+| 3 | `16px` | `24px` | `0em` |
+| 4 | `18px` | `26px` | `-.0025em` |
+| 5 | `20px` | `28px` | `-.005em` |
+| 6 | `24px` | `30px` | `-.00625em` |
+| 7 | `28px` | `36px` | `-.0075em` |
+| 8 | `35px` | `40px` | `-.01em` |
+| 9 | `60px` | `60px` | `-.025em` |
+
+{/* /generated */}
 
 <Example>
   <Example.Rendered>
@@ -110,11 +122,11 @@ spacing together.
   </Example.Code>
 </Example>
 
-:::info
-`$size` also accepts any CSS size (`"1.5rem"`, `"22px"`), used as the font size instead of a scale
-step. A custom size doesn't set line height or letter spacing, so set `$lineHeight` and
-`$letterSpacing` yourself if you need them.
-:::
+> **Info**
+>
+> `$size` also accepts any CSS size (`"1.5rem"`, `"22px"`), used as the font size instead of a scale
+> step. A custom size doesn't set line height or letter spacing, so set `$lineHeight` and
+> `$letterSpacing` yourself if you need them.
 
 ## Customizing
 
@@ -141,7 +153,7 @@ const theme = createTheme({
 
 The default text font is [Lato](https://fonts.google.com/specimen/Lato), and icons use
 [Material Icons](https://fonts.google.com/icons). Your app has to load both; see
-[Installation](../Installation.mdx#2-load-the-fonts).
+[Installation](https://atomicjolt.github.io/atomic-libs/elements/Installation#2-load-the-fonts).
 
 The font family and the four weights `$weight` maps to are theme tokens. By default they use the
 weights Lato has: light is 300, regular 400, and bold 700. Lato has no 500, so medium is also 400.

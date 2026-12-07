@@ -1,6 +1,6 @@
----
-sidebar_position: 1
----
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Theming/Introduction" />
 
 # Theming
 
@@ -23,7 +23,7 @@ You can change tokens in two ways:
 | --- | --- |
 | `base` | A theme to extend. Pass `defaultTheme` to keep every token you don't override. |
 | `variables` | Tokens shared by every color scheme: palette shades, spacing, fonts, sizes, component tokens. |
-| `colorSchemes` | Per-scheme tokens, keyed by scheme name (`light`, `dark`, or your own). Semantic color tokens go here. See [Color Schemes](./ColorSchemes.mdx). |
+| `colorSchemes` | Per-scheme tokens, keyed by scheme name (`light`, `dark`, or your own). Semantic color tokens go here. See [Color Schemes](?path=/docs/elements-theming-color-schemes--overview). |
 
 ```ts title="src/theme.ts"
 import { createTheme, defaultTheme } from "@atomicjolt/atomic-elements";
@@ -45,10 +45,10 @@ export const theme = createTheme({
 });
 ```
 
-:::warning Always pass `base: defaultTheme`
-Without a `base`, the theme contains only the tokens you list and components lose the rest of
-their styles.
-:::
+> **Always pass `base: defaultTheme`**
+>
+> Without a `base`, the theme contains only the tokens you list and components lose the rest of
+> their styles.
 
 ## Using the theme
 
@@ -86,14 +86,14 @@ active color scheme:
 }
 ```
 
-Components' [style props](../Guides/Layout.mdx#style-props) accept token names directly:
+Components' [style props](?path=/docs/elements-foundations-style-props--overview) accept token names directly:
 `<View $bg="background-clr-subtle" $p="4" />`.
 
 ## Overriding tokens with CSS
 
 Because tokens are plain custom properties, you can set them in CSS instead of in a theme. Your
 CSS wins over the theme's without any extra specificity, because the theme's variables are
-written inside the library's [CSS layer](../Guides/Customization/CSSLayers.mdx):
+written inside the library's [CSS layer](?path=/docs/elements-guides-customization-css-layers--overview):
 
 ```css
 /* Restyle every primary button in the admin area */
@@ -152,7 +152,7 @@ Color tokens come in three layers. Each layer only references the one below it:
 
 Semantic color tokens belong to a color scheme, so set them under `colorSchemes.light` (and
 `colorSchemes.dark` if you support it). Setting one in shared `variables` has no effect. See
-[Overriding colors](./ColorSchemes.mdx#overriding-colors).
+[Overriding colors](?path=/docs/elements-theming-color-schemes--overview#overriding-colors).
 
 ```ts
 // Rebrand: swap the primary scale. Light and dark follow automatically.
@@ -211,9 +211,9 @@ next major version:
 
 ## Other token groups
 
-- [Typography](./Typography.mdx): `font-family`, `font-weight-*`, and the `font-size-*`,
+- [Typography](?path=/docs/elements-theming-typography--overview): `font-family`, `font-weight-*`, and the `font-size-*`,
   `line-height-*` and `letter-spacing-*` scales.
-- [Spacing](./Spacing.mdx): the `space-0`…`space-9` scale.
+- [Spacing](?path=/docs/elements-theming-spacing--overview): the `space-0`…`space-9` scale.
 - Borders and sizes: `radius`, `border-width`, `border` (a composite of width, style and
   `border-clr`), `outline`, and `size-{sm,md,lg,full}-{x,y}`, the widths and heights behind
   components' `size` prop.

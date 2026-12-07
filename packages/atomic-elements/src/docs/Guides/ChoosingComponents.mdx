@@ -1,0 +1,156 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Choosing Components" />
+
+# Choosing components
+
+Several components do similar jobs. This page says which one fits which situation. Each name links
+to the component's page, with its props and examples.
+
+## Inputs or Fields?
+
+Every form control comes in two forms. **Inputs** (`TextInput`, `CustomSelect`, `DatePicker`, ...)
+take `label`, `message` and `error` as props and render a fixed layout. **Fields** (`TextField`,
+`SelectField`, ...) are built from parts you place yourself. Use an Input unless you need a layout
+it can't give you. The [Fields introduction](?path=/docs/elements-guides-fields-introduction--overview#which-component-to-use)
+has a table matching each Input to its Field.
+
+## Layout
+
+| Use | When |
+| --- | --- |
+| [View](?path=/docs/elements-layout-view--overview) | A box (`div` or `span`) with its own spacing, size, position or background. |
+| [Flex](?path=/docs/elements-layout-flex--overview) | Children in a row or column. |
+| [Grid](?path=/docs/elements-layout-grid--overview) | Children in rows and columns at once. |
+| [Group](?path=/docs/elements-layout-group--overview) | Controls that belong together, as an ARIA `group`. With `isMerged`, joined into one control. |
+| [Card](?path=/docs/elements-content-card--overview) | A bordered surface for related content and actions. |
+| [ScrollArea](?path=/docs/elements-layout-scrollarea--overview) | A scroll container with styled scrollbars. |
+| [Navbar](?path=/docs/elements-navigation-navbar--overview) | An app header bar with a title, subtitle and back button. |
+
+All of these take [style props](?path=/docs/elements-foundations-style-props--overview) (`$p`,
+`$gap`, `$width`, ...) for spacing and sizing, so most layouts need no CSS.
+
+## Choosing one option from a list
+
+| Use                                                                          | When                                                                                                                      |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| [RadioGroup](?path=/docs/elements-inputs-selection-radiogroup--overview)     | 3 to 5 options, which the user should see all at once.                                                                    |
+| [Select](?path=/docs/elements-inputs-selection-select--overview)             | More options, and the browser's native dropdown is fine. Options are plain `<option>` elements.                           |
+| [CustomSelect](?path=/docs/elements-inputs-selection-customselect--overview) | More options, styled like the rest of the library, with sections, disabled options, or options that hold more than text.  |
+| [ComboBox](?path=/docs/elements-inputs-selection-combobox--overview)         | Long lists where typing to filter helps, or when the user may enter a value that isn't in the list (`allowsCustomValue`). |
+| [ListBox](?path=/docs/elements-inputs-selection-listbox--overview)           | The options should stay visible on the page instead of in a dropdown.                                                     |
+
+For a yes/no choice, use a [CheckBox](?path=/docs/elements-inputs-selection-checkbox--overview)
+or a [ToggleSwitch](?path=/docs/elements-inputs-selection-toggleswitch--overview), not two radios.
+
+## Choosing several options
+
+| Use                                                                                                | When                                        |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| [CheckBox](?path=/docs/elements-inputs-selection-checkbox--overview)es                             | A few options, all visible.                 |
+| [MultiSelect](?path=/docs/elements-inputs-selection-multiselect--overview)                         | Many options, in a dropdown.                |
+| [ListBox](?path=/docs/elements-inputs-selection-listbox--overview) with `selectionMode="multiple"` | Many options that stay visible on the page. |
+
+## CheckBox or ToggleSwitch?
+
+A [CheckBox](?path=/docs/elements-inputs-selection-checkbox--overview) selects something, and
+usually takes effect when the form is submitted ("Send me a copy"). A
+[ToggleSwitch](?path=/docs/elements-inputs-selection-toggleswitch--overview) turns a setting on or
+off, usually right away ("Notifications").
+
+## Select or Menu?
+
+A select (`Select`, `CustomSelect`, `ComboBox`) holds a **value**, which the form submits. A
+[Menu](?path=/docs/elements-actions-menus-menu--overview) runs an **action** when an item is
+chosen (`onAction`): "Edit", "Duplicate", "Delete". Open a menu from a button with
+[MenuTrigger](?path=/docs/elements-actions-menus-menutrigger--overview), or use
+[IconMenu](?path=/docs/elements-actions-menus-iconmenu--overview) for the common "more actions"
+icon button.
+
+## Button or Link?
+
+| Use                                                                    | When                                                                               |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [Button](?path=/docs/elements-actions-button--overview) with `onPress` | An action on this page: save, open a dialog, delete.                               |
+| [Button](?path=/docs/elements-actions-button--overview) with `href`    | Navigation that should look like a button, such as a "Get started" call to action. |
+| [Link](?path=/docs/elements-typography-link--overview)                 | Navigation in running text, or anything that reads as a link.                      |
+| [IconButton](?path=/docs/elements-actions-iconbutton--overview)        | An action shown only as an icon. Always give it an `aria-label`.                   |
+
+See [Links and routing](?path=/docs/elements-guides-links-and-routing--overview) for client-side
+navigation.
+
+## Overlays
+
+| Use                                                                                   | When                                                                                                                                                 |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [ToolTip](?path=/docs/elements-overlays-tooltip--overview)                            | A short hint about an element, shown on hover or focus. It can't hold anything interactive.                                                          |
+| [Popover](?path=/docs/elements-overlays-popover--overview)                            | Content anchored to the element that opened it (filters, a small form, details). The rest of the page stays visible, and clicking outside closes it. |
+| [Modal](?path=/docs/elements-overlays-modals-modal--overview)                         | A task the user must finish or cancel before going back to the page. It blocks the page, and clicking outside doesn't close it.                      |
+| [ConfirmationModal](?path=/docs/elements-overlays-modals-confirmationmodal--overview) | "Are you sure?" before an action, especially a destructive one.                                                                                      |
+| [ErrorModal](?path=/docs/elements-overlays-modals-errormodal--overview)               | An error the user has to acknowledge before going on.                                                                                                |
+
+Open a Popover or Modal from a button with
+[OverlayTrigger](?path=/docs/elements-overlays-overlaytrigger--overview).
+
+## Messages
+
+| Use                                                                                     | When                                                                                               |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| [Banner](?path=/docs/elements-feedback-messages-banner--overview)                       | A message about the page or section, with no action. Also the building block for your own banners. |
+| [DismissableBanner](?path=/docs/elements-feedback-messages-dismissablebanner--overview) | A message the user can close. `ErrorBanner` and `WarningBanner` are ready-made versions.           |
+| [ActionBanner](?path=/docs/elements-feedback-messages-actionbanner--overview)           | A message with one action, such as "Retry" or "Undo".                                              |
+| [ErrorModal](?path=/docs/elements-overlays-modals-errormodal--overview)                 | An error that must interrupt the user. Prefer a banner when the user can carry on.                 |
+
+For a problem with one form field, use the field's `error` prop instead of a banner.
+
+## Loading states
+
+| Use                                                                                                                                                              | When                                                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [LoadingStatus](?path=/docs/elements-feedback-loading-loadingstatus--overview)                                                                                   | Showing a resource that loads: it renders the loading state, the error, or the content, in that order of priority. Start here for data you fetch.                             |
+| [Loading](?path=/docs/elements-feedback-loading-loading--overview)                                                                                               | Putting a whole area into a loading state: components inside it that support loading (inputs, buttons) show it.                                                               |
+| [SpinnerLoader](?path=/docs/elements-feedback-loading-spinnerloader--overview), [ThreeDotLoader](?path=/docs/elements-feedback-loading-threedotloader--overview) | A loading animation placed in its container, with an optional message.                                                                                                        |
+| [SkeletonLoader](?path=/docs/elements-feedback-loading-skeletonloader--overview)                                                                                 | A placeholder in the shape of the content that's coming, so the layout doesn't jump. For tables, use [Table.Skeleton](?path=/docs/elements-content-table-skeleton--overview). |
+| [ProgressCircle](?path=/docs/elements-feedback-loading-progresscircle--overview)                                                                                 | Progress you can measure, such as an upload's percentage.                                                                                                                     |
+| [Spinner](?path=/docs/elements-feedback-animations-spinner--overview)                                                                                            | Just the spinning animation, to place yourself.                                                                                                                               |
+
+For a loading button or input, use its own `isLoading` prop.
+
+## Dates
+
+| Use                                                                      | When                                                                                                        |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| [DateInput](?path=/docs/elements-inputs-date-time-dateinput--overview)   | Typing a date the user knows, such as a birth date.                                                         |
+| [DatePicker](?path=/docs/elements-inputs-date-time-datepicker--overview) | A date the user may want to find on a calendar, such as a due date. It's a DateInput with a calendar popup. |
+| [Calendar](?path=/docs/elements-inputs-date-time-calendar--overview)     | A calendar shown on the page itself.                                                                        |
+| [TimeInput](?path=/docs/elements-inputs-date-time-timeinput--overview)   | A time of day on its own.                                                                                   |
+
+## Files
+
+| Use                                                                | When                                                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| [FileInput](?path=/docs/elements-inputs-files-fileinput--overview) | One file, in a form, with a label and error like other inputs.                              |
+| [FileTrigger](?path=/docs/elements-actions-filetrigger--overview)  | Opening the file picker from your own button, or choosing several files (`allowsMultiple`). |
+| [DropZone](?path=/docs/elements-inputs-files-dropzone--overview)   | Dragging files onto an area. Pair it with a FileTrigger for users who can't drag.           |
+
+## Showing data
+
+| Use                                                                  | When                                                                         |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Table](?path=/docs/elements-content-table-table--overview)          | Rows the user works with: sorting, searching, selecting, or actions on rows. |
+| [FormatTable](?path=/docs/elements-formatting-formattable--overview) | Read-only rows from data, rendered from a column definition.                 |
+| [List](?path=/docs/elements-content-list--overview)                  | A vertical list of items that aren't columns of data.                        |
+
+## Sections of content
+
+| Use                                                                        | When                                                                                                                                                                  |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Tabs](?path=/docs/elements-navigation-tabs--overview)                     | Views of the same thing, one at a time ("Details", "Grades", "Settings").                                                                                             |
+| [Disclosure](?path=/docs/elements-content-disclosure-disclosure--overview) | Content the user can expand and collapse, several open at once. Group them with [DisclosureGroup](?path=/docs/elements-content-disclosure-disclosuregroup--overview). |
+| [Card](?path=/docs/elements-content-card--overview)                        | A bordered surface for related content and actions.                                                                                                                   |
+
+## Search
+
+[SearchInput](?path=/docs/elements-inputs-text-searchinput--overview) is a ready-made search box
+with a submit button. Use [SearchField](?path=/docs/elements-fields-searchfield--overview) to
+compose your own layout, for example with a clear button.

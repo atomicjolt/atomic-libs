@@ -1,10 +1,8 @@
----
-sidebar_position: 4
----
-
-import { Example } from "../components/Example";
-import { SpacingScaleTable } from "../components/SpacingScaleTable";
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Example } from "../../../../../.storybook/utils/Example";
 import { View, Flex, Text } from "@atomicjolt/atomic-elements";
+
+<Meta title="Theming/Spacing" />
 
 # Spacing
 
@@ -61,11 +59,26 @@ spacing between sections.
   </Example.Rendered>
 </Example>
 
-<SpacingScaleTable />
+{/* generated:tokens foundations.spacing */}
+
+| CSS variable | Value |
+| --- | --- |
+| `--space-0` | `0` |
+| `--space-1` | `4px` |
+| `--space-2` | `8px` |
+| `--space-3` | `12px` |
+| `--space-4` | `16px` |
+| `--space-5` | `24px` |
+| `--space-6` | `32px` |
+| `--space-7` | `40px` |
+| `--space-8` | `48px` |
+| `--space-9` | `64px` |
+
+{/* /generated */}
 
 ## Using the scale
 
-Spacing [style props](../Guides/Layout.mdx#style-props) (`$p`, `$px`, `$mt`, `$gap`, ...) take a
+Spacing [style props](?path=/docs/elements-foundations-style-props--overview) (`$p`, `$px`, `$mt`, `$gap`, ...) take a
 step number as a string, and also accept any CSS length:
 
 ```tsx

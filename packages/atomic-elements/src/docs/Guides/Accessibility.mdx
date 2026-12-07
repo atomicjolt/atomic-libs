@@ -1,6 +1,6 @@
----
-sidebar_position: 5
----
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Guides/Accessibility" />
 
 # Accessibility
 
@@ -34,11 +34,11 @@ screen reader announcements.
 | --- | --- |
 | A field with no visible label | Pass `aria-label` (or `aria-labelledby` pointing at visible text). |
 | `IconButton`, or any button with only an icon | Pass `aria-label`: `<IconButton icon="delete" aria-label="Delete assignment" />`. |
-| A collection `Item` with icons or other markup | Pass `textValue` with a plain-text version. See [Collections](./Collections.mdx#accessibility). |
+| A collection `Item` with icons or other markup | Pass `textValue` with a plain-text version. See [Collections](?path=/docs/elements-guides-collections--overview#accessibility). |
 | `ProgressCircle`, standalone loaders | Pass `aria-label`, or `aria-labelledby` pointing at visible text. |
 | A `Modal` | `Modal` doesn't add a dialog role or name itself. Pass `role="dialog"` (or `"alertdialog"`) and `aria-labelledby` pointing at the `id` of its `Modal.Title`. |
 | Headings | Use `Heading as="h2"` etc. to match the page outline; size it with `$size`, not by picking a different level. |
-| Navigation vs. actions | Use `href` for navigation and `onPress` for actions. See [Links and routing](./Routing.mdx). |
+| Navigation vs. actions | Use `href` for navigation and `onPress` for actions. See [Links and routing](?path=/docs/elements-guides-links-and-routing--overview). |
 | Errors | Put the reason in `error` and set `isInvalid`; color alone isn't enough. |
 
 Each component's Storybook page notes any props it needs for accessibility.
