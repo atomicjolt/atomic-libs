@@ -133,13 +133,18 @@ export default defineMain({
   },
   storySorts: [
     {
+      // Also sort by entry name, so a nested order can place an entry (e.g.
+      // an attached MDX Overview). Names without an order keep file order.
+      includeNames: true,
       order: [
         "Welcome",
         "Elements",
         [
           "Introduction",
           "Foundations",
-          ["Design Tokens", "Style Props", "Icons"],
+          // Style Props' Overview is an attached MDX page, indexed after its
+          // stories; list it first, like autodocs pages.
+          ["Design Tokens", "Style Props", ["Overview", "*"], "Icons"],
           "Theming",
           ["Theme Playground", "Light & Dark"],
           "Layout",
