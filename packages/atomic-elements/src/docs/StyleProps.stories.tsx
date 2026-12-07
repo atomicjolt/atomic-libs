@@ -15,16 +15,16 @@ export const Spacing = meta.story({
   render: () => (
     <Flex $gap="4" $align="start" $wrap="wrap">
       <View $p="2" $bg="accent-clr-subtle">
-        <Text>$p="2"</Text>
+        <Text $size="3">$p="2"</Text>
       </View>
       <View $p="5" $bg="accent-clr-subtle">
-        <Text>$p="5"</Text>
+        <Text $size="3">$p="5"</Text>
       </View>
       <View $px="6" $py="2" $bg="accent-clr-subtle">
-        <Text>$px="6" $py="2"</Text>
+        <Text $size="3">$px="6" $py="2"</Text>
       </View>
       <View $p="10px" $mt="6" $bg="accent-clr-subtle">
-        <Text>$p="10px" $mt="6"</Text>
+        <Text $size="3">$p="10px" $mt="6"</Text>
       </View>
     </Flex>
   ),
@@ -35,19 +35,21 @@ export const Colors = meta.story({
   render: () => (
     <Flex $direction="column" $gap="2">
       <View $p="3" $bg="background-clr-subtle">
-        <Text>$bg="background-clr-subtle"</Text>
+        <Text $size="3">$bg="background-clr-subtle"</Text>
       </View>
       <View $p="3" $bg="accent-clr-fill">
-        <Text $color="text-clr-on-accent">
+        <Text $size="3" $color="text-clr-on-accent">
           $bg="accent-clr-fill", $color="text-clr-on-accent"
         </Text>
       </View>
       <View $p="3" $bg="error-clr-subtle">
-        <Text $color="error-clr-subtle-text">
+        <Text $size="3" $color="error-clr-subtle-text">
           $bg="error-clr-subtle", $color="error-clr-subtle-text"
         </Text>
       </View>
-      <Text $color="text-clr-secondary">$color="text-clr-secondary"</Text>
+      <Text $size="3" $color="text-clr-secondary">
+        $color="text-clr-secondary"
+      </Text>
     </Flex>
   ),
 });
@@ -66,12 +68,12 @@ export const Typography = meta.story({
         $transform="uppercase" $size="1"
       </Text>
       <View $width="260px">
-        <Text $truncate>
+        <Text $size="3" $truncate>
           $truncate cuts long text off at the end of one line with an ellipsis
         </Text>
       </View>
       <View $width="260px">
-        <Text $clamp="2">
+        <Text $size="3" $clamp="2">
           $clamp="2" keeps the first two lines of a long paragraph and cuts off
           the rest, which is handy for card descriptions and previews.
         </Text>
@@ -85,13 +87,13 @@ export const Sizing = meta.story({
   render: () => (
     <Flex $direction="column" $gap="2">
       <View $width="50%" $p="2" $bg="accent-clr-subtle">
-        <Text>$width="50%"</Text>
+        <Text $size="3">$width="50%"</Text>
       </View>
       <View $maxWidth="320px" $p="2" $bg="accent-clr-subtle">
-        <Text>$maxWidth="320px"</Text>
+        <Text $size="3">$maxWidth="320px"</Text>
       </View>
       <View $height="80px" $width="160px" $p="2" $bg="accent-clr-subtle">
-        <Text>$height="80px"</Text>
+        <Text $size="3">$height="80px"</Text>
       </View>
     </Flex>
   ),
@@ -104,13 +106,13 @@ export const FlexLayout = meta.story({
     <View $p="3" $bg="background-clr-subtle">
       <Flex $gap="3" $align="center">
         <View $p="3" $bg="accent-clr-subtle">
-          <Text>Fixed</Text>
+          <Text $size="3">Fixed</Text>
         </View>
         <View $p="3" $flexGrow="1" $bg="accent-clr-subtle">
-          <Text>$flexGrow="1"</Text>
+          <Text $size="3">$flexGrow="1"</Text>
         </View>
         <View $p="3" $bg="accent-clr-subtle">
-          <Text>Fixed</Text>
+          <Text $size="3">Fixed</Text>
         </View>
       </Flex>
     </View>
@@ -125,19 +127,19 @@ export const GridLayout = meta.story({
       <Grid $columns="3" $gap="3">
         {["One", "Two", "Three", "Four", "Five"].map((label) => (
           <View key={label} $p="3" $bg="accent-clr-subtle">
-            <Text>{label}</Text>
+            <Text $size="3">{label}</Text>
           </View>
         ))}
       </Grid>
       <Grid $columns="200px 1fr" $gap="3">
         <View $p="3" $bg="accent-clr-subtle">
-          <Text>200px</Text>
+          <Text $size="3">200px</Text>
         </View>
         <View $p="3" $bg="accent-clr-subtle">
-          <Text>1fr</Text>
+          <Text $size="3">1fr</Text>
         </View>
         <View $p="3" $gridColumn="1 / -1" $bg="accent-clr-subtle">
-          <Text>$gridColumn="1 / -1"</Text>
+          <Text $size="3">$gridColumn="1 / -1"</Text>
         </View>
       </Grid>
     </Flex>
@@ -153,7 +155,9 @@ export const OnACard = meta.story({
         <Card.Title>$maxWidth="360px" $mt="2"</Card.Title>
       </Card.Header>
       <Card.Panel>
-        <Text>Cards accept layout, display and background props.</Text>
+        <Text $size="3">
+          Cards accept layout, display and background props.
+        </Text>
       </Card.Panel>
     </Card>
   ),
