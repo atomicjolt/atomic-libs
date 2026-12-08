@@ -50,11 +50,37 @@ npx mcp-add --name atomic-storybook-local --type http --url "http://localhost:87
 folder or the lockfile. It can also be run by hand from the Actions tab. It needs these repository
 secrets:
 
-- `CLOUDFLARE_API_TOKEN`: an API token with the **Edit Cloudflare Workers** template.
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token that can deploy the Worker (see below).
 - `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account to deploy to.
 
-The Worker is served from its `workers.dev` subdomain. To add a custom domain, add a `routes` entry to
-`wrangler.jsonc` (see the comment there) and update the URL in the docs.
+### API token permissions
+
+Create the token in the Cloudflare dashboard under **My Profile → API Tokens → Create Token**. The
+**Edit Cloudflare Workers** template works, but grants more than the deploy needs (KV, R2, and every zone).
+For a narrower custom token:
+
+| Permission | Scope | Needed for |
+| --- | --- | --- |
+| Account → **Workers Scripts** → Edit | The Atomic Jolt account | Uploading the Worker and its settings |
+| Account → **Account Settings** → Read | The Atomic Jolt account | Wrangler looking up the account |
+| Zone → **Workers Routes** → Edit | Only the zone of the subdomain | A route (only once `routes` is set in `wrangler.jsonc`) |
+| Zone → **Zone** → Read | Only the zone of the subdomain | Wrangler finding the zone by name for the route |
+
+The two zone permissions are only needed once the Worker has a subdomain. The token doesn't need DNS
+permissions: DNS records are managed in the Terraform repo, not by wrangler.
+
+### Adding a subdomain
+
+The Worker is served from its `workers.dev` subdomain. To also serve it from a subdomain of one of our
+zones:
+
+1. In the Terraform repo, add a proxied `AAAA` record for the subdomain pointing to `100::` in that zone's
+   `terraform/cloudflare/AtomicJolt/<zone>/<zone>_records.tf`, and apply it.
+2. Uncomment and fill in `routes` in `wrangler.jsonc` (see the comment there). Don't use
+   `"custom_domain": true`: it makes wrangler create the DNS record itself, outside Terraform.
+3. Give the API token the zone permissions above, for that zone.
+4. Update the MCP URL in the docs: the root `README.md`, `docs/docs/Storybook.mdx` and
+   `packages/atomic-elements/docs/Installation.mdx`.
 
 Note: Cloudflare only allows handlers as exports of the entry module (`src/index.ts`). Put helpers in
 other modules.
