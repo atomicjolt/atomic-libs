@@ -1,0 +1,18 @@
+{
+  "components": {
+    "elements-foundations-icons-icon-gallery--overview": {
+      "id": "elements-foundations-icons-icon-gallery--overview",
+      "name": "elements-foundations-icons-icon-gallery--overview",
+      "docs": {
+        "elements-foundations-icons-icon-gallery--overview": {
+          "id": "elements-foundations-icons-icon-gallery--overview",
+          "name": "Overview",
+          "path": "./packages/atomic-elements/src/docs/Icons/IconGallery.mdx",
+          "title": "Elements/Foundations/Icons/Icon Gallery",
+          "content": "import { Meta } from \"@storybook/addon-docs/blocks\";\nimport { IconGallery } from \"../../../../../.storybook/utils/IconGallery\";\n\n<Meta title=\"Foundations/Icons/Icon Gallery\" />\n\n# Icon Gallery\n\nEvery icon name the library's types accept. Search by name, then click an icon to copy its code.\n\nThere are two icon sets, each a font loaded from Google Fonts:\n\n| Set                  | Used by                                                                | Variants                                                                                          |\n| -------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |\n| **Material Symbols** | `MaterialSymbol` (`symbol` prop)                                       | `outlined`, `rounded`, `sharp`. Variable: also takes `fill`, `weight`, `grade` and `opticalSize`. |\n| **Material Icons**   | `MaterialIcon`, and every `icon` prop (`IconButton`, `Banner.Icon`, …) | `default`, `outlined`, `round`, `sharp`, `two-tone`                                               |\n\nThe names mostly overlap, but not entirely: pick the set your component uses.\n\nFor every name as plain text (to search or copy in bulk), see\n[Icon Names](?path=/docs/elements-foundations-icons-icon-names--overview).\n\n<IconGallery />\n",
+          "summary": "# Icon Gallery Every icon name the library's types accept. Search by name, then click an i..."
+        }
+      }
+    }
+  }
+}

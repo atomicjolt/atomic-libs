@@ -4,7 +4,7 @@
       "id": "elements-layout-view",
       "path": "./packages/atomic-elements/src/components/Layout/View/View.stories.tsx",
       "name": "View",
-      "description": "View is the fundamental layout building block.",
+      "description": "View is the fundamental layout building block: a `div` (or a `span`, with\n`as=\"span\"`) that takes every layout style prop, plus `$bg` and `$display`.\nUse it for a box with its own spacing, size, position or background. To lay\nout children in a row, column or grid, use `Flex` or `Grid`.\n\nSee [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.\n\nOther HTML attributes, such as `id`, `role` and `aria-*`, are passed to the\nelement.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "View",

@@ -9,7 +9,7 @@
         "elements-inputs-selection-listbox--primary": {
           "id": "elements-inputs-selection-listbox--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item key=\"1\" id=\"news\">\n    News\n  </Item>\n  <Item key=\"2\" id=\"travel\">\n    Travel\n  </Item>\n  <Item key=\"3\" id=\"gaming\">\n    Gaming\n  </Item>\n  <Item key=\"4\" id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;",
+          "snippet": "const Primary = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;",
           "template": [
             "const Primary = () => <ListBox",
             {
@@ -57,13 +57,13 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"news\">\n    News\n  </Item>\n  <Item key=\"2\" id=\"travel\">\n    Travel\n  </Item>\n  <Item key=\"3\" id=\"gaming\">\n    Gaming\n  </Item>\n  <Item key=\"4\" id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;"
+            "\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;"
           ]
         },
         "elements-inputs-selection-listbox--multiple-selection": {
           "id": "elements-inputs-selection-listbox--multiple-selection",
           "name": "Multiple Selection",
-          "snippet": "const MultipleSelection = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"multiple\"\n  defaultSelectedKeys={[\"news\", \"gaming\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item key=\"1\" id=\"news\">\n    News\n  </Item>\n  <Item key=\"2\" id=\"travel\">\n    Travel\n  </Item>\n  <Item key=\"3\" id=\"gaming\">\n    Gaming\n  </Item>\n  <Item key=\"4\" id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;",
+          "snippet": "const MultipleSelection = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"multiple\"\n  defaultSelectedKeys={[\"news\", \"gaming\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;",
           "template": [
             "const MultipleSelection = () => <ListBox",
             {
@@ -111,13 +111,13 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"news\">\n    News\n  </Item>\n  <Item key=\"2\" id=\"travel\">\n    Travel\n  </Item>\n  <Item key=\"3\" id=\"gaming\">\n    Gaming\n  </Item>\n  <Item key=\"4\" id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;"
+            "\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;"
           ]
         },
         "elements-inputs-selection-listbox--with-sections": {
           "id": "elements-inputs-selection-listbox--with-sections",
           "name": "With Sections",
-          "snippet": "const WithSections = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item key=\"1\" id=\"news\">\n    News\n  </Item>\n  <Item key=\"2\" id=\"travel\">\n    Travel\n  </Item>\n  <Item key=\"3\" id=\"gaming\">\n    Gaming\n  </Item>\n  <Item key=\"4\" id=\"shopping\">\n    Shopping\n  </Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;",
+          "snippet": "const WithSections = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;",
           "template": [
             "const WithSections = () => <ListBox",
             {
@@ -165,7 +165,7 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"news\">\n    News\n  </Item>\n  <Item key=\"2\" id=\"travel\">\n    Travel\n  </Item>\n  <Item key=\"3\" id=\"gaming\">\n    Gaming\n  </Item>\n  <Item key=\"4\" id=\"shopping\">\n    Shopping\n  </Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;"
+            "\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;"
           ]
         }
       }

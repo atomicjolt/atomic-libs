@@ -80,10 +80,67 @@
             "type": {
               "name": "string"
             },
-            "description": "Used to describe the element for accessibility",
+            "description": "The accessible name of the skeleton (an SVG `<title>`), such as\n\"Loading results\". Without it, screen readers get no name for it.",
             "defaultValue": {
               "value": "\"\""
             },
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Width of the SVG, such as `300` or `\"100%\"`. The children's shapes are\ndrawn in `viewBox` units.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "Height of the SVG, such as `120` or `\"100%\"`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
+          "viewBox": {
+            "name": "viewBox",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The SVG `viewBox` the children's shapes are positioned in, such as\n`\"0 0 300 120\"`.",
+            "defaultValue": null,
             "parent": {
               "name": "SkeletonLoaderProps",
               "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
@@ -167,7 +224,7 @@
         },
         "title": {
           "name": "title",
-          "description": "Used to describe the element for accessibility",
+          "description": "The accessible name of the skeleton (an SVG `<title>`), such as\n\"Loading results\". Without it, screen readers get no name for it.",
           "type": {
             "required": false,
             "name": "string"
@@ -178,6 +235,47 @@
             },
             "defaultValue": {
               "summary": "\"\""
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "Width of the SVG, such as `300` or `\"100%\"`. The children's shapes are\ndrawn in `viewBox` units.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "Height of the SVG, such as `120` or `\"100%\"`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "viewBox": {
+          "name": "viewBox",
+          "description": "The SVG `viewBox` the children's shapes are positioned in, such as\n`\"0 0 300 120\"`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
             }
           }
         },

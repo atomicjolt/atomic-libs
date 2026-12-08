@@ -4,7 +4,7 @@
       "id": "elements-layout-grid",
       "path": "./packages/atomic-elements/src/components/Layout/Grid/Grid.stories.tsx",
       "name": "Grid",
-      "description": "Component to create CSS grid layouts",
+      "description": "A `display: grid` container. `$columns` and `$rows` take a number from 1\nto 9, for that many equal tracks (`repeat(N, minmax(0, 1fr))`), or any\n`grid-template-columns` / `grid-template-rows` value, such as `\"240px 1fr\"`.\n\nTo place one child, put the grid-item props (`$gridColumn`, `$gridRow`,\n`$gridArea`, and their `-Start` / `-End` forms) on that child.\n\nSee [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.\n\nOther HTML attributes, such as `id`, `role` and `aria-*`, are passed to the\nelement.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Grid",

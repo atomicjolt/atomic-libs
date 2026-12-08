@@ -4,7 +4,7 @@
       "id": "elements-layout-flex",
       "name": "Flex",
       "path": "./packages/atomic-elements/src/components/Layout/Flex/Flex.stories.tsx",
-      "import": "import { Flex, View } from '@atomicjolt/atomic-elements';",
+      "import": "import { Button, Flex, Heading, Text, View } from '@atomicjolt/atomic-elements';",
       "stories": {
         "elements-layout-flex--primary": {
           "id": "elements-layout-flex--primary",
@@ -92,6 +92,74 @@
             },
             ">\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary100\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary200\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary300\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary400\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary500\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary600\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary700\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary800\" />\n  <View $flexBasis=\"64px\" $height=\"64px\" $bg=\"primary900\" />\n</Flex>;"
           ]
+        },
+        "elements-layout-flex--toolbar": {
+          "id": "elements-layout-flex--toolbar",
+          "name": "Toolbar",
+          "snippet": "const Toolbar = () => <Flex {...{ \"$align\": \"center\", \"$justify\": \"space-between\", \"$gap\": \"3\" }}>\n  <Heading as=\"h2\" $size=\"5\">\n    Assignments\n  </Heading>\n  <Flex $gap=\"2\">\n    <Button variant=\"secondary\">Import</Button>\n    <Button>New assignment</Button>\n  </Flex>\n</Flex>;",
+          "template": [
+            "const Toolbar = () => <Flex {...{ \"$align\": ",
+            {
+              "kind": "value",
+              "arg": "$align",
+              "text": "\"center\""
+            },
+            ", \"$justify\": ",
+            {
+              "kind": "value",
+              "arg": "$justify",
+              "text": "\"space-between\""
+            },
+            ", \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"3\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$align",
+                "$justify",
+                "$gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <Heading as=\"h2\" $size=\"5\">\n    Assignments\n  </Heading>\n  <Flex $gap=\"2\">\n    <Button variant=\"secondary\">Import</Button>\n    <Button>New assignment</Button>\n  </Flex>\n</Flex>;"
+          ],
+          "description": "A toolbar: a title on one side and actions on the other."
+        },
+        "elements-layout-flex--sidebar": {
+          "id": "elements-layout-flex--sidebar",
+          "name": "Sidebar",
+          "snippet": "const Sidebar = () => <Flex {...{ \"$gap\": \"3\" }}>\n  <View\n    $flexBasis=\"200px\"\n    $flexShrink=\"0\"\n    $p=\"3\"\n    $bg=\"background-clr-subtle\"\n  >\n    <Text $size=\"3\">Sidebar</Text>\n  </View>\n  <View $flexGrow=\"1\" $p=\"3\" $bg=\"accent-clr-subtle\">\n    <Text $size=\"3\">Main content</Text>\n  </View>\n</Flex>;",
+          "template": [
+            "const Sidebar = () => <Flex {...{ \"$gap\": ",
+            {
+              "kind": "value",
+              "arg": "$gap",
+              "text": "\"3\""
+            },
+            " }}",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "$gap",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <View\n    $flexBasis=\"200px\"\n    $flexShrink=\"0\"\n    $p=\"3\"\n    $bg=\"background-clr-subtle\"\n  >\n    <Text $size=\"3\">Sidebar</Text>\n  </View>\n  <View $flexGrow=\"1\" $p=\"3\" $bg=\"accent-clr-subtle\">\n    <Text $size=\"3\">Main content</Text>\n  </View>\n</Flex>;"
+          ],
+          "description": "A fixed-width sidebar beside content that takes the rest of the row. The\nflex-item props go on the children: `$flexBasis` and `$flexShrink=\"0\"` keep\nthe sidebar's width, and `$flexGrow=\"1\"` lets the content fill the space."
         }
       }
     }

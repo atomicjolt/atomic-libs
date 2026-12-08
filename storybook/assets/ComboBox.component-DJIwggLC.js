@@ -1,0 +1,10 @@
+import{n as e,o as t}from"./rolldown-runtime-DUjHZjTj.js";import{Ct as n,X as r,Y as i,zt as a}from"./iframe-ByPTNf3W.js";import{n as o,r as s}from"./useRenderProps-BrVrUkVP.js";import{n as c,t as l}from"./MaterialIcon.component-D8afz2Pk.js";import{n as u,t as d}from"./IconButton.component-Cukiehoo.js";import{n as f,r as p}from"./Loading.context-zYpUIEop.js";import{n as m,t as h}from"./Popover.component-CifIThkv.js";import{n as g,t as _}from"./ComboBoxField.component-BrWzU9lv.js";import{n as v,t as y}from"./ListBox.component-SImWmnpY.js";import{n as b,t as x}from"./SkeletonLoader.component-Bh0QZ25n.js";import{n as S,t as C}from"./Input.component-B5co7FCP.js";import{n as w,t as T}from"./ComboInput.component-BReieMXR.js";import{n as E,t as D}from"./FloatingFieldInputWrapper-BK06Zonj.js";import{n as O,t as k}from"./Dropdowns.styles-B4vtBl4L.js";var A,j;function M(){return(M=e((()=>{r(),O(),g(),b(),A=i(x)`
+  width: var(--size-x);
+  max-width: 100%;
+  height: var(--input-height, 40px);
+  display: block;
+`,j=i(_)`
+  &.aje-combobox--floating {
+    ${k}
+  }
+`})))()}var N,P,F;function I(){return(I=e((()=>{N=t(a(),1),u(),m(),v(),w(),S(),c(),E(),M(),o(),f(),P=n(),F=(0,N.forwardRef)(function(e,t){let{icon:n=`search`,prefixIcon:r,iconVariant:i,label:a,message:o,error:c,variant:u=`default`,maxHeight:f=300,dropdownPlacement:m=`bottom start`,size:g=`medium`}=e,{isLoading:_,loadingLabel:v}=p(e);return s({componentClassName:`aje-combobox`,variant:u,size:g,...e}),_?(0,P.jsx)(j,{...e,ref:t,children:(0,P.jsx)(D,{label:a,message:o,error:c,floating:u===`floating`,children:(0,P.jsx)(A,{title:v,children:(0,P.jsx)(`rect`,{x:`0`,y:`0`,width:`100%`,height:`100%`,rx:`var(--input-border-radius)`,ry:`var(--input-border-radius)`})})})}):(0,P.jsxs)(j,{...e,ref:t,children:[(0,P.jsx)(D,{label:a,message:o,error:c,floating:u===`floating`,children:(0,P.jsxs)(T,{padding:`both`,children:[r&&(0,P.jsx)(l,{icon:r,variant:i}),(0,P.jsx)(C,{size:`full`}),(0,P.jsx)(d,{icon:n,variant:`content`,iconVariant:i,size:`auto`})]})}),(0,P.jsx)(h,{maxHeight:f,placement:m,children:(0,P.jsx)(y,{items:e.items,children:e.children})})]})})})))()}export{I as n,F as t};

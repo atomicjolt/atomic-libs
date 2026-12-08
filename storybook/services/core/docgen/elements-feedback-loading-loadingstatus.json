@@ -99,7 +99,7 @@
             },
             "description": "Label announced to screen readers while loading.\nOnly used when `renderLoading` is a component, not an element.",
             "defaultValue": {
-              "value": "the ambient `Loading` label, or \"Loading\" (translated)"
+              "value": "the ambient `Loading` label, or \"Loading\""
             },
             "parent": {
               "name": "LoadingStatusProps",
@@ -333,7 +333,7 @@
               "summary": "string"
             },
             "defaultValue": {
-              "summary": "the ambient `Loading` label, or \"Loading\" (translated)"
+              "summary": "the ambient `Loading` label, or \"Loading\""
             }
           }
         },

@@ -4,7 +4,7 @@
       "id": "elements-overlays-modals-modal",
       "path": "./packages/atomic-elements/src/components/Overlays/Modal/Modal.stories.tsx",
       "name": "Modal",
-      "description": "A dialog shown over the page, which blocks interaction with the page until\nit closes. Build its content from `Modal.Header`, `Modal.Title`,\n`Modal.Body` and `Modal.Footer`, or any content of your own.\n\nOpen and close it with `isOpen` / `onOpenChange`, or put it in an\n`OverlayTrigger` with the element that opens it. Escape closes it; clicking\noutside it doesn't.\n\nFor confirmations and errors, `ConfirmationModal` and `ErrorModal` are\nready-made versions.",
+      "description": "A dialog shown over the page, which blocks interaction with the page until\nit closes. Build its content from `Modal.Header`, `Modal.Title`,\n`Modal.Body` and `Modal.Footer`, or any content of your own.\n\nOpen and close it with `isOpen` / `onOpenChange`, or put it in an\n`OverlayTrigger` with the element that opens it. Escape closes it; clicking\noutside it doesn't.\n\nFor a form, wrap `Modal.Body` and `Modal.Footer` in a `<form>` and give the\nsubmit button `type=\"submit\"` (see the With Form story).\n\nFor confirmations and errors, `ConfirmationModal` and `ErrorModal` are\nready-made versions.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Modal",

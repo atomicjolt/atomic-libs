@@ -1,0 +1,73 @@
+{
+  "components": {
+    "elements-feedback-messages-warningbanner": {
+      "id": "elements-feedback-messages-warningbanner",
+      "name": "WarningBanner",
+      "path": "./packages/atomic-elements/src/components/Banners/DismissableBanner/WarningBanner.stories.tsx",
+      "import": "import { WarningBanner } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-feedback-messages-warningbanner--default": {
+          "id": "elements-feedback-messages-warningbanner--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <WarningBanner onDismiss={fn()}>\n    This assignment is past its due date. New submissions will be marked late.\n  </WarningBanner>\n);",
+          "template": [
+            "const Default = () => (\n  <WarningBanner",
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": " onDismiss={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onDismiss",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    This assignment is past its due date. New submissions will be marked late.",
+              "space": "\n    "
+            },
+            "\n  </WarningBanner>\n);"
+          ]
+        },
+        "elements-feedback-messages-warningbanner--not-dismissable": {
+          "id": "elements-feedback-messages-warningbanner--not-dismissable",
+          "name": "Not Dismissable",
+          "snippet": "const NotDismissable = () => (\n  <WarningBanner>\n    Grades for this course are not yet published.\n  </WarningBanner>\n);",
+          "template": [
+            "const NotDismissable = () => (\n  <WarningBanner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Grades for this course are not yet published.",
+              "space": "\n    "
+            },
+            "\n  </WarningBanner>\n);"
+          ],
+          "description": "Without `onDismiss`, there's no dismiss button: the user can't close it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

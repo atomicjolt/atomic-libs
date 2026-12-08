@@ -4,7 +4,7 @@
       "id": "elements-layout-group",
       "path": "./packages/atomic-elements/src/components/Layout/Group/Group.stories.tsx",
       "name": "Group",
-      "description": "Component used to logically and visually group a set of components together",
+      "description": "Lays its children out in a row (it takes `Flex` props) and gives them\n`role=\"group\"`, so give it an `aria-label` when the group needs a name.\nWith `isMerged`, it joins them into one control, such as an input with a\nbutton attached.\n\nInside a field, `Group` is how you attach a button to an input; see the\n[Fields introduction](?path=/docs/elements-guides-fields--overview#inputs-with-buttons).",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Group",

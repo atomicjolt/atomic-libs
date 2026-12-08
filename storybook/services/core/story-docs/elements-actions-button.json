@@ -4,12 +4,12 @@
       "id": "elements-actions-button",
       "name": "Button",
       "path": "./packages/atomic-elements/src/components/Buttons/Button/Button.stories.tsx",
-      "import": "import { Button, Flex, MaterialIcon } from '@atomicjolt/atomic-elements';",
+      "import": "import { Button, Flex, MaterialIcon } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
       "stories": {
         "elements-actions-button--primary": {
           "id": "elements-actions-button--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <Button variant=\"primary\">Primary</Button>;",
+          "snippet": "const Primary = () => <Button variant=\"primary\" onPress={fn()}>Primary</Button>;",
           "template": [
             "const Primary = () => <Button",
             {
@@ -19,10 +19,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -41,9 +48,9 @@
         "elements-actions-button--secondary": {
           "id": "elements-actions-button--secondary",
           "name": "Secondary",
-          "snippet": "const Secondary = () => <Button variant=\"secondary\">Secondary</Button>;",
+          "snippet": "const Secondary = () => (\n  <Button variant=\"secondary\" onPress={fn()}>\n    Secondary\n  </Button>\n);",
           "template": [
-            "const Secondary = () => <Button",
+            "const Secondary = () => (\n  <Button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -51,10 +58,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -65,15 +79,16 @@
             {
               "kind": "text",
               "arg": "children",
-              "text": "Secondary"
+              "text": "\n    Secondary",
+              "space": "\n    "
             },
-            "</Button>;"
+            "\n  </Button>\n);"
           ]
         },
         "elements-actions-button--link": {
           "id": "elements-actions-button--link",
           "name": "Link",
-          "snippet": "const Link = () => <Button variant=\"link\">Link</Button>;",
+          "snippet": "const Link = () => <Button variant=\"link\" onPress={fn()}>Link</Button>;",
           "template": [
             "const Link = () => <Button",
             {
@@ -83,10 +98,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -105,7 +127,7 @@
         "elements-actions-button--error": {
           "id": "elements-actions-button--error",
           "name": "Error",
-          "snippet": "const Error = () => <Button variant=\"error\">Error</Button>;",
+          "snippet": "const Error = () => <Button variant=\"error\" onPress={fn()}>Error</Button>;",
           "template": [
             "const Error = () => <Button",
             {
@@ -115,10 +137,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -137,7 +166,7 @@
         "elements-actions-button--success": {
           "id": "elements-actions-button--success",
           "name": "Success",
-          "snippet": "const Success = () => <Button variant=\"success\">Success</Button>;",
+          "snippet": "const Success = () => <Button variant=\"success\" onPress={fn()}>Success</Button>;",
           "template": [
             "const Success = () => <Button",
             {
@@ -147,10 +176,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -169,9 +205,9 @@
         "elements-actions-button--inverted": {
           "id": "elements-actions-button--inverted",
           "name": "Inverted",
-          "snippet": "const Inverted = () => <Button variant=\"inverted\">Inverted</Button>;",
+          "snippet": "const Inverted = () => (\n  <Button variant=\"inverted\" onPress={fn()}>\n    Inverted\n  </Button>\n);",
           "template": [
-            "const Inverted = () => <Button",
+            "const Inverted = () => (\n  <Button",
             {
               "kind": "attr",
               "arg": "variant",
@@ -179,10 +215,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -193,15 +236,16 @@
             {
               "kind": "text",
               "arg": "children",
-              "text": "Inverted"
+              "text": "\n    Inverted",
+              "space": "\n    "
             },
-            "</Button>;"
+            "\n  </Button>\n);"
           ]
         },
         "elements-actions-button--content": {
           "id": "elements-actions-button--content",
           "name": "Content",
-          "snippet": "const Content = () => <Button variant=\"content\">Content</Button>;",
+          "snippet": "const Content = () => <Button variant=\"content\" onPress={fn()}>Content</Button>;",
           "template": [
             "const Content = () => <Button",
             {
@@ -211,10 +255,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -233,7 +284,7 @@
         "elements-actions-button--border": {
           "id": "elements-actions-button--border",
           "name": "Border",
-          "snippet": "const Border = () => <Button variant=\"border\">Border</Button>;",
+          "snippet": "const Border = () => <Button variant=\"border\" onPress={fn()}>Border</Button>;",
           "template": [
             "const Border = () => <Button",
             {
@@ -243,10 +294,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -265,7 +323,7 @@
         "elements-actions-button--ghost": {
           "id": "elements-actions-button--ghost",
           "name": "Ghost",
-          "snippet": "const Ghost = () => <Button variant=\"ghost\">Ghost</Button>;",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\" onPress={fn()}>Ghost</Button>;",
           "template": [
             "const Ghost = () => <Button",
             {
@@ -275,10 +333,17 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -297,13 +362,19 @@
         "elements-actions-button--disabled": {
           "id": "elements-actions-button--disabled",
           "name": "Disabled",
-          "snippet": "const Disabled = () => <Button variant=\"primary\" isDisabled>Disabled</Button>;",
+          "snippet": "const Disabled = () => (\n  <Button variant=\"primary\" onPress={fn()} isDisabled>\n    Disabled\n  </Button>\n);",
           "template": [
-            "const Disabled = () => <Button",
+            "const Disabled = () => (\n  <Button",
             {
               "kind": "attr",
               "arg": "variant",
               "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
               "space": " "
             },
             {
@@ -317,6 +388,7 @@
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "isDisabled",
                 "children"
               ],
@@ -328,15 +400,16 @@
             {
               "kind": "text",
               "arg": "children",
-              "text": "Disabled"
+              "text": "\n    Disabled",
+              "space": "\n    "
             },
-            "</Button>;"
+            "\n  </Button>\n);"
           ]
         },
         "elements-actions-button--sizes": {
           "id": "elements-actions-button--sizes",
           "name": "Sizes",
-          "snippet": "const Sizes = () => <Flex $gap=\"8px\" $align=\"center\">\n  <Button variant=\"primary\" size=\"small\">\n    Small\n  </Button>\n  <Button variant=\"primary\" size=\"medium\">\n    Medium\n  </Button>\n  <Button variant=\"primary\" size=\"large\">\n    Large\n  </Button>\n</Flex>;",
+          "snippet": "const Sizes = () => <Flex $gap=\"8px\" $align=\"center\">\n  <Button variant=\"primary\" onPress={fn()} size=\"small\">\n    Small\n  </Button>\n  <Button variant=\"primary\" onPress={fn()} size=\"medium\">\n    Medium\n  </Button>\n  <Button variant=\"primary\" onPress={fn()} size=\"large\">\n    Large\n  </Button>\n</Flex>;",
           "template": [
             "const Sizes = () => <Flex $gap=\"8px\" $align=\"center\">\n  <Button",
             {
@@ -346,11 +419,18 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "size",
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -365,11 +445,18 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "size",
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -384,11 +471,18 @@
               "space": " "
             },
             {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
+              "space": " "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "size",
                 "variant",
+                "onPress",
                 "children"
               ],
               "separator": " ",
@@ -401,13 +495,19 @@
         "elements-actions-button--loading": {
           "id": "elements-actions-button--loading",
           "name": "Loading",
-          "snippet": "const Loading = () => (\n  <Button variant=\"primary\" isLoading loadingLabel=\"Now Loading\">\n    Primary\n  </Button>\n);",
+          "snippet": "const Loading = () => (\n  <Button variant=\"primary\" onPress={fn()} isLoading loadingLabel=\"Now Loading\">\n    Primary\n  </Button>\n);",
           "template": [
             "const Loading = () => (\n  <Button",
             {
               "kind": "attr",
               "arg": "variant",
               "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": " onPress={fn()}",
               "space": " "
             },
             {
@@ -427,6 +527,7 @@
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "isLoading",
                 "loadingLabel",
                 "children"
@@ -448,13 +549,19 @@
         "elements-actions-button--loading-complete": {
           "id": "elements-actions-button--loading-complete",
           "name": "Loading Complete",
-          "snippet": "const LoadingComplete = () => (\n  <Button\n    variant=\"primary\"\n    isLoading\n    loadingLabel=\"Now Loading\"\n    loadingComplete\n  >\n    Primary\n  </Button>\n);",
+          "snippet": "const LoadingComplete = () => (\n  <Button\n    variant=\"primary\"\n    onPress={fn()}\n    isLoading\n    loadingLabel=\"Now Loading\"\n    loadingComplete\n  >\n    Primary\n  </Button>\n);",
           "template": [
             "const LoadingComplete = () => (\n  <Button",
             {
               "kind": "attr",
               "arg": "variant",
               "text": "\n    variant=\"primary\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onPress",
+              "text": "\n    onPress={fn()}",
               "space": "\n    "
             },
             {
@@ -480,6 +587,7 @@
               "spread": true,
               "except": [
                 "variant",
+                "onPress",
                 "isLoading",
                 "loadingLabel",
                 "loadingComplete",

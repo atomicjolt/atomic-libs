@@ -35,7 +35,7 @@
         "elements-actions-menus-iconmenu--with-sections": {
           "id": "elements-actions-menus-iconmenu--with-sections",
           "name": "With Sections",
-          "snippet": "const WithSections = () => <IconMenu aria-label=\"More options\">\n  <Item key=\"item1\">Item 1</Item>\n  <Item key=\"item2\">Item 2</Item>\n  <Section key=\"section\">\n    <Item key=\"item3\">Item 3</Item>\n    <Item key=\"item4\">Item 4</Item>\n  </Section>\n</IconMenu>;",
+          "snippet": "const WithSections = () => <IconMenu aria-label=\"More options\">\n  <Item id=\"item1\">Item 1</Item>\n  <Item id=\"item2\">Item 2</Item>\n  <Section key=\"section\">\n    <Item id=\"item3\">Item 3</Item>\n    <Item id=\"item4\">Item 4</Item>\n  </Section>\n</IconMenu>;",
           "template": [
             "const WithSections = () => <IconMenu",
             {
@@ -55,13 +55,13 @@
               "text": "",
               "space": " "
             },
-            ">\n  <Item key=\"item1\">Item 1</Item>\n  <Item key=\"item2\">Item 2</Item>\n  <Section key=\"section\">\n    <Item key=\"item3\">Item 3</Item>\n    <Item key=\"item4\">Item 4</Item>\n  </Section>\n</IconMenu>;"
+            ">\n  <Item id=\"item1\">Item 1</Item>\n  <Item id=\"item2\">Item 2</Item>\n  <Section key=\"section\">\n    <Item id=\"item3\">Item 3</Item>\n    <Item id=\"item4\">Item 4</Item>\n  </Section>\n</IconMenu>;"
           ]
         },
         "elements-actions-menus-iconmenu--with-icons": {
           "id": "elements-actions-menus-iconmenu--with-icons",
           "name": "With Icons",
-          "snippet": "const WithIcons = () => <IconMenu aria-label=\"More options\">\n  <Item key=\"item1\">\n    <MaterialIcon icon=\"edit\" />\n    Edit\n  </Item>\n  <Item key=\"item2\">\n    <MaterialIcon icon=\"delete\" />\n    Delete\n  </Item>\n  <Item key=\"item3\">\n    <MaterialIcon icon=\"archive\" />\n    Archive\n  </Item>\n</IconMenu>;",
+          "snippet": "const WithIcons = () => <IconMenu aria-label=\"More options\">\n  <Item id=\"item1\">\n    <MaterialIcon icon=\"edit\" />\n    Edit\n  </Item>\n  <Item id=\"item2\">\n    <MaterialIcon icon=\"delete\" />\n    Delete\n  </Item>\n  <Item id=\"item3\">\n    <MaterialIcon icon=\"archive\" />\n    Archive\n  </Item>\n</IconMenu>;",
           "template": [
             "const WithIcons = () => <IconMenu",
             {
@@ -81,7 +81,7 @@
               "text": "",
               "space": " "
             },
-            ">\n  <Item key=\"item1\">\n    <MaterialIcon icon=\"edit\" />\n    Edit\n  </Item>\n  <Item key=\"item2\">\n    <MaterialIcon icon=\"delete\" />\n    Delete\n  </Item>\n  <Item key=\"item3\">\n    <MaterialIcon icon=\"archive\" />\n    Archive\n  </Item>\n</IconMenu>;"
+            ">\n  <Item id=\"item1\">\n    <MaterialIcon icon=\"edit\" />\n    Edit\n  </Item>\n  <Item id=\"item2\">\n    <MaterialIcon icon=\"delete\" />\n    Delete\n  </Item>\n  <Item id=\"item3\">\n    <MaterialIcon icon=\"archive\" />\n    Archive\n  </Item>\n</IconMenu>;"
           ]
         },
         "elements-actions-menus-iconmenu--disabled-items": {

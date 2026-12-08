@@ -4,7 +4,7 @@
       "id": "elements-inputs-date-time-datepicker",
       "path": "./packages/atomic-elements/src/components/Inputs/DateAndTimes/DatePicker/DatePicker.stories.ts",
       "name": "DatePicker",
-      "description": "DatePicker is a combination of a `<DateInput/>` component and a dropdown `<Calendar />` component.",
+      "description": "DatePicker is a combination of a `<DateInput/>` component and a dropdown `<Calendar />` component.\n\nIts value is a date from the `@internationalized/date` library: a\n`CalendarDate`, or a date and time with a time `granularity`. Add that\nlibrary to your app to create and read values; see\n[Localization](?path=/docs/elements-guides-localization--overview#date-values).",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "DatePicker",

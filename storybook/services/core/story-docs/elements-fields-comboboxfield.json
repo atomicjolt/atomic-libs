@@ -9,7 +9,7 @@
         "elements-fields-comboboxfield--primary": {
           "id": "elements-fields-comboboxfield--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <ComboBoxField\n  onInputChange={fn()}\n  onOpenChange={fn()}\n  onSelectionChange={fn()}\n  menuTrigger=\"focus\"\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error</ErrorMessage>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;",
+          "snippet": "const Primary = () => <ComboBoxField\n  onInputChange={fn()}\n  onOpenChange={fn()}\n  onSelectionChange={fn()}\n  menuTrigger=\"focus\"\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error</ErrorMessage>\n  <Popover>\n    <ListBox>\n      <Item id=\"item1\">Item 1</Item>\n      <Item id=\"item2\">Item 2</Item>\n      <Item id=\"item3\">Item 3</Item>\n      <Item id=\"item4\">Item 4</Item>\n      <Item id=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;",
           "template": [
             "const Primary = () => <ComboBoxField",
             {
@@ -50,13 +50,13 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error</ErrorMessage>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;"
+            "\n>\n  <Label>Label</Label>\n  <Message>Message</Message>\n  <Input />\n  <ErrorMessage>Error</ErrorMessage>\n  <Popover>\n    <ListBox>\n      <Item id=\"item1\">Item 1</Item>\n      <Item id=\"item2\">Item 2</Item>\n      <Item id=\"item3\">Item 3</Item>\n      <Item id=\"item4\">Item 4</Item>\n      <Item id=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;"
           ]
         },
         "elements-fields-comboboxfield--with-trigger-button": {
           "id": "elements-fields-comboboxfield--with-trigger-button",
           "name": "With Trigger Button",
-          "snippet": "const WithTriggerButton = () => <ComboBoxField\n  onInputChange={fn()}\n  onOpenChange={fn()}\n  onSelectionChange={fn()}\n  menuTrigger=\"input\"\n>\n  <Label>Label</Label>\n  <ComboInput>\n    <Input />\n    <IconButton icon=\"arrow_drop_down\" variant=\"ghost\" />\n  </ComboInput>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;",
+          "snippet": "const WithTriggerButton = () => <ComboBoxField\n  onInputChange={fn()}\n  onOpenChange={fn()}\n  onSelectionChange={fn()}\n  menuTrigger=\"input\"\n>\n  <Label>Label</Label>\n  <ComboInput>\n    <Input />\n    <IconButton icon=\"arrow_drop_down\" variant=\"ghost\" />\n  </ComboInput>\n  <Popover>\n    <ListBox>\n      <Item id=\"item1\">Item 1</Item>\n      <Item id=\"item2\">Item 2</Item>\n      <Item id=\"item3\">Item 3</Item>\n      <Item id=\"item4\">Item 4</Item>\n      <Item id=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;",
           "template": [
             "const WithTriggerButton = () => <ComboBoxField",
             {
@@ -97,7 +97,7 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Label>Label</Label>\n  <ComboInput>\n    <Input />\n    <IconButton icon=\"arrow_drop_down\" variant=\"ghost\" />\n  </ComboInput>\n  <Popover>\n    <ListBox>\n      <Item key=\"item1\">Item 1</Item>\n      <Item key=\"item2\">Item 2</Item>\n      <Item key=\"item3\">Item 3</Item>\n      <Item key=\"item4\">Item 4</Item>\n      <Item key=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;"
+            "\n>\n  <Label>Label</Label>\n  <ComboInput>\n    <Input />\n    <IconButton icon=\"arrow_drop_down\" variant=\"ghost\" />\n  </ComboInput>\n  <Popover>\n    <ListBox>\n      <Item id=\"item1\">Item 1</Item>\n      <Item id=\"item2\">Item 2</Item>\n      <Item id=\"item3\">Item 3</Item>\n      <Item id=\"item4\">Item 4</Item>\n      <Item id=\"item5\">Item 5</Item>\n    </ListBox>\n  </Popover>\n</ComboBoxField>;"
           ]
         }
       }

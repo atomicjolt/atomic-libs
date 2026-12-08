@@ -1,0 +1,73 @@
+{
+  "components": {
+    "elements-feedback-messages-errorbanner": {
+      "id": "elements-feedback-messages-errorbanner",
+      "name": "ErrorBanner",
+      "path": "./packages/atomic-elements/src/components/Banners/DismissableBanner/ErrorBanner.stories.tsx",
+      "import": "import { ErrorBanner } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "stories": {
+        "elements-feedback-messages-errorbanner--default": {
+          "id": "elements-feedback-messages-errorbanner--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ErrorBanner onDismiss={fn()}>\n    Couldn't save your changes. Check your connection and try again.\n  </ErrorBanner>\n);",
+          "template": [
+            "const Default = () => (\n  <ErrorBanner",
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": " onDismiss={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onDismiss",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Couldn't save your changes. Check your connection and try again.",
+              "space": "\n    "
+            },
+            "\n  </ErrorBanner>\n);"
+          ]
+        },
+        "elements-feedback-messages-errorbanner--not-dismissable": {
+          "id": "elements-feedback-messages-errorbanner--not-dismissable",
+          "name": "Not Dismissable",
+          "snippet": "const NotDismissable = () => (\n  <ErrorBanner>\n    This course has been deleted.\n  </ErrorBanner>\n);",
+          "template": [
+            "const NotDismissable = () => (\n  <ErrorBanner",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    This course has been deleted.",
+              "space": "\n    "
+            },
+            "\n  </ErrorBanner>\n);"
+          ],
+          "description": "Without `onDismiss`, there's no dismiss button: the user can't close it."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

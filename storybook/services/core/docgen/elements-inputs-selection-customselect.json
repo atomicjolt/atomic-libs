@@ -754,6 +754,884 @@
           }
         }
       },
+      "subcomponents": {
+        "Item": {
+          "name": "Item",
+          "path": "./packages/atomic-elements/src/components/Collection.tsx",
+          "description": "An Item in a Collection component",
+          "import": "import { Item } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {
+            "example": [
+              "<CustomSelect label=\"Select a fruit\">\n <Item id=\"apple\">Apple</Item>\n <Item id=\"orange\">Orange</Item>\n <Item id=\"banana\">Banana</Item>\n</CustomSelect>"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Item",
+            "exportName": "Item",
+            "filePath": "packages/atomic-elements/src/components/Collection.tsx",
+            "props": {
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "Key | undefined"
+                },
+                "description": "Id for this item",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementItemProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementItemProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
+              "onAction": {
+                "name": "onAction",
+                "required": false,
+                "type": {
+                  "name": "() => void"
+                },
+                "description": "Associated callback when an action is performed on this item",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementItemProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementItemProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
+              "textValue": {
+                "name": "textValue",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "A string representation of the item's contents, used for features like typeahead.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementItemProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementItemProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
+              "aria-label": {
+                "name": "aria-label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "An accessibility label for this item.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementItemProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementItemProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<ItemRenderProps>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderBaseProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderBaseProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<ItemRenderProps>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<ItemRenderProps> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "href": {
+                "name": "href",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "hrefLang": {
+                "name": "hrefLang",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "target": {
+                "name": "target",
+                "required": false,
+                "type": {
+                  "name": "HTMLAttributeAnchorTarget | undefined"
+                },
+                "description": "The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "rel": {
+                "name": "rel",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "download": {
+                "name": "download",
+                "required": false,
+                "type": {
+                  "name": "string | boolean | undefined"
+                },
+                "description": "Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "ping": {
+                "name": "ping",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "referrerPolicy": {
+                "name": "referrerPolicy",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+                  "value": [
+                    {
+                      "value": "\"\""
+                    },
+                    {
+                      "value": "\"no-referrer\""
+                    },
+                    {
+                      "value": "\"no-referrer-when-downgrade\""
+                    },
+                    {
+                      "value": "\"origin\""
+                    },
+                    {
+                      "value": "\"origin-when-cross-origin\""
+                    },
+                    {
+                      "value": "\"same-origin\""
+                    },
+                    {
+                      "value": "\"strict-origin\""
+                    },
+                    {
+                      "value": "\"strict-origin-when-cross-origin\""
+                    },
+                    {
+                      "value": "\"unsafe-url\""
+                    }
+                  ]
+                },
+                "description": "How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "routerOptions": {
+                "name": "routerOptions",
+                "required": false,
+                "type": {
+                  "name": "undefined"
+                },
+                "description": "Options for the configured client side router.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "LinkDOMProps",
+                  "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "LinkDOMProps",
+                    "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                  }
+                ]
+              },
+              "ref": {
+                "name": "ref",
+                "required": false,
+                "type": {
+                  "name": "Ref<object> | undefined"
+                },
+                "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RefAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RefAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              },
+              "key": {
+                "name": "key",
+                "required": false,
+                "type": {
+                  "name": "Key | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Attributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Attributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "id": {
+              "name": "id",
+              "description": "Id for this item",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Key | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Key | undefined"
+                }
+              }
+            },
+            "onAction": {
+              "name": "onAction",
+              "description": "Associated callback when an action is performed on this item",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "() => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "() => void"
+                }
+              }
+            },
+            "textValue": {
+              "name": "textValue",
+              "description": "A string representation of the item's contents, used for features like typeahead.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "aria-label": {
+              "name": "aria-label",
+              "description": "An accessibility label for this item.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<ItemRenderProps>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<ItemRenderProps>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<ItemRenderProps>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<ItemRenderProps>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<ItemRenderProps> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<ItemRenderProps> | undefined"
+                }
+              }
+            },
+            "href": {
+              "name": "href",
+              "description": "A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "hrefLang": {
+              "name": "hrefLang",
+              "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "target": {
+              "name": "target",
+              "description": "The target window for the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target).",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "HTMLAttributeAnchorTarget | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "HTMLAttributeAnchorTarget | undefined"
+                }
+              }
+            },
+            "rel": {
+              "name": "rel",
+              "description": "The relationship between the linked resource and the current page. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "download": {
+              "name": "download",
+              "description": "Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download).",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "string | boolean | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | boolean | undefined"
+                }
+              }
+            },
+            "ping": {
+              "name": "ping",
+              "description": "A space-separated list of URLs to ping when the link is followed. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#ping).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "referrerPolicy": {
+              "name": "referrerPolicy",
+              "description": "How much of the referrer to send when following the link. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#referrerpolicy).",
+              "type": {
+                "required": false,
+                "raw": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\"",
+                "name": "enum",
+                "value": [
+                  "",
+                  "no-referrer",
+                  "no-referrer-when-downgrade",
+                  "origin",
+                  "origin-when-cross-origin",
+                  "same-origin",
+                  "strict-origin",
+                  "strict-origin-when-cross-origin",
+                  "unsafe-url"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\""
+                }
+              }
+            },
+            "routerOptions": {
+              "name": "routerOptions",
+              "description": "Options for the configured client side router.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "undefined"
+                }
+              }
+            }
+          }
+        },
+        "Section": {
+          "name": "Section",
+          "path": "./packages/atomic-elements/src/components/Collection.tsx",
+          "description": "A Section / grouping of items in a collection component",
+          "import": "import { Section } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {
+            "example": [
+              "<ListBox>\n <Section title=\"Fruits\">\n   <Item id=\"apple\">Apple</Item>\n   <Item id=\"orange\">Orange</Item>\n   <Item id=\"banana\">Banana</Item>\n </Section>\n <Section title=\"Vegetables\">\n   <Item id=\"carrot\">Carrot</Item>\n   <Item id=\"potato\">Potato</Item>\n   <Item id=\"onion\">Onion</Item>\n </Section>\n</ListBox>"
+            ]
+          },
+          "reactComponentMeta": {
+            "displayName": "Section",
+            "exportName": "Section",
+            "filePath": "packages/atomic-elements/src/components/Collection.tsx",
+            "props": {
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "Key | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementSectionProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementSectionProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
+              "title": {
+                "name": "title",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Rendered contents of the section, e.g. a header.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SectionProps",
+                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "SectionProps",
+                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                  }
+                ]
+              },
+              "aria-label": {
+                "name": "aria-label",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "An accessibility label for the section.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SectionProps",
+                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "SectionProps",
+                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": true,
+                "type": {
+                  "name": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
+                },
+                "description": "Static child items or a function to render children.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SectionProps",
+                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "SectionProps",
+                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                  }
+                ]
+              },
+              "items": {
+                "name": "items",
+                "required": false,
+                "type": {
+                  "name": "Iterable<any>"
+                },
+                "description": "Item objects in the section.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "SectionProps",
+                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "SectionProps",
+                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<object>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<object> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "ref": {
+                "name": "ref",
+                "required": false,
+                "type": {
+                  "name": "Ref<HTMLElement> | undefined"
+                },
+                "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RefAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RefAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              },
+              "key": {
+                "name": "key",
+                "required": false,
+                "type": {
+                  "name": "Key | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Attributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Attributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Key | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Key | undefined"
+                }
+              }
+            },
+            "title": {
+              "name": "title",
+              "description": "Rendered contents of the section, e.g. a header.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "aria-label": {
+              "name": "aria-label",
+              "description": "An accessibility label for the section.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "Static child items or a function to render children.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
+              },
+              "table": {
+                "type": {
+                  "summary": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
+                }
+              }
+            },
+            "items": {
+              "name": "items",
+              "description": "Item objects in the section.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Iterable<any>"
+              },
+              "table": {
+                "type": {
+                  "summary": "Iterable<any>"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<object>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<object>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<object> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<object> | undefined"
+                }
+              }
+            }
+          }
+        }
+      },
       "argTypes": {
         "children": {
           "name": "children",

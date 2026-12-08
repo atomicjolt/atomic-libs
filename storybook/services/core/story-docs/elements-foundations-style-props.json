@@ -1,0 +1,76 @@
+{
+  "components": {
+    "elements-foundations-style-props": {
+      "id": "elements-foundations-style-props",
+      "name": "StyleProps",
+      "path": "./packages/atomic-elements/src/docs/StyleProps.stories.tsx",
+      "import": "import { Card, Flex, Grid, Heading, Text, View } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-foundations-style-props--spacing": {
+          "id": "elements-foundations-style-props--spacing",
+          "name": "Spacing",
+          "snippet": "const Spacing = () => (\n  <Flex $gap=\"4\" $align=\"start\" $wrap=\"wrap\">\n    <View $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$p=\"2\"</Text>\n    </View>\n    <View $p=\"5\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$p=\"5\"</Text>\n    </View>\n    <View $px=\"6\" $py=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$px=\"6\" $py=\"2\"</Text>\n    </View>\n    <View $p=\"10px\" $mt=\"6\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$p=\"10px\" $mt=\"6\"</Text>\n    </View>\n  </Flex>\n);",
+          "template": [
+            "const Spacing = () => (\n  <Flex $gap=\"4\" $align=\"start\" $wrap=\"wrap\">\n    <View $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$p=\"2\"</Text>\n    </View>\n    <View $p=\"5\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$p=\"5\"</Text>\n    </View>\n    <View $px=\"6\" $py=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$px=\"6\" $py=\"2\"</Text>\n    </View>\n    <View $p=\"10px\" $mt=\"6\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$p=\"10px\" $mt=\"6\"</Text>\n    </View>\n  </Flex>\n);"
+          ],
+          "description": "Spacing props take a step from the spacing scale, or any CSS length."
+        },
+        "elements-foundations-style-props--colors": {
+          "id": "elements-foundations-style-props--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => (\n  <Flex $direction=\"column\" $gap=\"2\">\n    <View $p=\"3\" $bg=\"background-clr-subtle\">\n      <Text $size=\"3\">$bg=\"background-clr-subtle\"</Text>\n    </View>\n    <View $p=\"3\" $bg=\"accent-clr-fill\">\n      <Text $size=\"3\" $color=\"text-clr-on-accent\">\n        $bg=\"accent-clr-fill\", $color=\"text-clr-on-accent\"\n      </Text>\n    </View>\n    <View $p=\"3\" $bg=\"error-clr-subtle\">\n      <Text $size=\"3\" $color=\"error-clr-subtle-text\">\n        $bg=\"error-clr-subtle\", $color=\"error-clr-subtle-text\"\n      </Text>\n    </View>\n    <Text $size=\"3\" $color=\"text-clr-secondary\">\n      $color=\"text-clr-secondary\"\n    </Text>\n  </Flex>\n);",
+          "template": [
+            "const Colors = () => (\n  <Flex $direction=\"column\" $gap=\"2\">\n    <View $p=\"3\" $bg=\"background-clr-subtle\">\n      <Text $size=\"3\">$bg=\"background-clr-subtle\"</Text>\n    </View>\n    <View $p=\"3\" $bg=\"accent-clr-fill\">\n      <Text $size=\"3\" $color=\"text-clr-on-accent\">\n        $bg=\"accent-clr-fill\", $color=\"text-clr-on-accent\"\n      </Text>\n    </View>\n    <View $p=\"3\" $bg=\"error-clr-subtle\">\n      <Text $size=\"3\" $color=\"error-clr-subtle-text\">\n        $bg=\"error-clr-subtle\", $color=\"error-clr-subtle-text\"\n      </Text>\n    </View>\n    <Text $size=\"3\" $color=\"text-clr-secondary\">\n      $color=\"text-clr-secondary\"\n    </Text>\n  </Flex>\n);"
+          ],
+          "description": "Color props take a token name, or any CSS color."
+        },
+        "elements-foundations-style-props--typography": {
+          "id": "elements-foundations-style-props--typography",
+          "name": "Typography",
+          "snippet": "const Typography = () => (\n  <Flex $direction=\"column\" $gap=\"3\">\n    <Heading as=\"h3\" $size=\"6\">\n      $size=\"6\"\n    </Heading>\n    <Text $size=\"4\" $weight=\"bold\">\n      $size=\"4\" $weight=\"bold\"\n    </Text>\n    <Text $transform=\"uppercase\" $size=\"1\" $color=\"text-clr-secondary\">\n      $transform=\"uppercase\" $size=\"1\"\n    </Text>\n    <View $width=\"260px\">\n      <Text $size=\"3\" $truncate>\n        $truncate cuts long text off at the end of one line with an ellipsis\n      </Text>\n    </View>\n    <View $width=\"260px\">\n      <Text $size=\"3\" $clamp=\"2\">\n        $clamp=\"2\" keeps the first two lines of a long paragraph and cuts off\n        the rest, which is handy for card descriptions and previews.\n      </Text>\n    </View>\n  </Flex>\n);",
+          "template": [
+            "const Typography = () => (\n  <Flex $direction=\"column\" $gap=\"3\">\n    <Heading as=\"h3\" $size=\"6\">\n      $size=\"6\"\n    </Heading>\n    <Text $size=\"4\" $weight=\"bold\">\n      $size=\"4\" $weight=\"bold\"\n    </Text>\n    <Text $transform=\"uppercase\" $size=\"1\" $color=\"text-clr-secondary\">\n      $transform=\"uppercase\" $size=\"1\"\n    </Text>\n    <View $width=\"260px\">\n      <Text $size=\"3\" $truncate>\n        $truncate cuts long text off at the end of one line with an ellipsis\n      </Text>\n    </View>\n    <View $width=\"260px\">\n      <Text $size=\"3\" $clamp=\"2\">\n        $clamp=\"2\" keeps the first two lines of a long paragraph and cuts off\n        the rest, which is handy for card descriptions and previews.\n      </Text>\n    </View>\n  </Flex>\n);"
+          ],
+          "description": "Typography props on `Text`, `Heading` and `Link`."
+        },
+        "elements-foundations-style-props--sizing": {
+          "id": "elements-foundations-style-props--sizing",
+          "name": "Sizing",
+          "snippet": "const Sizing = () => (\n  <Flex $direction=\"column\" $gap=\"2\">\n    <View $width=\"50%\" $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$width=\"50%\"</Text>\n    </View>\n    <View $maxWidth=\"320px\" $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$maxWidth=\"320px\"</Text>\n    </View>\n    <View $height=\"80px\" $width=\"160px\" $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$height=\"80px\"</Text>\n    </View>\n  </Flex>\n);",
+          "template": [
+            "const Sizing = () => (\n  <Flex $direction=\"column\" $gap=\"2\">\n    <View $width=\"50%\" $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$width=\"50%\"</Text>\n    </View>\n    <View $maxWidth=\"320px\" $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$maxWidth=\"320px\"</Text>\n    </View>\n    <View $height=\"80px\" $width=\"160px\" $p=\"2\" $bg=\"accent-clr-subtle\">\n      <Text $size=\"3\">$height=\"80px\"</Text>\n    </View>\n  </Flex>\n);"
+          ],
+          "description": "Size props take any CSS length."
+        },
+        "elements-foundations-style-props--flex-layout": {
+          "id": "elements-foundations-style-props--flex-layout",
+          "name": "Flex",
+          "snippet": "const FlexLayout = () => (\n  <View $p=\"3\" $bg=\"background-clr-subtle\">\n    <Flex $gap=\"3\" $align=\"center\">\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">Fixed</Text>\n      </View>\n      <View $p=\"3\" $flexGrow=\"1\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">$flexGrow=\"1\"</Text>\n      </View>\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">Fixed</Text>\n      </View>\n    </Flex>\n  </View>\n);",
+          "template": [
+            "const FlexLayout = () => (\n  <View $p=\"3\" $bg=\"background-clr-subtle\">\n    <Flex $gap=\"3\" $align=\"center\">\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">Fixed</Text>\n      </View>\n      <View $p=\"3\" $flexGrow=\"1\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">$flexGrow=\"1\"</Text>\n      </View>\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">Fixed</Text>\n      </View>\n    </Flex>\n  </View>\n);"
+          ],
+          "description": "`Flex` lays out its children; flex-item props position one child."
+        },
+        "elements-foundations-style-props--grid-layout": {
+          "id": "elements-foundations-style-props--grid-layout",
+          "name": "Grid",
+          "snippet": "const GridLayout = () => (\n  <Flex $direction=\"column\" $gap=\"4\">\n    <Grid $columns=\"3\" $gap=\"3\">\n      {[\"One\", \"Two\", \"Three\", \"Four\", \"Five\"].map((label) => (\n        <View key={label} $p=\"3\" $bg=\"accent-clr-subtle\">\n          <Text $size=\"3\">{label}</Text>\n        </View>\n      ))}\n    </Grid>\n    <Grid $columns=\"200px 1fr\" $gap=\"3\">\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">200px</Text>\n      </View>\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">1fr</Text>\n      </View>\n      <View $p=\"3\" $gridColumn=\"1 / -1\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">$gridColumn=\"1 / -1\"</Text>\n      </View>\n    </Grid>\n  </Flex>\n);",
+          "template": [
+            "const GridLayout = () => (\n  <Flex $direction=\"column\" $gap=\"4\">\n    <Grid $columns=\"3\" $gap=\"3\">\n      {[\"One\", \"Two\", \"Three\", \"Four\", \"Five\"].map((label) => (\n        <View key={label} $p=\"3\" $bg=\"accent-clr-subtle\">\n          <Text $size=\"3\">{label}</Text>\n        </View>\n      ))}\n    </Grid>\n    <Grid $columns=\"200px 1fr\" $gap=\"3\">\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">200px</Text>\n      </View>\n      <View $p=\"3\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">1fr</Text>\n      </View>\n      <View $p=\"3\" $gridColumn=\"1 / -1\" $bg=\"accent-clr-subtle\">\n        <Text $size=\"3\">$gridColumn=\"1 / -1\"</Text>\n      </View>\n    </Grid>\n  </Flex>\n);"
+          ],
+          "description": "`Grid`'s `$columns` takes a column count (1–9), or any template."
+        },
+        "elements-foundations-style-props--on-a-card": {
+          "id": "elements-foundations-style-props--on-a-card",
+          "name": "On a Card",
+          "snippet": "const OnACard = () => (\n  <Card $maxWidth=\"360px\" $mt=\"2\">\n    <Card.Header>\n      <Card.Title>$maxWidth=\"360px\" $mt=\"2\"</Card.Title>\n    </Card.Header>\n    <Card.Panel>\n      <Text $size=\"3\">\n        Cards accept layout, display and background props.\n      </Text>\n    </Card.Panel>\n  </Card>\n);",
+          "template": [
+            "const OnACard = () => (\n  <Card $maxWidth=\"360px\" $mt=\"2\">\n    <Card.Header>\n      <Card.Title>$maxWidth=\"360px\" $mt=\"2\"</Card.Title>\n    </Card.Header>\n    <Card.Panel>\n      <Text $size=\"3\">\n        Cards accept layout, display and background props.\n      </Text>\n    </Card.Panel>\n  </Card>\n);"
+          ],
+          "description": "Style props on `Card`: it takes the same layout props as `View`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

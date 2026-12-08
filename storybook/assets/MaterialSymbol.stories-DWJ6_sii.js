@@ -1,0 +1,6 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t,r as n}from"./iframe-ByPTNf3W.js";import{n as r,t as i}from"./MaterialSymbol.component-tqY8JDKB.js";var a,o,s;function c(){return(c=e((()=>{t(),r(),a=n.meta({title:`Content/Icons/MaterialSymbol`,component:i,parameters:{layout:`centered`},argTypes:{size:{description:`Size of the icon`,table:{defaultValue:{summary:`"medium"`}}},isDisabled:{description:"Applies disabled styling (`data-disabled`)",table:{defaultValue:{summary:`false`}}},isFocusable:{description:`Makes the icon focusable`,table:{defaultValue:{summary:`false`}}},fill:{control:{type:`range`,min:0,max:1,step:.1}},weight:{control:{type:`range`,min:100,max:700,step:100}},grade:{control:{type:`range`,min:-25,max:200,step:1}},opticalSize:{control:{type:`range`,min:20,max:48,step:1}}}}),o=a.story({args:{symbol:`label`,size:`large`}}),s=[`Primary`],o.input.parameters={...o.input.parameters,docs:{...o.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    symbol: "label",
+    size: "large",
+  },
+})`,...o.input.parameters?.docs?.source}}}})))()}c();export{o as Primary,s as __namedExportsOrder};

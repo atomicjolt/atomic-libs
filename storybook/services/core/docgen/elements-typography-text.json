@@ -4,7 +4,7 @@
       "id": "elements-typography-text",
       "path": "./packages/atomic-elements/src/components/Typography/Text/Text.stories.tsx",
       "name": "Text",
-      "description": "Displays text with the typography styles. Renders a `span` by default.",
+      "description": "Displays text with the typography styles. Renders a `span` by default.\n\nOther HTML attributes, such as `id`, `role` and `aria-*`, are passed to the\nelement.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Text",

@@ -4,7 +4,7 @@
       "id": "elements-feedback-messages-dismissablebanner",
       "name": "DismissableBanner",
       "path": "./packages/atomic-elements/src/components/Banners/DismissableBanner/DismissableBanner.stories.tsx",
-      "import": "import { DismissableBanner, ErrorBanner, WarningBanner } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
+      "import": "import { DismissableBanner } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
       "stories": {
         "elements-feedback-messages-dismissablebanner--info": {
           "id": "elements-feedback-messages-dismissablebanner--info",
@@ -53,21 +53,147 @@
             "\n  </DismissableBanner>\n);"
           ]
         },
-        "elements-feedback-messages-dismissablebanner--error": {
-          "id": "elements-feedback-messages-dismissablebanner--error",
-          "name": "Error",
-          "snippet": "const Error = (props) => <ErrorBanner {...props} />;",
+        "elements-feedback-messages-dismissablebanner--success": {
+          "id": "elements-feedback-messages-dismissablebanner--success",
+          "name": "Success",
+          "snippet": "const Success = () => (\n  <DismissableBanner variant=\"success\" icon=\"check_circle\" onDismiss={fn()}>\n    Course published\n  </DismissableBanner>\n);",
           "template": [
-            "const Error = (props) => <ErrorBanner {...props} />;"
+            "const Success = () => (\n  <DismissableBanner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"check_circle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": " onDismiss={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "icon",
+                "onDismiss",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Course published",
+              "space": "\n    "
+            },
+            "\n  </DismissableBanner>\n);"
           ]
         },
         "elements-feedback-messages-dismissablebanner--warning": {
           "id": "elements-feedback-messages-dismissablebanner--warning",
           "name": "Warning",
-          "snippet": "const Warning = (props) => <WarningBanner {...props} />;",
+          "snippet": "const Warning = () => (\n  <DismissableBanner variant=\"warning\" icon=\"warning\" onDismiss={fn()}>\n    Your session expires in 5 minutes\n  </DismissableBanner>\n);",
           "template": [
-            "const Warning = (props) => <WarningBanner {...props} />;"
+            "const Warning = () => (\n  <DismissableBanner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"warning\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": " onDismiss={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "icon",
+                "onDismiss",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Your session expires in 5 minutes",
+              "space": "\n    "
+            },
+            "\n  </DismissableBanner>\n);"
           ]
+        },
+        "elements-feedback-messages-dismissablebanner--error-state": {
+          "id": "elements-feedback-messages-dismissablebanner--error-state",
+          "name": "Error",
+          "snippet": "const ErrorState = () => (\n  <DismissableBanner variant=\"error\" icon=\"error\" onDismiss={fn()}>\n    Something went wrong\n  </DismissableBanner>\n);",
+          "template": [
+            "const ErrorState = () => (\n  <DismissableBanner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onDismiss",
+              "text": " onDismiss={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "icon",
+                "onDismiss",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Something went wrong",
+              "space": "\n    "
+            },
+            "\n  </DismissableBanner>\n);"
+          ],
+          "description": "For errors and warnings, `ErrorBanner` and `WarningBanner` set the variant\nand icon for you."
         }
       }
     }

@@ -167,7 +167,7 @@
         "elements-inputs-selection-customselect--with-custom-content": {
           "id": "elements-inputs-selection-customselect--with-custom-content",
           "name": "With Custom Content",
-          "snippet": "const WithCustomContent = () => <CustomSelect label=\"Custom Select Label\">\n  <Item key=\"1\" textValue=\"Home\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"home\" />\n      Home\n    </Flex>\n  </Item>\n  <Item key=\"2\" textValue=\"Settings\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"settings\" />\n      Settings\n    </Flex>\n  </Item>\n  <Item key=\"3\" textValue=\"Profile\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"account_circle\" />\n      Profile\n    </Flex>\n  </Item>\n</CustomSelect>;",
+          "snippet": "const WithCustomContent = () => <CustomSelect label=\"Custom Select Label\">\n  <Item id=\"1\" textValue=\"Home\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"home\" />\n      Home\n    </Flex>\n  </Item>\n  <Item id=\"2\" textValue=\"Settings\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"settings\" />\n      Settings\n    </Flex>\n  </Item>\n  <Item id=\"3\" textValue=\"Profile\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"account_circle\" />\n      Profile\n    </Flex>\n  </Item>\n</CustomSelect>;",
           "template": [
             "const WithCustomContent = () => <CustomSelect",
             {
@@ -187,7 +187,7 @@
               "text": "",
               "space": " "
             },
-            ">\n  <Item key=\"1\" textValue=\"Home\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"home\" />\n      Home\n    </Flex>\n  </Item>\n  <Item key=\"2\" textValue=\"Settings\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"settings\" />\n      Settings\n    </Flex>\n  </Item>\n  <Item key=\"3\" textValue=\"Profile\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"account_circle\" />\n      Profile\n    </Flex>\n  </Item>\n</CustomSelect>;"
+            ">\n  <Item id=\"1\" textValue=\"Home\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"home\" />\n      Home\n    </Flex>\n  </Item>\n  <Item id=\"2\" textValue=\"Settings\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"settings\" />\n      Settings\n    </Flex>\n  </Item>\n  <Item id=\"3\" textValue=\"Profile\">\n    <Flex $gap=\"4px\" $align=\"center\">\n      <MaterialIcon icon=\"account_circle\" />\n      Profile\n    </Flex>\n  </Item>\n</CustomSelect>;"
           ]
         }
       }

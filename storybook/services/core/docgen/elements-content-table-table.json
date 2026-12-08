@@ -4,7 +4,7 @@
       "id": "elements-content-table-table",
       "path": "./packages/atomic-elements/src/components/Content/Table/Table.stories.tsx",
       "name": "Table",
-      "description": "Table component\n\nFeatures:\n- Column Sorting\n- Column Searching\n- Row & Cell Actions\n- Row Selection",
+      "description": "Table component\n\nFeatures:\n- Column Sorting\n- Column Searching\n- Row & Cell Actions\n- Row Selection\n\nSorting: `sortDescriptor` / `onSortChange` take a `SortDescriptor`\n(`{ column, direction }`), exported from the package. Selection: see\n[Collections](?path=/docs/elements-guides-collections--overview#selecting-several-items)\nfor the `Selection` value, which can be `\"all\"`.\n\nLoading: while a table's rows load, set `isLoading` on `Table.Body`. It keeps\nyour header (with its sorting and selection column) and draws placeholder\nrows. `Table.Skeleton` stands in for a whole table, for when you have nothing\nof it to render yet.",
       "jsDocTags": {
         "example": [
           "```jsx\n<Table>\n <Table.Header>\n   <Table.Column isRowHeader>Column 1</Table.Column>\n   <Table.Column>Column 2</Table.Column>\n   <Table.Column>Column 3</Table.Column>\n </Table.Header>\n <Table.Body>\n   <Table.Row>\n     <Table.Cell>Row 1, Cell 1</Table.Cell>\n     <Table.Cell>Row 1, Cell 2</Table.Cell>\n     <Table.Cell>Row 1, Cell 3</Table.Cell>\n   </Table.Row>\n   <Table.Row>\n     <Table.Cell>Row 2, Cell 1</Table.Cell>\n     <Table.Cell>Row 2, Cell 2</Table.Cell>\n     <Table.Cell>Row 2, Cell 3</Table.Cell>\n    </Table.Row>\n  </Table.Body>\n</Table>"
@@ -176,7 +176,7 @@
             },
             "description": "Icon set used for sorting and searching. Icons you pass are merged\nover the defaults.",
             "defaultValue": {
-              "value": "{ sortAscending: \"arrow_drop_down\", sortDescending: \"arrow_drop_up\", sortNeutral: \"swap_vert\", searchOpen: \"search\", searchClose: \"close\" }"
+              "value": "{ sortAscending: \"arrow_drop_up\", sortDescending: \"arrow_drop_down\", sortNeutral: \"swap_vert\", searchOpen: \"search\", searchClose: \"close\" }"
             },
             "parent": {
               "name": "TableProps",
@@ -819,6 +819,93 @@
         }
       },
       "subcomponents": {
+        "Table.Header": {
+          "name": "Table.Header",
+          "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
+          "import": "import { Table } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Table.Header",
+            "exportName": "Table",
+            "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+            "props": {
+              "columns": {
+                "name": "columns",
+                "required": false,
+                "type": {
+                  "name": "object[]",
+                  "element": {
+                    "name": "object"
+                  }
+                },
+                "description": "Columns to render in the header in a dynamic collection",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableHeaderProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableHeader.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableHeaderProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableHeader.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableHeaderProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableHeader.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableHeaderProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableHeader.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "columns": {
+              "name": "columns",
+              "description": "Columns to render in the header in a dynamic collection",
+              "type": {
+                "required": false,
+                "raw": "object[]",
+                "name": "array",
+                "value": {
+                  "name": "object"
+                }
+              },
+              "table": {
+                "type": {
+                  "summary": "object[]"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
+                }
+              }
+            }
+          }
+        },
         "Table.Column": {
           "name": "Table.Column",
           "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
@@ -1537,7 +1624,7 @@
                 },
                 "description": "Label announced to screen readers while loading",
                 "defaultValue": {
-                  "value": "\"Loading\" (translated)"
+                  "value": "\"Loading\""
                 },
                 "parent": {
                   "name": "LoadingProps",
@@ -1679,7 +1766,7 @@
                   "summary": "string"
                 },
                 "defaultValue": {
-                  "summary": "\"Loading\" (translated)"
+                  "summary": "\"Loading\""
                 }
               }
             },
@@ -1952,6 +2039,433 @@
               "table": {
                 "type": {
                   "summary": "any[]"
+                }
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderClassName<never>"
+                }
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                }
+              }
+            },
+            "id": {
+              "name": "id",
+              "description": "Unique id for the component",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            }
+          }
+        },
+        "Table.Cell": {
+          "name": "Table.Cell",
+          "path": "./packages/atomic-elements/src/components/Content/Table/index.tsx",
+          "import": "import { Table } from '@atomicjolt/atomic-elements';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "Table.Cell",
+            "exportName": "Table",
+            "filePath": "packages/atomic-elements/src/components/Content/Table/index.tsx",
+            "props": {
+              "isRowHeader": {
+                "name": "isRowHeader",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the cell is a header for the row. When true, the cell will be a th instead of a td",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The contents of the cell.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "textValue": {
+                "name": "textValue",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "A string representation of the cell's contents, used for features like typeahead.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "colSpan": {
+                "name": "colSpan",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "The number of columns the cell should span.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "showDivider": {
+                "name": "showDivider",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether to show a divider between this cell and the next cell",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "onAction": {
+                "name": "onAction",
+                "required": false,
+                "type": {
+                  "name": "() => void"
+                },
+                "description": "Callback when a user clicks on or otherwise interacts with the cell",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "isStatic": {
+                "name": "isStatic",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Controls whether the text in the cell is selectable. When isStatic is false users will not be able to select text inside of the cell",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "align": {
+                "name": "align",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"left\" | \"right\" | \"center\"",
+                  "value": [
+                    {
+                      "value": "\"left\""
+                    },
+                    {
+                      "value": "\"right\""
+                    },
+                    {
+                      "value": "\"center\""
+                    }
+                  ]
+                },
+                "description": "Alignment of the cell content. Inherits from the column if not specified",
+                "defaultValue": null,
+                "parent": {
+                  "name": "TableCellProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "TableCellProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Table/components/TableCell.tsx"
+                  }
+                ]
+              },
+              "className": {
+                "name": "className",
+                "required": false,
+                "type": {
+                  "name": "RenderClassName<never>"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "style": {
+                "name": "style",
+                "required": false,
+                "type": {
+                  "name": "RenderStyle<never> | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RenderStyleProps",
+                  "fileName": "packages/atomic-elements/src/types/render.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RenderStyleProps",
+                    "fileName": "packages/atomic-elements/src/types/render.ts"
+                  }
+                ]
+              },
+              "id": {
+                "name": "id",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "Unique id for the component",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DomProps",
+                  "fileName": "packages/atomic-elements/src/types/common.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "DomProps",
+                    "fileName": "packages/atomic-elements/src/types/common.ts"
+                  }
+                ]
+              },
+              "ref": {
+                "name": "ref",
+                "required": false,
+                "type": {
+                  "name": "Ref<object> | undefined"
+                },
+                "description": "Allows getting a ref to the component instance.\nOnce the component unmounts, React will set `ref.current` to `null`\n(or call the ref with `null` if you passed a callback ref).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "RefAttributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "RefAttributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              },
+              "key": {
+                "name": "key",
+                "required": false,
+                "type": {
+                  "name": "Key | null | undefined"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "Attributes",
+                  "fileName": "node_modules/@types/react/index.d.ts"
+                },
+                "declarations": [
+                  {
+                    "name": "Attributes",
+                    "fileName": "node_modules/@types/react/index.d.ts"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "isRowHeader": {
+              "name": "isRowHeader",
+              "description": "Whether the cell is a header for the row. When true, the cell will be a th instead of a td",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The contents of the cell.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "textValue": {
+              "name": "textValue",
+              "description": "A string representation of the cell's contents, used for features like typeahead.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "colSpan": {
+              "name": "colSpan",
+              "description": "The number of columns the cell should span.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            },
+            "showDivider": {
+              "name": "showDivider",
+              "description": "Whether to show a divider between this cell and the next cell",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "onAction": {
+              "name": "onAction",
+              "description": "Callback when a user clicks on or otherwise interacts with the cell",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "() => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "() => void"
+                }
+              }
+            },
+            "isStatic": {
+              "name": "isStatic",
+              "description": "Controls whether the text in the cell is selectable. When isStatic is false users will not be able to select text inside of the cell",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "align": {
+              "name": "align",
+              "description": "Alignment of the cell content. Inherits from the column if not specified",
+              "type": {
+                "required": false,
+                "raw": "\"left\" | \"right\" | \"center\"",
+                "name": "enum",
+                "value": [
+                  "left",
+                  "right",
+                  "center"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"left\" | \"right\" | \"center\""
                 }
               }
             },
@@ -2330,7 +2844,7 @@
             },
             "defaultValue": {
               "summary": "object",
-              "detail": "{\n  sortAscending: 'arrow_drop_down',\n  sortDescending: 'arrow_drop_up',\n  sortNeutral: 'swap_vert',\n  searchOpen: 'search',\n  searchClose: 'close'\n}"
+              "detail": "{\n  sortAscending: 'arrow_drop_up',\n  sortDescending: 'arrow_drop_down',\n  sortNeutral: 'swap_vert',\n  searchOpen: 'search',\n  searchClose: 'close'\n}"
             }
           }
         },

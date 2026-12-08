@@ -1,0 +1,152 @@
+{
+  "components": {
+    "elements-feedback-messages-errorbanner": {
+      "id": "elements-feedback-messages-errorbanner",
+      "path": "./packages/atomic-elements/src/components/Banners/DismissableBanner/ErrorBanner.stories.tsx",
+      "name": "ErrorBanner",
+      "description": "Convenience Wrapper around `DismissableBanner`,\nwith `variant=\"error\"` and `icon=\"error\"`",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ErrorBanner",
+        "exportName": "ErrorBanner",
+        "filePath": "packages/atomic-elements/src/components/Banners/DismissableBanner/index.tsx",
+        "props": {
+          "onDismiss": {
+            "name": "onDismiss",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Callback for when the user clicks the \"dismiss\" button.\nWhen it's not present the button will not be rendered",
+            "defaultValue": null,
+            "parent": {
+              "name": "SharedProps",
+              "fileName": "packages/atomic-elements/src/components/Banners/DismissableBanner/DismissableBanner.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SharedProps",
+                "fileName": "packages/atomic-elements/src/components/Banners/DismissableBanner/DismissableBanner.component.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderBaseProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderBaseProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onDismiss": {
+          "name": "onDismiss",
+          "description": "Callback for when the user clicks the \"dismiss\" button.\nWhen it's not present the button will not be rendered",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderClassName<never>"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

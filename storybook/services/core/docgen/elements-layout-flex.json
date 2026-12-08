@@ -4,7 +4,7 @@
       "id": "elements-layout-flex",
       "path": "./packages/atomic-elements/src/components/Layout/Flex/Flex.stories.tsx",
       "name": "Flex",
-      "description": "Component to create flex layouts",
+      "description": "A `display: flex` container. `$direction`, `$align`, `$justify`, `$wrap`\nand `$gap` lay out its children, and it takes every layout style prop.\n\nTo size or align one child, put the flex-item props (`$flexGrow`,\n`$flexShrink`, `$flexBasis`, `$flexAlign`, `$flexOrder`) on that child: a\n`View`, `Flex`, `Grid` or other component with layout props.\n\nSee [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.\n\nOther HTML attributes, such as `id`, `role` and `aria-*`, are passed to the\nelement.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "Flex",

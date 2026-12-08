@@ -4,7 +4,7 @@
       "id": "elements-actions-button",
       "path": "./packages/atomic-elements/src/components/Buttons/Button/Button.stories.tsx",
       "name": "Button",
-      "description": "A button component that can be used to trigger actions or events",
+      "description": "A button component that can be used to trigger actions or events\n\n`isLoading` shows a spinner and gives the button the loading label, but it\nstill responds to presses. To stop repeat presses while an action runs, also\npass `isDisabled`.",
       "jsDocTags": {
         "example": [
           "<Button onPress={() => alert(\"Hello, world!\")}>Click me</Button>"

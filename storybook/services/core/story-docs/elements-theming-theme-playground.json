@@ -1,0 +1,76 @@
+{
+  "components": {
+    "elements-theming-theme-playground": {
+      "id": "elements-theming-theme-playground",
+      "name": "ThemePlayground",
+      "path": "./packages/atomic-elements/src/docs/ThemePlayground.stories.tsx",
+      "import": "import { Button, Flex, Grid, Heading, SampleScreen, Text, View } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-theming-theme-playground--default": {
+          "id": "elements-theming-theme-playground--default",
+          "name": "Default",
+          "snippet": "const Default = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);",
+          "template": [
+            "const Default = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);"
+          ],
+          "description": "The default theme: change a control to start."
+        },
+        "elements-theming-theme-playground--corporate": {
+          "id": "elements-theming-theme-playground--corporate",
+          "name": "Corporate",
+          "snippet": "const Corporate = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);",
+          "template": [
+            "const Corporate = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);"
+          ],
+          "description": "Navy accent, cool grays, square-ish corners and the system font: quiet\nand businesslike."
+        },
+        "elements-theming-theme-playground--bubbly": {
+          "id": "elements-theming-theme-playground--bubbly",
+          "name": "Bubbly",
+          "snippet": "const Bubbly = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);",
+          "template": [
+            "const Bubbly = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);"
+          ],
+          "description": "Pink accent, very round corners, a rounded font and roomy spacing."
+        },
+        "elements-theming-theme-playground--editorial": {
+          "id": "elements-theming-theme-playground--editorial",
+          "name": "Editorial",
+          "snippet": "const Editorial = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);",
+          "template": [
+            "const Editorial = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);"
+          ],
+          "description": "Deep red accent, warm paper grays, a serif font, square corners and\ngenerous spacing, like a magazine. A red accent sits close to the error\ncolor, so buttons and errors look alike: fine for a demo, worth a second\nthought in an app."
+        },
+        "elements-theming-theme-playground--nature": {
+          "id": "elements-theming-theme-playground--nature",
+          "name": "Nature",
+          "snippet": "const Nature = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);",
+          "template": [
+            "const Nature = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);"
+          ],
+          "description": "Green accent with olive-tinted grays."
+        },
+        "elements-theming-theme-playground--terminal": {
+          "id": "elements-theming-theme-playground--terminal",
+          "name": "Terminal",
+          "snippet": "const Terminal = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);",
+          "template": [
+            "const Terminal = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);"
+          ],
+          "description": "Mint accent, a monospace font, no rounding and tight spacing, like a\ndeveloper tool. Try it in dark."
+        },
+        "elements-theming-theme-playground--sunset": {
+          "id": "elements-theming-theme-playground--sunset",
+          "name": "Sunset",
+          "snippet": "const Sunset = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);",
+          "template": [
+            "const Sunset = (args, context) => (\n  <Playground\n    args={args as PlaygroundArgs}\n    scheme={context.globals.colorScheme ?? \"light\"}\n  />\n);"
+          ],
+          "description": "Orange accent with warm grays and soft corners."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

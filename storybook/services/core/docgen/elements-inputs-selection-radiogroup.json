@@ -4,7 +4,7 @@
       "id": "elements-inputs-selection-radiogroup",
       "path": "./packages/atomic-elements/src/components/Inputs/RadioGroup/RadioGroup.stories.tsx",
       "name": "RadioGroup",
-      "description": "Radio groups should be used for a choice selection of 3-5 options. There may be a few cases where you can use\nthese for more than 5, but it isn't common.\n\n- For 2 choices, use a [CheckBox](/docs/inputs-choose-state-checkbox--overview) or [ToggleSwitch](/docs/inputs-choose-state-toggleswitch--overview) instead.\n- For more than 5 options, use a [Select](/docs/dropdowns-selection-select--overview) or [CustomSelect](/docs/dropdowns-selection-customselect--overview).",
+      "description": "Radio groups should be used for a choice selection of 3-5 options. There may be a few cases where you can use\nthese for more than 5, but it isn't common.\n\n- For 2 choices, use a [CheckBox](?path=/docs/elements-inputs-selection-checkbox--overview) or [ToggleSwitch](?path=/docs/elements-inputs-selection-toggleswitch--overview) instead.\n- For more than 5 options, use a [Select](?path=/docs/elements-inputs-selection-select--overview) or [CustomSelect](?path=/docs/elements-inputs-selection-customselect--overview).",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "RadioGroup",

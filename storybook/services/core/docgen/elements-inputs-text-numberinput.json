@@ -4,7 +4,7 @@
       "id": "elements-inputs-text-numberinput",
       "path": "./packages/atomic-elements/src/components/Inputs/NumberInput/NumberInput.stories.tsx",
       "name": "NumberInput",
-      "description": "Input for number values. Forwards a `ref` to the internal input element",
+      "description": "Input for number values. Forwards a `ref` to the internal input element.\n\nClearing the field calls `onChange` with `NaN`. To clear a controlled field,\nset its `value` to `NaN`.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "NumberInput",

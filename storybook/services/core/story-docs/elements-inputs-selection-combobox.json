@@ -9,7 +9,7 @@
         "elements-inputs-selection-combobox--primary": {
           "id": "elements-inputs-selection-combobox--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <ComboBox label=\"Combobox label\" menuTrigger=\"focus\">\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
+          "snippet": "const Primary = () => <ComboBox label=\"Combobox label\" menuTrigger=\"focus\">\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
           "template": [
             "const Primary = () => <ComboBox",
             {
@@ -36,13 +36,13 @@
               "text": "",
               "space": " "
             },
-            ">\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
+            ">\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
           ]
         },
         "elements-inputs-selection-combobox--floating": {
           "id": "elements-inputs-selection-combobox--floating",
           "name": "Floating",
-          "snippet": "const Floating = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  variant=\"floating\"\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
+          "snippet": "const Floating = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  variant=\"floating\"\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
           "template": [
             "const Floating = () => <ComboBox",
             {
@@ -76,13 +76,13 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
+            "\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
           ]
         },
         "elements-inputs-selection-combobox--loading": {
           "id": "elements-inputs-selection-combobox--loading",
           "name": "Loading",
-          "snippet": "const Loading = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  isLoading\n  loadingLabel=\"Loading\"\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
+          "snippet": "const Loading = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  isLoading\n  loadingLabel=\"Loading\"\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
           "template": [
             "const Loading = () => <ComboBox",
             {
@@ -123,13 +123,13 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
+            "\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
           ]
         },
         "elements-inputs-selection-combobox--prefix-icon": {
           "id": "elements-inputs-selection-combobox--prefix-icon",
           "name": "Prefix Icon",
-          "snippet": "const PrefixIcon = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  prefixIcon=\"search\"\n  icon=\"arrow_drop_down\"\n  size=\"large\"\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
+          "snippet": "const PrefixIcon = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  prefixIcon=\"search\"\n  icon=\"arrow_drop_down\"\n  size=\"large\"\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
           "template": [
             "const PrefixIcon = () => <ComboBox",
             {
@@ -177,13 +177,13 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
+            "\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
           ]
         },
         "elements-inputs-selection-combobox--scrolling-dropdown": {
           "id": "elements-inputs-selection-combobox--scrolling-dropdown",
           "name": "Scrolling Dropdown",
-          "snippet": "const ScrollingDropdown = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n  <Item key=\"4\" id=\"4\">\n    Option 4\n  </Item>\n  <Item key=\"5\" id=\"5\">\n    Option 5\n  </Item>\n  <Item key=\"6\" id=\"6\">\n    Option 6\n  </Item>\n  <Item key=\"7\" id=\"7\">\n    Option 7\n  </Item>\n  <Item key=\"8\" id=\"8\">\n    Option 8\n  </Item>\n  <Item key=\"9\" id=\"9\">\n    Option 9\n  </Item>\n  <Item key=\"10\" id=\"10\">\n    Option 10\n  </Item>\n  <Item key=\"11\" id=\"11\">\n    Option 11\n  </Item>\n  <Item key=\"12\" id=\"12\">\n    Option 12\n  </Item>\n  <Item key=\"13\" id=\"13\">\n    Option 13\n  </Item>\n  <Item key=\"14\" id=\"14\">\n    Option 14\n  </Item>\n  <Item key=\"15\" id=\"15\">\n    Option 15\n  </Item>\n  <Item key=\"16\" id=\"16\">\n    Option 16\n  </Item>\n  <Item key=\"17\" id=\"17\">\n    Option 17\n  </Item>\n  <Item key=\"18\" id=\"18\">\n    Option 18\n  </Item>\n  <Item key=\"19\" id=\"19\">\n    Option 19\n  </Item>\n  <Item key=\"20\" id=\"20\">\n    Option 20\n  </Item>\n</ComboBox>;",
+          "snippet": "const ScrollingDropdown = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n  <Item id=\"4\">\n    Option 4\n  </Item>\n  <Item id=\"5\">\n    Option 5\n  </Item>\n  <Item id=\"6\">\n    Option 6\n  </Item>\n  <Item id=\"7\">\n    Option 7\n  </Item>\n  <Item id=\"8\">\n    Option 8\n  </Item>\n  <Item id=\"9\">\n    Option 9\n  </Item>\n  <Item id=\"10\">\n    Option 10\n  </Item>\n  <Item id=\"11\">\n    Option 11\n  </Item>\n  <Item id=\"12\">\n    Option 12\n  </Item>\n  <Item id=\"13\">\n    Option 13\n  </Item>\n  <Item id=\"14\">\n    Option 14\n  </Item>\n  <Item id=\"15\">\n    Option 15\n  </Item>\n  <Item id=\"16\">\n    Option 16\n  </Item>\n  <Item id=\"17\">\n    Option 17\n  </Item>\n  <Item id=\"18\">\n    Option 18\n  </Item>\n  <Item id=\"19\">\n    Option 19\n  </Item>\n  <Item id=\"20\">\n    Option 20\n  </Item>\n</ComboBox>;",
           "template": [
             "const ScrollingDropdown = () => <ComboBox",
             {
@@ -210,7 +210,7 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n  <Item key=\"4\" id=\"4\">\n    Option 4\n  </Item>\n  <Item key=\"5\" id=\"5\">\n    Option 5\n  </Item>\n  <Item key=\"6\" id=\"6\">\n    Option 6\n  </Item>\n  <Item key=\"7\" id=\"7\">\n    Option 7\n  </Item>\n  <Item key=\"8\" id=\"8\">\n    Option 8\n  </Item>\n  <Item key=\"9\" id=\"9\">\n    Option 9\n  </Item>\n  <Item key=\"10\" id=\"10\">\n    Option 10\n  </Item>\n  <Item key=\"11\" id=\"11\">\n    Option 11\n  </Item>\n  <Item key=\"12\" id=\"12\">\n    Option 12\n  </Item>\n  <Item key=\"13\" id=\"13\">\n    Option 13\n  </Item>\n  <Item key=\"14\" id=\"14\">\n    Option 14\n  </Item>\n  <Item key=\"15\" id=\"15\">\n    Option 15\n  </Item>\n  <Item key=\"16\" id=\"16\">\n    Option 16\n  </Item>\n  <Item key=\"17\" id=\"17\">\n    Option 17\n  </Item>\n  <Item key=\"18\" id=\"18\">\n    Option 18\n  </Item>\n  <Item key=\"19\" id=\"19\">\n    Option 19\n  </Item>\n  <Item key=\"20\" id=\"20\">\n    Option 20\n  </Item>\n</ComboBox>;"
+            "\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n  <Item id=\"4\">\n    Option 4\n  </Item>\n  <Item id=\"5\">\n    Option 5\n  </Item>\n  <Item id=\"6\">\n    Option 6\n  </Item>\n  <Item id=\"7\">\n    Option 7\n  </Item>\n  <Item id=\"8\">\n    Option 8\n  </Item>\n  <Item id=\"9\">\n    Option 9\n  </Item>\n  <Item id=\"10\">\n    Option 10\n  </Item>\n  <Item id=\"11\">\n    Option 11\n  </Item>\n  <Item id=\"12\">\n    Option 12\n  </Item>\n  <Item id=\"13\">\n    Option 13\n  </Item>\n  <Item id=\"14\">\n    Option 14\n  </Item>\n  <Item id=\"15\">\n    Option 15\n  </Item>\n  <Item id=\"16\">\n    Option 16\n  </Item>\n  <Item id=\"17\">\n    Option 17\n  </Item>\n  <Item id=\"18\">\n    Option 18\n  </Item>\n  <Item id=\"19\">\n    Option 19\n  </Item>\n  <Item id=\"20\">\n    Option 20\n  </Item>\n</ComboBox>;"
           ]
         },
         "elements-inputs-selection-combobox--dynamic-collection": {
@@ -256,7 +256,7 @@
         "elements-inputs-selection-combobox--allows-custom-value": {
           "id": "elements-inputs-selection-combobox--allows-custom-value",
           "name": "Allows Custom Value",
-          "snippet": "const AllowsCustomValue = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  allowsCustomValue\n  message=\"Pick an option or type your own\"\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
+          "snippet": "const AllowsCustomValue = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  allowsCustomValue\n  message=\"Pick an option or type your own\"\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
           "template": [
             "const AllowsCustomValue = () => <ComboBox",
             {
@@ -297,13 +297,13 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
+            "\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
           ]
         },
         "elements-inputs-selection-combobox--invalid": {
           "id": "elements-inputs-selection-combobox--invalid",
           "name": "Invalid",
-          "snippet": "const Invalid = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  isInvalid\n  error=\"Please select an option\"\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
+          "snippet": "const Invalid = () => <ComboBox\n  label=\"Combobox label\"\n  menuTrigger=\"focus\"\n  isInvalid\n  error=\"Please select an option\"\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;",
           "template": [
             "const Invalid = () => <ComboBox",
             {
@@ -344,7 +344,7 @@
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item key=\"1\" id=\"1\">\n    Option 1\n  </Item>\n  <Item key=\"2\" id=\"2\">\n    Option 2\n  </Item>\n  <Item key=\"3\" id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
+            "\n>\n  <Item id=\"1\">\n    Option 1\n  </Item>\n  <Item id=\"2\">\n    Option 2\n  </Item>\n  <Item id=\"3\">\n    Option 3\n  </Item>\n</ComboBox>;"
           ]
         }
       }

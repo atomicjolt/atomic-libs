@@ -1,0 +1,14 @@
+{
+  "components": {
+    "elements-theming-light-dark": {
+      "id": "elements-theming-light-dark",
+      "path": "./packages/atomic-elements/src/docs/LightAndDark.stories.tsx",
+      "name": "Light&Dark",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\n\n./packages/atomic-elements/src/docs/LightAndDark.stories.tsx:\nimport React from \"react\";\nimport preview from \"#.storybook/preview\";\nimport { expect } from \"storybook/test\";\nimport { defaultTheme } from \"../styles/theme\";\nimport { Flex, Grid, Heading, View } from \"../components\";\nimport { SampleScreen } from \"../../../../.storybook/utils/SampleScreen\";\nimport { schemeStyle } from \"../../../../.storybook/utils/schemeStyle\";\n\nfunction SchemePanel({ scheme }: { scheme: string }) {\n  return (\n    <View\n      $p=\"5\"\n      style={schemeStyle(defaultTheme, scheme)}\n      data-testid={`${scheme}-panel`}\n    >\n      <Flex $direction=\"column\" $gap=\"4\">\n        <Heading\n          as=\"h2\"\n          $size=\"2\"\n          $transform=\"uppercase\"\n          $color=\"text-clr-secondary\"\n        >\n          {scheme}\n        </Heading>\n        <SampleScreen />\n      </Flex>\n    </View>\n  );\n}\n\nconst meta = preview.meta({\n  title: \"Theming/Light & Dark\",\n  // Shown on the Color Schemes page, not as its own sidebar entry.\n  tags: [\"!autodocs\", \"!dev\", \"!manifest\"],\n  parameters: { layout: \"fullscreen\" },\n});\n\n/**\n * The same screen in the light and dark color schemes, side by side\n * (stacked on narrow screens), to review dark mode without switching the\n * toolbar back and forth.\n */\nexport const SideBySide = meta.story({\n  render: () => (\n    <Grid $columns=\"repeat(auto-fit, minmax(420px, 1fr))\">\n      <SchemePanel scheme=\"light\" />\n      <SchemePanel scheme=\"dark\" />\n    </Grid>\n  ),\n  play: async ({ canvas }) => {\n    const light = canvas.getByTestId(\"light-panel\");\n    const dark = canvas.getByTestId(\"dark-panel\");\n    // Each panel resolves the tokens for its own scheme, whatever the\n    // toolbar is set to.\n    await expect(getComputedStyle(light).colorScheme).toBe(\"light\");\n    await expect(getComputedStyle(dark).colorScheme).toBe(\"dark\");\n    await expect(getComputedStyle(light).backgroundColor).not.toBe(\n      getComputedStyle(dark).backgroundColor\n    );\n  },\n});\n"
+      }
+    }
+  }
+}

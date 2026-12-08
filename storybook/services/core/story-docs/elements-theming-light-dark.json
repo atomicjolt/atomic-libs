@@ -1,0 +1,24 @@
+{
+  "components": {
+    "elements-theming-light-dark": {
+      "id": "elements-theming-light-dark",
+      "name": "Light&Dark",
+      "path": "./packages/atomic-elements/src/docs/LightAndDark.stories.tsx",
+      "import": "import { Flex, Grid, Heading, SampleScreen, View } from '@atomicjolt/atomic-elements';",
+      "stories": {}
+    }
+  },
+  "nonManifestStories": {
+    "elements-theming-light-dark": {
+      "elements-theming-light-dark--side-by-side": {
+        "id": "elements-theming-light-dark--side-by-side",
+        "name": "Side By Side",
+        "snippet": "const SideBySide = () => (\n  <Grid $columns=\"repeat(auto-fit, minmax(420px, 1fr))\">\n    <SchemePanel scheme=\"light\" />\n    <SchemePanel scheme=\"dark\" />\n  </Grid>\n);",
+        "template": [
+          "const SideBySide = () => (\n  <Grid $columns=\"repeat(auto-fit, minmax(420px, 1fr))\">\n    <SchemePanel scheme=\"light\" />\n    <SchemePanel scheme=\"dark\" />\n  </Grid>\n);"
+        ],
+        "description": "The same screen in the light and dark color schemes, side by side\n(stacked on narrow screens), to review dark mode without switching the\ntoolbar back and forth."
+      }
+    }
+  }
+}

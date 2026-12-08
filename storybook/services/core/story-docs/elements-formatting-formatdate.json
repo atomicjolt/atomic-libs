@@ -9,20 +9,26 @@
         "elements-formatting-formatdate--primary": {
           "id": "elements-formatting-formatdate--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <FormatDate\n  dateStyle=\"long\"\n  timeStyle=\"long\"\n  value={value == null ? value : new Date(value)}\n/>;",
+          "snippet": "const Primary = () => (\n  <FormatDate value={new Date()} dateStyle=\"long\" timeStyle=\"long\" />\n);",
           "template": [
-            "const Primary = () => <FormatDate",
+            "const Primary = () => (\n  <FormatDate",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={new Date()}",
+              "space": " "
+            },
             {
               "kind": "attr",
               "arg": "dateStyle",
-              "text": "\n  dateStyle=\"long\"",
-              "space": "\n  "
+              "text": " dateStyle=\"long\"",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "timeStyle",
-              "text": "\n  timeStyle=\"long\"",
-              "space": "\n  "
+              "text": " timeStyle=\"long\"",
+              "space": " "
             },
             {
               "kind": "attrs",
@@ -32,11 +38,11 @@
                 "dateStyle",
                 "timeStyle"
               ],
-              "separator": "\n  ",
+              "separator": " ",
               "text": "",
-              "space": "\n  "
+              "space": " "
             },
-            "\n  value={value == null ? value : new Date(value)}\n/>;"
+            " />\n);"
           ]
         }
       }
