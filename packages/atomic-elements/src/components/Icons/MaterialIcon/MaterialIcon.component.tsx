@@ -26,7 +26,11 @@ export interface MaterialIconProps extends IconComponentBase<never> {
 }
 
 /** Small Utility component for rendering out
- * material-icons with some sensible defaults */
+ * material-icons with some sensible defaults.
+ *
+ * The icon is hidden from screen readers (`aria-hidden`), so its name is never
+ * read out. When an icon is the only content of a control, give the control
+ * its own label, such as `aria-label` on an `IconButton`. */
 export const MaterialIcon = React.forwardRef<HTMLElement, MaterialIconProps>(
   function MaterialIcon(props, forwardedRef) {
     const {

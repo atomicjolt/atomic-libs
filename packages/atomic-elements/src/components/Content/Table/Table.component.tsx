@@ -17,8 +17,8 @@ import { SimpleTable } from "./components/SimpleTable";
 import { TreeGridTable } from "./components/TreeGridTable";
 
 const defaultIcons: TableColumnIcons = {
-  sortAscending: "arrow_drop_down",
-  sortDescending: "arrow_drop_up",
+  sortAscending: "arrow_drop_up",
+  sortDescending: "arrow_drop_down",
   sortNeutral: "swap_vert",
   searchOpen: "search",
   searchClose: "close",

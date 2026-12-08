@@ -79,13 +79,13 @@ export const Primary = meta.story({
   },
   render: (args) => (
     <Menu {...args}>
-      <Item key="1" onAction={() => alert("Item 1")}>
+      <Item id="1" onAction={() => alert("Item 1")}>
         Item 1
       </Item>
-      <Item key="2" onAction={() => alert("Item 2")}>
+      <Item id="2" onAction={() => alert("Item 2")}>
         Item 2
       </Item>
-      <Item key="3" onAction={() => alert("Item 3")}>
+      <Item id="3" onAction={() => alert("Item 3")}>
         Item 3
       </Item>
     </Menu>
@@ -99,18 +99,18 @@ export const WithSections = meta.story({
   render: (args) => (
     <Menu {...args}>
       <Section key="section1" title="Section 1">
-        <Item key="1" onAction={() => alert("Item 1")}>
+        <Item id="1" onAction={() => alert("Item 1")}>
           First Item in Section 1
         </Item>
-        <Item key="2" onAction={() => alert("Item 2")}>
+        <Item id="2" onAction={() => alert("Item 2")}>
           Second Item in Section 1
         </Item>
       </Section>
       <Section key="section2" title="Section 2">
-        <Item key="3" onAction={() => alert("Item 3")}>
+        <Item id="3" onAction={() => alert("Item 3")}>
           First Item in Section 2
         </Item>
-        <Item key="4" onAction={() => alert("Item 4")}>
+        <Item id="4" onAction={() => alert("Item 4")}>
           Second Item in Section 2
         </Item>
       </Section>

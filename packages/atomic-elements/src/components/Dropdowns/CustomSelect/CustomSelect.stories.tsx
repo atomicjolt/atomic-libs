@@ -143,19 +143,19 @@ export const WithCustomContent = meta.story({
   },
   render: (args) => (
     <CustomSelect {...args}>
-      <Item key="1" textValue="Home">
+      <Item id="1" textValue="Home">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="home" />
           Home
         </Flex>
       </Item>
-      <Item key="2" textValue="Settings">
+      <Item id="2" textValue="Settings">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="settings" />
           Settings
         </Flex>
       </Item>
-      <Item key="3" textValue="Profile">
+      <Item id="3" textValue="Profile">
         <Flex $gap="4px" $align="center">
           <MaterialIcon icon="account_circle" />
           Profile
