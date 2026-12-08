@@ -1,6 +1,6 @@
 {
   "name": "@atomicjolt/lti-types",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "type": "commonjs",
   "description": "LTI Typescript definitions.",
   "main": "dist/index.js",

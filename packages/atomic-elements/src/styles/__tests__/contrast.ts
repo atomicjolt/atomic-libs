@@ -55,6 +55,8 @@ export const CONTRAST_PAIRS: { fg: string; bg: string; min: 4.5 | 3 }[] = [
   { fg: "text-clr", bg: "background-clr", min: 4.5 },
   { fg: "text-clr", bg: "background-clr-raised", min: 4.5 },
   { fg: "text-clr", bg: "background-clr-subtle", min: 4.5 },
+  { fg: "text-clr", bg: "background-clr-raised-subtle", min: 4.5 },
+  { fg: "text-clr-secondary", bg: "background-clr-raised-subtle", min: 4.5 },
   { fg: "text-clr-secondary", bg: "background-clr", min: 4.5 },
   { fg: "text-clr-secondary", bg: "background-clr-subtle", min: 4.5 },
   { fg: "text-clr-on-accent", bg: "accent-clr-fill", min: 4.5 },

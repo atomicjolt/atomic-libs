@@ -9,6 +9,7 @@ import {
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { Flex } from "@components/Layout/Flex";
 import { button } from "@styles/theme/component";
+import { expect, fn } from "storybook/test";
 
 export const meta = preview.meta({
   title: "Actions/Button",
@@ -126,6 +127,11 @@ export const Primary = meta.story({
   args: {
     children: "Primary",
     variant: "primary",
+    onPress: fn(),
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Primary" }));
+    await expect(args.onPress).toHaveBeenCalled();
   },
 });
 

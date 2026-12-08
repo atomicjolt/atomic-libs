@@ -80,7 +80,7 @@ zones:
    `"custom_domain": true`: it makes wrangler create the DNS record itself, outside Terraform.
 3. Give the API token the zone permissions above, for that zone.
 4. Update the MCP URL in the docs: the root `README.md`, `docs/docs/Storybook.mdx` and
-   `packages/atomic-elements/docs/Installation.mdx`.
+   `packages/atomic-elements/src/docs/Installation.mdx`.
 
 Note: Cloudflare only allows handlers as exports of the entry module (`src/index.ts`). Put helpers in
 other modules.

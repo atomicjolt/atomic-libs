@@ -46,6 +46,10 @@ setDisplayName(NavbarRoot, "Navbar");
  * A horizontal bar for page-level navigation. Lay it out with
  * `Navbar.Section`s, and use `Navbar.BackButton`, `Navbar.Title` and
  * `Navbar.Subtitle` inside them.
+ *
+ * `Navbar.BackButton` is an `IconButton` with an `arrow_back` icon and the
+ * label "Back". It doesn't navigate by itself: pass `onPress` (or `href`) to
+ * go back, and `aria-label` to translate or reword its label.
  */
 export const Navbar = NavbarRoot as typeof NavbarRoot & {
   BackButton: typeof NavbarBackButton;

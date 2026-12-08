@@ -8,6 +8,11 @@ import { Tabs } from ".";
 const meta = preview.meta({
   title: "Navigation/Tabs",
   component: Tabs,
+  subcomponents: {
+    "Tabs.List": Tabs.List,
+    "Tabs.Tab": Tabs.Tab,
+    "Tabs.Panel": Tabs.Panel,
+  },
   // Each story renders its own children.
   args: {
     children: undefined,

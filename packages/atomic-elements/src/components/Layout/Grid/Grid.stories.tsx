@@ -3,6 +3,7 @@ import { Grid } from ".";
 import { LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { SpacingSteps } from "@styles/spacing";
 import { View } from "../View";
+import { Text } from "../../Typography/Text";
 
 const meta = preview.meta({
   title: "Layout/Grid",
@@ -111,5 +112,31 @@ export const Primary = meta.story({
     $gap: "3",
     $rows: "repeat(3, 64px)",
     $width: "auto",
+  },
+});
+
+/**
+ * A page layout: a header across the top, then a sidebar and the main
+ * content. `$columns` and `$rows` take track sizes, and the header spans every
+ * column with `$gridColumn="1 / -1"`.
+ */
+export const PageLayout = meta.story({
+  render: (args) => (
+    <Grid {...args}>
+      <View $gridColumn="1 / -1" $p="3" $bg="accent-clr-subtle">
+        <Text $size="3">Header</Text>
+      </View>
+      <View $p="3" $bg="background-clr-subtle">
+        <Text $size="3">Sidebar</Text>
+      </View>
+      <View $p="3" $bg="background-clr-subtle">
+        <Text $size="3">Main content</Text>
+      </View>
+    </Grid>
+  ),
+  args: {
+    $columns: "200px 1fr",
+    $rows: "auto 240px",
+    $gap: "3",
   },
 });

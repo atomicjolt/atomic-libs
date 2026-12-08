@@ -10,7 +10,15 @@ export interface GroupProps extends FlexProps {
   isMerged?: boolean;
 }
 
-/** Component used to logically and visually group a set of components together */
+/**
+ * Lays its children out in a row (it takes `Flex` props) and gives them
+ * `role="group"`, so give it an `aria-label` when the group needs a name.
+ * With `isMerged`, it joins them into one control, such as an input with a
+ * button attached.
+ *
+ * Inside a field, `Group` is how you attach a button to an input; see the
+ * [Fields introduction](?path=/docs/elements-guides-fields--overview#inputs-with-buttons).
+ */
 export function Group(props: GroupProps) {
   const {
     children,

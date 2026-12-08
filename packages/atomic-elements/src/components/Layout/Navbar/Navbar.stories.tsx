@@ -8,6 +8,12 @@ import { Navbar } from ".";
 const meta = preview.meta({
   title: "Navigation/Navbar",
   component: Navbar,
+  subcomponents: {
+    "Navbar.Section": Navbar.Section,
+    "Navbar.BackButton": Navbar.BackButton,
+    "Navbar.Title": Navbar.Title,
+    "Navbar.Subtitle": Navbar.Subtitle,
+  },
   argTypes: {
     ...RenderPropsArgTypes,
     ...LayoutArgTypes,

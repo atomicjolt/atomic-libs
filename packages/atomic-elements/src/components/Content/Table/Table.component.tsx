@@ -17,8 +17,8 @@ import { SimpleTable } from "./components/SimpleTable";
 import { TreeGridTable } from "./components/TreeGridTable";
 
 const defaultIcons: TableColumnIcons = {
-  sortAscending: "arrow_drop_down",
-  sortDescending: "arrow_drop_up",
+  sortAscending: "arrow_drop_up",
+  sortDescending: "arrow_drop_down",
   sortNeutral: "swap_vert",
   searchOpen: "search",
   searchClose: "close",
@@ -31,6 +31,16 @@ const defaultIcons: TableColumnIcons = {
  * - Column Searching
  * - Row & Cell Actions
  * - Row Selection
+ *
+ * Sorting: `sortDescriptor` / `onSortChange` take a `SortDescriptor`
+ * (`{ column, direction }`), exported from the package. Selection: see
+ * [Collections](?path=/docs/elements-guides-collections--overview#selecting-several-items)
+ * for the `Selection` value, which can be `"all"`.
+ *
+ * Loading: while a table's rows load, set `isLoading` on `Table.Body`. It keeps
+ * your header (with its sorting and selection column) and draws placeholder
+ * rows. `Table.Skeleton` stands in for a whole table, for when you have nothing
+ * of it to render yet.
  *
  * @example
  * ```jsx

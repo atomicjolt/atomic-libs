@@ -1,5 +1,6 @@
 import preview from "#.storybook/preview";
 import { useRef, useState } from "react";
+import { expect, screen } from "storybook/test";
 import { PlacementArgType } from "@sb/helpers";
 import { popover } from "@styles/theme/component";
 import { MenuTrigger } from "../../Dropdowns/Menu/MenuTrigger";
@@ -8,6 +9,7 @@ import { OverlayTrigger } from "../OverlayTrigger";
 import { Menu } from "../../Dropdowns/Menu";
 import { Button } from "../../Buttons/Button";
 import { Item } from "@components/Collection";
+import { Card } from "@components/Content/Card";
 import { Flex } from "@components/Layout/Flex";
 import { Text } from "@components/Typography/Text";
 import { ToggleSwitch } from "@components/Inputs/ToggleSwitch";
@@ -124,6 +126,51 @@ export const MatchTriggerWidth = meta.story({
       </Popover>
     </OverlayTrigger>
   ),
+});
+
+/** For a structured surface, leave out the `variant` and make a
+ * `<Card variant="raised">` the popover's child: the card draws the
+ * background, border and shadow, and its header, panels and footer lay out
+ * the content. */
+export const WithCard = meta.story({
+  render: function PopoverWithCard(args) {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+      <OverlayTrigger isOpen={isOpen} onOpenChange={setIsOpen}>
+        <Button variant="secondary">Notification settings</Button>
+        <Popover {...args} style={{ width: "320px" }}>
+          <Card variant="raised">
+            <Card.Header>
+              <Card.Title>Notifications</Card.Title>
+            </Card.Header>
+            <Card.Panel>
+              <Flex $direction="column" $gap="3">
+                <ToggleSwitch defaultSelected>
+                  Email me about comments
+                </ToggleSwitch>
+                <ToggleSwitch>Email me weekly summaries</ToggleSwitch>
+              </Flex>
+            </Card.Panel>
+            <Card.Footer>
+              <Button variant="secondary" onPress={() => setIsOpen(false)}>
+                Cancel
+              </Button>
+              <Button onPress={() => setIsOpen(false)}>Save</Button>
+            </Card.Footer>
+          </Card>
+        </Popover>
+      </OverlayTrigger>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Notification settings" })
+    );
+    // The popover renders in a portal, outside the story's canvas.
+    await expect(await screen.findByText("Notifications")).toBeVisible();
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    await expect(screen.queryByText("Notifications")).not.toBeInTheDocument();
+  },
 });
 
 /** Menus, selects and date pickers open in a `Popover` too. Their trigger

@@ -97,59 +97,64 @@ export const TabsWrapper = styled.div`
     }
   }
 
+  /* The whole component is a Card surface, with the tabs across its top */
   &.aje-tabs--card {
-    --tab-radius: var(--card-radius);
-    --tab-bg-clr: var(--card-bg-clr);
-    --tab-padding-vert: var(--card-padding);
-    --tab-padding-hori: var(--card-padding);
-    --tab-radius: var(--card-radius);
-    --tab-text-clr: var(--card-text-clr);
+    --tab-text-clr: var(--text-clr-secondary);
+
+    background-color: var(--card-bg-clr);
+    color: var(--card-text-clr);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+
+    ${StyledTabList} {
+      margin-bottom: 0;
+      padding: 0 var(--card-padding);
+      border-bottom: var(--card-border);
+    }
+
+    ${TabLinksWrapper} {
+      gap: var(--space-1);
+    }
 
     ${TabContentWrapper} {
-      border-top: 0px solid transparent;
-      padding: var(--tab-padding-vert) var(--tab-padding-hori);
-      border-radius: 0 var(--tab-radius) var(--tab-radius) var(--tab-radius);
+      background-color: transparent;
+      border-top: none;
+      padding: var(--card-padding);
+      border-radius: 0 0 var(--card-radius) var(--card-radius);
     }
 
     ${TabLink} {
       ${mixins.Bold}
-      border: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 4.4rem;
+      padding: 0 var(--space-3);
       font-size: 1.6rem;
       color: var(--tab-text-clr);
       background: none;
-      min-height: 4rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: var(--tab-radius) var(--tab-radius) 0 0;
-      display: inline-flex;
-      align-items: center;
-      transition: background-color 100ms ease;
-
-      &[aria-selected="true"] {
-        background-color: var(--background-clr-subtle);
-        color: $text;
-
-        &:hover {
-          background-color: var(--background-clr-subtle);
-        }
-
-        &::after {
-          display: none;
-        }
-      }
+      border: none;
+      border-radius: 0;
+      /* Underline, drawn inside so it sits on the divider below the tabs */
+      box-shadow: inset 0 -2px 0 transparent;
+      transition:
+        color 100ms ease,
+        box-shadow 100ms ease;
 
       &:hover {
-        background-color: var(--background-clr-hover);
-        color: $text;
-        cursor: pointer;
+        color: var(--text-clr);
+        box-shadow: inset 0 -2px 0 var(--border-clr);
+      }
+
+      &[aria-selected="true"] {
+        color: var(--text-clr);
+        box-shadow: inset 0 -2px 0 var(--accent-clr);
       }
 
       &[aria-disabled="true"] {
         color: var(--text-clr-disabled);
+        box-shadow: none;
         cursor: not-allowed;
-
-        &:hover {
-          background-color: transparent;
-        }
       }
     }
   }

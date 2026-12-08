@@ -1,5 +1,18 @@
 # @atomicjolt/lti-client
 
+## 2.7.2
+
+### Patch Changes
+
+- f23afd5: Publish only what the package needs: it no longer ships tests, test mocks or stale build output (`dist/packages`, `dist/src`).
+
+  The build now clears its output directory first, so output left over from an earlier build can't be published.
+
+- 8e5c595: Package metadata fixes from publint.
+
+  - Declare `engines.node: ">=20.19.0"`. That is the first Node 20 release that can `require()` ESM-only packages.
+  - Declare `"type": "commonjs"` explicitly.
+
 ## 2.7.1
 
 ### Patch Changes

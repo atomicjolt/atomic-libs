@@ -11,6 +11,10 @@ export type {
 
 /** A button component that can be used to trigger actions or events
  *
+ * `isLoading` shows a spinner and gives the button the loading label, but it
+ * still responds to presses. To stop repeat presses while an action runs, also
+ * pass `isDisabled`.
+ *
  * @example <Button onPress={() => alert("Hello, world!")}>Click me</Button>
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(

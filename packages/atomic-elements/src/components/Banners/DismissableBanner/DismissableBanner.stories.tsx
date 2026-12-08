@@ -1,6 +1,5 @@
 import preview from "#.storybook/preview";
-import React from "react";
-import { DismissableBanner, ErrorBanner, WarningBanner } from ".";
+import { DismissableBanner } from ".";
 import { banner } from "@styles/theme/component";
 import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
@@ -33,16 +32,32 @@ export const Info = meta.story({
   },
 });
 
-export const Error = meta.story({
-  render: (props) => <ErrorBanner {...props} />,
+export const Success = meta.story({
   args: {
-    children: "Something went wrong",
+    children: "Course published",
+    variant: "success",
+    icon: "check_circle",
+    onDismiss: fn(),
   },
 });
 
 export const Warning = meta.story({
-  render: (props) => <WarningBanner {...props} />,
+  args: {
+    children: "Your session expires in 5 minutes",
+    variant: "warning",
+    icon: "warning",
+    onDismiss: fn(),
+  },
+});
+
+/** For errors and warnings, `ErrorBanner` and `WarningBanner` set the variant
+ * and icon for you. */
+export const ErrorState = meta.story({
+  name: "Error",
   args: {
     children: "Something went wrong",
+    variant: "error",
+    icon: "error",
+    onDismiss: fn(),
   },
 });

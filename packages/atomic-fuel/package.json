@@ -1,6 +1,6 @@
 {
   "name": "@atomicjolt/atomic-fuel",
-  "version": "7.0.5",
+  "version": "7.0.6",
   "type": "commonjs",
   "description": "Atomic Jolt's front-end library code",
   "scripts": {

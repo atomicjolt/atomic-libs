@@ -1,0 +1,154 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Button, TextInput } from "@atomicjolt/atomic-elements";
+import { Example } from "../../../../../.storybook/utils/Example";
+
+<Meta title="Theming/Variants" />
+
+# Variants
+
+Many components take a `variant` prop that picks a preset style or layout. There are two kinds:
+
+- **Visual variants** change only the CSS. They're implemented with CSS custom properties, so you
+  can restyle them or add your own without touching the library.
+- **Structural variants** change the component's markup, such as a floating label. They're built
+  into the component and can't be added from outside.
+
+## Visual variants
+
+`Button` (and `IconButton`) has these built-in visual variants:
+
+<Example>
+  <Example.Rendered
+    style={{
+      display: "flex",
+      gap: "10px",
+      flexWrap: "wrap",
+    }}
+  >
+    <Button variant="primary">primary</Button>
+    <Button variant="secondary">secondary</Button>
+    <Button variant="success">success</Button>
+    <Button variant="error">error</Button>
+    <Button variant="border">border</Button>
+    <Button variant="link">link</Button>
+    <Button variant="ghost">ghost</Button>
+    <Button variant="content">content</Button>
+    <Button variant="inverted">inverted</Button>
+  </Example.Rendered>
+  <Example.Code>
+    ```tsx
+    <Button variant="primary">primary</Button>
+    <Button variant="secondary">secondary</Button>
+    <Button variant="success">success</Button>
+    <Button variant="error">error</Button>
+    <Button variant="border">border</Button>
+    <Button variant="link">link</Button>
+    <Button variant="ghost">ghost</Button>
+    <Button variant="content">content</Button>
+    <Button variant="inverted">inverted</Button>
+    ```
+  </Example.Code>
+</Example>
+
+`primary` is the default. A variant adds a class to the component's root element,
+`aje-<component>--<variant>` (for buttons, `aje-btn--primary`), and that class sets the
+component's tokens:
+
+```css
+/* The library's primary variant, simplified */
+.aje-btn--primary {
+  --btn-text-clr: var(--text-clr-on-accent);
+  --btn-bg-clr: var(--accent-clr-fill);
+  --btn-hover-text-clr: var(--btn-text-clr);
+  --btn-hover-bg-clr: var(--accent-clr-fill-hover);
+}
+```
+
+Each component's tokens are listed under **CSS variables** on its
+page (for example [Button](?path=/docs/elements-actions-button--overview)).
+
+### Adding a visual variant
+
+`variant` accepts any string, so a new variant is just CSS for a new class:
+
+```css
+.aje-btn--purple {
+  --btn-bg-clr: purple;
+  --btn-text-clr: white;
+  --btn-hover-bg-clr: rgb(179, 13, 179);
+  --btn-hover-text-clr: white;
+}
+```
+
+<Example>
+  <Example.Rendered
+    style={{
+      "--btn-bg-clr": "purple",
+      "--btn-text-clr": "white",
+      "--btn-hover-bg-clr": "rgb(179, 13, 179)",
+      "--btn-hover-text-clr": "white",
+    }}
+  >
+    <Button variant="purple">purple!</Button>
+  </Example.Rendered>
+  <Example.Code>
+    ```tsx
+    <Button variant="purple">purple!</Button>
+    ```
+  </Example.Code>
+</Example>
+
+Use tokens rather than fixed colors where you can (`var(--success-clr-fill)` rather than `green`),
+so the variant follows the theme and works in the dark [color scheme](?path=/docs/elements-theming-color-schemes--overview).
+
+### Changing a built-in variant
+
+Override the same class. Component styles live in a [CSS layer](?path=/docs/elements-theming-css-layers--overview), so a plain rule
+in your own stylesheet wins without any extra specificity:
+
+```css
+.aje-btn--primary {
+  --btn-bg-clr: hsl(220, 70%, 40%);
+  --btn-hover-bg-clr: hsl(220, 70%, 32%);
+}
+```
+
+To change it everywhere, prefer changing the tokens the variant reads instead (here
+`accent-clr-fill` and `accent-clr-fill-hover`) in your [theme](?path=/docs/elements-theming-introduction--overview); that also
+updates every other component that uses them.
+
+> **Note**
+>
+> If you turned layering off with `layerName={null}`, the library's selectors are more specific than
+> a single class, and you'll need a more specific selector (for example `.my-app .aje-btn--primary`)
+> to override them.
+
+## Structural variants
+
+Structural variants change the markup. For example, the input components have a `floating`
+variant, where the label sits inside the input and moves up when it has a value:
+
+<Example>
+  <Example.Rendered>
+    <TextInput variant="default" label="Default variant" size="full" />
+    <br />
+    <TextInput variant="floating" label="Floating variant" size="full" />
+  </Example.Rendered>
+  <Example.Code>
+    ```tsx
+    <TextInput variant="default" label="Default variant" />
+    <TextInput variant="floating" label="Floating variant" />
+    ```
+  </Example.Code>
+</Example>
+
+These components support `variant="floating"`:
+
+- `TextInput`
+- `NumberInput`
+- `CustomSelect`
+- `ComboBox`
+- `MultiSelect`
+
+For a layout that no variant provides, build the field yourself with the
+[composition API](?path=/docs/elements-guides-fields--overview#props-or-composition).

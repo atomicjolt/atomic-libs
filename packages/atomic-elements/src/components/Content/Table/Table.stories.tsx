@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { useState } from "react";
-import { fn } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import { Table } from ".";
 import { SortDescriptor } from "react-stately";
 import { SearchDescriptor } from "../../../types";
@@ -9,6 +9,8 @@ import { Flex } from "../../Layout/Flex";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon, Pagination, Text } from "@components/index";
 import { MultiSelectionArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { IconButton } from "@components/Buttons/IconButton";
+import { useDragAndDrop } from "@components/DragAndDrop/useDragAndDrop";
 
 // Row ids used by the stories, so the selection controls have real keys.
 const rowKeys = ["charizard", "blastoise", "venusaur", "pikachu"];
@@ -18,9 +20,11 @@ const meta = preview.meta({
   title: "Content/Table/Table",
   component: Table,
   subcomponents: {
+    "Table.Header": Table.Header,
     "Table.Column": Table.Column,
     "Table.Body": Table.Body,
     "Table.Row": Table.Row,
+    "Table.Cell": Table.Cell,
     "Table.Bottom": Table.Bottom,
   },
   parameters: {
@@ -690,5 +694,92 @@ export const UpperCaseColumnHeaders = meta.story({
   ),
   args: {
     "aria-label": "Pokemon",
+  },
+});
+
+const reorderableRows = [
+  { id: "charizard", name: "Charizard", type: "Fire, Flying" },
+  { id: "blastoise", name: "Blastoise", type: "Water" },
+  { id: "venusaur", name: "Venusaur", type: "Grass, Poison" },
+  { id: "pikachu", name: "Pikachu", type: "Electric" },
+];
+
+/** Rows reorder by dragging them, or with the keyboard: focus a row, press
+ * → to reach its drag button, press Enter, Tab to a place and press Enter
+ * again. */
+export const ReorderableRows = meta.story({
+  render: function ReorderableRowsStory(args) {
+    const [rows, setRows] = useState(reorderableRows);
+    const { dragAndDropHooks } = useDragAndDrop({
+      getItems: (keys) =>
+        [...keys].map((key) => ({ "text/plain": String(key) })),
+      onReorder: (event) => {
+        setRows((current) => {
+          // Find the boundary in the original rows, since the target can be
+          // one of the dragged rows (dropping right next to itself)
+          const index = current.findIndex((row) => row.id === event.target.key);
+          const boundary =
+            event.target.dropPosition === "before" ? index : index + 1;
+          const isDragged = (row: { id: string }) => event.keys.has(row.id);
+          const dragged = current.filter(isDragged);
+          const rest = current.filter((row) => !isDragged(row));
+          const at = current
+            .slice(0, boundary)
+            .filter((row) => !isDragged(row)).length;
+          return [...rest.slice(0, at), ...dragged, ...rest.slice(at)];
+        });
+      },
+    });
+
+    return (
+      <Table {...args} aria-label="Reorderable Pokémon" dragAndDropHooks={dragAndDropHooks}>
+        <Table.Header>
+          <Table.Column id="drag" width={56} aria-label="Order">
+            {""}
+          </Table.Column>
+          <Table.Column id="name" isRowHeader>
+            Name
+          </Table.Column>
+          <Table.Column id="type">Type</Table.Column>
+        </Table.Header>
+        <Table.Body items={rows}>
+          {(row) => (
+            <Table.Row id={row.id}>
+              <Table.Cell>
+                <IconButton slot="drag" icon="drag_indicator" aria-label={`Drag ${row.name}`} />
+              </Table.Cell>
+              <Table.Cell>{row.name}</Table.Cell>
+              <Table.Cell>{row.type}</Table.Cell>
+            </Table.Row>
+          )}
+        </Table.Body>
+      </Table>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const rowNames = () =>
+      canvas.getAllByRole("rowheader").map((cell) => cell.textContent);
+
+    canvas.getByRole("row", { name: /Charizard/ }).focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(
+      canvas.getByRole("button", { name: "Drag Charizard" })
+    ).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+
+    const target = await canvas.findByRole("button", {
+      name: "Insert between Blastoise and Venusaur",
+    });
+    target.focus();
+    await userEvent.keyboard("{Enter}");
+
+    await waitFor(() =>
+      expect(rowNames()).toEqual([
+        "Blastoise",
+        "Charizard",
+        "Venusaur",
+        "Pikachu",
+      ])
+    );
   },
 });

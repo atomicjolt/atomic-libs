@@ -69,11 +69,41 @@ export const StyledTable = styled.table`
 export const StyledRow = styled.tr`
   background-color: var(--table-bg-clr);
 
+  &[data-dragging] {
+    opacity: 0.5;
+  }
+
+  &[data-drop-target] {
+    outline: 2px solid var(--accent-clr);
+    outline-offset: -2px;
+  }
+
   &[data-selected] {
     --table-bg-clr: var(--background-clr-subtle);
   }
 
   &[data-focus-visible] {
+  }
+`;
+
+export const StyledDropIndicatorRow = styled.tr`
+  height: 0;
+
+  td {
+    padding: 0;
+    height: 0;
+    border: none;
+    position: relative;
+  }
+
+  &[data-drop-target] td::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    height: 2px;
+    background-color: var(--accent-clr);
+    z-index: 2;
   }
 `;
 
@@ -195,7 +225,12 @@ export const SearchInput = styled(Input)``;
 
 // TABLE BODY
 
-export const StyledTBody = styled.tbody``;
+export const StyledTBody = styled.tbody`
+  &[data-drop-target] {
+    outline: 2px solid var(--accent-clr);
+    outline-offset: -2px;
+  }
+`;
 
 export const RowHeader = styled.th`
   border: solid var(--table-border-clr);

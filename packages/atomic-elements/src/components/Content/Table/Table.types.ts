@@ -18,6 +18,7 @@ import {
   SuggestStrings,
 } from "../../../types";
 import { TableCollection } from "./TableCollection";
+import type { DragAndDropHooks } from "../../DragAndDrop/useDragAndDrop";
 
 export interface LoadingProps {
   /** Whether the table is in a loading state
@@ -25,7 +26,7 @@ export interface LoadingProps {
    */
   isLoading?: boolean;
   /** Label announced to screen readers while loading
-   * @default "Loading" (translated)
+   * @default "Loading"
    */
   loadingLabel?: string;
   /** The number of rows to render when loading
@@ -101,7 +102,7 @@ export interface TableProps<T>
 
   /** Icon set used for sorting and searching. Icons you pass are merged
    * over the defaults.
-   * @default { sortAscending: "arrow_drop_down", sortDescending: "arrow_drop_up", sortNeutral: "swap_vert", searchOpen: "search", searchClose: "close" }
+   * @default { sortAscending: "arrow_drop_up", sortDescending: "arrow_drop_down", sortNeutral: "swap_vert", searchOpen: "search", searchClose: "close" }
    */
   icons?: Partial<TableColumnIcons>;
 
@@ -111,6 +112,13 @@ export interface TableProps<T>
    * @default "selected"
    */
   sortVisibility?: "always" | "selected";
+
+  /** The hooks returned by `useDragAndDrop`, to let users drag rows, such as
+   * to reorder them. Each draggable row needs a
+   * `<IconButton slot="drag" icon="drag_indicator" />` in one of its cells,
+   * so keyboard and screen reader users can drag it too.
+   */
+  dragAndDropHooks?: DragAndDropHooks;
 }
 
 export interface TableStateExtensions {

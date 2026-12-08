@@ -7,6 +7,7 @@ import { Item, MaterialIcon, Section } from "../../";
 const meta = preview.meta({
   title: "Actions/Menus/IconMenu",
   component: IconMenu,
+  subcomponents: { Item, Section },
   parameters: {
     layout: "centered",
     cssprops: { dropdown, menu, button },
@@ -110,11 +111,11 @@ export const WithSections = meta.story({
   },
   render: (args) => (
     <IconMenu {...args}>
-      <Item key="item1">Item 1</Item>
-      <Item key="item2">Item 2</Item>
+      <Item id="item1">Item 1</Item>
+      <Item id="item2">Item 2</Item>
       <Section key="section">
-        <Item key="item3">Item 3</Item>
-        <Item key="item4">Item 4</Item>
+        <Item id="item3">Item 3</Item>
+        <Item id="item4">Item 4</Item>
       </Section>
     </IconMenu>
   ),
@@ -126,15 +127,15 @@ export const WithIcons = meta.story({
   },
   render: (args) => (
     <IconMenu {...args}>
-      <Item key="item1">
+      <Item id="item1">
         <MaterialIcon icon="edit" />
         Edit
       </Item>
-      <Item key="item2">
+      <Item id="item2">
         <MaterialIcon icon="delete" />
         Delete
       </Item>
-      <Item key="item3">
+      <Item id="item3">
         <MaterialIcon icon="archive" />
         Archive
       </Item>

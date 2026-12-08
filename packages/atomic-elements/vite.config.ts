@@ -101,7 +101,7 @@ export default defineConfig({
     dts({
       tsconfigPath: "./tsconfig.build.json",
       entryRoot: "src",
-      outDir: typesDirs,
+      outDirs: typesDirs,
       // Rewrite the path aliases (`@components/...`) to relative imports.
       pathsToAliases: true,
       // The plugin only logs type errors; fail the build on them, as the

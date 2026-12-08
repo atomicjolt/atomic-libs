@@ -1,0 +1,13 @@
+{
+  // Type-checks the repo's Node scripts (run with tsx, which resolves like a
+  // bundler). Some import atomic-elements source, whose relative imports
+  // have no extensions, so "nodenext" from the root tsconfig can't be used.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["./*.ts"]
+}

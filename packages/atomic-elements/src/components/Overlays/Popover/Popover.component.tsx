@@ -49,6 +49,9 @@ export interface PopoverProps
  * For content of your own, use `variant="popup"`: a padded surface with a
  * border and shadow. Without a variant it has no visual style of its own.
  * Menus, selects and date pickers style it through their own variants.
+ *
+ * For a structured surface with a header, panels and actions, leave out the
+ * variant and make a `<Card variant="raised">` its child.
  */
 export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
   (props: PopoverProps, ref) => {

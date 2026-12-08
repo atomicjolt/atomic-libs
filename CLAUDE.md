@@ -35,6 +35,14 @@ npm run storybook:dev
 
 # Start documentation development server
 npm run docs:start
+
+# Regenerate the token tables and icon names in Storybook's MDX
+# (runs before storybook:dev and storybook:build; CI checks it's current)
+npm run storybook:generate
+
+# Regenerate the icon name types (MaterialIcons, MaterialSymbols) from
+# Google's official lists, then the Icon Names docs page
+npm run icons:update
 ```
 
 ### Version Management (Changesets)
