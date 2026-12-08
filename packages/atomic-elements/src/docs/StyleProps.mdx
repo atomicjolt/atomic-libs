@@ -1,0 +1,152 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as StylePropsStories from "./StyleProps.stories";
+
+<Meta of={StylePropsStories} />
+
+# Style Props
+
+Props that start with `$` set CSS directly on a component: `<View $p="4" $bg="background-clr-subtle">`.
+Use them for layout and one-off styling instead of writing a styled component or a class.
+
+Values are either a **theme step or token**, which follows the theme and color scheme, or **any
+CSS value**, used as-is:
+
+- **Spacing** props (`$p`, `$mt`, `$gap`, …) take a step `0`–`9` for `var(--space-<step>)`, or a
+  length such as `"10px"`.
+- **Color** props (`$color`, `$bg`) take a color token name such as `"text-clr-secondary"`, or
+  any CSS color.
+- **Type scale** props (`$size`, `$lineHeight`, `$letterSpacing`) take a step `1`–`9`, or any
+  CSS value.
+- Everything else takes plain CSS values.
+
+The steps and tokens are listed on the
+[Design Tokens](?path=/docs/elements-foundations-design-tokens--overview) page.
+
+## Which components take which props
+
+| Component | Layout | Display | Background | Flex / Grid container | Typography | Text color |
+| --- | :-: | :-: | :-: | :-: | :-: | :-: |
+| `View`, `Card` | ✓ | ✓ | ✓ | | | |
+| `Flex`, `Group`, `Navbar` | ✓ | | | Flex | | |
+| `Grid` | ✓ | | | Grid | | |
+| `Modal` | ✓ | | | | | |
+| `Text`, `Heading` | Margin, size | | | | ✓ | ✓ |
+| `Link` | Margin | | | | ✓ | ✓ |
+| `Strong`, `Em` | Margin | | | | | ✓ |
+| `List` / `List.Item` | Margin / padding | | | | | |
+
+Each component's page lists the exact props it takes, under **Style props**.
+
+## Spacing
+
+<Canvas of={StylePropsStories.Spacing} />
+
+| Prop | CSS |
+| --- | --- |
+| `$p`, `$m` | `padding`, `margin` |
+| `$px`, `$mx` | left and right |
+| `$py`, `$my` | top and bottom |
+| `$pt` `$pr` `$pb` `$pl` | `padding-top`, `-right`, `-bottom`, `-left` |
+| `$mt` `$mr` `$mb` `$ml` | `margin-top`, `-right`, `-bottom`, `-left` |
+
+A side-specific prop wins over the axis prop: `$py="2" $pt="5"` gives step 5 on top and step 2 on
+the bottom.
+
+## Colors
+
+<Canvas of={StylePropsStories.Colors} />
+
+| Prop | CSS |
+| --- | --- |
+| `$color` | `color` |
+| `$bg` | `background` |
+
+Use semantic color tokens (`text-clr`, `background-clr-subtle`, `error-clr-subtle-text`, …)
+rather than palette shades, so the colors follow dark mode.
+
+## Sizing
+
+<Canvas of={StylePropsStories.Sizing} />
+
+| Prop | CSS |
+| --- | --- |
+| `$width`, `$minWidth`, `$maxWidth` | `width`, `min-width`, `max-width` |
+| `$height`, `$minHeight`, `$maxHeight` | `height`, `min-height`, `max-height` |
+
+## Position and overflow
+
+| Prop | CSS |
+| --- | --- |
+| `$position` | `position`: `static`, `relative`, `absolute`, `fixed`, `sticky` |
+| `$top`, `$right`, `$bottom`, `$left` | the matching inset |
+| `$overflow`, `$overflowX`, `$overflowY` | `overflow`: `visible`, `hidden`, `scroll`, `clip`, `auto` |
+| `$display` (View, Card) | `display`: `block`, `inline`, `inline-block`, `none` |
+
+## Typography
+
+<Canvas of={StylePropsStories.Typography} />
+
+| Prop | CSS |
+| --- | --- |
+| `$size` | A step `1`–`9` sets `font-size`, `line-height` and `letter-spacing` together. Any other value sets only `font-size`. |
+| `$lineHeight`, `$letterSpacing` | A step or CSS value. Overrides the one `$size` set. |
+| `$weight` | `font-weight`: `light`, `regular`, `medium`, `bold` (from the theme's font weights) |
+| `$align` | `text-align`: `left`, `center`, `right`, `justify` |
+| `$wrap` | `nowrap` keeps text on one line; `pretty` and `balanced` set `text-wrap` |
+| `$truncate` | One line, cut off with an ellipsis |
+| `$clamp` | Show at most this many lines (`1`–`10`) |
+| `$transform` | `text-transform`, e.g. `uppercase` |
+| `$decoration` | `text-decoration`, e.g. `underline` |
+
+## Flex layout
+
+<Canvas of={StylePropsStories.FlexLayout} />
+
+On `Flex`, `Group` and `Navbar`:
+
+| Prop | CSS |
+| --- | --- |
+| `$direction` | `flex-direction`: `row`, `column`, and their `-reverse` forms |
+| `$align` | `align-items`: `start`, `end`, `center`, `baseline`, `stretch` |
+| `$justify` | `justify-content`: `start`, `end`, `center`, `space-between`, `space-around`, `space-evenly` |
+| `$wrap` | `flex-wrap`: `nowrap`, `wrap`, `wrap-reverse` |
+| `$gap`, `$gapX`, `$gapY` | `gap`, `column-gap`, `row-gap`: a spacing step or length |
+| `$display` | `flex` (default), `inline-flex`, `none` |
+
+On any component with layout props, as a child of a flex container:
+
+| Prop | CSS |
+| --- | --- |
+| `$flexGrow`, `$flexShrink`, `$flexBasis` | `flex-grow`, `flex-shrink`, `flex-basis` |
+| `$flexAlign` | `align-self` |
+| `$flexOrder` | `order` |
+
+## Grid layout
+
+<Canvas of={StylePropsStories.GridLayout} />
+
+On `Grid`:
+
+| Prop | CSS |
+| --- | --- |
+| `$columns` | A count `1`–`9` gives that many equal columns; anything else is a `grid-template-columns` value |
+| `$rows` | `grid-template-rows` |
+| `$areas` | `grid-template-areas` |
+| `$flow` | `grid-auto-flow`: `row`, `column`, `dense`, `row-dense`, `column-dense` |
+| `$align`, `$justify` | `align-items`, `justify-content` |
+| `$gap`, `$gapX`, `$gapY` | `gap`, `column-gap`, `row-gap`: a spacing step or length |
+| `$display` | `grid` (default), `inline-grid`, `none` |
+
+On any component with layout props, as a child of a grid: `$gridArea`, `$gridRow`,
+`$gridRowStart`, `$gridRowEnd`, `$gridColumn`, `$gridColumnStart`, `$gridColumnEnd`.
+
+## On other components
+
+<Canvas of={StylePropsStories.OnACard} />
+
+## When to use something else
+
+Style props suit layout and small tweaks. For anything that has states (hover, focus, selected)
+or is reused across the app, write CSS against the component's class names and
+[CSS variables](?path=/docs/elements-foundations-design-tokens--overview), or set the component
+tokens in your theme.

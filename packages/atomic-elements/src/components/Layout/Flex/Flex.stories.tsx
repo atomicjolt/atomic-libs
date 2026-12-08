@@ -1,6 +1,9 @@
 import preview from "#.storybook/preview";
 import { Flex } from ".";
 import { View } from "@components/Layout/View";
+import { Button } from "@components/Buttons/Button";
+import { Heading } from "@components/Typography/Heading";
+import { Text } from "@components/Typography/Text";
 import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
@@ -103,5 +106,51 @@ export const FlexWrap = meta.story({
     $gap: "16px",
     $wrap: "wrap",
     $maxWidth: "250px",
+  },
+});
+
+/** A toolbar: a title on one side and actions on the other. */
+export const Toolbar = meta.story({
+  render: (args) => (
+    <Flex {...args}>
+      <Heading as="h2" $size="5">
+        Assignments
+      </Heading>
+      <Flex $gap="2">
+        <Button variant="secondary">Import</Button>
+        <Button>New assignment</Button>
+      </Flex>
+    </Flex>
+  ),
+  args: {
+    $align: "center",
+    $justify: "space-between",
+    $gap: "3",
+  },
+});
+
+/**
+ * A fixed-width sidebar beside content that takes the rest of the row. The
+ * flex-item props go on the children: `$flexBasis` and `$flexShrink="0"` keep
+ * the sidebar's width, and `$flexGrow="1"` lets the content fill the space.
+ */
+export const Sidebar = meta.story({
+  render: (args) => (
+    <Flex {...args}>
+      <View
+        $flexBasis="200px"
+        $flexShrink="0"
+        $p="3"
+        $bg="background-clr-subtle"
+      >
+        <Text $size="3">Sidebar</Text>
+      </View>
+      <View $flexGrow="1" $p="3" $bg="accent-clr-subtle">
+        <Text $size="3">Main content</Text>
+      </View>
+    </Flex>
+  ),
+  args: {
+    $gap: "3",
   },
 });

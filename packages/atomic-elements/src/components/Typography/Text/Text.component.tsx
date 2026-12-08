@@ -19,7 +19,10 @@ export interface TextProps
   as?: "div" | "span" | "p" | "label";
 }
 
-/** Displays text with the typography styles. Renders a `span` by default. */
+/** Displays text with the typography styles. Renders a `span` by default.
+ *
+ * Other HTML attributes, such as `id`, `role` and `aria-*`, are passed to the
+ * element. */
 export const Text = forwardRef<
   HTMLDivElement | HTMLSpanElement | HTMLParagraphElement | HTMLLabelElement,
   TextProps

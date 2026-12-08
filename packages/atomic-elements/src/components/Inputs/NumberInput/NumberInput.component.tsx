@@ -14,7 +14,10 @@ export interface NumberInputProps
     FieldInputProps,
     HasVariant<"default" | "floating"> {}
 
-/** Input for number values. Forwards a `ref` to the internal input element */
+/** Input for number values. Forwards a `ref` to the internal input element.
+ *
+ * Clearing the field calls `onChange` with `NaN`. To clear a controlled field,
+ * set its `value` to `NaN`. */
 export const NumberInput = React.forwardRef(
   (props: NumberInputProps, ref: React.Ref<HTMLInputElement>) => {
     const {

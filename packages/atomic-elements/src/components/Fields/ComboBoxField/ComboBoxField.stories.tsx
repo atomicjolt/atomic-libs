@@ -57,11 +57,11 @@ export const Primary = meta.story({
       <ErrorMessage>Error</ErrorMessage>
       <Popover>
         <ListBox>
-          <Item key="item1">Item 1</Item>
-          <Item key="item2">Item 2</Item>
-          <Item key="item3">Item 3</Item>
-          <Item key="item4">Item 4</Item>
-          <Item key="item5">Item 5</Item>
+          <Item id="item1">Item 1</Item>
+          <Item id="item2">Item 2</Item>
+          <Item id="item3">Item 3</Item>
+          <Item id="item4">Item 4</Item>
+          <Item id="item5">Item 5</Item>
         </ListBox>
       </Popover>
     </ComboBoxField>
@@ -84,11 +84,11 @@ export const WithTriggerButton = meta.story({
       </ComboInput>
       <Popover>
         <ListBox>
-          <Item key="item1">Item 1</Item>
-          <Item key="item2">Item 2</Item>
-          <Item key="item3">Item 3</Item>
-          <Item key="item4">Item 4</Item>
-          <Item key="item5">Item 5</Item>
+          <Item id="item1">Item 1</Item>
+          <Item id="item2">Item 2</Item>
+          <Item id="item3">Item 3</Item>
+          <Item id="item4">Item 4</Item>
+          <Item id="item5">Item 5</Item>
         </ListBox>
       </Popover>
     </ComboBoxField>

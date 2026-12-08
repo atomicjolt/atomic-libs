@@ -1,0 +1,288 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Theming/Introduction" />
+
+# Theming
+
+Every color, font, size and spacing value in Atomic Elements is a **token**: a named value that
+`ElementsProvider` writes to the page as a CSS custom property. `accent-clr` becomes
+`--accent-clr`, `space-3` becomes `--space-3`, and so on. Components read these variables, so
+changing a token restyles every component that uses it.
+
+You can change tokens in two ways:
+
+- **In a theme**, with `createTheme`. Use this for app-wide branding.
+- **In CSS**, by setting the custom property. Use this for one-off overrides, or to restyle a
+  single area of the page.
+
+## Creating a theme
+
+`createTheme` takes:
+
+| Option | Description |
+| --- | --- |
+| `base` | A theme to extend. Pass `defaultTheme` to keep every token you don't override. |
+| `variables` | Tokens shared by every color scheme: palette shades, spacing, fonts, sizes, component tokens. |
+| `colorSchemes` | Per-scheme tokens, keyed by scheme name (`light`, `dark`, or your own). Semantic color tokens go here. See [Color Schemes](?path=/docs/elements-theming-color-schemes--overview). |
+
+```ts title="src/theme.ts"
+import { createTheme, defaultTheme } from "@atomicjolt/atomic-elements";
+
+export const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    "font-family": '"Inter", sans-serif',
+    radius: "8px",
+  },
+  colorSchemes: {
+    light: {
+      variables: { "background-clr": "hsl(40, 30%, 98%)" },
+    },
+    dark: {
+      variables: { "background-clr": "hsl(220, 15%, 10%)" },
+    },
+  },
+});
+```
+
+To change the brand color, swap the primary palette rather than setting `accent-clr` per scheme;
+see [Which layer to override](#which-layer-to-override).
+
+> **Always pass `base: defaultTheme`**
+>
+> Without a `base`, the theme contains only the tokens you list and components lose the rest of
+> their styles.
+
+## Using the theme
+
+Pass the theme to `ElementsProvider`:
+
+```tsx
+import { ElementsProvider } from "@atomicjolt/atomic-elements";
+import { theme } from "./theme";
+
+function App() {
+  return (
+    <ElementsProvider theme={theme} applyDefaultStyles>
+      {/* Your application */}
+    </ElementsProvider>
+  );
+}
+```
+
+Create the theme once, at module level, rather than inside a component, so it isn't rebuilt on
+every render.
+
+## Using tokens in your own CSS
+
+Every token is available as a CSS variable, so your own styles can follow the theme and the
+active color scheme:
+
+```css
+.course-card {
+  background-color: var(--background-clr-raised);
+  color: var(--text-clr);
+  border: var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-md);
+}
+```
+
+Components' [style props](?path=/docs/elements-foundations-style-props--overview) accept token names directly:
+`<View $bg="background-clr-subtle" $p="4" />`.
+
+The library doesn't mind how your CSS reaches the page: a plain stylesheet, CSS modules,
+styled-components or any other approach works. Give a component a `className` and style it like
+any other element. Your rules win over the library's without extra specificity, because its styles
+sit in a [CSS layer](?path=/docs/elements-theming-css-layers--overview).
+
+Style props have one value at every screen size. For a layout that changes with the viewport, such
+as a grid that goes from four columns to one, use media or container queries in your own CSS:
+
+```css
+.stat-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1024px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}
+```
+
+## Overriding tokens with CSS
+
+Because tokens are plain custom properties, you can set them in CSS instead of in a theme. Your
+CSS wins over the theme's without any extra specificity, because the theme's variables are
+written inside the library's [CSS layer](?path=/docs/elements-theming-css-layers--overview):
+
+```css
+/* Restyle every primary button in the admin area */
+.admin-area {
+  --accent-clr-fill: hsl(0, 0%, 20%);
+  --accent-clr-fill-hover: hsl(0, 0%, 10%);
+}
+```
+
+Setting a color token on `:root` in your own CSS also works, but it applies in every color scheme,
+dark included. For per-scheme values, use `colorSchemes` in the theme, or scope the rule with
+`[data-color-scheme="dark"]`.
+
+## Referencing other tokens
+
+A token value can refer to another token with `{token-name}`. It's written out as
+`var(--token-name)`, so it follows the other token as it changes, including across color schemes:
+
+```ts
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    // Buttons get rounder corners than the rest of the UI
+    "btn-border-radius": "{space-3}",
+    // With a fallback, used if the referenced token isn't defined
+    "card-padding": "{space-5:24px}",
+  },
+});
+```
+
+`createTheme` throws if a reference points to a token that doesn't exist and has no fallback.
+The `variableAlias("radius")` helper builds the same `{radius}` string with type checking on the
+name.
+
+## Color tokens
+
+Tokens come in layers: the **palette** (raw color scales), **foundations** (borders, fonts, type
+scale, spacing, sizes), **semantic colors** (what a color is _for_, mapped per color scheme) and
+**component tokens** (one component's knobs). Each layer references only the ones before it, so
+changing a token changes everything built on it. [Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#how-the-layers-fit-together)
+explains the layers and lists every token with its value.
+
+### Which layer to override
+
+| Goal | Override |
+| --- | --- |
+| Rebrand the accent color in both light and dark | The `primary100`…`primary900` palette shades, in shared `variables`. Both schemes pick shades from this scale, so one change covers both. |
+| Change what a color is used for (e.g. a darker page background) | Semantic tokens, under each scheme in `colorSchemes`. |
+| Restyle one component | Its component tokens (e.g. `btn-border-radius`), in `variables` or in CSS. |
+
+Semantic color tokens belong to a color scheme, so set them under `colorSchemes.light` (and
+`colorSchemes.dark` if you support it). Setting one in shared `variables` has no effect. See
+[Overriding colors](?path=/docs/elements-theming-color-schemes--overview#overriding-colors).
+
+```ts
+// Rebrand: swap the primary scale. Light and dark follow automatically.
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    primary100: "hsl(262, 90%, 95%)",
+    primary200: "hsl(262, 85%, 88%)",
+    primary300: "hsl(262, 80%, 78%)",
+    primary400: "hsl(262, 75%, 66%)",
+    primary500: "hsl(262, 70%, 56%)",
+    primary600: "hsl(262, 65%, 48%)",
+    primary700: "hsl(262, 60%, 42%)",
+    primary800: "hsl(262, 60%, 34%)",
+    primary900: "hsl(262, 60%, 26%)",
+  },
+});
+```
+
+Check contrast after changing the palette: in the light scheme `accent-clr` is `primary700`
+(text and links on a light background); in the dark scheme it is `primary400`.
+
+### Using semantic colors
+
+Use semantic colors for anything colored, so it follows the color scheme. Every one is listed on
+[Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#semantic-colors), with its light and dark values. A few that are easy to mix
+up:
+
+- `accent-clr` is for accent text, links and icons. `accent-clr-fill` is for solid backgrounds
+  behind `text-clr-on-accent` (primary buttons, selected items, checked controls). The same goes
+  for the status `-clr` and `-clr-fill` tokens.
+- `text-clr-on-accent` is for text and icons on accent or solid status fills.
+- `text-clr-inverted` is only for content on `background-clr-inverted` (tooltips).
+
+Some older names are deprecated: they still work, and overriding them still reaches components,
+but they will be removed in the next major version. [Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#deprecated-colors) lists
+each with its replacement.
+
+## Customizing foundations
+
+Foundation tokens are shared by every color scheme, so set them in `variables`. Their default
+values are on [Design Tokens](?path=/docs/elements-foundations-design-tokens--overview#foundations).
+
+### Spacing
+
+Spacing style props (`$p`, `$gap`, ...) and `var(--space-N)` read the `space-0`…`space-9` scale.
+Steps 1 to 4 go up in 4px increments for tight UI spacing (inside controls, between related
+items); steps 5 to 9 grow faster, for spacing between sections.
+
+```ts
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    // A roomier layout: widen the larger steps
+    "space-5": "32px",
+    "space-6": "48px",
+    "space-7": "64px",
+    "space-8": "80px",
+    "space-9": "96px",
+  },
+});
+```
+
+Most component padding is set by component tokens instead (for example `btn-padding-horiz`), so
+changing the scale doesn't resize buttons or inputs.
+
+### Type scale
+
+`$size` on `Text` and `Heading` picks a step from 1 to 9 of the type scale, which sets the font
+size, line height and letter spacing together. Each step is three tokens, `font-size-N`,
+`line-height-N` and `letter-spacing-N`:
+
+```ts
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    "font-size-1": "13px",
+    "line-height-1": "18px",
+    "letter-spacing-1": "0em",
+    // ...
+  },
+});
+```
+
+### Font family and weights
+
+The default text font is [Lato](https://fonts.google.com/specimen/Lato), and icons use
+[Material Icons](https://fonts.google.com/icons). Your app has to load both; see
+[Installation](?path=/docs/elements-installation--overview#2-load-the-fonts).
+
+The font family and the four weights `$weight` maps to are tokens. By default they use the
+weights Lato has: light is 300, regular 400, and bold 700. Lato has no 500, so medium is also
+400. If you switch to a font with a medium weight, set it too. Token values are strings:
+
+```ts
+const theme = createTheme({
+  base: defaultTheme,
+  variables: {
+    "font-family": '"Inter", Arial, sans-serif',
+    "font-weight-light": "300",
+    "font-weight-regular": "400",
+    "font-weight-medium": "500",
+    "font-weight-bold": "700",
+  },
+});
+```
+
+### Borders and sizes
+
+`radius`, `border-width`, `border` (a composite of width, style and `border-clr`) and `outline`
+set the library's borders and focus outlines. `size-{sm,md,lg,full}-{x,y}` are the widths and
+heights behind components' `size` prop.

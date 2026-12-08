@@ -26,7 +26,7 @@ export interface LoadingProps {
    */
   isLoading?: boolean;
   /** Label announced to screen readers while loading
-   * @default "Loading" (translated)
+   * @default "Loading"
    */
   loadingLabel?: string;
   /** The number of rows to render when loading
@@ -102,7 +102,7 @@ export interface TableProps<T>
 
   /** Icon set used for sorting and searching. Icons you pass are merged
    * over the defaults.
-   * @default { sortAscending: "arrow_drop_down", sortDescending: "arrow_drop_up", sortNeutral: "swap_vert", searchOpen: "search", searchClose: "close" }
+   * @default { sortAscending: "arrow_drop_up", sortDescending: "arrow_drop_down", sortNeutral: "swap_vert", searchOpen: "search", searchClose: "close" }
    */
   icons?: Partial<TableColumnIcons>;
 

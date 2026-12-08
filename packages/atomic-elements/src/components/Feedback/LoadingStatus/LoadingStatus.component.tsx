@@ -31,7 +31,7 @@ export interface LoadingStatusProps<T> {
 
   /** Label announced to screen readers while loading.
    * Only used when `renderLoading` is a component, not an element.
-   * @default the ambient `Loading` label, or "Loading" (translated)
+   * @default the ambient `Loading` label, or "Loading"
    */
   readonly loadingLabel?: string;
 

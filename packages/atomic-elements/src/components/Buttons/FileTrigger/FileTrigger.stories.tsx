@@ -1,11 +1,8 @@
 import preview from "#.storybook/preview";
-import type { CSSProperties } from "react";
 import { fn } from "storybook/test";
-import { action } from "storybook/actions";
 import { FileTrigger } from ".";
 import { Button } from "../Button";
 import { DropZone } from "@components/DragAndDrop/DropZone";
-import { FileDropItem } from "@react-aria/dnd";
 
 const meta = preview.meta({
   title: "Actions/FileTrigger",
@@ -34,42 +31,40 @@ export const AllowMultipleFiles = meta.story({
   },
 });
 
-const dropZoneStyle = (isDropTarget: boolean): CSSProperties => ({
-  width: "200px",
-  height: "200px",
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  border: isDropTarget ? "2px dashed black" : "2px dashed transparent",
-  backgroundColor: isDropTarget ? "rgba(0,0,0,0.1)" : "transparent",
-  padding: "1rem",
-  borderRadius: "8px",
-  textAlign: "center",
-});
-
-const logFiles = action("handleFiles");
-
 export const WithDragAndDrop = meta.story({
   render: (args) => {
     // Dropped and selected files go through the same handler.
-    const handleFiles = (files: File[]) => logFiles(files);
+    const handleFiles = (files: File[]) => {
+      // Upload or store the files
+    };
 
     return (
       <DropZone
         onDrop={async (e) => {
-          const items = e.items.filter(
-            (item) => item.kind === "file"
-          ) as FileDropItem[];
-          handleFiles(await Promise.all(items.map((item) => item.getFile())));
+          const files = await Promise.all(
+            e.items.flatMap((item) =>
+              item.kind === "file" ? [item.getFile()] : []
+            )
+          );
+          handleFiles(files);
         }}
       >
         {({ isDropTarget }) => (
-          <div style={dropZoneStyle(isDropTarget)}>
+          <div
+            style={{
+              padding: "var(--space-6)",
+              border: "2px dashed var(--border-clr-strong)",
+              borderRadius: "var(--radius)",
+              backgroundColor: isDropTarget
+                ? "var(--background-clr-subtle)"
+                : "transparent",
+            }}
+          >
             <FileTrigger
               {...args}
               onSelect={(files) => {
                 args.onSelect?.(files);
-                handleFiles(Array.from(files));
+                handleFiles(Array.from(files ?? []));
               }}
             />
           </div>
@@ -79,35 +74,7 @@ export const WithDragAndDrop = meta.story({
   },
   args: {
     ...Primary.input.args,
-    children: <Button>Drop Files Here</Button>,
-  },
-  parameters: {
-    docs: {
-      source: {
-        code: `
-const handleFiles = (files: File[]) => {
-  // Upload or store the files
-};
-
-<DropZone
-  onDrop={async (e) => {
-    const items = e.items.filter(
-      (item) => item.kind === "file"
-    ) as FileDropItem[];
-    handleFiles(await Promise.all(items.map((item) => item.getFile())));
-  }}
->
-  {({ isDropTarget }) => (
-    <div style={{ border: isDropTarget ? "2px dashed black" : "2px dashed transparent" }}>
-      <FileTrigger onSelect={(files) => handleFiles(Array.from(files))}>
-        <Button>Drop Files Here</Button>
-      </FileTrigger>
-    </div>
-  )}
-</DropZone>
-`,
-      },
-    },
+    children: <Button>Choose or drop files</Button>,
   },
 });
 

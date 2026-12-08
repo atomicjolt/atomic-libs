@@ -12,6 +12,7 @@ import { Section, Item } from "@components/Collection";
 const meta = preview.meta({
   title: "Inputs/Selection/ListBox",
   component: ListBox,
+  subcomponents: { Item, Section },
   parameters: {
     cssprops: { listbox },
   },
@@ -52,16 +53,16 @@ export const Primary = meta.story({
   },
   render: (args) => (
     <ListBox {...args}>
-      <Item key="1" id="news">
+      <Item id="news">
         News
       </Item>
-      <Item key="2" id="travel">
+      <Item id="travel">
         Travel
       </Item>
-      <Item key="3" id="gaming">
+      <Item id="gaming">
         Gaming
       </Item>
-      <Item key="4" id="shopping">
+      <Item id="shopping">
         Shopping
       </Item>
     </ListBox>
@@ -83,16 +84,16 @@ export const WithSections = meta.story({
   },
   render: (args) => (
     <ListBox {...args}>
-      <Item key="1" id="news">
+      <Item id="news">
         News
       </Item>
-      <Item key="2" id="travel">
+      <Item id="travel">
         Travel
       </Item>
-      <Item key="3" id="gaming">
+      <Item id="gaming">
         Gaming
       </Item>
-      <Item key="4" id="shopping">
+      <Item id="shopping">
         Shopping
       </Item>
       <Section title="Section Title">

@@ -33,7 +33,12 @@ export interface DatePickerProps<T extends DateValue>
   calendarSize?: Size;
 }
 
-/** DatePicker is a combination of a `<DateInput/>` component and a dropdown `<Calendar />` component. */
+/** DatePicker is a combination of a `<DateInput/>` component and a dropdown `<Calendar />` component.
+ *
+ * Its value is a date from the `@internationalized/date` library: a
+ * `CalendarDate`, or a date and time with a time `granularity`. Add that
+ * library to your app to create and read values; see
+ * [Localization](?path=/docs/elements-guides-localization--overview#date-values). */
 export function DatePicker<T extends DateValue>(props: DatePickerProps<T>) {
   const state = useDatePickerState(props);
   const ref = useRef(null);

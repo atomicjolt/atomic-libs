@@ -20,9 +20,11 @@ const meta = preview.meta({
   title: "Content/Table/Table",
   component: Table,
   subcomponents: {
+    "Table.Header": Table.Header,
     "Table.Column": Table.Column,
     "Table.Body": Table.Body,
     "Table.Row": Table.Row,
+    "Table.Cell": Table.Cell,
     "Table.Bottom": Table.Bottom,
   },
   parameters: {

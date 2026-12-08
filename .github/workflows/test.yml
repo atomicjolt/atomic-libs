@@ -78,5 +78,10 @@ jobs:
       - name: Build
         run: npm run build --workspaces
 
+      # Token tables and icon names in Storybook's MDX are generated from the
+      # source, so agents reading the MDX (Storybook MCP) see the same data.
+      - name: Check generated Storybook docs are current
+        run: npm run storybook:generate -- --check
+
       - name: Build docs
         run: npm run docs:build
