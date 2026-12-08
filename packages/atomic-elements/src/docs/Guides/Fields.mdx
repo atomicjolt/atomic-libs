@@ -333,8 +333,29 @@ description.
 ## Building forms
 
 Atomic Elements components are form _controls_: they don't track form state or run validation
-rules across fields. For that, use [`@atomicjolt/forms`](https://atomicjolt.github.io/atomic-libs/forms), which connects these components
-to [react-hook-form](https://react-hook-form.com/):
+rules across fields. For a simple form, put them in a native `<form>` and give the main button
+`type="submit"`. Pressing Enter in a field then submits it, and each control's `name` is submitted
+with its value:
+
+```tsx
+<form
+  onSubmit={(e) => {
+    e.preventDefault();
+    save(new FormData(e.currentTarget));
+  }}
+>
+  <TextInput name="title" label="Title" isRequired />
+  <NumberInput name="points" label="Points" minValue={0} />
+  <Button type="submit">Save</Button>
+</form>
+```
+
+In a modal, wrap `Modal.Body` and `Modal.Footer` in the `<form>`; see
+[Modal's With Form story](?path=/story/elements-overlays-modals-modal--with-form).
+
+For more complex forms, with validation rules, errors across fields, or values that depend on each
+other, use [`@atomicjolt/forms`](https://atomicjolt.github.io/atomic-libs/forms), which connects these
+components to [react-hook-form](https://react-hook-form.com/):
 
 ```tsx
 import { Form } from "@atomicjolt/forms";

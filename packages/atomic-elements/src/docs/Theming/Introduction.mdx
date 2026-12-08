@@ -92,6 +92,30 @@ active color scheme:
 Components' [style props](?path=/docs/elements-foundations-style-props--overview) accept token names directly:
 `<View $bg="background-clr-subtle" $p="4" />`.
 
+The library doesn't mind how your CSS reaches the page: a plain stylesheet, CSS modules,
+styled-components or any other approach works. Give a component a `className` and style it like
+any other element. Your rules win over the library's without extra specificity, because its styles
+sit in a [CSS layer](?path=/docs/elements-theming-css-layers--overview).
+
+Style props have one value at every screen size. For a layout that changes with the viewport, such
+as a grid that goes from four columns to one, use media or container queries in your own CSS:
+
+```css
+.stat-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1024px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}
+```
+
 ## Overriding tokens with CSS
 
 Because tokens are plain custom properties, you can set them in CSS instead of in a theme. Your
@@ -238,7 +262,7 @@ const theme = createTheme({
 
 The default text font is [Lato](https://fonts.google.com/specimen/Lato), and icons use
 [Material Icons](https://fonts.google.com/icons). Your app has to load both; see
-[Installation](https://atomicjolt.github.io/atomic-libs/elements/Installation#2-load-the-fonts).
+[Installation](?path=/docs/elements-installation--overview#2-load-the-fonts).
 
 The font family and the four weights `$weight` maps to are tokens. By default they use the
 weights Lato has: light is 300, regular 400, and bold 700. Lato has no 500, so medium is also

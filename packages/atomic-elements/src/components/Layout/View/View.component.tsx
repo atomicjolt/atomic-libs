@@ -23,6 +23,9 @@ export interface ViewProps
  * out children in a row, column or grid, use `Flex` or `Grid`.
  *
  * See [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.
+ *
+ * Other HTML attributes, such as `id`, `role` and `aria-*`, are passed to the
+ * element.
  */
 export const View = forwardRef<HTMLDivElement, ViewProps>(function View(
   props,

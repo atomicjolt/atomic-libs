@@ -8,6 +8,7 @@ import { dropdown, listbox } from "@styles/theme/component";
 const meta = preview.meta({
   title: "Inputs/Selection/MultiSelect",
   component: MultiSelect,
+  subcomponents: { Item },
   parameters: {
     layout: "centered",
     cssprops: { dropdown, listbox },

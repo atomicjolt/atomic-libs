@@ -32,6 +32,16 @@ const defaultIcons: TableColumnIcons = {
  * - Row & Cell Actions
  * - Row Selection
  *
+ * Sorting: `sortDescriptor` / `onSortChange` take a `SortDescriptor`
+ * (`{ column, direction }`), exported from the package. Selection: see
+ * [Collections](?path=/docs/elements-guides-collections--overview#selecting-several-items)
+ * for the `Selection` value, which can be `"all"`.
+ *
+ * Loading: while a table's rows load, set `isLoading` on `Table.Body`. It keeps
+ * your header (with its sorting and selection column) and draws placeholder
+ * rows. `Table.Skeleton` stands in for a whole table, for when you have nothing
+ * of it to render yet.
+ *
  * @example
  * ```jsx
  * <Table>

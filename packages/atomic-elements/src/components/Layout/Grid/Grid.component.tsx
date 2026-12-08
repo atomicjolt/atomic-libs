@@ -23,6 +23,9 @@ export interface GridProps
  * `$gridArea`, and their `-Start` / `-End` forms) on that child.
  *
  * See [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.
+ *
+ * Other HTML attributes, such as `id`, `role` and `aria-*`, are passed to the
+ * element.
  */
 export const Grid = forwardRef<HTMLDivElement, GridProps>(function Grid(
   props,

@@ -31,6 +31,9 @@ export interface ModalProps extends BaseModalProps {
  * `OverlayTrigger` with the element that opens it. Escape closes it; clicking
  * outside it doesn't.
  *
+ * For a form, wrap `Modal.Body` and `Modal.Footer` in a `<form>` and give the
+ * submit button `type="submit"` (see the With Form story).
+ *
  * For confirmations and errors, `ConfirmationModal` and `ErrorModal` are
  * ready-made versions.
  */

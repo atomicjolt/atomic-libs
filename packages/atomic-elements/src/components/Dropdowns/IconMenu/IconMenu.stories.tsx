@@ -7,6 +7,7 @@ import { Item, MaterialIcon, Section } from "../../";
 const meta = preview.meta({
   title: "Actions/Menus/IconMenu",
   component: IconMenu,
+  subcomponents: { Item, Section },
   parameters: {
     layout: "centered",
     cssprops: { dropdown, menu, button },

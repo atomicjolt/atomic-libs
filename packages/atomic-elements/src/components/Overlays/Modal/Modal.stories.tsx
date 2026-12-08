@@ -1,5 +1,6 @@
 import preview from "#.storybook/preview";
 import { useState } from "react";
+import { expect, screen, waitFor } from "storybook/test";
 import { Modal } from ".";
 import { IconButton } from "../../Buttons/IconButton";
 import { Button } from "../../Buttons/Button";
@@ -108,7 +109,12 @@ export const WithOverlayTrigger = meta.story({
             <>
               <Modal.Header>
                 <Modal.Title>Modal Title</Modal.Title>
-                <IconButton icon="close" variant="ghost" onPress={close} />
+                <IconButton
+                  icon="close"
+                  variant="ghost"
+                  aria-label="Close"
+                  onPress={close}
+                />
               </Modal.Header>
               <Modal.Body>
                 <Text $size="3">Modal Body</Text>
@@ -139,7 +145,7 @@ export const WithOverlayTrigger = meta.story({
       <>
         <Modal.Header>
           <Modal.Title>Modal Title</Modal.Title>
-          <IconButton icon="close" variant="ghost" onPress={close} />
+          <IconButton icon="close" variant="ghost" aria-label="Close" onPress={close} />
         </Modal.Header>
         <Modal.Body>
           <Text $size="3">Modal Body</Text>
@@ -221,9 +227,14 @@ const [isOpen, setIsOpen] = useState(false);
   },
 });
 
-/** A form in a modal. When it opens, focus moves into the modal (here, to the
- * first field), and stays inside it until the modal closes. Then it returns to
- * the button that opened it. */
+/** A form in a modal. Wrap `Modal.Body` and `Modal.Footer` in a `<form>` and
+ * give the main button `type="submit"`, so pressing Enter in a field submits
+ * it. For validation across fields, use
+ * [`@atomicjolt/forms`](?path=/docs/forms-introduction--overview).
+ *
+ * When the modal opens, focus moves into it (here, to the first field), and
+ * stays inside it until the modal closes. Then it returns to the button that
+ * opened it. */
 export const WithForm = meta.story({
   render: (args) => (
     <OverlayTrigger>
@@ -240,30 +251,52 @@ export const WithForm = meta.story({
                 onPress={close}
               />
             </Modal.Header>
-            <Modal.Body>
-              <Flex $direction="column" $gap="3">
-                <TextInput label="Name" defaultValue="Ada Lovelace" autoFocus />
-                <TextInput
-                  label="Email"
-                  type="email"
-                  defaultValue="ada@example.com"
-                />
-                <TextAreaInput label="Bio" />
-              </Flex>
-            </Modal.Body>
-            <Modal.Footer>
-              <Button variant="secondary" onPress={close}>
-                Cancel
-              </Button>
-              <Button variant="primary" onPress={close}>
-                Save
-              </Button>
-            </Modal.Footer>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                // Save the form's values, then close
+                close();
+              }}
+            >
+              <Modal.Body>
+                <Flex $direction="column" $gap="3">
+                  <TextInput
+                    label="Name"
+                    defaultValue="Ada Lovelace"
+                    autoFocus
+                  />
+                  <TextInput
+                    label="Email"
+                    type="email"
+                    defaultValue="ada@example.com"
+                  />
+                  <TextAreaInput label="Bio" />
+                </Flex>
+              </Modal.Body>
+              <Modal.Footer>
+                <Button variant="secondary" onPress={close}>
+                  Cancel
+                </Button>
+                <Button variant="primary" type="submit">
+                  Save
+                </Button>
+              </Modal.Footer>
+            </form>
           </>
         )}
       </Modal>
     </OverlayTrigger>
   ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Edit profile" }));
+    // The modal renders in a portal, outside the story's canvas.
+    const name = await screen.findByRole("textbox", { name: "Name" });
+    // Enter in a field submits the form, which closes the modal.
+    await userEvent.type(name, "{Enter}");
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+    );
+  },
   parameters: {
     docs: {
       story: { height: "520px" },
@@ -279,17 +312,25 @@ export const WithForm = meta.story({
           <Modal.Title>Edit profile</Modal.Title>
           <IconButton icon="close" variant="ghost" aria-label="Close" onPress={close} />
         </Modal.Header>
-        <Modal.Body>
-          <Flex $direction="column" $gap="3">
-            <TextInput label="Name" defaultValue="Ada Lovelace" autoFocus />
-            <TextInput label="Email" type="email" defaultValue="ada@example.com" />
-            <TextAreaInput label="Bio" />
-          </Flex>
-        </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onPress={close}>Cancel</Button>
-          <Button variant="primary" onPress={close}>Save</Button>
-        </Modal.Footer>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            // Save the form's values, then close
+            close();
+          }}
+        >
+          <Modal.Body>
+            <Flex $direction="column" $gap="3">
+              <TextInput label="Name" defaultValue="Ada Lovelace" autoFocus />
+              <TextInput label="Email" type="email" defaultValue="ada@example.com" />
+              <TextAreaInput label="Bio" />
+            </Flex>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="secondary" onPress={close}>Cancel</Button>
+            <Button variant="primary" type="submit">Save</Button>
+          </Modal.Footer>
+        </form>
       </>
     )}
   </Modal>

@@ -64,6 +64,39 @@ const [student, setStudent] = useState<Key | null>("sam");
 Components that allow several selections, such as `MultiSelect`, use `selectedKeys` /
 `onSelectionChange` with a set of ids instead. Menus call `onAction(id)` when an item is chosen.
 
+### Selecting several items
+
+`ListBox`, `Table` and other components with `selectionMode="multiple"` take `selectedKeys` and
+call `onSelectionChange` with a `Selection`: either a `Set` of ids, or the string `"all"` when the
+user selects everything (with a table's select-all checkbox, or Ctrl/Cmd+A). `"all"` means every
+item in the collection you passed, so if you filter the items first, it's every item that's
+showing:
+
+```tsx
+import { useState } from "react";
+import { ListBox, Item, type Selection } from "@atomicjolt/atomic-elements";
+
+const [selected, setSelected] = useState<Selection>(new Set());
+
+// The ids to act on, whichever form the selection is in.
+const selectedIds =
+  selected === "all" ? visibleStudents.map((s) => s.id) : [...selected];
+
+<ListBox
+  aria-label="Students"
+  selectionMode="multiple"
+  items={visibleStudents}
+  selectedKeys={selected}
+  onSelectionChange={setSelected}
+>
+  {(student) => <Item id={student.id}>{student.name}</Item>}
+</ListBox>
+```
+
+Besides `Key` and `Selection`, the package exports the other collection types its props use:
+`SelectionMode`, `SelectionBehavior`, `SortDescriptor` (for `Table`'s `sortDescriptor`) and
+`SortDirection`.
+
 > **Upgrading from v2**
 >
 > Items used to be identified by React's `key` prop. Use `id` instead; see

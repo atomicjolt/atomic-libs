@@ -119,7 +119,7 @@ For a problem with one form field, use the field's `error` prop instead of a ban
 | [LoadingStatus](?path=/docs/elements-feedback-loading-loadingstatus--overview)                                                                                   | Showing a resource that loads: it renders the loading state, the error, or the content, in that order of priority. Start here for data you fetch.                             |
 | [Loading](?path=/docs/elements-feedback-loading-loading--overview)                                                                                               | Putting a whole area into a loading state: components inside it that support loading (inputs, buttons) show it.                                                               |
 | [SpinnerLoader](?path=/docs/elements-feedback-loading-spinnerloader--overview), [ThreeDotLoader](?path=/docs/elements-feedback-loading-threedotloader--overview) | A loading animation placed in its container, with an optional message.                                                                                                        |
-| [SkeletonLoader](?path=/docs/elements-feedback-loading-skeletonloader--overview)                                                                                 | A placeholder in the shape of the content that's coming, so the layout doesn't jump. For tables, use [Table.Skeleton](?path=/docs/elements-content-table-skeleton--overview). |
+| [SkeletonLoader](?path=/docs/elements-feedback-loading-skeletonloader--overview)                                                                                 | A placeholder in the shape of the content that's coming, so the layout doesn't jump. For a table, set `isLoading` on `Table.Body`, or use [Table.Skeleton](?path=/docs/elements-content-table-skeleton--overview) before you can render the table at all. |
 | [ProgressCircle](?path=/docs/elements-feedback-loading-progresscircle--overview)                                                                                 | Progress you can measure, such as an upload's percentage.                                                                                                                     |
 | [Spinner](?path=/docs/elements-feedback-animations-spinner--overview)                                                                                            | Just the spinning animation, to place yourself.                                                                                                                               |
 
@@ -149,6 +149,13 @@ For a loading button or input, use its own `isLoading` prop.
 | [Table](?path=/docs/elements-content-table-table--overview)          | Rows the user works with: sorting, searching, selecting, or actions on rows. |
 | [FormatTable](?path=/docs/elements-formatting-formattable--overview) | Read-only rows from data, rendered from a column definition.                 |
 | [List](?path=/docs/elements-content-list--overview)                  | A vertical list of items that aren't columns of data.                        |
+
+## Status labels
+
+For a short label that shows a status, such as "On track", "Missing work" or "Published", use a
+[Chip](?path=/docs/elements-content-chips-chip--overview) on its own. Its `variant` (`default`,
+`success`, `warning` or `danger`) sets colors that work in light and dark mode. Without
+`onPress` or `onRemove` it isn't interactive, so it's fine inside a table cell or a list item.
 
 ## Sections of content
 

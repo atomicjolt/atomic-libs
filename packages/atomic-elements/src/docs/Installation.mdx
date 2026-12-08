@@ -1,6 +1,6 @@
----
-sidebar_position: 2
----
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Installation" />
 
 # Installation
 
@@ -19,10 +19,8 @@ yarn add @atomicjolt/atomic-elements
 The only peer dependencies are `react` and `react-dom` (18 or 19). styled-components, React Aria
 and React Stately are regular dependencies and are installed for you.
 
-:::tip
-Install `@atomicjolt/atomic-elements@3.8.0` or later. Earlier 3.x releases had loosely pinned
-React Aria dependencies that can break `Table`. See [Migrating](./Migrating.mdx#peer-dependency-versions-react-aria--react-stately).
-:::
+> Install `@atomicjolt/atomic-elements@3.8.0` or later. Earlier 3.x releases had loosely pinned
+> React Aria dependencies that can break `Table`. See [Migrating](https://atomicjolt.github.io/atomic-libs/elements/Migrating#peer-dependency-versions-react-aria--react-stately).
 
 ## 2. Load the fonts
 
@@ -31,8 +29,8 @@ The components expect these fonts on the page. The library does not load them fo
 | Font | Needed for |
 | --- | --- |
 | [Lato](https://fonts.google.com/specimen/Lato) | All text (the default `font-family` token) |
-| [Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons) | [`MaterialIcon`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-content-icons-materialicon--overview), `IconButton`, and every component that draws an icon (selects, date pickers, banners, ...) |
-| [Material Symbols](https://fonts.google.com/icons) | Only the [`MaterialSymbol`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-content-icons-materialsymbol--overview) component |
+| [Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons) | [`MaterialIcon`](?path=/docs/elements-content-icons-materialicon--overview), `IconButton`, and every component that draws an icon (selects, date pickers, banners, ...) |
+| [Material Symbols](https://fonts.google.com/icons) | Only the [`MaterialSymbol`](?path=/docs/elements-content-icons-materialsymbol--overview) component |
 
 Loading them from Google Fonts in your HTML `<head>`:
 
@@ -64,13 +62,13 @@ Loading them from Google Fonts in your HTML `<head>`:
 ```
 
 To use a different text font, load it instead and change the `font-family` token in your
-[theme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview).
+[theme](?path=/docs/elements-theming-introduction--overview).
 
 ## 3. Wrap your app in `ElementsProvider`
 
 Render one `ElementsProvider` at the root of your app. It writes the theme's CSS variables to the
-page, places component styles in a [CSS layer](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-css-layers--overview), and manages
-the [color scheme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview). Components rendered outside it have no theme
+page, places component styles in a [CSS layer](?path=/docs/elements-theming-css-layers--overview), and manages
+the [color scheme](?path=/docs/elements-theming-color-schemes--overview). Components rendered outside it have no theme
 variables, so they lose their colors, sizes and spacing.
 
 ```tsx title="src/main.tsx"
@@ -89,19 +87,19 @@ createRoot(document.getElementById("root")!).render(
 
 | Prop | Default | Description |
 | --- | --- | --- |
-| `theme` | `defaultTheme` | A theme from [`createTheme`](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview). |
+| `theme` | `defaultTheme` | A theme from [`createTheme`](?path=/docs/elements-theming-introduction--overview). |
 | `applyDefaultStyles` | `false` | Adds a small set of global styles. See below. |
-| `layerName` | `"elements"` | Name of the CSS `@layer` that holds component styles. `null` turns layering off. See [CSS Layers](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-css-layers--overview). |
+| `layerName` | `"elements"` | Name of the CSS `@layer` that holds component styles. `null` turns layering off. See [CSS Layers](?path=/docs/elements-theming-css-layers--overview). |
 | `colorScheme` | | Controlled color scheme: `"light"`, `"dark"`, another scheme in your theme, or `"system"`. |
 | `defaultColorScheme` | `"light"` | Starting color scheme when `colorScheme` isn't set. |
 | `onColorSchemeChange` | | Called when `useColorScheme().setColorScheme` changes the scheme. |
 
-The color scheme props are covered in [Color Schemes](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview).
+The color scheme props are covered in [Color Schemes](?path=/docs/elements-theming-color-schemes--overview).
 
-:::warning One provider per page
-The color scheme is set on `<html>`, so mount a single `ElementsProvider` at the root. Nested
-providers ignore their color scheme props, and side-by-side providers log a warning.
-:::
+> **One provider per page**
+>
+> The color scheme is set on `<html>`, so mount a single `ElementsProvider` at the root. Nested
+> providers ignore their color scheme props, and side-by-side providers log a warning.
 
 ### What `applyDefaultStyles` does
 
@@ -113,17 +111,17 @@ It adds these global rules:
 - Hides the focus outline for mouse focus (`:focus:not(:focus-visible)`), keeping it for keyboard focus.
 - In a dark (or any non-`light`) color scheme, sets the `<body>` background and text color from the theme.
 
-:::warning Component sizes assume a 10px root font size
-Component styles use `rem` units written for `1rem = 10px` (for example, button text is
-`1.6rem`, or 16px). If you don't use `applyDefaultStyles`, set the root size yourself or
-components will render about 60% larger:
-
-```css
-html {
-  font-size: 10px; /* or 62.5% */
-}
-```
-:::
+> **Component sizes assume a 10px root font size**
+>
+> Component styles use `rem` units written for `1rem = 10px` (for example, button text is
+> `1.6rem`, or 16px). If you don't use `applyDefaultStyles`, set the root size yourself or
+> components will render about 60% larger:
+>
+> ```css
+> html {
+>   font-size: 10px; /* or 62.5% */
+> }
+> ```
 
 If your app already has a CSS reset and sets the root font size, you can leave
 `applyDefaultStyles` off and add only what you need.
@@ -161,12 +159,12 @@ A few conventions to know up front:
   the **value**, not a DOM event.
 - **Boolean states use `is*` names:** `isDisabled`, `isRequired`, `isInvalid`, `isReadOnly`, `isLoading`.
 - **Props starting with `$` are style props** (`$gap`, `$p`, `$color`). They map to CSS and accept
-  theme tokens. See [Style props](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-foundations-style-props--overview).
+  theme tokens. See [Style props](?path=/docs/elements-foundations-style-props--overview).
 - **Errors show only when the field is invalid.** `error="..."` is displayed when `isInvalid` is true.
 
 ## Next steps
 
-- Browse the components in [Storybook](https://atomicjolt.github.io/atomic-libs/storybook/).
-- [Customize the theme](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-introduction--overview) or add a [dark mode toggle](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-theming-color-schemes--overview).
-- Building forms? Read the [Fields guide](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/elements-guides-fields--overview).
-- Writing tests? See the [jsdom shims](./Migrating.mdx#testing) that overlay components need.
+- Browse the components in the components in this Storybook.
+- [Customize the theme](?path=/docs/elements-theming-introduction--overview) or add a [dark mode toggle](?path=/docs/elements-theming-color-schemes--overview).
+- Building forms? Read the [Fields guide](?path=/docs/elements-guides-fields--overview).
+- Writing tests? See the [jsdom shims](https://atomicjolt.github.io/atomic-libs/elements/Migrating#testing) that overlay components need.

@@ -26,7 +26,7 @@ export interface LoadingProps {
    */
   isLoading?: boolean;
   /** Label announced to screen readers while loading
-   * @default "Loading" (translated)
+   * @default "Loading"
    */
   loadingLabel?: string;
   /** The number of rows to render when loading

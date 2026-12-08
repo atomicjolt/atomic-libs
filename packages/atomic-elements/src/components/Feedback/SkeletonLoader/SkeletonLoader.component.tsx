@@ -25,10 +25,19 @@ export interface SkeletonLoaderProps
    * @default 1.2
    */
   duration?: number;
-  /** Used to describe the element for accessibility
+  /** The accessible name of the skeleton (an SVG `<title>`), such as
+   * "Loading results". Without it, screen readers get no name for it.
    * @default ""
    */
   title?: string;
+  /** Width of the SVG, such as `300` or `"100%"`. The children's shapes are
+   * drawn in `viewBox` units. */
+  width?: number | string;
+  /** Height of the SVG, such as `120` or `"100%"`. */
+  height?: number | string;
+  /** The SVG `viewBox` the children's shapes are positioned in, such as
+   * `"0 0 300 120"`. */
+  viewBox?: string;
 }
 
 /**

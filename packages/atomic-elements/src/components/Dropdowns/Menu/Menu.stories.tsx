@@ -7,6 +7,7 @@ import { AriaLabelArgTypes } from "@sb/helpers";
 const meta = preview.meta({
   title: "Actions/Menus/Menu",
   component: Menu,
+  subcomponents: { Item, Section },
   decorators: [
     (Story) => (
       <div

@@ -8,6 +8,7 @@ import { dropdown, input, listbox } from "@styles/theme/component";
 const meta = preview.meta({
   title: "Inputs/Selection/ComboBox",
   component: ComboBox,
+  subcomponents: { Item },
   parameters: {
     layout: "centered",
     cssprops: { dropdown, input, listbox },

@@ -141,6 +141,7 @@ export default defineMain({
         "Elements",
         [
           "Introduction",
+          "Installation",
           "Foundations",
           // Style Props' Overview is an attached MDX page, indexed after its
           // stories; list it first, like autodocs pages.

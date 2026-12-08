@@ -8,19 +8,8 @@ import { Meta } from "@storybook/addon-docs/blocks";
 [React Aria](https://react-spectrum.adobe.com/react-aria/) for accessibility. This section has a
 page for every component.
 
-```sh
-npm install @atomicjolt/atomic-elements
-```
-
-Wrap your app once in `ElementsProvider`; it supplies the theme and base styles:
-
-```tsx
-import { ElementsProvider, Button } from "@atomicjolt/atomic-elements";
-
-<ElementsProvider applyDefaultStyles>
-  <Button onPress={() => alert("Hi")}>Say hi</Button>
-</ElementsProvider>;
-```
+[Installation](?path=/docs/elements-installation--overview) covers setting it up: installing the
+package, loading the fonts, and wrapping your app in `ElementsProvider`.
 
 ## Reading a component page
 
@@ -61,8 +50,8 @@ The **Color scheme** button in the toolbar switches every story between light an
   [Accessibility](?path=/docs/elements-guides-accessibility--overview) and
   [Localization](?path=/docs/elements-guides-localization--overview).
 
-Installation and migrating between versions are on the
-[Atomic Elements docs](https://atomicjolt.github.io/atomic-libs/elements).
+Migrating between versions is on the
+[Atomic Elements docs](https://atomicjolt.github.io/atomic-libs/elements/Migrating).
 
 ## Links
 

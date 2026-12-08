@@ -12,6 +12,7 @@ import { Section, Item } from "@components/Collection";
 const meta = preview.meta({
   title: "Inputs/Selection/ListBox",
   component: ListBox,
+  subcomponents: { Item, Section },
   parameters: {
     cssprops: { listbox },
   },

@@ -9,6 +9,7 @@ import { Flex } from "@components/Layout/Flex";
 const meta = preview.meta({
   title: "Inputs/Selection/CustomSelect",
   component: CustomSelect,
+  subcomponents: { Item, Section },
   parameters: {
     layout: "centered",
     cssprops: { dropdown, listbox, button },

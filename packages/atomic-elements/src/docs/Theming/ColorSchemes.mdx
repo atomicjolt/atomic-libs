@@ -165,8 +165,11 @@ So to change a color, set it under each scheme you want it in. Setting `accent-c
 `variables` has no effect, because the `light` and `dark` schemes both define it. Shared
 `variables` are for tokens no scheme sets, such as spacing, fonts, sizes and component tokens.
 
-Give each scheme its own value: dark mode needs lighter text colors, and the library's dark
-scheme sets its own fills:
+To change the brand color everywhere, don't override `accent-clr` per scheme: swap the primary
+palette instead, and both schemes follow (see
+[Which layer to override](?path=/docs/elements-theming-introduction--overview#which-layer-to-override)).
+Override semantic colors per scheme for one-off changes, giving each scheme its own value: dark
+mode needs lighter text colors, and the library's dark scheme sets its own fills:
 
 ```ts
 const theme = createTheme({

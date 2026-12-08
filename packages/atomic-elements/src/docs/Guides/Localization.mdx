@@ -135,9 +135,9 @@ dueDate?.toString(); // "2026-03-04"
 ## Built-in strings
 
 A few components contain their own text: the "Loading" label, the "Select an option" placeholder,
-and the accessible labels on table expand/collapse, banner dismiss, search and navbar back
-buttons. These are
-English only. Most of them can be replaced with a prop, so pass translated text from your app's
+and the accessible labels on table expand/collapse, banner dismiss, `SearchInput`'s submit
+button and `Navbar.BackButton`. These are English only, unlike the labels React Aria provides
+(such as "Clear search"), which are translated. Most of them can be replaced with a prop, so pass translated text from your app's
 i18n library where it matters:
 
 | Text | Prop |
@@ -145,3 +145,4 @@ i18n library where it matters:
 | "Loading" | `loadingLabel` on the component that is loading |
 | "Select an option" | `placeholder` on `CustomSelect` / `SelectField.Value` |
 | "Items selected" | `selectionPlaceholder` on `MultiSelect` |
+| "Back" | `aria-label` on `Navbar.BackButton` |

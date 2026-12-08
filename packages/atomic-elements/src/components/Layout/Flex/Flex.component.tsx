@@ -24,6 +24,9 @@ export interface FlexProps
  * `View`, `Flex`, `Grid` or other component with layout props.
  *
  * See [Style Props](?path=/docs/elements-foundations-style-props--overview) for the props and the values they take.
+ *
+ * Other HTML attributes, such as `id`, `role` and `aria-*`, are passed to the
+ * element.
  */
 export const Flex = forwardRef<HTMLDivElement, FlexProps>(function Flex(
   props,
