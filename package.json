@@ -34,6 +34,7 @@
     "scaffold:component": "simple-scaffold -k component -c scaffold.config.js",
     "scaffold:package": "simple-scaffold -k package -c scaffold.config.js",
     "test:consumers": "node consumer-tests/scripts/run-tarball.mjs",
+    "test:storybook": "vitest run --dir .storybook",
     "typecheck": "npm run typecheck --workspaces --if-present && npm run typecheck:scripts",
     "typecheck:scripts": "tsc -p scripts",
     "lint:packages": "npm run lint:package --workspaces --if-present"

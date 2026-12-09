@@ -83,5 +83,10 @@ jobs:
       - name: Check generated Storybook docs are current
         run: npm run storybook:generate -- --check
 
+      # The Storybook config's own code, such as the docgen cleanup that
+      # shapes the props the Storybook MCP server shows agents.
+      - name: Test Storybook config
+        run: npm run test:storybook
+
       - name: Build docs
         run: npm run docs:build
