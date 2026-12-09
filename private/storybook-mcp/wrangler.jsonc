@@ -1,0 +1,32 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "atomic-storybook-mcp",
+  // The Atomic Jolt Cloudflare account. Not a secret; set here so every
+  // deploy, local or CI, targets this account.
+  "account_id": "3ff03d7d4ab61bcd094720023b314bfd",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // @storybook/mcp uses AsyncLocalStorage from node:async_hooks.
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Served at https://atomic-storybook-mcp.atomicjolt-dev.workers.dev.
+  "workers_dev": true,
+  // To also serve it from a subdomain: our DNS is managed in the Terraform
+  // repo (terraform/cloudflare/AtomicJolt/<zone>/), so add a proxied record
+  // for the subdomain there (an AAAA record pointing to 100::, since the
+  // Worker has no origin server), then route it to this Worker here. Don't
+  // use "custom_domain": true, which makes wrangler create the DNS record
+  // itself, outside Terraform.
+  // "routes": [
+  //   { "pattern": "storybook-mcp.atomicjoltapps.com/*", "zone_name": "atomicjoltapps.com" },
+  // ],
+
+  "vars": {
+    // The Storybook that docs.yml publishes to GitHub Pages on every push to
+    // main. The server reads its manifests, so it stays current without a
+    // redeploy.
+    "STORYBOOK_URL": "https://atomicjolt.github.io/atomic-libs/storybook/",
+  },
+
+  "observability": { "enabled": true },
+}

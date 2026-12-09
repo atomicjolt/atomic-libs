@@ -1,0 +1,532 @@
+{
+  "components": {
+    "elements-actions-button": {
+      "id": "elements-actions-button",
+      "name": "Button",
+      "path": "./packages/atomic-elements/src/components/Buttons/Button/Button.stories.tsx",
+      "import": "import { Button, Flex, MaterialIcon } from '@atomicjolt/atomic-elements';",
+      "stories": {
+        "elements-actions-button--primary": {
+          "id": "elements-actions-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button variant=\"primary\">Primary</Button>;",
+          "template": [
+            "const Primary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Primary"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--secondary": {
+          "id": "elements-actions-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Secondary</Button>;",
+          "template": [
+            "const Secondary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Secondary"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--link": {
+          "id": "elements-actions-button--link",
+          "name": "Link",
+          "snippet": "const Link = () => <Button variant=\"link\">Link</Button>;",
+          "template": [
+            "const Link = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"link\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Link"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--error": {
+          "id": "elements-actions-button--error",
+          "name": "Error",
+          "snippet": "const Error = () => <Button variant=\"error\">Error</Button>;",
+          "template": [
+            "const Error = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Error"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--success": {
+          "id": "elements-actions-button--success",
+          "name": "Success",
+          "snippet": "const Success = () => <Button variant=\"success\">Success</Button>;",
+          "template": [
+            "const Success = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"success\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Success"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--inverted": {
+          "id": "elements-actions-button--inverted",
+          "name": "Inverted",
+          "snippet": "const Inverted = () => <Button variant=\"inverted\">Inverted</Button>;",
+          "template": [
+            "const Inverted = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"inverted\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Inverted"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--content": {
+          "id": "elements-actions-button--content",
+          "name": "Content",
+          "snippet": "const Content = () => <Button variant=\"content\">Content</Button>;",
+          "template": [
+            "const Content = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"content\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Content"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--border": {
+          "id": "elements-actions-button--border",
+          "name": "Border",
+          "snippet": "const Border = () => <Button variant=\"border\">Border</Button>;",
+          "template": [
+            "const Border = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"border\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Border"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--ghost": {
+          "id": "elements-actions-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Ghost</Button>;",
+          "template": [
+            "const Ghost = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Ghost"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--disabled": {
+          "id": "elements-actions-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button variant=\"primary\" isDisabled>Disabled</Button>;",
+          "template": [
+            "const Disabled = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isDisabled",
+              "text": " isDisabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "isDisabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Disabled"
+            },
+            "</Button>;"
+          ]
+        },
+        "elements-actions-button--sizes": {
+          "id": "elements-actions-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <Flex $gap=\"8px\" $align=\"center\">\n  <Button variant=\"primary\" size=\"small\">\n    Small\n  </Button>\n  <Button variant=\"primary\" size=\"medium\">\n    Medium\n  </Button>\n  <Button variant=\"primary\" size=\"large\">\n    Large\n  </Button>\n</Flex>;",
+          "template": [
+            "const Sizes = () => <Flex $gap=\"8px\" $align=\"center\">\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"small\">\n    Small\n  </Button>\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"medium\">\n    Medium\n  </Button>\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"large\">\n    Large\n  </Button>\n</Flex>;"
+          ]
+        },
+        "elements-actions-button--loading": {
+          "id": "elements-actions-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <Button variant=\"primary\" isLoading loadingLabel=\"Now Loading\">\n    Primary\n  </Button>\n);",
+          "template": [
+            "const Loading = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": " isLoading",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": " loadingLabel=\"Now Loading\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Primary",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "elements-actions-button--loading-complete": {
+          "id": "elements-actions-button--loading-complete",
+          "name": "Loading Complete",
+          "snippet": "const LoadingComplete = () => (\n  <Button\n    variant=\"primary\"\n    isLoading\n    loadingLabel=\"Now Loading\"\n    loadingComplete\n  >\n    Primary\n  </Button>\n);",
+          "template": [
+            "const LoadingComplete = () => (\n  <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"primary\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n    loadingLabel=\"Now Loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingComplete",
+              "text": "\n    loadingComplete",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "isLoading",
+                "loadingLabel",
+                "loadingComplete",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Primary",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "elements-actions-button--with-icon": {
+          "id": "elements-actions-button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => <Button variant=\"primary\">\n  <MaterialIcon icon=\"add\" />\n  Primary\n</Button>;",
+          "template": [
+            "const WithIcon = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <MaterialIcon icon=\"add\" />\n  Primary\n</Button>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -11,7 +11,8 @@
     "packages/lti-client",
     "packages/lti-server",
     "packages/lti-components",
-    "packages/canvas-client"
+    "packages/canvas-client",
+    "private/storybook-mcp"
   ],
   "scripts": {
     "playground": "vite --config playground/vite.config.mts dev",

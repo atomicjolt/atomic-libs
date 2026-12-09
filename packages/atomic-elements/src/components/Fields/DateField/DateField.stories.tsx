@@ -1,5 +1,5 @@
 import preview from "#.storybook/preview";
-import { now, today, getLocalTimeZone } from "@internationalized/date";
+import { parseDate, parseZonedDateTime } from "@internationalized/date";
 import { DateField } from ".";
 import { Label } from "../Atoms/Label";
 import { Message } from "../Atoms/Message";
@@ -42,7 +42,9 @@ const meta = preview.meta({
     docs: {
       source: { transform: transformSource },
     },
-    dateSource: { defaultValue: "now(getLocalTimeZone())" },
+    dateSource: {
+      defaultValue: 'parseZonedDateTime("2025-06-11T10:30:00[America/Denver]")',
+    },
   },
   argTypes: {
     ...FieldStateControls,
@@ -103,7 +105,9 @@ const meta = preview.meta({
   },
 });
 
-const date = now(getLocalTimeZone());
+// A fixed date, so visual tests stay the same from day to day.
+const date = parseZonedDateTime("2025-06-11T10:30:00[America/Denver]");
+const day = parseDate("2025-06-11");
 
 export const Primary = meta.story({
   render: (args) => (
@@ -229,15 +233,15 @@ export const MinAndMaxValue = meta.story({
   args: {
     ...Primary.input.args,
     granularity: "day",
-    minValue: today(getLocalTimeZone()),
-    maxValue: today(getLocalTimeZone()).add({ days: 30 }),
-    defaultValue: today(getLocalTimeZone()).subtract({ days: 1 }),
+    minValue: day,
+    maxValue: day.add({ days: 30 }),
+    defaultValue: day.subtract({ days: 1 }),
   },
   parameters: {
     dateSource: {
-      defaultValue: "today(getLocalTimeZone()).subtract({ days: 1 })",
-      minValue: "today(getLocalTimeZone())",
-      maxValue: "today(getLocalTimeZone()).add({ days: 30 })",
+      defaultValue: 'parseDate("2025-06-10")',
+      minValue: 'parseDate("2025-06-11")',
+      maxValue: 'parseDate("2025-07-11")',
     },
   },
 });

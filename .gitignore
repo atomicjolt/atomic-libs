@@ -25,3 +25,6 @@ packages/atomic-fuel/libs
 !.claude/
 .claude/*
 !.claude/skills/
+
+# Wrangler (Cloudflare Workers) local state
+.wrangler

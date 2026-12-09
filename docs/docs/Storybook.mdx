@@ -1,0 +1,113 @@
+---
+sidebar_position: 3
+---
+
+# Storybook
+
+[Storybook](https://storybook.js.org/) is where the components are documented and tried out. Every
+component has stories that show its states, with controls to change its props and a docs page with its
+props table and usage examples.
+
+The latest Storybook from `main` is published at
+[atomicjolt.github.io/atomic-libs/storybook](https://atomicjolt.github.io/atomic-libs/storybook).
+
+## Running it locally
+
+```bash
+npm run storybook:dev
+```
+
+Then open http://localhost:6006. Stories and components reload as you edit them.
+
+To build the static Storybook (into `docs/build/storybook/`, the same as the docs build does):
+
+```bash
+npm run storybook:build
+```
+
+## What's in it
+
+The sidebar has a section for each package:
+
+| Section | Stories |
+| --- | --- |
+| Elements | `packages/atomic-elements/src/**/*.stories.tsx`, next to each component |
+| JSON Forms | `packages/jsonforms/src/stories/` |
+| Forms | `packages/forms/lib/stories/` |
+
+The Storybook config lives in `.storybook/`: `main.ts` (which files to load, addons, sidebar order) and
+`preview.tsx` (decorators, themes and global parameters).
+
+## Writing stories
+
+Stories use [CSF Factories](https://storybook.js.org/docs/api/csf/csf-next): import the preview, create
+the `meta` from it, then create each story from the `meta`:
+
+```tsx
+import preview from "#.storybook/preview";
+import { Button } from ".";
+
+const meta = preview.meta({
+  title: "Actions/Button",
+  component: Button,
+});
+
+export const Primary = meta.story({
+  args: { children: "Save" },
+});
+
+export const Disabled = meta.story({
+  args: { ...Primary.input.args, isDisabled: true },
+});
+```
+
+- Give each distinct state of a component its own story: variants, disabled, loading, error, and so on.
+- Shared `argTypes` for common props (loading, pressable, render props, field state) are in
+  `@sb/helpers` (`packages/atomic-elements/storybook/`).
+- `npm run scaffold:component` creates a component with a starter stories file.
+- Look at a similar component's stories for the conventions in use; for example
+  `Buttons/Button/Button.stories.tsx` or `Inputs/DateAndTimes/DateInput/DateInput.stories.tsx`.
+
+## Storybook MCP server
+
+The Storybook is also available as an [MCP server](https://storybook.js.org/docs/ai/mcp/overview), so AI
+coding agents (Claude Code, Cursor, Copilot, etc.) can look up components, their props and usage examples
+while they write code. It runs on Cloudflare Workers and reads the Storybook published from `main`, so it's
+always up to date with the docs:
+
+```
+https://atomic-storybook-mcp.atomicjolt-dev.workers.dev/mcp
+```
+
+### Adding it to your agent
+
+The easiest way is [`mcp-add`](https://www.npmjs.com/package/mcp-add). Run this in the project you want
+to use it in:
+
+```bash
+npx mcp-add --name atomic-storybook --type http --url "https://atomic-storybook-mcp.atomicjolt-dev.workers.dev/mcp" --scope project
+```
+
+- It asks which agents to configure. To skip the question, name them with `--clients`, e.g.
+  `--clients "claude code"`.
+- `--scope project` adds the server to the current project's config. Use `--scope global` to make it
+  available in all your projects.
+
+The server is public, so there's no login. Start a new agent session after adding it, then ask your agent
+to list the Storybook documentation to check it works.
+
+### Maintaining the server
+
+The server is the `@atomicjolt/storybook-mcp` workspace in `private/storybook-mcp/`, a small Worker
+built on [`@storybook/mcp`](https://github.com/storybookjs/storybook/tree/next/code/lib/mcp). It isn't
+published to npm. Its tools read the manifests (`manifests/components.json` and the files it references)
+that every Storybook build writes, from the Storybook on GitHub Pages. Merging Storybook changes to `main`
+updates the server without a redeploy; the Worker itself is only redeployed when its own code changes.
+
+To run it locally, at `http://localhost:8787/mcp`:
+
+```bash
+npm run dev --workspace @atomicjolt/storybook-mcp
+```
+
+See `private/storybook-mcp/README.md` for how it works and how it's deployed.

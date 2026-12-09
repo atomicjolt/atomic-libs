@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "components": {
+    "elements-actions-button": {
+      "id": "elements-actions-button",
+      "name": "Button",
+      "description": "A button component that can be used to trigger actions or events",
+      "docgen": {
+        "$ref": "../services/core/docgen/elements-actions-button.json#/components/elements-actions-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/elements-actions-button.json#/components/elements-actions-button"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}
