@@ -47,27 +47,38 @@ npx mcp-add --name atomic-storybook-local --type http --url "http://localhost:87
 ## Deploying
 
 `.github/workflows/storybook-mcp.yml` tests and deploys the Worker on pushes to `main` that change this
-folder or the lockfile. It can also be run by hand from the Actions tab. It needs these repository
-secrets:
+folder or the lockfile. It can also be run by hand from the Actions tab. It deploys to the account set by
+`account_id` in `wrangler.jsonc`, and needs one repository secret: `CLOUDFLARE_API_TOKEN`, an account API
+token that can deploy only this Worker (see below).
 
-- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token that can deploy the Worker (see below).
-- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account to deploy to.
+### API token
 
-### API token permissions
+Use an [account API token](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens),
+not a personal one: it belongs to the account, so it keeps working when the person who made it leaves.
+Its value starts with `cfat_`.
 
-Create the token in the Cloudflare dashboard under **My Profile → API Tokens → Create Token**. The
-**Edit Cloudflare Workers** template works, but grants more than the deploy needs (KV, R2, and every zone).
-For a narrower custom token:
+Create it in the Cloudflare dashboard under **Manage account → Account API tokens → Create token**
+(this needs an account Administrator or Super Administrator), with:
 
-| Permission | Scope | Needed for |
+| Scope | Permission | Needed for |
 | --- | --- | --- |
-| Account → **Workers Scripts** → Edit | The Atomic Jolt account | Uploading the Worker and its settings |
-| Account → **Account Settings** → Read | The Atomic Jolt account | Wrangler looking up the account |
-| Zone → **Workers Routes** → Edit | Only the zone of the subdomain | A route (only once `routes` is set in `wrangler.jsonc`) |
-| Zone → **Zone** → Read | Only the zone of the subdomain | Wrangler finding the zone by name for the route |
+| **Specified Workers**: `atomic-storybook-mcp` | **Individual Workers → Editor** | Deploying new versions of the Worker and its settings |
+| **Specified Domains**: only the subdomain's zone | **Workers Routes → Edit** | Only once `routes` is set in `wrangler.jsonc` |
 
-The two zone permissions are only needed once the Worker has a subdomain. The token doesn't need DNS
-permissions: DNS records are managed in the Terraform repo, not by wrangler.
+The token doesn't need DNS permissions: DNS records are managed in the Terraform repo, not by wrangler.
+
+**The first deploy has to be done by hand.** A token scoped to specific Workers can only update Workers that
+already exist, so it can't create this one. Before the workflow first runs, an account admin creates the
+Worker from their machine (it goes to the account in `wrangler.jsonc`, even if they belong to several), and
+can then scope the token to it:
+
+```bash
+npx wrangler login
+npm run deploy --workspace @atomicjolt/storybook-mcp
+```
+
+[Workers roles and permissions](https://developers.cloudflare.com/workers/authorization/workers/) has the
+details.
 
 ### Adding a subdomain
 
@@ -78,7 +89,8 @@ zones:
    `terraform/cloudflare/AtomicJolt/<zone>/<zone>_records.tf`, and apply it.
 2. Uncomment and fill in `routes` in `wrangler.jsonc` (see the comment there). Don't use
    `"custom_domain": true`: it makes wrangler create the DNS record itself, outside Terraform.
-3. Give the API token the zone permissions above, for that zone.
+3. Give the API token the **Workers Routes → Edit** permission above, for that zone, before the deploy
+   that adds the route.
 4. Update the MCP URL in the docs: the root `README.md`, `docs/docs/Storybook.mdx` and
    `packages/atomic-elements/src/docs/Installation.mdx`.
 

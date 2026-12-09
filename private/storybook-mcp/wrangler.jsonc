@@ -1,6 +1,9 @@
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "atomic-storybook-mcp",
+  // The Atomic Jolt Cloudflare account. Not a secret; set here so every
+  // deploy, local or CI, targets this account.
+  "account_id": "3ff03d7d4ab61bcd094720023b314bfd",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   // @storybook/mcp uses AsyncLocalStorage from node:async_hooks.

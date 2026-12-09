@@ -35,5 +35,5 @@ jobs:
       - name: Deploy
         run: npm run deploy --workspace @atomicjolt/storybook-mcp
         env:
+          # The account comes from account_id in wrangler.jsonc.
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
