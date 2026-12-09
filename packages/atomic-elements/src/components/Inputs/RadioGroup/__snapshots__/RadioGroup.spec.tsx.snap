@@ -5,7 +5,7 @@ exports[`matches snapshot 1`] = `
   <fieldset
     aria-labelledby="react-aria-:r1:"
     aria-orientation="vertical"
-    class="sc-iCECmn hcaOQf aje-radio-group"
+    class="sc-iCECmn dyPsPE aje-radio-group"
     id="react-aria-:r0:"
     name="radiogroup"
     role="radiogroup"

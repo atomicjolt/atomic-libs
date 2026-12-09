@@ -50,14 +50,11 @@ exports[`Button > matches snapshots > loading state 1`] = `
         class="sc-bdDsCe iSrrdl aje-flex"
       >
         <svg
-          aria-valuemax="100"
-          aria-valuemin="0"
+          aria-hidden="true"
           class="sc-iCECmn qccNU aje-progresscircle aje-spinner"
           data-indeterminate="true"
           data-testid="spinner-svg"
           height="2em"
-          id="react-aria-:r0:"
-          role="progressbar"
           viewBox="0 0 44 44"
           width="2em"
         >

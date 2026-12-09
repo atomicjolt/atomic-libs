@@ -1,5 +1,5 @@
-import { render } from "@testing-library/react";
-import { expect, it, describe } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { expect, it, describe, vi } from "vitest";
 import { ProgressCircle } from ".";
 
 describe("ProgressCircle", () => {
@@ -51,5 +51,28 @@ describe("ProgressCircle labelling", () => {
     expect(getByRole("progressbar").hasAttribute("aria-labelledby")).toBe(
       false
     );
+  });
+});
+
+describe("ProgressCircle aria-hidden", () => {
+  it("is a named progress bar by default", () => {
+    render(<ProgressCircle aria-label="Upload progress" value={35} />);
+    const bar = screen.getByRole("progressbar", { name: "Upload progress" });
+    expect(bar.getAttribute("aria-valuenow")).toBe("35");
+  });
+
+  it("with aria-hidden, has no progress bar semantics and needs no label", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const { container } = render(<ProgressCircle aria-hidden isIndeterminate />);
+      const svg = container.querySelector("svg")!;
+
+      expect(svg.getAttribute("aria-hidden")).toBe("true");
+      expect(svg.getAttribute("role")).toBeNull();
+      expect(svg.getAttribute("aria-label")).toBeNull();
+      expect(warn).not.toHaveBeenCalled();
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Modal } from ".";
 import { ConfirmationModal } from "../ConfirmationModal";
@@ -57,5 +57,32 @@ describe("Modal", () => {
     expect(
       screen.getByRole("dialog", { name: "Something went wrong" })
     ).toBeTruthy();
+  });
+
+  test.each([
+    ["Modal", <Modal isOpen onOpenChange={() => {}} aria-label="Edit" />],
+    [
+      "ConfirmationModal",
+      <ConfirmationModal
+        isOpen
+        onOpenChange={() => {}}
+        title="Delete post?"
+        confirmText="Delete"
+      >
+        This can't be undone.
+      </ConfirmationModal>,
+    ],
+  ])("%s doesn't pass onOpenChange to the DOM", (_name, element) => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      render(element);
+      const dialog = screen.getByRole("dialog");
+      expect(dialog.getAttribute("onOpenChange")).toBeNull();
+      expect(
+        error.mock.calls.some((args) => args.join(" ").includes("onOpenChange"))
+      ).toBe(false);
+    } finally {
+      error.mockRestore();
+    }
   });
 });

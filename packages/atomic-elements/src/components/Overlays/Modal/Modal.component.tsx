@@ -74,6 +74,12 @@ function ModalInternal(props: ModalInternalProps) {
     isOpen,
     triggerRef,
     ensureVisible,
+    // Overlay state and dismissal props, already handled by
+    // useOverlayTriggerState and useModalOverlay. Keep them off the DOM.
+    defaultOpen,
+    onOpenChange,
+    isDismissable,
+    isKeyboardDismissDisabled,
     ...rest
   } = props;
   const ref = useRef<HTMLDivElement | null>(null);

@@ -42,6 +42,11 @@ export interface ProgressCircleProps
   $indicatorColor?: SuggestStrings<Color>;
   /** The linecap of the progress indicator */
   $linecap?: "round" | "butt";
+  /** Hides the circle from assistive technology, for a purely decorative
+   * circle such as a spinner inside a button that's already labelled. It
+   * then needs no `aria-label`, and has no progress bar role or values.
+   */
+  "aria-hidden"?: boolean;
 }
 
 export const ProgressCircle = forwardRef<HTMLElement, ProgressCircleProps>(
@@ -61,12 +66,19 @@ export const ProgressCircle = forwardRef<HTMLElement, ProgressCircleProps>(
       minValue = 0,
       maxValue = 100,
       showValueLabel,
+      "aria-hidden": ariaHidden,
       ...rest
     } = props;
 
     // Strip any label from untyped callers: useProgressBar would point
     // aria-labelledby at a label element this component never renders.
-    const { progressBarProps } = useProgressBar({ ...props, label: undefined });
+    const { progressBarProps } = useProgressBar({
+      ...props,
+      label: undefined,
+      // A hidden circle needs no name. useProgressBar warns when it has
+      // none, so give it a placeholder; its props aren't used below.
+      ...(ariaHidden && { "aria-label": "progress" }),
+    });
 
     const radius = 16;
 
@@ -97,7 +109,7 @@ export const ProgressCircle = forwardRef<HTMLElement, ProgressCircleProps>(
         width={$size}
         height={$size}
         viewBox="0 0 44 44"
-        {...progressBarProps}
+        {...(ariaHidden ? { "aria-hidden": true } : progressBarProps)}
         {...renderProps}
         // The rest are react-aria progress props, already handled by
         // useProgressBar; only pass on valid DOM props (id, data-*).

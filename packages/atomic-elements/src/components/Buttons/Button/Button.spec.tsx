@@ -72,6 +72,28 @@ describe("Button", () => {
     expect(screen.queryByTestId("spinner-svg")).toBeNull();
   });
 
+  test("a loading button is named by loadingLabel, and its spinner is hidden", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      render(
+        <Button isLoading loadingLabel="Saving">
+          Save
+        </Button>
+      );
+
+      expect(screen.getByRole("button", { name: "Saving" })).toBeTruthy();
+      expect(screen.queryByRole("progressbar")).toBeNull();
+      expect(
+        screen.getByTestId("spinner-svg").getAttribute("aria-hidden")
+      ).toBe("true");
+      expect(warn).not.toHaveBeenCalledWith(
+        expect.stringContaining("you must specify an aria-label")
+      );
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
   test("can be rendered as a link", () => {
     const onClick = vi.fn((e) => e);
     const { container } = render(
