@@ -1,5 +1,18 @@
 # @atomicjolt/atomic-elements
 
+## 3.15.0
+
+### Minor Changes
+
+- fe1448f: The `MaterialIcons` and `MaterialSymbols` types now list exactly the names their fonts can draw, generated from Google's official lists. `MaterialSymbols` held the Material Icons list: it now has the 4,321 Material Symbols names. `MaterialIcons` loses 276 names the Material Icons font doesn't have, which rendered as plain text instead of an icon.
+
+### Patch Changes
+
+- 77ccc1b: - `Modal` and `ConfirmationModal` no longer pass `onOpenChange` and `defaultOpen` to the DOM, which made React warn about an unknown event handler (#370).
+  - A loading `Button` or `IconButton` no longer logs React Aria's missing-label warnings. An unlabelled `SpinnerLoader` is now decorative: its spinner is hidden from assistive technology instead of being an unnamed progress bar. `ProgressCircle` takes `aria-hidden` for this (#371).
+  - `RadioGroup` with `orientation="horizontal"` now lays its radios out in a row that wraps, instead of stacking them (#372).
+- fe1448f: `Table`'s sort icons were swapped: an ascending column now shows an up arrow (`arrow_drop_up`) and a descending column a down arrow (`arrow_drop_down`).
+
 ## 3.14.0
 
 ### Minor Changes
