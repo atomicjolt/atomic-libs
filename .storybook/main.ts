@@ -128,6 +128,43 @@ export default defineMain({
     },
   },
 
+  // The component manifest (what the Storybook MCP server shows agents) gets
+  // its props from a separate docgen pass, which the options above don't
+  // reach. This provider runs after React's and cleans up those props:
+  // icon-name unions are shown as their type name, and deprecated props are
+  // left out. See docgen/cleanDocgen.mjs.
+  experimental_docgenProvider: async (existing = []) => [
+    ...existing,
+    {
+      moduleSpecifier: fileURLToPath(
+        new URL("./docgen/cleanDocgen.mjs", import.meta.url)
+      ),
+      options: {
+        rootDir: fileURLToPath(new URL("..", import.meta.url)),
+        iconTypes: [
+          {
+            name: "MaterialIcons",
+            file: fileURLToPath(
+              new URL(
+                "../packages/atomic-elements/src/types/icons/materialIcons.ts",
+                import.meta.url
+              )
+            ),
+          },
+          {
+            name: "MaterialSymbols",
+            file: fileURLToPath(
+              new URL(
+                "../packages/atomic-elements/src/types/icons/materialSymbols.ts",
+                import.meta.url
+              )
+            ),
+          },
+        ],
+      },
+    },
+  ],
+
   docs: {
     defaultName: "Overview",
   },
