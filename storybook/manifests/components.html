@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/103 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/103 infos</a><span class="filter-pill ok" aria-disabled="true">404 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">37/404 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">19 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/103 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/103 infos</a><span class="filter-pill ok" aria-disabled="true">407 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">37/407 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">19 docs ok</a></div>
   </div>
 </header>
 <main>
@@ -20583,7 +20583,7 @@ control it with `isOpen` / `onOpenChange`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProgressCircle</h2>
       <div class="badges">
-        <label for="c-73-elements-feedback-loading-progresscircle-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-73-elements-feedback-loading-progresscircle-props" class="badge ok as-toggle">17 prop types</label>
         <label for="c-73-elements-feedback-loading-progresscircle-info" class="badge info as-toggle">1 info</label>
         <label for="c-73-elements-feedback-loading-progresscircle-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -20619,7 +20619,7 @@ control it with `isOpen` / `onOpenChange`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">16 prop types</span>
+              <span class="badge ok">17 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Feedback/ProgressCircle/index.tsx::ProgressCircle</code></pre>
             <pre><code>Props:</code></pre>
@@ -20632,6 +20632,13 @@ aria-describedby?: string
  * Identifies the element (or elements) that provide a detailed, extended description for the object.
  */
 aria-details?: string
+
+/**
+ * Hides the circle from assistive technology, for a purely decorative
+ * circle such as a spinner inside a button that&#39;s already labelled. It
+ * then needs no `aria-label`, and has no progress bar role or values.
+ */
+aria-hidden?: boolean
 
 /**
  * Defines a string value that labels the current element.
@@ -20821,7 +20828,7 @@ valueLabel?: ReactNode</code></pre>
       <div class="badges">
         <label for="c-74-elements-inputs-selection-radiogroup-props" class="badge ok as-toggle">25 prop types</label>
         
-        <label for="c-74-elements-inputs-selection-radiogroup-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-74-elements-inputs-selection-radiogroup-stories" class="badge ok as-toggle">7 stories</label>
         
         <label for="c-74-elements-inputs-selection-radiogroup-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -21097,6 +21104,46 @@ value?: string | null | undefined</code></pre>
   &lt;Radio key=&quot;3&quot; value=&quot;opt3&quot;&gt;
     Option 3
   &lt;/Radio&gt;
+&lt;/RadioGroup&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Horizontal</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Horizontal = () =&gt; &lt;RadioGroup
+  label=&quot;Submission type&quot;
+  message=&quot;How students hand in this assignment&quot;
+  orientation=&quot;horizontal&quot;
+  defaultValue=&quot;online&quot;
+&gt;
+  &lt;Radio value=&quot;online&quot;&gt;Online upload&lt;/Radio&gt;
+  &lt;Radio value=&quot;paper&quot;&gt;On paper&lt;/Radio&gt;
+  &lt;Radio value=&quot;none&quot;&gt;No submission&lt;/Radio&gt;
+&lt;/RadioGroup&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Horizontal Loading</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const HorizontalLoading = () =&gt; &lt;RadioGroup
+  label=&quot;Submission type&quot;
+  message=&quot;How students hand in this assignment&quot;
+  orientation=&quot;horizontal&quot;
+  defaultValue=&quot;online&quot;
+  isLoading
+  loadingLabel=&quot;Loading submission types&quot;
+&gt;
+  &lt;Radio value=&quot;online&quot;&gt;Online upload&lt;/Radio&gt;
+  &lt;Radio value=&quot;paper&quot;&gt;On paper&lt;/Radio&gt;
+  &lt;Radio value=&quot;none&quot;&gt;No submission&lt;/Radio&gt;
 &lt;/RadioGroup&gt;;</code></pre>
               
             </div>
@@ -22998,7 +23045,7 @@ width?: string | number | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Spinner</h2>
       <div class="badges">
-        <label for="c-82-elements-feedback-animations-spinner-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-82-elements-feedback-animations-spinner-props" class="badge ok as-toggle">14 prop types</label>
         
         <label for="c-82-elements-feedback-animations-spinner-stories" class="badge ok as-toggle">1 story</label>
         
@@ -23029,7 +23076,7 @@ announce it.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">13 prop types</span>
+              <span class="badge ok">14 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Animations/Spinner/index.tsx::Spinner</code></pre>
             <pre><code>Props:</code></pre>
@@ -23042,6 +23089,13 @@ aria-describedby?: string
  * Identifies the element (or elements) that provide a detailed, extended description for the object.
  */
 aria-details?: string
+
+/**
+ * Hides the circle from assistive technology, for a purely decorative
+ * circle such as a spinner inside a button that&#39;s already labelled. It
+ * then needs no `aria-label`, and has no progress bar role or values.
+ */
+aria-hidden?: boolean
 
 /**
  * Defines a string value that labels the current element.
@@ -23138,14 +23192,18 @@ valueLabel?: ReactNode</code></pre>
       <div class="badges">
         <label for="c-83-elements-feedback-loading-spinnerloader-props" class="badge ok as-toggle">11 prop types</label>
         
-        <label for="c-83-elements-feedback-loading-spinnerloader-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-83-elements-feedback-loading-spinnerloader-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
     </div>
     <div class="meta" title="./packages/atomic-elements/src/components/Feedback/SpinnerLoader/SpinnerLoader.stories.tsx">elements-feedback-loading-spinnerloader · ./packages/atomic-elements/src/components/Feedback/SpinnerLoader/SpinnerLoader.stories.tsx</div>
     
-    <div class="hint">SpinnerLoader component</div>
+    <div class="hint">SpinnerLoader component
+
+Give it an `aria-label` (or `aria-labelledby`) to have screen readers
+announce it. Without one it&#39;s decorative and hidden from them, for example
+in a button whose own label already says it&#39;s loading.</div>
     
   </div>
 
@@ -23242,6 +23300,18 @@ style?: RenderStyle&lt;{ isLoading: boolean; }&gt; | undefined</code></pre>
     orientation=&quot;horizontal&quot;
   /&gt;
 );</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Decorative</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Without an `aria-label`, the spinner is decorative and hidden from screen
+readers. Use it this way only when something nearby already says what&#39;s
+loading, such as the label of a loading button.</div>
+              <pre><code>const Decorative = () =&gt; &lt;SpinnerLoader placement=&quot;inline&quot; /&gt;;</code></pre>
               
             </div>
         </div>

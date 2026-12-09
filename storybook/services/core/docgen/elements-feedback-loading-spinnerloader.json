@@ -4,7 +4,7 @@
       "id": "elements-feedback-loading-spinnerloader",
       "path": "./packages/atomic-elements/src/components/Feedback/SpinnerLoader/SpinnerLoader.stories.tsx",
       "name": "SpinnerLoader",
-      "description": "SpinnerLoader component",
+      "description": "SpinnerLoader component\n\nGive it an `aria-label` (or `aria-labelledby`) to have screen readers\nannounce it. Without one it's decorative and hidden from them, for example\nin a button whose own label already says it's loading.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "SpinnerLoader",

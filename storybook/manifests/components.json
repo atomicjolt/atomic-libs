@@ -855,7 +855,7 @@
     "elements-feedback-loading-spinnerloader": {
       "id": "elements-feedback-loading-spinnerloader",
       "name": "SpinnerLoader",
-      "description": "SpinnerLoader component",
+      "description": "SpinnerLoader component\n\nGive it an `aria-label` (or `aria-labelledby`) to have screen readers\nannounce it. Without one it's decorative and hidden from them, for example\nin a button whose own label already says it's loading.",
       "docgen": {
         "$ref": "../services/core/docgen/elements-feedback-loading-spinnerloader.json#/components/elements-feedback-loading-spinnerloader"
       },

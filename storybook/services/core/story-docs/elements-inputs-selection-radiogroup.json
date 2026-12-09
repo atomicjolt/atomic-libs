@@ -170,6 +170,114 @@
             },
             "\n>\n  <Radio key=\"1\" value=\"opt1\">\n    Option 1\n  </Radio>\n  <Radio key=\"2\" value=\"opt2\">\n    Option 2\n  </Radio>\n  <Radio key=\"3\" value=\"opt3\">\n    Option 3\n  </Radio>\n</RadioGroup>;"
           ]
+        },
+        "elements-inputs-selection-radiogroup--horizontal": {
+          "id": "elements-inputs-selection-radiogroup--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => <RadioGroup\n  label=\"Submission type\"\n  message=\"How students hand in this assignment\"\n  orientation=\"horizontal\"\n  defaultValue=\"online\"\n>\n  <Radio value=\"online\">Online upload</Radio>\n  <Radio value=\"paper\">On paper</Radio>\n  <Radio value=\"none\">No submission</Radio>\n</RadioGroup>;",
+          "template": [
+            "const Horizontal = () => <RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Submission type\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"How students hand in this assignment\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n  orientation=\"horizontal\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"online\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "message",
+                "orientation",
+                "defaultValue",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Radio value=\"online\">Online upload</Radio>\n  <Radio value=\"paper\">On paper</Radio>\n  <Radio value=\"none\">No submission</Radio>\n</RadioGroup>;"
+          ]
+        },
+        "elements-inputs-selection-radiogroup--horizontal-loading": {
+          "id": "elements-inputs-selection-radiogroup--horizontal-loading",
+          "name": "Horizontal Loading",
+          "snippet": "const HorizontalLoading = () => <RadioGroup\n  label=\"Submission type\"\n  message=\"How students hand in this assignment\"\n  orientation=\"horizontal\"\n  defaultValue=\"online\"\n  isLoading\n  loadingLabel=\"Loading submission types\"\n>\n  <Radio value=\"online\">Online upload</Radio>\n  <Radio value=\"paper\">On paper</Radio>\n  <Radio value=\"none\">No submission</Radio>\n</RadioGroup>;",
+          "template": [
+            "const HorizontalLoading = () => <RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Submission type\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "message",
+              "text": "\n  message=\"How students hand in this assignment\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n  orientation=\"horizontal\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"online\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n  isLoading",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n  loadingLabel=\"Loading submission types\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "message",
+                "orientation",
+                "defaultValue",
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Radio value=\"online\">Online upload</Radio>\n  <Radio value=\"paper\">On paper</Radio>\n  <Radio value=\"none\">No submission</Radio>\n</RadioGroup>;"
+          ]
         }
       }
     }

@@ -44,6 +44,32 @@
             },
             "\n  />\n);"
           ]
+        },
+        "elements-feedback-loading-spinnerloader--decorative": {
+          "id": "elements-feedback-loading-spinnerloader--decorative",
+          "name": "Decorative",
+          "snippet": "const Decorative = () => <SpinnerLoader placement=\"inline\" />;",
+          "template": [
+            "const Decorative = () => <SpinnerLoader",
+            {
+              "kind": "attr",
+              "arg": "placement",
+              "text": " placement=\"inline\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placement"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Without an `aria-label`, the spinner is decorative and hidden from screen\nreaders. Use it this way only when something nearby already says what's\nloading, such as the label of a loading button."
         }
       }
     }

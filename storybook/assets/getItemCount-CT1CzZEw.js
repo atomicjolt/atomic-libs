@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{y as t}from"./useSelectableItem-CVzvSXwa.js";function n(e){let n=r.get(e);if(n!=null)return n;let i=0,a=n=>{for(let r of n)r.type===`section`?a(t(r,e)):i++};return a(e),r.set(e,i),i}var r;function i(){return(i=e((()=>{r=new WeakMap})))()}export{i as n,n as t};

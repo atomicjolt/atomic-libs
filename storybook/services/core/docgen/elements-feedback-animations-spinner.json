@@ -163,6 +163,25 @@
               }
             ]
           },
+          "aria-hidden": {
+            "name": "aria-hidden",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hides the circle from assistive technology, for a purely decorative\ncircle such as a spinner inside a button that's already labelled. It\nthen needs no `aria-label`, and has no progress bar role or values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressCircleProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/ProgressCircle/ProgressCircle.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressCircleProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/ProgressCircle/ProgressCircle.component.tsx"
+              }
+            ]
+          },
           "value": {
             "name": "value",
             "required": false,
@@ -365,6 +384,19 @@
         "showValueLabel": {
           "name": "showValueLabel",
           "description": "Whether or not to display a label in the center of the circle representing the value",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "aria-hidden": {
+          "name": "aria-hidden",
+          "description": "Hides the circle from assistive technology, for a purely decorative\ncircle such as a spinner inside a button that's already labelled. It\nthen needs no `aria-label`, and has no progress bar role or values.",
           "type": {
             "required": false,
             "name": "boolean"
