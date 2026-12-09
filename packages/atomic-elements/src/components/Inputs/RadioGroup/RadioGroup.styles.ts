@@ -88,4 +88,25 @@ export const RadioGroupWrapper = styled.fieldset`
   ${RadioWrapper} + ${RadioWrapper} {
     margin-top: 12px;
   }
+
+  /* orientation="horizontal": the radios in a row, wrapping when they don't
+   * fit. The legend (label, message and error) isn't a flex item, so it
+   * stays above them. */
+  &[aria-orientation="horizontal"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 24px;
+    row-gap: 12px;
+
+    ${RadioWrapper} + ${RadioWrapper} {
+      margin-top: 0;
+    }
+
+    ${StyledLoadingOptions} {
+      flex-direction: row;
+      flex-wrap: wrap;
+      column-gap: 24px;
+    }
+  }
 `;

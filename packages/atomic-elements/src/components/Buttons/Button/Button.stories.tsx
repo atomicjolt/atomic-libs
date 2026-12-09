@@ -234,6 +234,13 @@ export const Loading = meta.story({
     isLoading: true,
     loadingLabel: "Now Loading",
   },
+  play: async ({ canvas }) => {
+    // Named by loadingLabel; the spinner inside is decorative.
+    await expect(
+      canvas.getByRole("button", { name: "Now Loading" })
+    ).toBeInTheDocument();
+    await expect(canvas.queryByRole("progressbar")).toBeNull();
+  },
 });
 
 export const LoadingComplete = meta.story({

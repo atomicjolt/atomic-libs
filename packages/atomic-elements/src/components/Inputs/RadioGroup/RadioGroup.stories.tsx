@@ -1,4 +1,5 @@
 import preview from "#.storybook/preview";
+import { expect } from "storybook/test";
 import {
   FieldStateControls,
   RenderPropsArgTypes,
@@ -61,7 +62,7 @@ const meta = preview.meta({
       control: "select",
       options: ["vertical", "horizontal"],
       description:
-        "Sets `aria-orientation` (and, in right-to-left locales, which way the left and right arrow keys move). It doesn't change the visual layout: the radios always stack vertically.",
+        "Lays the radios out in a column (`vertical`) or in a row that wraps when it runs out of room (`horizontal`). Also sets `aria-orientation`, and in right-to-left locales which way the left and right arrow keys move.",
       table: {
         defaultValue: { summary: '"vertical"' },
       },
@@ -138,4 +139,43 @@ export const Loading = meta.story({
     isLoading: true,
     loadingLabel: "Loading",
   },
+});
+
+export const Horizontal = meta.story({
+  render: (args) => (
+    <RadioGroup {...args}>
+      <Radio value="online">Online upload</Radio>
+      <Radio value="paper">On paper</Radio>
+      <Radio value="none">No submission</Radio>
+    </RadioGroup>
+  ),
+  args: {
+    label: "Submission type",
+    message: "How students hand in this assignment",
+    orientation: "horizontal",
+    defaultValue: "online",
+  },
+  play: async ({ canvas, userEvent }) => {
+    const group = canvas.getByRole("radiogroup", { name: /Submission type/ });
+    await expect(group).toHaveAttribute("aria-orientation", "horizontal");
+
+    // The radios sit side by side, in one row.
+    const tops = ["Online upload", "On paper", "No submission"].map(
+      (text) => canvas.getByText(text).getBoundingClientRect().top
+    );
+    await expect(new Set(tops).size).toBe(1);
+
+    await userEvent.click(canvas.getByText("On paper"));
+    await expect(canvas.getByRole("radio", { name: "On paper" })).toBeChecked();
+  },
+});
+
+export const HorizontalLoading = meta.story({
+  ...Horizontal.input,
+  args: {
+    ...Horizontal.input.args,
+    isLoading: true,
+    loadingLabel: "Loading submission types",
+  },
+  play: undefined,
 });
