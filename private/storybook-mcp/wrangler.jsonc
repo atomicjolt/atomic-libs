@@ -9,7 +9,7 @@
   // @storybook/mcp uses AsyncLocalStorage from node:async_hooks.
   "compatibility_flags": ["nodejs_compat"],
 
-  // Served at https://atomic-storybook-mcp.<account-subdomain>.workers.dev.
+  // Served at https://atomic-storybook-mcp.atomicjolt-dev.workers.dev.
   "workers_dev": true,
   // To also serve it from a subdomain: our DNS is managed in the Terraform
   // repo (terraform/cloudflare/AtomicJolt/<zone>/), so add a proxied record
