@@ -4,18 +4,18 @@
       "id": "elements-inputs-date-time-timeinput",
       "name": "TimeInput",
       "path": "./packages/atomic-elements/src/components/Inputs/DateAndTimes/TimeInput/TimeInput.stories.tsx",
-      "import": "import { TimeInput } from '@atomicjolt/atomic-elements';\nimport { now, getLocalTimeZone } from '@internationalized/date';",
+      "import": "import { TimeInput } from '@atomicjolt/atomic-elements';\nimport { parseZonedDateTime } from '@internationalized/date';",
       "stories": {
         "elements-inputs-date-time-timeinput--primary": {
           "id": "elements-inputs-date-time-timeinput--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Time input\"\n    hideTimeZone\n  />\n);",
+          "snippet": "const Primary = () => (\n  <TimeInput\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Time input\"\n    hideTimeZone\n  />\n);",
           "template": [
             "const Primary = () => (\n  <TimeInput",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -48,13 +48,13 @@
         "elements-inputs-date-time-timeinput--second-granularity": {
           "id": "elements-inputs-date-time-timeinput--second-granularity",
           "name": "Second Granularity",
-          "snippet": "const SecondGranularity = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Time input\"\n    hideTimeZone\n    granularity=\"second\"\n  />\n);",
+          "snippet": "const SecondGranularity = () => (\n  <TimeInput\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Time input\"\n    hideTimeZone\n    granularity=\"second\"\n  />\n);",
           "template": [
             "const SecondGranularity = () => (\n  <TimeInput",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -94,13 +94,13 @@
         "elements-inputs-date-time-timeinput--hour-cycle-24": {
           "id": "elements-inputs-date-time-timeinput--hour-cycle-24",
           "name": "Hour Cycle 24",
-          "snippet": "const HourCycle24 = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"24-Hour Format\"\n    hideTimeZone\n    hourCycle={24}\n  />\n);",
+          "snippet": "const HourCycle24 = () => (\n  <TimeInput\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"24-Hour Format\"\n    hideTimeZone\n    hourCycle={24}\n  />\n);",
           "template": [
             "const HourCycle24 = () => (\n  <TimeInput",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -140,13 +140,13 @@
         "elements-inputs-date-time-timeinput--with-error": {
           "id": "elements-inputs-date-time-timeinput--with-error",
           "name": "With Error",
-          "snippet": "const WithError = () => (\n  <TimeInput\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Start Time\"\n    hideTimeZone\n    isInvalid\n    error=\"Please enter a valid time\"\n  />\n);",
+          "snippet": "const WithError = () => (\n  <TimeInput\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Start Time\"\n    hideTimeZone\n    isInvalid\n    error=\"Please enter a valid time\"\n  />\n);",
           "template": [
             "const WithError = () => (\n  <TimeInput",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {

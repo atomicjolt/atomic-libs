@@ -1,0 +1,47 @@
+import{n as e,o as t}from"./rolldown-runtime-DUjHZjTj.js";import{Ct as n,X as r,Y as i,zt as a}from"./iframe-FIEQ12dw.js";import{t as o}from"./classnames-ByQ139WD.js";import{n as s,t as c}from"./mixins-DPItDT5C.js";import{n as l,t as u}from"./Label.component-BYBSMa8v.js";import{n as d,t as f}from"./Message.component-sLBXQXos.js";import{n as p,t as m}from"./ErrorMessage.component-Ce_86Pn0.js";import{n as h,t as g}from"./TextArea.component-C6worV1l.js";import{n as _,t as v}from"./TextField.component-BEpBhGNI.js";var y;function b(){return(b=e((()=>{r(),c(),_(),y=i(v)`
+  ${s.FieldStatus}
+
+  --size-sm-x: 200px;
+  --size-md-x: 300px;
+  --size-lg-x: 600px;
+
+  --size-sm-y: 100px;
+  --size-md-y: 200px;
+  --size-lg-y: 300px;
+
+  &.is-small {
+    width: var(--size-sm-x);
+    min-height: var(--size-sm-y);
+    --textara-height: calc(var(--size-sm-y) - 21px);
+  }
+
+  &.is-medium {
+    width: var(--size-md-x);
+    min-height: var(--size-md-y);
+    --textarea-height: calc(var(--size-md-y) - 21px);
+  }
+
+  &.is-large {
+    width: var(--size-lg-x);
+    min-height: var(--size-lg-y);
+    --textarea-height: calc(var(--size-lg-y) - 21px);
+  }
+
+  &.is-full {
+    width: var(--size-full-x);
+    min-height: var(--size-full-y);
+    --textarea-height: calc(var(--size-full-y) - 21px);
+  }
+
+  &[data-resize="horizontal"] textarea {
+    resize: horizontal;
+  }
+
+  &[data-resize="vertical"] textarea {
+    resize: vertical;
+  }
+
+  &[data-resize="both"] textarea {
+    resize: both;
+  }
+`})))()}var x,S,C,w;function T(){return(T=e((()=>{x=t(a(),1),S=t(o(),1),b(),l(),d(),h(),p(),C=n(),w=x.forwardRef(function(e,t){let{size:n=`medium`,resize:r=`both`,label:i,error:a,message:o,className:s,isDisabled:c,isInvalid:l,isRequired:d,isReadOnly:p,rows:h,cols:_,...v}=e;return(0,C.jsxs)(y,{className:(0,S.default)(`aje-input__textarea`,s),size:n,isDisabled:c,isInvalid:l,isRequired:d,isReadOnly:p,"data-resize":r===`none`?void 0:r,...v,children:[i&&(0,C.jsx)(u,{children:i}),o&&(0,C.jsx)(f,{children:o}),(0,C.jsx)(g,{ref:t,rows:h,cols:_}),(0,C.jsx)(m,{children:a})]})})})))()}export{T as n,w as t};

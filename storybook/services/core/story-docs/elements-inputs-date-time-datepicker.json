@@ -4,18 +4,18 @@
       "id": "elements-inputs-date-time-datepicker",
       "name": "DatePicker",
       "path": "./packages/atomic-elements/src/components/Inputs/DateAndTimes/DatePicker/DatePicker.stories.ts",
-      "import": "import { DatePicker } from '@atomicjolt/atomic-elements';\nimport { now, getLocalTimeZone, isWeekend } from '@internationalized/date';",
+      "import": "import { DatePicker } from '@atomicjolt/atomic-elements';\nimport { parseZonedDateTime, isWeekend } from '@internationalized/date';",
       "stories": {
         "elements-inputs-date-time-datepicker--primary": {
           "id": "elements-inputs-date-time-datepicker--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Date picker\"\n    hideTimeZone\n  />\n);",
+          "snippet": "const Primary = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Date picker\"\n    hideTimeZone\n  />\n);",
           "template": [
             "const Primary = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -48,13 +48,13 @@
         "elements-inputs-date-time-datepicker--day-granularity": {
           "id": "elements-inputs-date-time-datepicker--day-granularity",
           "name": "Day Granularity",
-          "snippet": "const DayGranularity = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Birth Date\"\n    hideTimeZone\n    granularity=\"day\"\n    message=\"Select your date of birth\"\n  />\n);",
+          "snippet": "const DayGranularity = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Birth Date\"\n    hideTimeZone\n    granularity=\"day\"\n    message=\"Select your date of birth\"\n  />\n);",
           "template": [
             "const DayGranularity = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -101,13 +101,13 @@
         "elements-inputs-date-time-datepicker--hour-granularity": {
           "id": "elements-inputs-date-time-datepicker--hour-granularity",
           "name": "Hour Granularity",
-          "snippet": "const HourGranularity = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label={\"Meeting Date & Time\"}\n    hideTimeZone={false}\n    granularity=\"hour\"\n    message=\"Choose a date and hour\"\n  />\n);",
+          "snippet": "const HourGranularity = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label={\"Meeting Date & Time\"}\n    hideTimeZone={false}\n    granularity=\"hour\"\n    message=\"Choose a date and hour\"\n  />\n);",
           "template": [
             "const HourGranularity = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -154,13 +154,13 @@
         "elements-inputs-date-time-datepicker--minute-granularity": {
           "id": "elements-inputs-date-time-datepicker--minute-granularity",
           "name": "Minute Granularity",
-          "snippet": "const MinuteGranularity = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Appointment Time\"\n    hideTimeZone={false}\n    granularity=\"minute\"\n    message=\"Select date and time to the minute\"\n  />\n);",
+          "snippet": "const MinuteGranularity = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Appointment Time\"\n    hideTimeZone={false}\n    granularity=\"minute\"\n    message=\"Select date and time to the minute\"\n  />\n);",
           "template": [
             "const MinuteGranularity = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -207,13 +207,13 @@
         "elements-inputs-date-time-datepicker--second-granularity": {
           "id": "elements-inputs-date-time-datepicker--second-granularity",
           "name": "Second Granularity",
-          "snippet": "const SecondGranularity = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Exact Timestamp\"\n    hideTimeZone={false}\n    granularity=\"second\"\n    message=\"Precise time with seconds\"\n  />\n);",
+          "snippet": "const SecondGranularity = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Exact Timestamp\"\n    hideTimeZone={false}\n    granularity=\"second\"\n    message=\"Precise time with seconds\"\n  />\n);",
           "template": [
             "const SecondGranularity = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -260,13 +260,13 @@
         "elements-inputs-date-time-datepicker--with-error": {
           "id": "elements-inputs-date-time-datepicker--with-error",
           "name": "With Error",
-          "snippet": "const WithError = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Event Date\"\n    hideTimeZone\n    isInvalid\n    error=\"Please enter a valid date\"\n    message=\"Choose when your event will happen\"\n  />\n);",
+          "snippet": "const WithError = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Event Date\"\n    hideTimeZone\n    isInvalid\n    error=\"Please enter a valid date\"\n    message=\"Choose when your event will happen\"\n  />\n);",
           "template": [
             "const WithError = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -320,13 +320,13 @@
         "elements-inputs-date-time-datepicker--disabled": {
           "id": "elements-inputs-date-time-datepicker--disabled",
           "name": "Disabled",
-          "snippet": "const Disabled = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"System Date\"\n    hideTimeZone\n    isDisabled\n    message=\"This date cannot be changed\"\n  />\n);",
+          "snippet": "const Disabled = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"System Date\"\n    hideTimeZone\n    isDisabled\n    message=\"This date cannot be changed\"\n  />\n);",
           "template": [
             "const Disabled = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -373,13 +373,13 @@
         "elements-inputs-date-time-datepicker--required": {
           "id": "elements-inputs-date-time-datepicker--required",
           "name": "Required",
-          "snippet": "const Required = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Due Date\"\n    hideTimeZone\n    isRequired\n    message=\"This field is required\"\n  />\n);",
+          "snippet": "const Required = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Due Date\"\n    hideTimeZone\n    isRequired\n    message=\"This field is required\"\n  />\n);",
           "template": [
             "const Required = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -426,13 +426,13 @@
         "elements-inputs-date-time-datepicker--read-only": {
           "id": "elements-inputs-date-time-datepicker--read-only",
           "name": "Read Only",
-          "snippet": "const ReadOnly = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Created Date\"\n    hideTimeZone\n    isReadOnly\n    message=\"This date is read-only\"\n  />\n);",
+          "snippet": "const ReadOnly = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Created Date\"\n    hideTimeZone\n    isReadOnly\n    message=\"This date is read-only\"\n  />\n);",
           "template": [
             "const ReadOnly = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -479,13 +479,13 @@
         "elements-inputs-date-time-datepicker--with-leading-zeros": {
           "id": "elements-inputs-date-time-datepicker--with-leading-zeros",
           "name": "With Leading Zeros",
-          "snippet": "const WithLeadingZeros = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Formatted Date\"\n    hideTimeZone\n    shouldForceLeadingZeros\n    message=\"Date with leading zeros (01/05/2024)\"\n  />\n);",
+          "snippet": "const WithLeadingZeros = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Formatted Date\"\n    hideTimeZone\n    shouldForceLeadingZeros\n    message=\"Date with leading zeros (01/05/2024)\"\n  />\n);",
           "template": [
             "const WithLeadingZeros = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -532,13 +532,13 @@
         "elements-inputs-date-time-datepicker--hour-cycle-24": {
           "id": "elements-inputs-date-time-datepicker--hour-cycle-24",
           "name": "Hour Cycle 24",
-          "snippet": "const HourCycle24 = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"24-Hour Format\"\n    hideTimeZone={false}\n    granularity=\"minute\"\n    hourCycle={24}\n    message=\"Time in 24-hour format\"\n  />\n);",
+          "snippet": "const HourCycle24 = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"24-Hour Format\"\n    hideTimeZone={false}\n    granularity=\"minute\"\n    hourCycle={24}\n    message=\"Time in 24-hour format\"\n  />\n);",
           "template": [
             "const HourCycle24 = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -592,13 +592,13 @@
         "elements-inputs-date-time-datepicker--min-and-max-values": {
           "id": "elements-inputs-date-time-datepicker--min-and-max-values",
           "name": "Min And Max Values",
-          "snippet": "const MinAndMaxValues = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Delivery Date\"\n    hideTimeZone\n    granularity=\"day\"\n    minValue={now(getLocalTimeZone())}\n    maxValue={date.add({ weeks: 2 })}\n    message=\"Choose a date in the next two weeks\"\n  />\n);",
+          "snippet": "const MinAndMaxValues = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Delivery Date\"\n    hideTimeZone\n    granularity=\"day\"\n    minValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    maxValue={date.add({ weeks: 2 })}\n    message=\"Choose a date in the next two weeks\"\n  />\n);",
           "template": [
             "const MinAndMaxValues = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -622,7 +622,7 @@
             {
               "kind": "attr",
               "arg": "minValue",
-              "text": "\n    minValue={now(getLocalTimeZone())}",
+              "text": "\n    minValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {
@@ -660,13 +660,13 @@
         "elements-inputs-date-time-datepicker--unavailable-dates": {
           "id": "elements-inputs-date-time-datepicker--unavailable-dates",
           "name": "Unavailable Dates",
-          "snippet": "const UnavailableDates = () => (\n  <DatePicker\n    defaultValue={now(getLocalTimeZone())}\n    label=\"Meeting Date\"\n    hideTimeZone\n    granularity=\"day\"\n    isDateUnavailable={(value: DateValue) => isWeekend(value, \"en-US\")}\n    message=\"Weekends can't be selected\"\n  />\n);",
+          "snippet": "const UnavailableDates = () => (\n  <DatePicker\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}\n    label=\"Meeting Date\"\n    hideTimeZone\n    granularity=\"day\"\n    isDateUnavailable={(value: DateValue) => isWeekend(value, \"en-US\")}\n    message=\"Weekends can't be selected\"\n  />\n);",
           "template": [
             "const UnavailableDates = () => (\n  <DatePicker",
             {
               "kind": "attr",
               "arg": "defaultValue",
-              "text": "\n    defaultValue={now(getLocalTimeZone())}",
+              "text": "\n    defaultValue={parseZonedDateTime(\"2025-06-11T10:30:00[America/Denver]\")}",
               "space": "\n    "
             },
             {

@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/103 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/103 infos</a><span class="filter-pill ok" aria-disabled="true">404 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">36/404 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">19 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/103 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/103 infos</a><span class="filter-pill ok" aria-disabled="true">404 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">37/404 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">19 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>0.1s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -2572,7 +2572,7 @@ value?: CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined</code
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { Calendar, ErrorMessage, Flex, IconButton } from '@atomicjolt/atomic-elements';
-import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</code></pre>
+import { parseDate, isWeekend } from '@internationalized/date';</code></pre>
               </div>
           
           
@@ -2583,7 +2583,7 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
               </div>
               
               
-              <pre><code>const Primary = () =&gt; &lt;Calendar defaultValue={today(getLocalTimeZone())}&gt;
+              <pre><code>const Primary = () =&gt; &lt;Calendar defaultValue={parseDate(&quot;2025-06-11&quot;)}&gt;
   &lt;Flex $gap=&quot;20px&quot; $align=&quot;center&quot; $justify=&quot;space-between&quot;&gt;
     &lt;IconButton slot=&quot;previous-month&quot; icon=&quot;chevron_left&quot; variant=&quot;ghost&quot; /&gt;
     &lt;Calendar.Title /&gt;
@@ -2601,7 +2601,7 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
               
               
               <pre><code>const WithMaxAndMinValues = () =&gt; &lt;Calendar
-  defaultValue={today(getLocalTimeZone())}
+  defaultValue={parseDate(&quot;2025-06-11&quot;)}
   minValue={date.set({ month: date.month - 1 })}
   maxValue={date.set({ month: date.month + 1 })}
 &gt;
@@ -2622,7 +2622,7 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
               
               
               <pre><code>const WithErrorMessage = () =&gt; &lt;Calendar
-  defaultValue={today(getLocalTimeZone())}
+  defaultValue={parseDate(&quot;2025-06-11&quot;)}
   isInvalid
 &gt;
   &lt;Flex $gap=&quot;20px&quot; $align=&quot;center&quot; $justify=&quot;space-between&quot;&gt;
@@ -2643,7 +2643,7 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
               
               
               <pre><code>const Disabled = () =&gt; &lt;Calendar
-  defaultValue={today(getLocalTimeZone())}
+  defaultValue={parseDate(&quot;2025-06-11&quot;)}
   isDisabled
 &gt;
   &lt;Flex $gap=&quot;20px&quot; $align=&quot;center&quot; $justify=&quot;space-between&quot;&gt;
@@ -2663,7 +2663,7 @@ import { today, getLocalTimeZone, isWeekend } from '@internationalized/date';</c
               
               
               <pre><code>const UnavailableDates = () =&gt; &lt;Calendar
-  defaultValue={today(getLocalTimeZone())}
+  defaultValue={parseDate(&quot;2025-06-11&quot;)}
   isDateUnavailable={(value: DateValue) =&gt; isWeekend(value, &quot;en-US&quot;)}
 &gt;
   &lt;Flex $gap=&quot;20px&quot; $align=&quot;center&quot; $justify=&quot;space-between&quot;&gt;
@@ -6226,7 +6226,7 @@ title?: ReactNode</code></pre>
   no-error
   has-info
   no-story-error
-  no-story-warning
+  has-story-warning
   
   no-doc-error"
   role="listitem"
@@ -6237,7 +6237,7 @@ title?: ReactNode</code></pre>
       <div class="badges">
         <label for="c-19-elements-fields-datefield-props" class="badge ok as-toggle">32 prop types</label>
         <label for="c-19-elements-fields-datefield-info" class="badge info as-toggle">1 info</label>
-        <label for="c-19-elements-fields-datefield-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-19-elements-fields-datefield-stories" class="badge ok as-toggle">8 stories · 1 incomplete</label>
         
         
       </div>
@@ -6439,7 +6439,7 @@ value?: CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined</code
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { ComboInput, DateField, ErrorMessage, Label, Message } from '@atomicjolt/atomic-elements';
-import { now, getLocalTimeZone, today } from '@internationalized/date';</code></pre>
+import { parseZonedDateTime, parseDate } from '@internationalized/date';</code></pre>
               </div>
           
           
@@ -6451,7 +6451,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
               
               
               <pre><code>const Primary = () =&gt; &lt;DateField
-  defaultValue={now(getLocalTimeZone())}
+  defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
   granularity=&quot;day&quot;
   hideTimeZone
 &gt;
@@ -6474,7 +6474,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
               
               
               <pre><code>const HourGranularity = () =&gt; &lt;DateField
-  defaultValue={now(getLocalTimeZone())}
+  defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
   granularity=&quot;hour&quot;
   hideTimeZone
 &gt;
@@ -6495,7 +6495,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
               
               
               <pre><code>const MinuteGranularity = () =&gt; &lt;DateField
-  defaultValue={now(getLocalTimeZone())}
+  defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
   granularity=&quot;minute&quot;
   hideTimeZone
 &gt;
@@ -6516,7 +6516,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
               
               
               <pre><code>const WithError = () =&gt; &lt;DateField
-  defaultValue={now(getLocalTimeZone())}
+  defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
   granularity=&quot;day&quot;
   hideTimeZone
   isInvalid
@@ -6540,7 +6540,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
               
               
               <pre><code>const Disabled = () =&gt; &lt;DateField
-  defaultValue={now(getLocalTimeZone())}
+  defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
   granularity=&quot;day&quot;
   hideTimeZone
   isDisabled
@@ -6562,7 +6562,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
               
               
               <pre><code>const Required = () =&gt; &lt;DateField
-  defaultValue={now(getLocalTimeZone())}
+  defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
   granularity=&quot;day&quot;
   hideTimeZone
   isRequired
@@ -6580,16 +6580,16 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
             <div class="note ok">
               <div class="row">
                 <span class="ex-name">Min And Max Value</span>
-                <span class="badge ok">story ok</span>
+                <span class="badge info">incomplete example</span>
               </div>
               
               
               <pre><code>const MinAndMaxValue = () =&gt; &lt;DateField
-  defaultValue={today(getLocalTimeZone()).subtract({ days: 1 })}
+  defaultValue={day.subtract({ days: 1 })}
   granularity=&quot;day&quot;
   hideTimeZone
-  minValue={today(getLocalTimeZone())}
-  maxValue={today(getLocalTimeZone()).add({ days: 30 })}
+  minValue={parseDate(&quot;2025-06-11&quot;)}
+  maxValue={day.add({ days: 30 })}
 &gt;
   &lt;Label&gt;Start Date&lt;/Label&gt;
   &lt;Message&gt;Pick a date in the next 30 days&lt;/Message&gt;
@@ -6600,7 +6600,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
   &lt;/ComboInput&gt;
   &lt;ErrorMessage&gt;The date must be within the next 30 days&lt;/ErrorMessage&gt;
 &lt;/DateField&gt;;</code></pre>
-              
+              <div class="snippet-warning">Incomplete snippet: `day` could not be resolved statically.</div>
             </div>
             <div class="note ok">
               <div class="row">
@@ -6610,7 +6610,7 @@ import { now, getLocalTimeZone, today } from '@internationalized/date';</code></
               
               
               <pre><code>const ReadOnly = () =&gt; &lt;DateField
-  defaultValue={now(getLocalTimeZone())}
+  defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
   granularity=&quot;day&quot;
   hideTimeZone
   isReadOnly
@@ -6865,7 +6865,7 @@ value?: DateValue | null | undefined</code></pre>
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { DateInput } from '@atomicjolt/atomic-elements';
-import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
+import { parseZonedDateTime } from '@internationalized/date';</code></pre>
               </div>
           
           
@@ -6878,7 +6878,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const Primary = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Date input&quot;
     hideTimeZone
   /&gt;
@@ -6894,7 +6894,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const DayGranularity = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Birth Date&quot;
     hideTimeZone
     granularity=&quot;day&quot;
@@ -6912,7 +6912,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const HourGranularity = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label={&quot;Meeting Date &amp; Time&quot;}
     hideTimeZone={false}
     granularity=&quot;hour&quot;
@@ -6930,7 +6930,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const MinuteGranularity = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Appointment Time&quot;
     hideTimeZone={false}
     granularity=&quot;minute&quot;
@@ -6948,7 +6948,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const SecondGranularity = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Exact Timestamp&quot;
     hideTimeZone={false}
     granularity=&quot;second&quot;
@@ -6966,7 +6966,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const WithError = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Event Date&quot;
     hideTimeZone
     isInvalid
@@ -6985,7 +6985,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const Disabled = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;System Date&quot;
     hideTimeZone
     isDisabled
@@ -7003,7 +7003,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const Required = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Due Date&quot;
     hideTimeZone
     isRequired
@@ -7021,7 +7021,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const ReadOnly = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Created Date&quot;
     hideTimeZone
     isReadOnly
@@ -7039,7 +7039,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const WithLeadingZeros = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Formatted Date&quot;
     hideTimeZone
     shouldForceLeadingZeros
@@ -7057,7 +7057,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const HourCycle24 = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;24-Hour Format&quot;
     hideTimeZone={false}
     granularity=&quot;minute&quot;
@@ -7076,11 +7076,11 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const MinAndMaxValues = () =&gt; (
   &lt;DateInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Delivery Date&quot;
     hideTimeZone
     granularity=&quot;day&quot;
-    minValue={now(getLocalTimeZone())}
+    minValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     maxValue={date.add({ weeks: 2 })}
     message=&quot;Choose a date in the next two weeks&quot;
   /&gt;
@@ -7361,7 +7361,7 @@ value?: DateValue | null | undefined</code></pre>
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { DatePicker } from '@atomicjolt/atomic-elements';
-import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</code></pre>
+import { parseZonedDateTime, isWeekend } from '@internationalized/date';</code></pre>
               </div>
           
           
@@ -7374,7 +7374,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const Primary = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Date picker&quot;
     hideTimeZone
   /&gt;
@@ -7390,7 +7390,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const DayGranularity = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Birth Date&quot;
     hideTimeZone
     granularity=&quot;day&quot;
@@ -7408,7 +7408,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const HourGranularity = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label={&quot;Meeting Date &amp; Time&quot;}
     hideTimeZone={false}
     granularity=&quot;hour&quot;
@@ -7426,7 +7426,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const MinuteGranularity = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Appointment Time&quot;
     hideTimeZone={false}
     granularity=&quot;minute&quot;
@@ -7444,7 +7444,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const SecondGranularity = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Exact Timestamp&quot;
     hideTimeZone={false}
     granularity=&quot;second&quot;
@@ -7462,7 +7462,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const WithError = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Event Date&quot;
     hideTimeZone
     isInvalid
@@ -7481,7 +7481,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const Disabled = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;System Date&quot;
     hideTimeZone
     isDisabled
@@ -7499,7 +7499,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const Required = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Due Date&quot;
     hideTimeZone
     isRequired
@@ -7517,7 +7517,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const ReadOnly = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Created Date&quot;
     hideTimeZone
     isReadOnly
@@ -7535,7 +7535,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const WithLeadingZeros = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Formatted Date&quot;
     hideTimeZone
     shouldForceLeadingZeros
@@ -7553,7 +7553,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const HourCycle24 = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;24-Hour Format&quot;
     hideTimeZone={false}
     granularity=&quot;minute&quot;
@@ -7572,11 +7572,11 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const MinAndMaxValues = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Delivery Date&quot;
     hideTimeZone
     granularity=&quot;day&quot;
-    minValue={now(getLocalTimeZone())}
+    minValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     maxValue={date.add({ weeks: 2 })}
     message=&quot;Choose a date in the next two weeks&quot;
   /&gt;
@@ -7592,7 +7592,7 @@ import { now, getLocalTimeZone, isWeekend } from '@internationalized/date';</cod
               
               <pre><code>const UnavailableDates = () =&gt; (
   &lt;DatePicker
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Meeting Date&quot;
     hideTimeZone
     granularity=&quot;day&quot;
@@ -10268,7 +10268,12 @@ year?: &quot;numeric&quot; | &quot;2-digit&quot;</code></pre>
               
               
               <pre><code>const Primary = () =&gt; (
-  &lt;FormatDate value={new Date()} dateStyle=&quot;long&quot; timeStyle=&quot;long&quot; /&gt;
+  &lt;FormatDate
+    value={new Date(&quot;2025-06-11T16:30:00Z&quot;)}
+    timeZone=&quot;America/Denver&quot;
+    dateStyle=&quot;long&quot;
+    timeStyle=&quot;long&quot;
+  /&gt;
 );</code></pre>
               
             </div>
@@ -28063,7 +28068,7 @@ value?: TimeValue | null | undefined</code></pre>
                   <span class="ex-name">Imports</span>
                 </div>
                 <pre><code>import { TimeInput } from '@atomicjolt/atomic-elements';
-import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
+import { parseZonedDateTime } from '@internationalized/date';</code></pre>
               </div>
           
           
@@ -28076,7 +28081,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const Primary = () =&gt; (
   &lt;TimeInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Time input&quot;
     hideTimeZone
   /&gt;
@@ -28092,7 +28097,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const SecondGranularity = () =&gt; (
   &lt;TimeInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Time input&quot;
     hideTimeZone
     granularity=&quot;second&quot;
@@ -28109,7 +28114,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const HourCycle24 = () =&gt; (
   &lt;TimeInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;24-Hour Format&quot;
     hideTimeZone
     hourCycle={24}
@@ -28126,7 +28131,7 @@ import { now, getLocalTimeZone } from '@internationalized/date';</code></pre>
               
               <pre><code>const WithError = () =&gt; (
   &lt;TimeInput
-    defaultValue={now(getLocalTimeZone())}
+    defaultValue={parseZonedDateTime(&quot;2025-06-11T10:30:00[America/Denver]&quot;)}
     label=&quot;Start Time&quot;
     hideTimeZone
     isInvalid
@@ -31444,6 +31449,28 @@ A few conventions to know up front:
 - **Props starting with `$` are style props** (`$gap`, `$p`, `$color`). They map to CSS and accept
   theme tokens. See [Style props](?path=/docs/elements-foundations-style-props--overview).
 - **Errors show only when the field is invalid.** `error=&quot;...&quot;` is displayed when `isInvalid` is true.
+
+## Optional: connect your AI agent to Storybook
+
+The component reference is also available as a
+[Storybook MCP server](https://storybook.js.org/docs/ai/mcp/overview). Add it to your AI coding agent
+(Claude Code, Cursor, Copilot, etc.) and the agent can look up the components, their props and usage
+examples while it writes code, instead of guessing them. It reads the Storybook published from `main`, so
+it&#39;s always up to date.
+
+Run this in your app&#39;s project:
+
+```bash
+npx mcp-add --name atomic-storybook --type http --url &quot;https://atomic-storybook-mcp.atomicjolt-dev.workers.dev/mcp&quot; --scope project
+```
+
+- [`mcp-add`](https://www.npmjs.com/package/mcp-add) asks which agents to configure. To skip the
+  question, name them with `--clients`, e.g. `--clients &quot;claude code&quot;`.
+- `--scope project` adds the server to this project&#39;s agent config, so everyone on the project gets it.
+  Use `--scope global` to add it for yourself in every project instead.
+
+The server is public, so there&#39;s no login. Start a new agent session after adding it, then ask the agent
+to list the Storybook documentation to check it works.
 
 ## Next steps
 

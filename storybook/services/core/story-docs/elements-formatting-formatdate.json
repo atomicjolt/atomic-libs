@@ -9,40 +9,47 @@
         "elements-formatting-formatdate--primary": {
           "id": "elements-formatting-formatdate--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => (\n  <FormatDate value={new Date()} dateStyle=\"long\" timeStyle=\"long\" />\n);",
+          "snippet": "const Primary = () => (\n  <FormatDate\n    value={new Date(\"2025-06-11T16:30:00Z\")}\n    timeZone=\"America/Denver\"\n    dateStyle=\"long\"\n    timeStyle=\"long\"\n  />\n);",
           "template": [
             "const Primary = () => (\n  <FormatDate",
             {
               "kind": "attr",
               "arg": "value",
-              "text": " value={new Date()}",
-              "space": " "
+              "text": "\n    value={new Date(\"2025-06-11T16:30:00Z\")}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "timeZone",
+              "text": "\n    timeZone=\"America/Denver\"",
+              "space": "\n    "
             },
             {
               "kind": "attr",
               "arg": "dateStyle",
-              "text": " dateStyle=\"long\"",
-              "space": " "
+              "text": "\n    dateStyle=\"long\"",
+              "space": "\n    "
             },
             {
               "kind": "attr",
               "arg": "timeStyle",
-              "text": " timeStyle=\"long\"",
-              "space": " "
+              "text": "\n    timeStyle=\"long\"",
+              "space": "\n    "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "value",
+                "timeZone",
                 "dateStyle",
                 "timeStyle"
               ],
-              "separator": " ",
+              "separator": "\n    ",
               "text": "",
-              "space": " "
+              "space": "\n    "
             },
-            " />\n);"
+            "\n  />\n);"
           ]
         }
       }
