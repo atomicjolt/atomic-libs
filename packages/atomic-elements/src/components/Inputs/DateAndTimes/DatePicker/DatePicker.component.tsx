@@ -8,7 +8,7 @@ import { useDialog, AriaDialogProps } from "@react-aria/dialog";
 import { filterDOMProps, mergeProps } from "@react-aria/utils";
 import { useDatePickerState } from "react-stately";
 import { useRenderProps } from "@hooks";
-import { fieldStatusSelectors } from "@hooks/useRenderProps";
+import { fieldRenderValues, fieldStatusSelectors } from "@hooks/useRenderProps";
 import { AriaProps, FieldInputProps, Size } from "../../../../types";
 import { IconButton } from "../../../Buttons/IconButton";
 import { Popover } from "../../../Overlays/Popover";
@@ -69,7 +69,10 @@ export function DatePicker<T extends DateValue>(props: DatePickerProps<T>) {
 
   const renderProps = useRenderProps({
     componentClassName: "aje-date-picker",
-    ...props,
+    size: props.size,
+    className: props.className,
+    style: props.style,
+    values: fieldRenderValues(props),
     selectors: fieldStatusSelectors(props),
   });
 
