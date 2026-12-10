@@ -1,11 +1,14 @@
 import React from "react";
 import { styled } from "styled-components";
 import mixins from "../../../../styles/mixins";
-import { ElementWrapperProps } from "../../../../types";
+import {
+  ElementWrapper,
+  ExtendedSize,
+  RenderStyleProps,
+} from "../../../../types";
 import { useContextProps } from "@hooks/useContextProps";
 import { useRenderProps } from "@hooks";
 import { ErrorMessageContext } from "./ErrorMessage.context";
-import { filterDOMProps } from "@react-aria/utils";
 
 /** A styled error message */
 export const StyledErrorMessage = styled.p`
@@ -16,7 +19,11 @@ export const StyledErrorMessage = styled.p`
 `;
 
 export interface ErrorMessageProps
-  extends ElementWrapperProps<React.HTMLAttributes<HTMLParagraphElement>> {
+  extends ElementWrapper<HTMLParagraphElement>,
+    RenderStyleProps<never> {
+  children?: React.ReactNode;
+  /** Size of the component */
+  size?: ExtendedSize;
   /** Element or component to render as.
    * @default "p"
    */
@@ -34,6 +41,7 @@ export const ErrorMessage = React.forwardRef(function ErrorMessage(
   [props, ref] = useContextProps(ErrorMessageContext, props, ref);
   const {
     className,
+    style,
     size = "medium",
     as = "p",
     isInvalid,
@@ -42,19 +50,16 @@ export const ErrorMessage = React.forwardRef(function ErrorMessage(
   } = props;
 
   const renderProps = useRenderProps({
-    componentClassName: className,
+    componentClassName: undefined,
+    className,
+    style,
     size,
   });
 
   if (!isInvalid) return;
 
   return (
-    <StyledErrorMessage
-      as={as}
-      ref={ref}
-      {...renderProps}
-      {...filterDOMProps(rest)}
-    >
+    <StyledErrorMessage as={as} ref={ref} {...renderProps} {...rest}>
       {children}
     </StyledErrorMessage>
   );

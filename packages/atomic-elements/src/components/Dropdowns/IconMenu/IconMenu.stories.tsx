@@ -35,9 +35,6 @@ const meta = preview.meta({
     icon: {
       table: { defaultValue: { summary: '"more_vert"' } },
     },
-    size: {
-      table: { defaultValue: { summary: '"medium"' } },
-    },
     iconVariant: {
       control: "select",
       options: ["default", "outlined", "round", "sharp", "two-tone"],

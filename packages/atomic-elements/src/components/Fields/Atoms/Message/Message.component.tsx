@@ -1,11 +1,14 @@
 import React from "react";
 import { styled } from "styled-components";
 import mixins from "../../../../styles/mixins";
-import { ElementWrapperProps } from "../../../../types";
+import {
+  ElementWrapper,
+  ExtendedSize,
+  RenderStyleProps,
+} from "../../../../types";
 import { useContextProps } from "@hooks/useContextProps";
 import { useRenderProps } from "@hooks";
 import { MessageContext } from "./Message.context";
-import { filterDOMProps } from "@react-aria/utils";
 
 export const StyledMessage = styled.p`
   ${mixins.Regular}
@@ -16,7 +19,11 @@ export const StyledMessage = styled.p`
 `;
 
 export interface MessageProps
-  extends ElementWrapperProps<React.HTMLAttributes<HTMLParagraphElement>> {
+  extends ElementWrapper<HTMLParagraphElement>,
+    RenderStyleProps<never> {
+  children?: React.ReactNode;
+  /** Size of the component */
+  size?: ExtendedSize;
   /** Element or component to render as. Renders a `<p>` when unset. */
   as?: React.ElementType;
 }
@@ -27,15 +34,17 @@ export const Message = React.forwardRef(function Message(
   ref: React.Ref<HTMLParagraphElement>
 ) {
   [props, ref] = useContextProps(MessageContext, props, ref);
-  const { as, className, size = "auto", children, ...rest } = props;
+  const { as, className, style, size = "auto", children, ...rest } = props;
 
   const renderProps = useRenderProps({
-    componentClassName: className,
+    componentClassName: undefined,
+    className,
+    style,
     size,
   });
 
   return (
-    <StyledMessage as={as} ref={ref} {...renderProps} {...filterDOMProps(rest)}>
+    <StyledMessage as={as} ref={ref} {...renderProps} {...rest}>
       {children}
     </StyledMessage>
   );
