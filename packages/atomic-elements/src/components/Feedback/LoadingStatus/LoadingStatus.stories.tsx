@@ -7,7 +7,6 @@ import { Loading } from "../Loading";
 import { Button } from "../../Buttons/Button";
 import { Flex } from "@components/Layout/Flex";
 import { Text } from "@components/Typography/Text";
-import { LoadingArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Feedback/Loading/LoadingStatus",
@@ -17,7 +16,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...LoadingArgTypes,
     loadingMessage: {
       type: "string",
     },

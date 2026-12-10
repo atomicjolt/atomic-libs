@@ -1,7 +1,6 @@
 import preview from "#.storybook/preview";
 import { TimeInput } from ".";
 import { parseZonedDateTime, Time } from "@internationalized/date";
-import { LoadingArgTypes, TextInputControls } from "@sb/helpers";
 
 // Snippets print @internationalized/date values with toString(), which isn't
 // valid JSX. Print them as the matching parse call instead.
@@ -32,9 +31,6 @@ const timeControl = {
   mapping: timePresets,
 } as const;
 
-// The component has no placeholder prop, so leave that control out.
-const { placeholder: _placeholder, ...textInputControls } = TextInputControls;
-
 const meta = preview.meta({
   title: "Inputs/Date & Time/TimeInput",
   component: TimeInput,
@@ -46,8 +42,6 @@ const meta = preview.meta({
     },
   },
   argTypes: {
-    ...LoadingArgTypes,
-    ...textInputControls,
     defaultValue: {
       ...timeControl,
       description:

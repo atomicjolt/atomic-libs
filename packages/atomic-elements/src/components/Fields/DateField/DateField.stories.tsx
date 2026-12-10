@@ -5,7 +5,6 @@ import { Label } from "../Atoms/Label";
 import { Message } from "../Atoms/Message";
 import { ErrorMessage } from "../Atoms/ErrorMessage";
 import { ComboInput } from "../ComboInput";
-import { FieldStateControls } from "@sb/helpers";
 
 // The generated snippet can't show the segments' render function, and prints
 // date values as raw strings. Patch both so the snippet is copyable. Each
@@ -47,7 +46,6 @@ const meta = preview.meta({
     },
   },
   argTypes: {
-    ...FieldStateControls,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },

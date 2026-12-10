@@ -7,11 +7,6 @@ import { Input } from "../Atoms/Input";
 import { ErrorMessage } from "../Atoms/ErrorMessage";
 import { ComboInput } from "../ComboInput";
 import { IconButton } from "../../Buttons/IconButton";
-import {
-  FieldStateControls,
-  RenderPropsArgTypes,
-  LoadingArgTypes,
-} from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Fields/SearchField",
@@ -20,9 +15,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...FieldStateControls,
-    ...LoadingArgTypes,
-    ...RenderPropsArgTypes,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },

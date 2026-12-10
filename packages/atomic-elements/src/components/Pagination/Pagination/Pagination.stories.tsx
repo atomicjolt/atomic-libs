@@ -1,7 +1,7 @@
 import preview from "#.storybook/preview";
 import { Pagination } from ".";
 import { fn } from "storybook/test";
-import { AriaLabelArgTypes } from "@sb/helpers";
+
 import { Flex } from "@components/Layout/Flex";
 import { Item } from "@components/Collection";
 
@@ -22,7 +22,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...AriaLabelArgTypes,
     defaultPage: {
       control: "number",
     },

@@ -1,11 +1,5 @@
 import preview from "#.storybook/preview";
 import { Button } from ".";
-import {
-  AriaLabelArgTypes,
-  LoadingArgTypes,
-  PressableArgTypes,
-  RenderPropsArgTypes,
-} from "@sb/helpers";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { Flex } from "@components/Layout/Flex";
 import { button } from "@styles/theme/component";
@@ -16,6 +10,13 @@ export const meta = preview.meta({
   // `meta` is exported for IconButton's stories to reuse; it isn't a story.
   excludeStories: ["meta"],
   component: Button,
+  args: {
+    onPress: fn(),
+    onPressStart: fn(),
+    onPressEnd: fn(),
+    onPressChange: fn(),
+    onPressUp: fn(),
+  },
   parameters: {
     layout: "centered",
     cssprops: { button },
@@ -23,11 +24,7 @@ export const meta = preview.meta({
   // Button gets no docgen (see docs/storybook-audit.md, G9), so every prop
   // the table should show needs an explicit argType here.
   argTypes: {
-    ...PressableArgTypes,
-    ...RenderPropsArgTypes,
-    ...AriaLabelArgTypes,
     children: {
-      ...RenderPropsArgTypes.children,
       control: "text",
       description:
         "Content of the button. Can also be a function that receives the button's render state.",
@@ -85,16 +82,13 @@ export const meta = preview.meta({
       },
     },
     isLoading: {
-      ...LoadingArgTypes.isLoading,
       description:
         "Shows a loading spinner in place of the content. The button stays pressable.",
       table: {
-        ...LoadingArgTypes.isLoading?.table,
         defaultValue: { summary: "false" },
       },
     },
     loadingLabel: {
-      ...LoadingArgTypes.loadingLabel,
       description:
         "Label announced to screen readers while loading. Replaces the button's `aria-label` while `isLoading` is true.",
     },

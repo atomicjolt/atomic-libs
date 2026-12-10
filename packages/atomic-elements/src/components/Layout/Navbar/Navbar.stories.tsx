@@ -2,7 +2,7 @@ import preview from "#.storybook/preview";
 import { Button } from "@components/Buttons/Button";
 import { IconButton } from "@components/Buttons/IconButton";
 import { Flex } from "@components/Layout/Flex";
-import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { FlexArgTypes, LayoutArgTypes } from "@sb/helpers";
 import { Navbar } from ".";
 
 const meta = preview.meta({
@@ -15,7 +15,6 @@ const meta = preview.meta({
     "Navbar.Subtitle": Navbar.Subtitle,
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     ...LayoutArgTypes,
     ...FlexArgTypes,
     $gap: {

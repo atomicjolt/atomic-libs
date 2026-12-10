@@ -1,9 +1,5 @@
 import preview from "#.storybook/preview";
 import { FileInput } from ".";
-import { InputControls, LoadingArgTypes } from "@sb/helpers";
-
-// FileInputProps omits isReadOnly, so leave it out of the shared controls.
-const { isReadOnly: _isReadOnly, ...inputControls } = InputControls;
 
 const meta = preview.meta({
   title: "Inputs/Files/FileInput",
@@ -12,31 +8,23 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...inputControls,
-    ...LoadingArgTypes,
     size: {
       table: {
         defaultValue: { summary: '"medium"' },
       },
     },
     isDisabled: {
-      ...InputControls.isDisabled,
       table: {
-        ...InputControls.isDisabled?.table,
         defaultValue: { summary: "false" },
       },
     },
     isRequired: {
-      ...InputControls.isRequired,
       table: {
-        ...InputControls.isRequired?.table,
         defaultValue: { summary: "false" },
       },
     },
     isInvalid: {
-      ...InputControls.isInvalid,
       table: {
-        ...InputControls.isInvalid?.table,
         defaultValue: { summary: "false" },
       },
     },

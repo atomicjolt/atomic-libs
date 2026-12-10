@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { Checkmark } from ".";
-import { RenderStylePropsArgTypes } from "@sb/helpers";
+
 import { animation } from "@styles/theme/component";
 
 const meta = preview.meta({
@@ -10,9 +10,7 @@ const meta = preview.meta({
     layout: "centered",
     cssprops: { animation },
   },
-  argTypes: {
-    ...RenderStylePropsArgTypes,
-  },
+  argTypes: {},
 });
 
 export const Primary = meta.story({

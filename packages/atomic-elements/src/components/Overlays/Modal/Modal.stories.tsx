@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { useState } from "react";
-import { expect, screen, waitFor } from "storybook/test";
+import { expect, screen, waitFor, fn } from "storybook/test";
 import { Modal } from ".";
 import { IconButton } from "../../Buttons/IconButton";
 import { Button } from "../../Buttons/Button";
@@ -14,16 +14,17 @@ import { Flex } from "@components/Layout/Flex";
 import { View } from "@components/Layout/View";
 import {
   DimensionsArgTypes,
-  OverflowArgTypes,
   OverlayTriggerArgTypes,
   PositionArgTypes,
-  RenderPropsArgTypes,
   SpacingArgTypes,
 } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Overlays/Modals/Modal",
   component: Modal,
+  args: {
+    onOpenChange: fn(),
+  },
   parameters: {
     layout: "centered",
     docs: {
@@ -34,11 +35,9 @@ const meta = preview.meta({
     },
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     ...SpacingArgTypes,
     ...DimensionsArgTypes,
     ...PositionArgTypes,
-    ...OverflowArgTypes,
     ...OverlayTriggerArgTypes,
     $width: {
       ...DimensionsArgTypes.$width,

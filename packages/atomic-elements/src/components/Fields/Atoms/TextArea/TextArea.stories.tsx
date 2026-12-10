@@ -1,5 +1,5 @@
 import preview from "#.storybook/preview";
-import { LoadingArgTypes } from "@sb/helpers";
+
 import { TextArea } from ".";
 
 const meta = preview.meta({
@@ -8,9 +8,7 @@ const meta = preview.meta({
   parameters: {
     layout: "centered",
   },
-  argTypes: {
-    ...LoadingArgTypes,
-  },
+  argTypes: {},
 });
 
 export const Primary = meta.story({

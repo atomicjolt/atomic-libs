@@ -1,14 +1,5 @@
 import preview from "#.storybook/preview";
-import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { Select } from ".";
-
-// placeholder and isReadOnly are omitted from SelectProps: the native
-// <select> has no placeholder or read-only state.
-const {
-  placeholder: _placeholder,
-  isReadOnly: _isReadOnly,
-  ...SelectInputControls
-} = InputControls;
 
 const meta = preview.meta({
   title: "Inputs/Selection/Select",
@@ -27,29 +18,21 @@ const meta = preview.meta({
       description:
         "Value of the selected option (controlled). Passed to the native `<select>`.",
     },
-    ...SelectInputControls,
-    ...LoadingArgTypes,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },
     isDisabled: {
-      ...InputControls.isDisabled,
       table: {
-        ...InputControls.isDisabled.table,
         defaultValue: { summary: "false" },
       },
     },
     isRequired: {
-      ...InputControls.isRequired,
       table: {
-        ...InputControls.isRequired.table,
         defaultValue: { summary: "false" },
       },
     },
     isInvalid: {
-      ...InputControls.isInvalid,
       table: {
-        ...InputControls.isInvalid.table,
         defaultValue: { summary: "false" },
       },
     },

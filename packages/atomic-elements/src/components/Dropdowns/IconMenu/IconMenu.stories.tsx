@@ -1,5 +1,4 @@
 import preview from "#.storybook/preview";
-import { AriaLabelArgTypes } from "@sb/helpers";
 import { button, dropdown, menu } from "@styles/theme/component";
 import { IconMenu } from ".";
 import { Item, MaterialIcon, Section } from "../../";
@@ -47,7 +46,6 @@ const meta = preview.meta({
       control: false,
     },
     "aria-label": {
-      ...AriaLabelArgTypes["aria-label"],
       description:
         "Accessible label for the icon-only trigger button and the menu.",
     },

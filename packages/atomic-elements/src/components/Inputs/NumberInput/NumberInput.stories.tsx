@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { NumberInput } from ".";
-import { TextInputControls, LoadingArgTypes } from "@sb/helpers";
+
 import { input } from "@styles/theme/component";
 import { fn } from "storybook/test";
 
@@ -12,8 +12,6 @@ const meta = preview.meta({
     cssprops: { input },
   },
   argTypes: {
-    ...TextInputControls,
-    ...LoadingArgTypes,
     variant: {
       options: ["default", "floating"],
       description: "Variant of the input",

@@ -1,11 +1,6 @@
 import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
 import { SearchInput } from ".";
-import {
-  RenderStylePropsArgTypes,
-  TextInputControls,
-  LoadingArgTypes,
-} from "@sb/helpers";
 import { input } from "@styles/theme/component";
 
 const meta = preview.meta({
@@ -16,10 +11,6 @@ const meta = preview.meta({
     cssprops: { input },
   },
   argTypes: {
-    // SearchInput renders its own children and has no `style` prop.
-    className: RenderStylePropsArgTypes.className,
-    ...TextInputControls,
-    ...LoadingArgTypes,
     size: {
       table: {
         defaultValue: { summary: '"medium"' },
