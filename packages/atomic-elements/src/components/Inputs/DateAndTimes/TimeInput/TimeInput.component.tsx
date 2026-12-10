@@ -11,7 +11,11 @@ import { DateFieldState, DateSegment, useTimeFieldState } from "react-stately";
 import { StyledTimeSegment, TimeInputWrapper } from "./TimeInput.styles";
 import { AriaProps, FieldInputProps } from "../../../../types";
 import { ErrorMessage, Label, Message, ComboInput } from "../../../Fields";
-import { useRenderProps, fieldStatusSelectors } from "@hooks/useRenderProps";
+import {
+  fieldRenderValues,
+  fieldStatusSelectors,
+  useRenderProps,
+} from "@hooks/useRenderProps";
 import classNames from "classnames";
 
 export interface TimeInputProps<T extends TimeValue>
@@ -45,8 +49,10 @@ export function TimeInput<T extends TimeValue>(props: TimeInputProps<T>) {
 
   const renderProps = useRenderProps({
     componentClassName: "aje-input__time",
-    ...props,
     size,
+    className: props.className,
+    style: props.style,
+    values: fieldRenderValues(props),
     selectors: fieldStatusSelectors(props),
   });
 

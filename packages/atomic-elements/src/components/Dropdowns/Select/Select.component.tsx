@@ -8,11 +8,11 @@ import {
 } from "./Select.styles";
 import { useLoading } from "../../Feedback/Loading";
 import { ErrorMessage, Label, Message } from "../../Fields";
-import { useRenderProps } from "@hooks/useRenderProps";
+import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
 
 type LimitedSelectProps = Omit<
   DetailedHTMLProps<SelectHTMLAttributes<HTMLSelectElement>, HTMLSelectElement>,
-  "className" | "id" | "size" | "onChange"
+  "className" | "style" | "id" | "size" | "onChange"
 >;
 
 export type SelectValue = string | number | readonly string[] | undefined;
@@ -45,7 +45,8 @@ export const Select = React.forwardRef<
     isDisabled = false,
     isRequired = false,
     isInvalid = false,
-    className,
+    className: _className,
+    style: _style,
     id = inputId,
     // Handled below; keep them off the native <select>.
     isLoading: _isLoading,
@@ -57,7 +58,11 @@ export const Select = React.forwardRef<
 
   const renderProps = useRenderProps({
     componentClassName: "aje-input__select",
-    ...props,
+    size: props.size,
+    children,
+    className: props.className,
+    style: props.style,
+    values: fieldRenderValues(props),
     selectors: {
       "data-disabled": isDisabled,
       "data-required": isRequired,

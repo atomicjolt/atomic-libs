@@ -5,7 +5,7 @@ import { ListBox } from "../ListBox";
 import { FloatingFieldInputWrapper } from "@components/Internal/FloatingFieldInputWrapper";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
-import { useRenderProps } from "@hooks/useRenderProps";
+import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
 import { MultiSelectStateContext } from "@components/Fields/MultiSelectField";
 import {
   ButtonText,
@@ -57,7 +57,9 @@ export function MultiSelect<T extends object>(props: MultiSelectProps<T>) {
     componentClassName: "aje-multiselect",
     variant,
     size,
-    ...props,
+    className: props.className,
+    style: props.style,
+    values: fieldRenderValues(props),
   });
 
   const buttonVariant = buttonVariantMap[variant] ?? "dropdown";

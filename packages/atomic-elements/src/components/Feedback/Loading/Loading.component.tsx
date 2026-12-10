@@ -1,12 +1,13 @@
 import React, { useMemo } from "react";
 import { VisuallyHidden } from "@react-aria/visually-hidden";
-import { BaseProps, LoadingProps } from "../../../types";
+import { DomProps, LoadingProps, RenderStyleProps } from "../../../types";
 import { LoadingContext } from "./Loading.context";
 import { useRenderProps } from "@hooks";
 import { useTranslations } from "@hooks/useTranslations";
 
 export interface LoadingProviderProps
-  extends Omit<BaseProps, "size">,
+  extends DomProps,
+    RenderStyleProps<LoadingProps>,
     LoadingProps {
   children?: React.ReactNode;
 }

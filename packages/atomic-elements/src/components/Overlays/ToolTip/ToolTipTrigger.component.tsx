@@ -6,14 +6,12 @@ import {
   useTooltipTrigger,
 } from "@react-aria/tooltip";
 import { FocusableProvider } from "@react-aria/focus";
-import { HasClassName } from "../../../types";
 import { Provider } from "../../Internal/Provider";
 import { TooltipContext, TooltipStateContext } from "./ToolTip.context";
 import { ToolTipProps } from "./ToolTip.component";
 
 export interface ToolTipTriggerProps<P extends DOMAttributes = DOMAttributes>
-  extends AriaTooltipTriggerProps,
-    HasClassName {
+  extends AriaTooltipTriggerProps {
   children: [React.ReactElement<P>, React.ReactElement<ToolTipProps>];
 }
 
