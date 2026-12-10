@@ -7,10 +7,11 @@ import { VisuallyHidden } from "@react-aria/visually-hidden";
 
 import {
   AriaProps,
-  BaseProps,
+  DomProps,
   FieldDomProps,
   FieldStatusProps,
   LoadingProps,
+  RenderStyleProps,
 } from "../../../types";
 import {
   ToggleSwitchIcon,
@@ -29,7 +30,8 @@ export interface ToggleSwitchProps
   extends AriaProps<AriaSwitchProps>,
     AriaLabelingProps,
     FieldDomProps,
-    Omit<BaseProps, "size">,
+    DomProps,
+    RenderStyleProps<never>,
     Pick<FieldStatusProps, "isDisabled" | "isInvalid">,
     LoadingProps {
   /**

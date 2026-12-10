@@ -1,4 +1,5 @@
-import { BaseProps, LoadingProps } from "./common";
+import { Argument } from "classnames";
+import { DomProps, ExtendedSize, LoadingProps } from "./common";
 
 export interface HelpMessageProps {
   /** Help text shown with the field, such as an expected date format (mm/dd/yy). */
@@ -45,8 +46,14 @@ export interface FieldDomProps {
 
 /** Props that are used to create a field */
 export interface FieldInputProps
-  extends BaseProps,
+  extends DomProps,
     HelpTextProps,
     FieldStatusProps,
     FieldDomProps,
-    LoadingProps {}
+    LoadingProps {
+  /** Add classes to the root element of the component.
+   * Refer to this for possible values: https://github.com/JedWatson/classnames#readme */
+  readonly className?: Argument[] | Argument;
+  /** Size of the component */
+  readonly size?: ExtendedSize;
+}

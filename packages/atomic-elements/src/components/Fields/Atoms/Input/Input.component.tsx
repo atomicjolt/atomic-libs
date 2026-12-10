@@ -1,8 +1,12 @@
 import React, { forwardRef } from "react";
 import { styled } from "styled-components";
-import { filterDOMProps } from "@react-aria/utils";
 import mixins from "../../../../styles/mixins";
-import { ElementWrapperProps, LoadingProps } from "../../../../types";
+import {
+  ElementWrapper,
+  ExtendedSize,
+  LoadingProps,
+  RenderStyleProps,
+} from "../../../../types";
 import { useContextProps } from "@hooks/useContextProps";
 import { useRenderProps } from "@hooks";
 import { InputContext } from "./Input.context";
@@ -24,11 +28,18 @@ const StyledLoadingInput = styled(SkeletonLoader)`
 
 export interface InputProps
   extends Omit<
-      ElementWrapperProps<React.InputHTMLAttributes<HTMLInputElement>>,
-      "slot"
+      ElementWrapper<
+        HTMLInputElement,
+        React.InputHTMLAttributes<HTMLInputElement>
+      >,
+      "size" | "slot"
     >,
+    RenderStyleProps<never>,
     SlotProps,
-    LoadingProps {}
+    LoadingProps {
+  /** Size of the component */
+  size?: ExtendedSize;
+}
 
 /** The input element for a field. */
 export const Input = forwardRef(function Input(
@@ -48,7 +59,8 @@ export const Input = forwardRef(function Input(
   } = props;
 
   const renderProps = useRenderProps({
-    componentClassName: className,
+    componentClassName: undefined,
+    className,
     size,
     style,
   });

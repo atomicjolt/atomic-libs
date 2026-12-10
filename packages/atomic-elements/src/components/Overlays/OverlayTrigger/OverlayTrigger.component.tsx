@@ -8,13 +8,12 @@ import {
 
 import { PopoverContext } from "../Popover/Popover.context";
 import { Provider } from "../../Internal/Provider";
-import { HasChildren } from "../../../types";
 import { OverlayTriggerStateContext } from "./context";
 import { ModalContext } from "../Modal/Modal.context";
 
-export interface OverlayTriggerProps
-  extends RSOverlayTriggerProps,
-    HasChildren {
+export interface OverlayTriggerProps extends RSOverlayTriggerProps {
+  /** Content of the component. */
+  children: React.ReactNode;
   /** The type of overlay you want to create
    * @default "dialog"
    */
