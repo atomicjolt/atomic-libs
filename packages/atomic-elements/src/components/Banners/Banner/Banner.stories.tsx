@@ -1,7 +1,6 @@
 import preview from "#.storybook/preview";
 import { Banner } from ".";
 import { banner } from "@styles/theme/component";
-import { RenderPropsArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Feedback/Messages/Banner",
@@ -16,7 +15,6 @@ const meta = preview.meta({
     cssprops: { banner },
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     variant: {
       control: "select",
       options: ["info", "error", "success", "warning"],

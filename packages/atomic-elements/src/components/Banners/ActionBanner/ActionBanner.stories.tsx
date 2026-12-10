@@ -1,7 +1,7 @@
 import preview from "#.storybook/preview";
 import { ActionBanner } from ".";
 import { banner } from "@styles/theme/component";
-import { RenderPropsArgTypes } from "@sb/helpers";
+
 import { fn } from "storybook/test";
 
 const meta = preview.meta({
@@ -11,7 +11,6 @@ const meta = preview.meta({
     cssprops: { banner },
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     onPress: {
       control: false,
       description: "Called when the action button is pressed",

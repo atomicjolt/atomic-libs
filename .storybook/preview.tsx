@@ -12,7 +12,7 @@ import { defaultTheme } from "../packages/atomic-elements/src/styles";
 import { ElementsProvider } from "../packages/atomic-elements/src/components/ElementsProvider";
 import { CssVariablesTable } from "./utils/CssVariablesTable";
 import { MdxCode } from "./utils/MdxCode";
-import { fixInferredArgTypes } from "./utils/argTypes";
+import { fixInferredArgTypes } from "./utils/argTypes.mjs";
 import { MainControls, StylePropsControls } from "./utils/StylePropsControls";
 import {
   DocsStoryColorScheme,

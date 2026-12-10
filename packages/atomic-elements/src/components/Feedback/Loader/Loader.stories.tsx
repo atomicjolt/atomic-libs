@@ -1,20 +1,16 @@
 import preview from "#.storybook/preview";
 import { Loader } from ".";
-import { AriaLabelArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 import { Spinner } from "@components/Animations/Spinner";
 
 const meta = preview.meta({
   title: "Feedback/Loading/Loader",
   component: Loader,
   argTypes: {
-    ...AriaLabelArgTypes,
-    ...RenderPropsArgTypes,
     isLoading: {
       control: "boolean",
       table: { category: "State" },
     },
     children: {
-      ...RenderPropsArgTypes.children,
       description:
         "The loading animation, shown while `isLoading` is true. When loading finishes a `Checkmark` replaces it, unless `children` is a function: it's called with `{ isLoading }` and its result is rendered in both states.",
     },

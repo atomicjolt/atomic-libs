@@ -5,7 +5,6 @@ import {
   isWeekend,
   DateValue,
 } from "@internationalized/date";
-import { TextInputControls } from "@sb/helpers";
 
 // Snippets print @internationalized/date values with toString(), which isn't
 // valid JSX. Print them as the matching parse call instead.
@@ -37,9 +36,6 @@ const dateControl = {
   mapping: datePresets,
 } as const;
 
-// The component has no placeholder prop, so leave that control out.
-const { placeholder: _placeholder, ...textInputControls } = TextInputControls;
-
 const meta = preview.meta({
   title: "Inputs/Date & Time/DatePicker",
   component: DatePicker,
@@ -52,7 +48,6 @@ const meta = preview.meta({
     },
   },
   argTypes: {
-    ...textInputControls,
     defaultValue: {
       ...dateControl,
       description:

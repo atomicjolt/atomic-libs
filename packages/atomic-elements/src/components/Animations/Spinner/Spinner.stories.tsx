@@ -1,6 +1,5 @@
 import preview from "#.storybook/preview";
 import { Spinner } from ".";
-import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Feedback/Animations/Spinner",
@@ -11,8 +10,6 @@ const meta = preview.meta({
   // Spinner is always indeterminate, so ProgressCircle's value props
   // (value, minValue, maxValue, showValueLabel, …) have no effect here.
   argTypes: {
-    ...AriaLabelArgTypes,
-    ...RenderStylePropsArgTypes,
     $size: {
       control: "text",
       description: "The width and height of the spinner",

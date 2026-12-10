@@ -2,7 +2,6 @@ import preview from "#.storybook/preview";
 import { StoryObj } from "@storybook/react-vite";
 import { Menu } from ".";
 import { Item, Section } from "@components/Collection";
-import { AriaLabelArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Actions/Menus/Menu",
@@ -29,7 +28,6 @@ const meta = preview.meta({
     children: undefined,
   },
   argTypes: {
-    ...AriaLabelArgTypes,
     onAction: {
       action: "onAction",
       description: "Called with the key of the item the user selects.",

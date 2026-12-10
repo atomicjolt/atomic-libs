@@ -1,6 +1,5 @@
 import preview from "#.storybook/preview";
 import React from "react";
-import { InputControls, TextInputControls, LoadingArgTypes } from "@sb/helpers";
 import { ComboBox } from ".";
 import { Item } from "../../Collection";
 import { dropdown, input, listbox } from "@styles/theme/component";
@@ -18,11 +17,6 @@ const meta = preview.meta({
     children: undefined,
   },
   argTypes: {
-    // Not TextInputControls: ComboBox has no defaultValue (it uses
-    // defaultInputValue / defaultSelectedKey).
-    ...InputControls,
-    autoFocus: TextInputControls.autoFocus,
-    ...LoadingArgTypes,
     children: { control: false },
     allowsCustomValue: {
       control: "boolean",
@@ -86,15 +80,9 @@ export const Primary = meta.story({
   },
   render: (args) => (
     <ComboBox {...args}>
-      <Item id="1">
-        Option 1
-      </Item>
-      <Item id="2">
-        Option 2
-      </Item>
-      <Item id="3">
-        Option 3
-      </Item>
+      <Item id="1">Option 1</Item>
+      <Item id="2">Option 2</Item>
+      <Item id="3">Option 3</Item>
     </ComboBox>
   ),
 });
@@ -132,66 +120,26 @@ export const ScrollingDropdown = meta.story({
   },
   render: (args) => (
     <ComboBox {...args}>
-      <Item id="1">
-        Option 1
-      </Item>
-      <Item id="2">
-        Option 2
-      </Item>
-      <Item id="3">
-        Option 3
-      </Item>
-      <Item id="4">
-        Option 4
-      </Item>
-      <Item id="5">
-        Option 5
-      </Item>
-      <Item id="6">
-        Option 6
-      </Item>
-      <Item id="7">
-        Option 7
-      </Item>
-      <Item id="8">
-        Option 8
-      </Item>
-      <Item id="9">
-        Option 9
-      </Item>
-      <Item id="10">
-        Option 10
-      </Item>
-      <Item id="11">
-        Option 11
-      </Item>
-      <Item id="12">
-        Option 12
-      </Item>
-      <Item id="13">
-        Option 13
-      </Item>
-      <Item id="14">
-        Option 14
-      </Item>
-      <Item id="15">
-        Option 15
-      </Item>
-      <Item id="16">
-        Option 16
-      </Item>
-      <Item id="17">
-        Option 17
-      </Item>
-      <Item id="18">
-        Option 18
-      </Item>
-      <Item id="19">
-        Option 19
-      </Item>
-      <Item id="20">
-        Option 20
-      </Item>
+      <Item id="1">Option 1</Item>
+      <Item id="2">Option 2</Item>
+      <Item id="3">Option 3</Item>
+      <Item id="4">Option 4</Item>
+      <Item id="5">Option 5</Item>
+      <Item id="6">Option 6</Item>
+      <Item id="7">Option 7</Item>
+      <Item id="8">Option 8</Item>
+      <Item id="9">Option 9</Item>
+      <Item id="10">Option 10</Item>
+      <Item id="11">Option 11</Item>
+      <Item id="12">Option 12</Item>
+      <Item id="13">Option 13</Item>
+      <Item id="14">Option 14</Item>
+      <Item id="15">Option 15</Item>
+      <Item id="16">Option 16</Item>
+      <Item id="17">Option 17</Item>
+      <Item id="18">Option 18</Item>
+      <Item id="19">Option 19</Item>
+      <Item id="20">Option 20</Item>
     </ComboBox>
   ),
 });

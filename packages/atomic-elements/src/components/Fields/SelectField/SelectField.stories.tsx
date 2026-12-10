@@ -1,10 +1,5 @@
 import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
-import {
-  FieldStateControls,
-  FocusEventsArgTypes,
-  RenderPropsArgTypes,
-} from "@sb/helpers";
 import { button, dropdown, listbox } from "@styles/theme/component";
 import { Label } from "../Atoms/Label";
 import { Popover } from "@components/Overlays/Popover";
@@ -25,12 +20,12 @@ const meta = preview.meta({
   },
   // Each story renders its own children.
   args: {
+    onFocus: fn(),
+    onBlur: fn(),
+    onFocusChange: fn(),
     children: undefined,
   },
   argTypes: {
-    ...FieldStateControls,
-    ...RenderPropsArgTypes,
-    ...FocusEventsArgTypes,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },

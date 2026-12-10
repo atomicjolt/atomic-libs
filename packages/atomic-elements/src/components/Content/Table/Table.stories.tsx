@@ -8,7 +8,7 @@ import { table } from "@styles/theme/component";
 import { Flex } from "../../Layout/Flex";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon, Pagination, Text } from "@components/index";
-import { MultiSelectionArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { MultiSelectionArgTypes } from "@sb/helpers";
 import { IconButton } from "@components/Buttons/IconButton";
 import { useDragAndDrop } from "@components/DragAndDrop/useDragAndDrop";
 
@@ -19,6 +19,9 @@ const meta = preview.meta({
   // Table.Skeleton's stories sit next to these, under the "Table" group.
   title: "Content/Table/Table",
   component: Table,
+  args: {
+    onSelectionChange: fn(),
+  },
   subcomponents: {
     "Table.Header": Table.Header,
     "Table.Column": Table.Column,
@@ -33,7 +36,6 @@ const meta = preview.meta({
   argTypes: {
     // Row nesting isn't implemented yet (setting it throws).
     allowsExpandableRows: { table: { disable: true } },
-    ...RenderPropsArgTypes,
     ...MultiSelectionArgTypes,
     defaultSelectedKeys: {
       ...MultiSelectionArgTypes.defaultSelectedKeys,
@@ -732,7 +734,11 @@ export const ReorderableRows = meta.story({
     });
 
     return (
-      <Table {...args} aria-label="Reorderable Pokémon" dragAndDropHooks={dragAndDropHooks}>
+      <Table
+        {...args}
+        aria-label="Reorderable Pokémon"
+        dragAndDropHooks={dragAndDropHooks}
+      >
         <Table.Header>
           <Table.Column id="drag" width={56} aria-label="Order">
             {""}
@@ -746,7 +752,11 @@ export const ReorderableRows = meta.story({
           {(row) => (
             <Table.Row id={row.id}>
               <Table.Cell>
-                <IconButton slot="drag" icon="drag_indicator" aria-label={`Drag ${row.name}`} />
+                <IconButton
+                  slot="drag"
+                  icon="drag_indicator"
+                  aria-label={`Drag ${row.name}`}
+                />
               </Table.Cell>
               <Table.Cell>{row.name}</Table.Cell>
               <Table.Cell>{row.type}</Table.Cell>

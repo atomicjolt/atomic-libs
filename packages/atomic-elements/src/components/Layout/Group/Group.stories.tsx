@@ -2,7 +2,7 @@ import preview from "#.storybook/preview";
 import { Group } from ".";
 import { Button } from "../../Buttons/Button";
 import { TextInput } from "../../Inputs/TextInput";
-import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { FlexArgTypes, LayoutArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Layout/Group",
@@ -13,7 +13,6 @@ const meta = preview.meta({
   },
 
   argTypes: {
-    ...RenderPropsArgTypes,
     ...LayoutArgTypes,
     ...FlexArgTypes,
     isMerged: { control: "boolean" },

@@ -1,10 +1,14 @@
 import preview from "#.storybook/preview";
-import { OverlayTriggerArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
+import { fn } from "storybook/test";
+import { OverlayTriggerArgTypes } from "@sb/helpers";
 import { ErrorModal } from ".";
 
 const meta = preview.meta({
   title: "Overlays/Modals/ErrorModal",
   component: ErrorModal,
+  args: {
+    onOpenChange: fn(),
+  },
   parameters: {
     docs: {
       story: {
@@ -15,7 +19,6 @@ const meta = preview.meta({
   },
   argTypes: {
     ...OverlayTriggerArgTypes,
-    ...RenderStylePropsArgTypes,
     $width: {
       table: { defaultValue: { summary: '"400px"' } },
     },

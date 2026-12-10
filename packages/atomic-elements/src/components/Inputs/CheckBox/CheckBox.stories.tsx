@@ -1,27 +1,22 @@
 import preview from "#.storybook/preview";
-import {
-  FieldStateControls,
-  FocusEventsArgTypes,
-  RenderPropsArgTypes,
-  LoadingArgTypes,
-} from "@sb/helpers";
+import { fn } from "storybook/test";
 import { checkbox } from "@styles/theme/component";
 import { CheckBox } from ".";
 
 const meta = preview.meta({
   title: "Inputs/Selection/CheckBox",
   component: CheckBox,
+  args: {
+    onFocus: fn(),
+    onBlur: fn(),
+    onFocusChange: fn(),
+  },
   parameters: {
     layout: "centered",
     cssprops: { checkbox },
   },
   argTypes: {
-    ...FieldStateControls,
-    ...LoadingArgTypes,
-    ...RenderPropsArgTypes,
-    ...FocusEventsArgTypes,
     children: {
-      ...RenderPropsArgTypes.children,
       control: "text",
       description: "Label rendered next to the checkbox",
     },
@@ -45,23 +40,17 @@ const meta = preview.meta({
       },
     },
     isRequired: {
-      ...FieldStateControls.isRequired,
       table: {
-        ...FieldStateControls.isRequired?.table,
         defaultValue: { summary: "false" },
       },
     },
     isInvalid: {
-      ...FieldStateControls.isInvalid,
       table: {
-        ...FieldStateControls.isInvalid?.table,
         defaultValue: { summary: "false" },
       },
     },
     isDisabled: {
-      ...FieldStateControls.isDisabled,
       table: {
-        ...FieldStateControls.isDisabled?.table,
         defaultValue: { summary: "false" },
       },
     },
