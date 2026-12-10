@@ -1,6 +1,5 @@
 import preview from "#.storybook/preview";
 import React from "react";
-import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { MultiSelect } from ".";
 import { Item } from "../../Collection";
 import { dropdown, listbox } from "@styles/theme/component";
@@ -18,12 +17,8 @@ const meta = preview.meta({
     children: undefined,
   },
   argTypes: {
-    ...InputControls,
-    ...LoadingArgTypes,
     placeholder: {
-      ...InputControls.placeholder,
       table: {
-        ...InputControls.placeholder.table,
         defaultValue: { summary: '"Select an option"' },
       },
     },

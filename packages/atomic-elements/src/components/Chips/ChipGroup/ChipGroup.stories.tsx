@@ -1,27 +1,16 @@
 import preview from "#.storybook/preview";
 import { ChipGroup } from ".";
-import {
-  InputControls,
-  LoadingArgTypes,
-  MultiSelectionArgTypes,
-} from "@sb/helpers";
+import { MultiSelectionArgTypes } from "@sb/helpers";
 import { chip } from "@styles/theme/component";
 import { Chip } from "../Chip";
 import { fn } from "storybook/test";
-
-// ChipGroup's props don't include isReadOnly or placeholder, so leave those
-// controls out.
-const {
-  isReadOnly: _isReadOnly,
-  placeholder: _placeholder,
-  ...inputControls
-} = InputControls;
 
 const meta = preview.meta({
   title: "Content/Chips/ChipGroup",
   component: ChipGroup,
   // Each story renders its own children.
   args: {
+    onSelectionChange: fn(),
     children: undefined,
   },
   parameters: {
@@ -29,9 +18,7 @@ const meta = preview.meta({
     cssprops: { chip },
   },
   argTypes: {
-    ...inputControls,
     ...MultiSelectionArgTypes,
-    ...LoadingArgTypes,
     children: {
       control: false,
       description: "`Chip` elements to render",

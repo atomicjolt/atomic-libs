@@ -1,4 +1,5 @@
 import preview from "#.storybook/preview";
+import { fn } from "storybook/test";
 import { Menu } from ".";
 import { MenuTrigger } from "./MenuTrigger";
 import { Button } from "../../Buttons/Button";
@@ -16,6 +17,7 @@ const meta = preview.meta({
   },
   // Each story renders its own children.
   args: {
+    onOpenChange: fn(),
     children: undefined,
   },
   argTypes: {

@@ -1,9 +1,5 @@
 import preview from "#.storybook/preview";
-import {
-  AriaLabelArgTypes,
-  MultiSelectionArgTypes,
-  RenderStylePropsArgTypes,
-} from "@sb/helpers";
+import { MultiSelectionArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 import { listbox } from "@styles/theme/component";
 import { ListBox } from ".";
@@ -18,14 +14,13 @@ const meta = preview.meta({
   },
   // Each story renders its own children.
   args: {
+    onSelectionChange: fn(),
     children: undefined,
   },
   // ListBox's own props don't reach docgen (the forwardRef is cast to a
   // generic component type), so they are documented here.
   argTypes: {
     ...MultiSelectionArgTypes,
-    ...AriaLabelArgTypes,
-    ...RenderStylePropsArgTypes,
     size: {
       control: "select",
       options: ["small", "medium", "large", "auto", "full"],
@@ -53,18 +48,10 @@ export const Primary = meta.story({
   },
   render: (args) => (
     <ListBox {...args}>
-      <Item id="news">
-        News
-      </Item>
-      <Item id="travel">
-        Travel
-      </Item>
-      <Item id="gaming">
-        Gaming
-      </Item>
-      <Item id="shopping">
-        Shopping
-      </Item>
+      <Item id="news">News</Item>
+      <Item id="travel">Travel</Item>
+      <Item id="gaming">Gaming</Item>
+      <Item id="shopping">Shopping</Item>
     </ListBox>
   ),
 });
@@ -84,18 +71,10 @@ export const WithSections = meta.story({
   },
   render: (args) => (
     <ListBox {...args}>
-      <Item id="news">
-        News
-      </Item>
-      <Item id="travel">
-        Travel
-      </Item>
-      <Item id="gaming">
-        Gaming
-      </Item>
-      <Item id="shopping">
-        Shopping
-      </Item>
+      <Item id="news">News</Item>
+      <Item id="travel">Travel</Item>
+      <Item id="gaming">Gaming</Item>
+      <Item id="shopping">Shopping</Item>
       <Section title="Section Title">
         <Item id={4}>Option 4</Item>
         <Item id={5}>Option 5</Item>

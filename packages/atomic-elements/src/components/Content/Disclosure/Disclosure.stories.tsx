@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { fn } from "storybook/test";
-import { RenderPropsArgTypes } from "@sb/helpers";
+
 import { Button } from "@components/Buttons/Button";
 import { Disclosure } from ".";
 
@@ -8,7 +8,6 @@ const meta = preview.meta({
   title: "Content/Disclosure/Disclosure",
   component: Disclosure,
   argTypes: {
-    ...RenderPropsArgTypes,
     isExpanded: {
       control: "boolean",
       description: "Whether the panel is expanded (controlled).",

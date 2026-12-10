@@ -1,374 +1,60 @@
 import { ArgTypes } from "@storybook/react-vite";
-import { createGlobalStyle } from "styled-components";
-import { PressEvents } from "@react-aria/interactions";
 import { OverlayTriggerProps } from "react-stately";
-import { Item, View } from "../src/components";
 import { SpacingSteps } from "../src/styles/spacing";
 import { ScaleSteps } from "../src/styles/scale";
 
 /*
- * Props-table categories, in display order. Keep to this set so every
- * component's docs group props the same way (see docs/storybook-audit.md, G7):
+ * Shared argTypes for stories. Docgen documents every prop: its description
+ * comes from the component's JSDoc, its control from its type, and its
+ * category from .storybook/utils/argTypes.mts. So these helpers only add
+ * what docgen can't know:
+ * - demo `options` that match the stories' items
+ * - dropdowns for the $ style props, whose `SuggestStrings` types give
+ *   docgen no list of values
+ * - a better description where React Aria's own JSDoc is wrong or vague
+ *
+ * Props-table categories, in display order:
  * - no category: the component's own key props (variant, size, value, label…)
  * - "State": isDisabled, isReadOnly, isRequired, isInvalid, isLoading
  * - "Selection": selection props on collection components
  * - "Helper Text": label / description / error text on fields
  * - "Events": on* callbacks
  * - "Accessibility": aria-* props
- * - "Render Props": className, style, children
+ * - "Formatting": Intl number, date and list format options
+ * - "Positioning": overlay offsets, flipping and boundaries
+ * - "Render Props": className, style
+ * - "Advanced": rarely used DOM and React Aria props
  * Style ($) props are shown separately, in a collapsed section.
+ *
+ * To keep a prop with the key props, give it `table: { category: "" }`.
+ *
+ * Callbacks: pass `fn()` from storybook/test in the story's `args`. It logs
+ * to the Actions panel and lets a play function assert the call.
  */
 
-export const FieldStateControls: ArgTypes = {
-  isDisabled: {
-    control: "boolean",
-    description: "Whether the field is disabled and can't be interacted with.",
-    table: {
-      category: "State",
-    },
-  },
-  isRequired: {
-    control: "boolean",
-    description: "Whether a value is required before the form is submitted.",
-    table: {
-      category: "State",
-    },
-  },
-  isInvalid: {
-    control: "boolean",
-    description: "Whether the current value is invalid. Shows the error state.",
-    table: {
-      category: "State",
-    },
-  },
-  isReadOnly: {
-    control: "boolean",
-    description: "Whether the value can be selected but not changed.",
-    table: {
-      category: "State",
-    },
-  },
-};
-
-/**
- * Loading props. Only for components that implement a loading state; many
- * accept these props through FieldInputProps but ignore them.
- */
-export const LoadingArgTypes: ArgTypes = {
-  isLoading: {
-    control: "boolean",
-    description: "Whether the component shows its loading state.",
-    table: {
-      category: "State",
-    },
-  },
-  loadingLabel: {
-    control: "text",
-    description: "Label announced to screen readers while loading.",
-    table: {
-      category: "State",
-    },
-  },
-};
-
-export const InputControls: ArgTypes = {
-  ...FieldStateControls,
-  label: {
-    control: "text",
-    description: "Label shown with the field.",
-    table: {
-      category: "Helper Text",
-    },
-  },
-  error: {
-    control: "text",
-    description: "Error message, shown when the field is invalid.",
-    table: {
-      category: "Helper Text",
-    },
-  },
-  message: {
-    control: "text",
-    description: "Help text shown with the field.",
-    table: {
-      category: "Helper Text",
-    },
-  },
-  placeholder: {
-    control: "text",
-    description: "Text shown when the field is empty.",
-  },
-  name: {
-    control: "text",
-    description: "Name of the field, submitted with form data.",
-  },
-};
-
-export const TextInputControls: ArgTypes = {
-  ...InputControls,
-  autoFocus: {
-    control: "boolean",
-    description: "Whether the field is focused when it first renders.",
-  },
-  defaultValue: {
-    control: false,
-    description: "Initial value of an uncontrolled field.",
-  },
-};
-
-export const PlacementArgType: ArgTypes = {
-  placement: {
-    control: "select",
-    // Every value of react-aria's Placement type.
-    options: [
-      "bottom",
-      "bottom start",
-      "bottom end",
-      "bottom left",
-      "bottom right",
-      "top",
-      "top start",
-      "top end",
-      "top left",
-      "top right",
-      "left",
-      "left top",
-      "left bottom",
-      "right",
-      "right top",
-      "right bottom",
-      "start",
-      "start top",
-      "start bottom",
-      "end",
-      "end top",
-      "end bottom",
-    ],
-    description: "Where the overlay is placed relative to its trigger.",
-  },
-};
+/** Demo keys for the selection controls, matching the stories' items. */
+const DEMO_KEYS = ["news", "travel", "gaming", "shopping"];
 
 export const MultiSelectionArgTypes: ArgTypes = {
-  selectionMode: {
-    control: "select",
-    options: ["single", "multiple", "none"],
-    description: "Controls how many items can be selected at once.",
-    table: {
-      category: "Selection",
-    },
-  },
   selectionBehavior: {
-    control: "select",
-    options: ["replace", "toggle"],
+    // React Aria's description says only "How multiple selection should
+    // behave in the collection."
     description:
       "Controls how the selection changes when `selectionMode` is `multiple`. `replace` will replace the current selection with the new selection. `toggle` will add or remove the new selection from the current selection.",
-    table: {
-      category: "Selection",
-    },
   },
-  defaultSelectedKeys: {
-    control: "multi-select",
-    options: ["news", "travel", "gaming", "shopping"],
-    description: "Array of the selected keys for an uncontrolled component.",
-    table: {
-      category: "Selection",
-    },
-  },
-  selectedKeys: {
-    control: "multi-select",
-    options: ["news", "travel", "gaming", "shopping"],
-    description: "Array of the selected keys for a controlled component.",
-    table: {
-      category: "Selection",
-    },
-  },
-  disabledKeys: {
-    control: "multi-select",
-    options: ["news", "travel", "gaming", "shopping"],
-    description: "Keys of the items that should be disabled",
-    table: {
-      category: "Selection",
-    },
-  },
-  onSelectionChange: {
-    action: "onSelectionChange",
-    description: "Called when the selection changes",
-    table: {
-      category: "Selection",
-    },
-  },
+  defaultSelectedKeys: { control: "multi-select", options: DEMO_KEYS },
+  selectedKeys: { control: "multi-select", options: DEMO_KEYS },
+  disabledKeys: { control: "multi-select", options: DEMO_KEYS },
 };
 
-export const MultiSelectItemChildren = [
-  <Item key="1" id="news">
-    News
-  </Item>,
-  <Item key="2" id="travel">
-    Travel
-  </Item>,
-  <Item key="3" id="gaming">
-    Gaming
-  </Item>,
-  <Item key="4" id="shopping">
-    Shopping
-  </Item>,
-];
-
-export const PressableArgTypes: Record<keyof PressEvents, object> = {
-  onPress: {
-    action: "onPress",
-    description: "Callback when a press event is released over the element.",
-    table: {
-      category: "Events",
-    },
-  },
-  onPressStart: {
-    action: "onPressStart",
-    description: "Callback when a press event starts.",
-    table: {
-      category: "Events",
-    },
-  },
-  onPressEnd: {
-    action: "onPressEnd",
-    description:
-      "Callback when a press event ends. Either by releasing the press or leaving the element.",
-    table: {
-      category: "Events",
-    },
-  },
-  onPressChange: {
-    action: "onPressChange",
-    description: "Callback when the pressed state changes.",
-    table: {
-      category: "Events",
-    },
-  },
-  onPressUp: {
-    action: "onPressUp",
-    description:
-      "Callback when a press event is released over the element, regardless of where it started on that target or not.",
-    table: {
-      category: "Events",
-    },
+export const OverlayTriggerArgTypes: Partial<
+  Record<keyof OverlayTriggerProps, object>
+> = {
+  isOpen: {
+    // React Aria's JSDoc says "open by default (controlled)".
+    description: "Whether the overlay is open (controlled).",
   },
 };
-
-export const FocusEventsArgTypes: ArgTypes = {
-  onFocus: {
-    action: "onFocus",
-    description: "Callback for when the input is focused",
-    table: {
-      category: "Events",
-    },
-  },
-  onBlur: {
-    action: "onBlur",
-    description: "Callback for when the input is blurred",
-    table: {
-      category: "Events",
-    },
-  },
-  onFocusChange: {
-    action: "onFocusChange",
-    description:
-      "Callback for when the focus state changes. Receives `isFocused`.",
-    table: {
-      category: "Events",
-    },
-  },
-};
-
-export const OverlayTriggerArgTypes: Record<keyof OverlayTriggerProps, object> =
-  {
-    defaultOpen: {
-      control: "boolean",
-      description:
-        "Whether the overlay should be open by default (uncontrolled)",
-    },
-    isOpen: {
-      control: "boolean",
-      description: "Whether the overlay should be open (controlled)",
-    },
-    onOpenChange: {
-      action: "onOpenChange",
-      description: "Callback when the overlay open state changes",
-      table: {
-        category: "Events",
-      },
-    },
-  };
-
-export const AriaLabelArgTypes: ArgTypes = {
-  "aria-label": {
-    control: "text",
-    description: "A label for the current element",
-    table: {
-      category: "Accessibility",
-    },
-  },
-  "aria-labelledby": {
-    control: "text",
-    description:
-      "The id of the element that serves as the label for the element",
-    table: {
-      category: "Accessibility",
-    },
-  },
-  "aria-describedby": {
-    control: "text",
-    description:
-      "The id of the element that serves as a description for the element",
-    table: {
-      category: "Accessibility",
-    },
-  },
-  "aria-details": {
-    control: "text",
-    description:
-      "The id of the element that serves as a details for the element",
-    table: {
-      category: "Accessibility",
-    },
-  },
-};
-
-export const RenderStylePropsArgTypes: ArgTypes = {
-  className: {
-    control: "text",
-    description: "Class name to apply to the component",
-    table: {
-      category: "Render Props",
-    },
-  },
-  style: {
-    control: "object",
-    description: "Style object to apply to the component",
-    table: {
-      category: "Render Props",
-    },
-  },
-};
-
-export const RenderPropsArgTypes: ArgTypes = {
-  ...RenderStylePropsArgTypes,
-  children: {
-    control: false,
-    description: "Children to render",
-    table: {
-      category: "Render Props",
-    },
-  },
-};
-
-export const PurpleButtonStyles = createGlobalStyle`
-.aje-btn--purple {
-  --btn-bg-clr: purple;
-  --btn-text-clr: white;
-  --btn-hover-bg-clr: rgb(179, 13, 179);
-  --btn-hover-text-clr: white;
-}
-`;
 
 export const PaddingArgTypes: ArgTypes = {
   $p: {
@@ -585,30 +271,47 @@ export const PositionArgTypes: ArgTypes = {
   },
 };
 
-export const OverflowArgTypes: ArgTypes = {
-  $overflow: {
+export const FlexArgTypes: ArgTypes = {
+  $display: {
     control: "select",
-    options: ["visible", "hidden", "scroll", "auto"],
-    description: "Overflow",
-    table: {
-      category: "Overflow",
-    },
+    options: ["flex", "inline-flex", "none"],
   },
-  $overflowX: {
+  $direction: {
     control: "select",
-    options: ["visible", "hidden", "scroll", "auto"],
-    description: "Overflow X",
-    table: {
-      category: "Overflow",
-    },
+    options: ["row", "column", "row-reverse", "column-reverse"],
   },
-  $overflowY: {
+  $wrap: {
     control: "select",
-    options: ["visible", "hidden", "scroll", "auto"],
-    description: "Overflow Y",
-    table: {
-      category: "Overflow",
-    },
+    options: ["nowrap", "wrap", "wrap-reverse"],
+  },
+  $justify: {
+    control: "select",
+    options: [
+      "start",
+      "end",
+      "center",
+      "space-between",
+      "space-around",
+      "space-evenly",
+      "left",
+      "right",
+    ],
+  },
+  $align: {
+    control: "select",
+    options: ["stretch", "start", "end", "center", "baseline"],
+  },
+  $gap: {
+    control: "select",
+    options: SpacingSteps,
+  },
+  $gapX: {
+    control: "select",
+    options: SpacingSteps,
+  },
+  $gapY: {
+    control: "select",
+    options: SpacingSteps,
   },
 };
 
@@ -707,7 +410,6 @@ export const LayoutArgTypes: ArgTypes = {
   ...SpacingArgTypes,
   ...DimensionsArgTypes,
   ...PositionArgTypes,
-  ...OverflowArgTypes,
   ...FlexItemArgTypes,
   ...GridItemArgTypes,
 };
@@ -779,50 +481,6 @@ export const ColorArgTypes: ArgTypes = {
     control: "color",
     description:
       "Text Color. Can be either a color from the theme or a valid CSS color value.",
-  },
-};
-
-export const FlexArgTypes: ArgTypes = {
-  $display: {
-    control: "select",
-    options: ["flex", "inline-flex", "none"],
-  },
-  $direction: {
-    control: "select",
-    options: ["row", "column", "row-reverse", "column-reverse"],
-  },
-  $wrap: {
-    control: "select",
-    options: ["nowrap", "wrap", "wrap-reverse"],
-  },
-  $justify: {
-    control: "select",
-    options: [
-      "start",
-      "end",
-      "center",
-      "space-between",
-      "space-around",
-      "space-evenly",
-      "left",
-      "right",
-    ],
-  },
-  $align: {
-    control: "select",
-    options: ["stretch", "start", "end", "center", "baseline"],
-  },
-  $gap: {
-    control: "select",
-    options: SpacingSteps,
-  },
-  $gapX: {
-    control: "select",
-    options: SpacingSteps,
-  },
-  $gapY: {
-    control: "select",
-    options: SpacingSteps,
   },
 };
 

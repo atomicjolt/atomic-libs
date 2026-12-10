@@ -1,4 +1,5 @@
 import preview from "#.storybook/preview";
+import { fn } from "storybook/test";
 import { useState } from "react";
 import { OverlayTrigger } from ".";
 import { Pressable } from "./Pressable";
@@ -18,6 +19,7 @@ const meta = preview.meta({
   },
   // Each story renders its own trigger and overlay.
   args: {
+    onOpenChange: fn(),
     children: undefined,
   },
   argTypes: {

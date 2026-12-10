@@ -1,5 +1,5 @@
 import preview from "#.storybook/preview";
-import { FieldStateControls } from "@sb/helpers";
+
 import { MultiSelectField } from ".";
 import { dropdown, listbox } from "@styles/theme/component";
 import { Label } from "../Atoms/Label";
@@ -23,9 +23,6 @@ const meta = preview.meta({
     children: undefined,
   },
   argTypes: {
-    // Not InputControls: MultiSelectField has no label / error / message props
-    // (they're child components) and doesn't use placeholder.
-    ...FieldStateControls,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },

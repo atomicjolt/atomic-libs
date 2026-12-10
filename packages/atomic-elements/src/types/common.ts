@@ -6,9 +6,13 @@ export type Size = "small" | "medium" | "large";
 export type ExtendedSize = Size | "auto" | "full";
 
 export interface AriaLabelProps {
+  /** Defines a string value that labels the current element. */
   readonly "aria-label"?: string;
+  /** Identifies the element (or elements) that labels the current element. */
   readonly "aria-labelledby"?: string;
+  /** Identifies the element (or elements) that describes the object. */
   readonly "aria-describedby"?: string;
+  /** Identifies the element (or elements) that provide a detailed, extended description for the object. */
   readonly "aria-details"?: string;
 }
 
@@ -48,10 +52,10 @@ export interface HasVariant<Variants> {
 export type CanHaveVariant<Variants> = Partial<HasVariant<Variants>>;
 
 export type LoadingProps = {
-  /** When loading is true, the content will be replaced with a spinner.
-   * When it is false, the content will be shown normally */
+  /** Whether the component shows its loading state: the content is
+   * replaced with a spinner. */
   isLoading?: boolean;
-  /** aria accessibility label to inform screen-readers that it is loading */
+  /** Label announced to screen readers while loading. */
   loadingLabel?: string;
 };
 

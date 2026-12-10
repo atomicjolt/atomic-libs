@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { TextInput } from ".";
-import { TextInputControls, LoadingArgTypes } from "@sb/helpers";
+
 import { input } from "@styles/theme/component";
 
 const meta = preview.meta({
@@ -11,8 +11,6 @@ const meta = preview.meta({
     cssprops: { input },
   },
   argTypes: {
-    ...TextInputControls,
-    ...LoadingArgTypes,
     type: {
       control: "select",
       options: ["text", "password", "email", "tel", "url", "search"],

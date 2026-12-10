@@ -1,7 +1,6 @@
 import preview from "#.storybook/preview";
 import { Chip } from ".";
 import { fn } from "storybook/test";
-import { PressableArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Content/Chips/Chip",
@@ -76,8 +75,5 @@ export const Pressable = meta.story({
   args: {
     ...Primary.input.args,
     onPress: fn(),
-  },
-  argTypes: {
-    ...PressableArgTypes,
   },
 });

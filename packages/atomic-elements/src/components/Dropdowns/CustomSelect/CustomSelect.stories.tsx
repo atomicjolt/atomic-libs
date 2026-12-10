@@ -1,5 +1,4 @@
 import preview from "#.storybook/preview";
-import { InputControls, LoadingArgTypes } from "@sb/helpers";
 import { CustomSelect } from ".";
 import { Item, Section } from "../../Collection";
 import { button, dropdown, listbox } from "@styles/theme/component";
@@ -19,8 +18,6 @@ const meta = preview.meta({
     children: undefined,
   },
   argTypes: {
-    ...InputControls,
-    ...LoadingArgTypes,
     variant: {
       control: "select",
       options: ["default", "floating", "ghost"],
@@ -36,9 +33,7 @@ const meta = preview.meta({
       table: { defaultValue: { summary: '"bottom start"' } },
     },
     placeholder: {
-      ...InputControls.placeholder,
       table: {
-        ...InputControls.placeholder.table,
         defaultValue: { summary: '"Select an option" (localized)' },
       },
     },

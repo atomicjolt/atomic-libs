@@ -1,12 +1,10 @@
 import preview from "#.storybook/preview";
 import { FormatTable } from ".";
-import { AriaLabelArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Formatting/FormatTable",
   component: FormatTable,
   argTypes: {
-    ...AriaLabelArgTypes,
     fallback: {
       control: "text",
     },

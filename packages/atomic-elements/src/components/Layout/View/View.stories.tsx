@@ -1,10 +1,6 @@
 import preview from "#.storybook/preview";
 import { View } from ".";
-import {
-  BackgroundArgTypes,
-  LayoutArgTypes,
-  RenderPropsArgTypes,
-} from "@sb/helpers";
+import { BackgroundArgTypes, LayoutArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Layout/View",
@@ -13,7 +9,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     ...LayoutArgTypes,
     ...BackgroundArgTypes,
     $display: {

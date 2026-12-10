@@ -1,17 +1,12 @@
 import preview from "#.storybook/preview";
 import { Em } from ".";
 import { Text } from "../Text";
-import {
-  ColorArgTypes,
-  MarginArgTypes,
-  RenderPropsArgTypes,
-} from "@sb/helpers";
+import { ColorArgTypes, MarginArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Typography/Em",
   component: Em,
   argTypes: {
-    ...RenderPropsArgTypes,
     ...MarginArgTypes,
     ...ColorArgTypes,
   },
