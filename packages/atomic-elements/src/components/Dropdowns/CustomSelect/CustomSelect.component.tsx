@@ -6,7 +6,7 @@ import {
   FieldInputProps,
   HasVariant,
 } from "../../../types";
-import { useRenderProps } from "@hooks/useRenderProps";
+import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
 import { useTranslations } from "@hooks/useTranslations";
 import { Popover } from "../../Overlays/Popover";
 import { ListBox } from "../ListBox";
@@ -60,7 +60,9 @@ export const CustomSelect = forwardRef(function CustomSelect<T extends object>(
     componentClassName: "aje-select",
     variant,
     size,
-    ...props,
+    className: props.className,
+    style: props.style,
+    values: fieldRenderValues(props),
   });
 
   const buttonVariant = buttonVariantMap[variant] ?? "dropdown";

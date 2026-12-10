@@ -1,5 +1,6 @@
 import React from "react";
 import cn from "classnames";
+import { resolveFieldStyleProps } from "@hooks/useRenderProps";
 import { AriaTextFieldProps } from "@react-aria/textfield";
 
 import { AriaProps, FieldInputProps } from "../../../types";
@@ -31,7 +32,8 @@ export const TextAreaInput = React.forwardRef(function TextAreaInput(
     label,
     error,
     message,
-    className,
+    className: _className,
+    style: _style,
     isDisabled,
     isInvalid,
     isRequired,
@@ -40,10 +42,12 @@ export const TextAreaInput = React.forwardRef(function TextAreaInput(
     cols,
     ...rest
   } = props;
+  const { className, style } = resolveFieldStyleProps(props);
 
   return (
     <TextAreaWrapper
       className={cn("aje-input__textarea", className)}
+      style={style}
       size={size}
       isDisabled={isDisabled}
       isInvalid={isInvalid}

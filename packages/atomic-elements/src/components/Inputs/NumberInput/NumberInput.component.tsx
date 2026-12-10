@@ -1,6 +1,7 @@
 import React from "react";
 import { AriaNumberFieldProps } from "@react-aria/numberfield";
 import classNames from "classnames";
+import { resolveFieldStyleProps } from "@hooks/useRenderProps";
 
 import { AriaProps, FieldInputProps, HasVariant } from "../../../types";
 import { Input, ComboInput } from "../../Fields";
@@ -25,10 +26,12 @@ export const NumberInput = React.forwardRef(
       size = "medium",
       error,
       message,
-      className,
+      className: _className,
+      style: _style,
       variant = "default",
       ...rest
     } = props;
+    const { className, style } = resolveFieldStyleProps(props);
 
     return (
       <StyledNumberField
@@ -36,6 +39,7 @@ export const NumberInput = React.forwardRef(
         className={classNames(className, {
           [`aje-input--${variant}`]: variant,
         })}
+        style={style}
         {...rest}
       >
         <FloatingFieldInputWrapper

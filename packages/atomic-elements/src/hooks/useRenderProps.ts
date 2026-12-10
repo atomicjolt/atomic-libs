@@ -100,3 +100,48 @@ export function fieldStatusSelectors(props: Partial<FieldStatusProps>) {
     "data-readonly": props.isReadOnly,
   };
 }
+
+/** The render state of a field input: its status props. */
+export function fieldRenderValues(
+  props: Partial<FieldStatusProps>
+): FieldStatusProps {
+  return {
+    isDisabled: !!props.isDisabled,
+    isInvalid: !!props.isInvalid,
+    isReadOnly: !!props.isReadOnly,
+    isRequired: !!props.isRequired,
+  };
+}
+
+interface FieldStyleProps extends Partial<FieldStatusProps> {
+  readonly className?:
+    | Argument
+    | Argument[]
+    | ((props: FieldStatusProps) => Argument | Argument[]);
+  readonly style?:
+    | React.CSSProperties
+    | ((props: FieldStatusProps) => React.CSSProperties);
+}
+
+/**
+ * Resolves a field input's `className` and `style`, given as values or as
+ * functions of its status props, to plain values. For an input that passes
+ * them on to a styled wrapper: styled-components drops a function
+ * `className`.
+ */
+export function resolveFieldStyleProps(props: FieldStyleProps): {
+  className?: string;
+  style?: React.CSSProperties;
+} {
+  const values = fieldRenderValues(props);
+  const { className, style } = props;
+  return {
+    className:
+      className === undefined
+        ? undefined
+        : classNames(
+            typeof className === "function" ? className(values) : className
+          ),
+    style: typeof style === "function" ? style(values) : style,
+  };
+}

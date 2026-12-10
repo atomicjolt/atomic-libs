@@ -1,6 +1,7 @@
 import React from "react";
 import { AriaTextFieldProps } from "@react-aria/textfield";
 import classNames from "classnames";
+import { resolveFieldStyleProps } from "@hooks/useRenderProps";
 import { AriaProps, FieldInputProps, HasVariant } from "../../../types";
 import { StyledTextField } from "../Inputs.styles";
 import { Input } from "../../Fields";
@@ -26,12 +27,14 @@ export const TextInput = React.forwardRef(function TextInput(
     type = "text",
     size = "medium",
     variant = "default",
-    className,
+    className: _className,
+    style: _style,
     label,
     message,
     error,
     ...rest
   } = props;
+  const { className, style } = resolveFieldStyleProps(props);
 
   return (
     <StyledTextField
@@ -40,6 +43,7 @@ export const TextInput = React.forwardRef(function TextInput(
       className={classNames(className, {
         [`aje-input--${variant}`]: variant,
       })}
+      style={style}
       {...rest}
     >
       <FloatingFieldInputWrapper

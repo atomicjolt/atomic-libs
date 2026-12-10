@@ -15,7 +15,7 @@ import { ComboInput, Input } from "../../Fields";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { FloatingFieldInputWrapper } from "@components/Internal/FloatingFieldInputWrapper";
 import { StyledComboBoxField, StyledLoadingComboBox } from "./Combobox.styles";
-import { useRenderProps } from "@hooks";
+import { resolveFieldStyleProps } from "@hooks/useRenderProps";
 import { useLoading } from "@components/Feedback/Loading";
 
 export interface ComboBoxProps<T>
@@ -48,16 +48,11 @@ export const ComboBox = forwardRef(function ComboBox<T extends object>(
 
   const { isLoading, loadingLabel } = useLoading(props);
 
-  const renderProps = useRenderProps({
-    componentClassName: "aje-combobox",
-    variant,
-    size,
-    ...props,
-  });
+  const fieldStyle = resolveFieldStyleProps(props);
 
   if (isLoading) {
     return (
-      <StyledComboBoxField {...props} ref={ref}>
+      <StyledComboBoxField {...props} {...fieldStyle} ref={ref}>
         <FloatingFieldInputWrapper
           label={label}
           message={message}
@@ -80,7 +75,7 @@ export const ComboBox = forwardRef(function ComboBox<T extends object>(
   }
 
   return (
-    <StyledComboBoxField {...props} ref={ref}>
+    <StyledComboBoxField {...props} {...fieldStyle} ref={ref}>
       <FloatingFieldInputWrapper
         label={label}
         message={message}
