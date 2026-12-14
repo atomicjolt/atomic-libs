@@ -87,4 +87,44 @@ describe("AtomicNumberControl", () => {
     expect(screen.getByRole("textbox", { name: "Price" })).toHaveValue("3");
     expect(screen.queryByText("Price")).not.toBeInTheDocument();
   });
+  describe("a number with choices (enum / oneOf)", () => {
+    const choiceSchema: JsonSchema = {
+      type: "object",
+      properties: {
+        site: {
+          type: "number",
+          title: "Site",
+          oneOf: [
+            { const: 1, title: "First site" },
+            { const: 2, title: "Second site" },
+          ],
+        },
+        level: { type: "integer", title: "Level", enum: [1, 2, 3] },
+        group: { type: ["number", "null"], title: "Group", oneOf: [{ const: null, title: "None" }] },
+      },
+    };
+
+    it("renders a oneOf number as a dropdown showing the title", () => {
+      renderForm(choiceSchema, { uischema: controlFor("site"), data: { site: 1 } });
+      expect(screen.queryByRole("textbox", { name: "Site" })).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Site/ })).toHaveTextContent("First site");
+    });
+
+    it("renders an enum integer as a dropdown", () => {
+      renderForm(choiceSchema, { uischema: controlFor("level"), data: { level: 2 } });
+      expect(screen.queryByRole("textbox", { name: "Level" })).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Level/ })).toHaveTextContent("2");
+    });
+
+    it("renders a nullable oneOf number with a null choice as a dropdown", () => {
+      renderForm(choiceSchema, { uischema: controlFor("group"), data: { group: null } });
+      expect(screen.getByRole("button", { name: /Group/ })).toHaveTextContent("None");
+    });
+
+    it("renders a oneOf number cell as a dropdown", () => {
+      renderCell(choiceSchema, "site", { data: { site: 2 } });
+      expect(screen.queryByRole("textbox", { name: "Site" })).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Site/ })).toHaveTextContent("Second site");
+    });
+  });
 });
