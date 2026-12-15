@@ -36,7 +36,9 @@
     "test:consumers": "node consumer-tests/scripts/run-tarball.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present && npm run typecheck:scripts",
     "typecheck:scripts": "tsc -p scripts",
-    "lint:packages": "npm run lint:package --workspaces --if-present"
+    "lint:packages": "npm run lint:package --workspaces --if-present",
+    "package:version": "changeset version",
+    "package:publish": "changeset publish"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
