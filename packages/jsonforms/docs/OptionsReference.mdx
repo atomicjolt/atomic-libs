@@ -24,6 +24,7 @@ they overlap, so existing UI schemas carry over.
 | `format: "date"` | | DatePicker | `YYYY-MM-DD` |
 | `format: "time"` | | TimeInput | `HH:mm:ss` |
 | `format: "date-time"` | | DatePicker, to the minute | ISO instant (UTC) |
+| `format: "date-time"` | `format: "date"` | DatePicker, the local date only | ISO instant (UTC), keeping its time of day; local midnight if it was empty |
 
 `format: "textarea"` and `format: "combobox"` are other spellings of `multi: true` and
 `autocomplete: true`, in the style of `format: "radio"`. Use either; they behave the same.
