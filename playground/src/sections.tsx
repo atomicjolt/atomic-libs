@@ -56,7 +56,7 @@ export const sections: Section[] = [
     id: "jsonforms",
     label: "JSON Forms",
     pages: [
-      { id: "form", label: "useJsonForm", component: FormDemo },
+      { id: "form", label: "useAtomicForm", component: FormDemo },
       { id: "layouts", label: "Layouts", component: Layouts },
       { id: "rules", label: "Rules", component: Rules },
       { id: "arrays", label: "Arrays", component: Arrays },

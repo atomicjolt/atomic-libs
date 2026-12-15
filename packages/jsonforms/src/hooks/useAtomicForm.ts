@@ -19,7 +19,7 @@ import { fillClearedFields, type ClearedFields } from "../util/clearedFields.js"
 
 const defaultAjv = createAtomicAjv();
 
-export interface UseJsonFormOptions<T> {
+export interface UseAtomicFormOptions<T> {
   /** Must be referentially stable (memoise it). */
   schema: JsonSchema;
   /** Must be referentially stable (memoise it). */
@@ -49,7 +49,7 @@ export interface UseJsonFormOptions<T> {
   config?: any;
 }
 
-export interface UseJsonFormResult<T> {
+export interface UseAtomicFormResult<T> {
   /** Current data. May hold a not-yet-valid value (e.g. unparseable text). */
   data: T;
   errors: ErrorObject[];
@@ -69,7 +69,7 @@ export interface UseJsonFormResult<T> {
   props: JsonFormsInitStateProps & JsonFormsReactProps;
 }
 
-export function useJsonForm<T>(options: UseJsonFormOptions<T>): UseJsonFormResult<T> {
+export function useAtomicForm<T>(options: UseAtomicFormOptions<T>): UseAtomicFormResult<T> {
   const {
     data: initialData,
     onSubmit,
