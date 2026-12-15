@@ -1,4 +1,5 @@
 import preview from "#.storybook/preview";
+import type { CSSProperties } from "react";
 import { Button } from ".";
 import {
   AriaLabelArgTypes,
@@ -148,6 +149,31 @@ export const Link = meta.story({
     ...Primary.input.args,
     children: "Link",
     variant: "link",
+  },
+});
+
+/** The link variant reads the same `--link-*` tokens as `Link`, so a theme
+ * that overrides them changes both alike. */
+export const LinkWithCustomTokens = meta.story({
+  args: {
+    ...Link.input.args,
+  },
+  render: (args) => (
+    <div
+      style={
+        {
+          "--link-text-clr": "var(--success-clr)",
+          "--link-hover-text-clr": "var(--text-clr)",
+          "--link-text-decoration": "none",
+        } as CSSProperties
+      }
+    >
+      <Button {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "Link" });
+    await expect(getComputedStyle(button).textDecorationLine).toBe("none");
   },
 });
 

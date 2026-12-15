@@ -66,11 +66,11 @@ export const StyledButton = styled.button`
   }
 
   &.aje-btn--link {
-    --btn-text-clr: var(--accent-clr);
-    --btn-bg-clr: var(--background-clr);
-    --btn-hover-text-clr: var(--text-clr);
-    --btn-hover-bg-clr: var(--background-clr-hover);
-    text-decoration: underline;
+    --btn-text-clr: var(--link-text-clr);
+    --btn-bg-clr: var(--link-bg-clr);
+    --btn-hover-text-clr: var(--link-hover-text-clr);
+    --btn-hover-bg-clr: var(--link-hover-bg-clr);
+    text-decoration: var(--link-text-decoration);
   }
 
   &.aje-btn--error {
