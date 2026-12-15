@@ -9,6 +9,7 @@ export * from "./layouts/index.js";
 export { atomicFallbackTester } from "./dev/AtomicFallbackRenderer.js";
 export * from "./validation/index.js";
 export { useJsonForm, type UseJsonFormOptions, type UseJsonFormResult } from "./hooks/useJsonForm.js";
+export { fillClearedFields, type ClearedFields } from "./util/clearedFields.js";
 export { useControlProps } from "./hooks/useControlProps.js";
 
 export const Unwrapped = {

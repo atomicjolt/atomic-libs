@@ -31,6 +31,7 @@ const form = useJsonForm({
 | `schema`, `uischema` | The form. **Must be referentially stable**: JSON Forms re-initializes, and AJV recompiles, when they change. Define them outside the component or memoize them. |
 | `data` | Initial data. `reset()` returns to it. Changing it later doesn't reload the form; remount with a `key` to load new data. |
 | `onSubmit(data)` | Called by `submit()` when the form is valid. |
+| `clearedFields` | What a cleared field is submitted as: `"omit"` (default) leaves it out, `"empty"` sends `""` / `[]` / `null` by type, or a function `(path, schema) => value` decides per field. See "Clearing a field" in [Validation](./Validation.mdx). |
 | `validate(data)` | Extra rules, such as cross-field checks. Return errors built with `fieldError(path, message)`. |
 | `serverErrors` | Errors from your API. Each one disappears once its field changes. |
 | `ajv` | Defaults to a shared `createAtomicAjv()`. Must be stable. |
@@ -91,8 +92,8 @@ const onSave = () => {
 
 - Errors are hidden (`ValidateAndHide`) until the first failed submit, then shown
   (`ValidateAndShow`). `reset()` hides them again. `showErrors` reflects which.
-- Clearing a field removes its key from `data`, so `onSubmit` receives no key for it. Give the
-  property a schema `default` (such as `""` or `null`) to send that instead. See "Clearing a field"
-  in [Validation](./Validation.mdx).
+- Clearing a field removes its key from `data`, so by default `onSubmit` receives no key for it.
+  Pass `clearedFields: "empty"`, or give the property a schema `default`, to send a value instead.
+  See "Clearing a field" in [Validation](./Validation.mdx).
 - JSON Forms reports changes with a 10ms delay, so `data` and `errors` trail keystrokes slightly.
   The hook validates the initial data itself, so a fresh form isn't treated as valid.
