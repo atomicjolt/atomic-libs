@@ -17,15 +17,15 @@ npm install @atomicjolt/jsonforms @jsonforms/core @jsonforms/react @atomicjolt/a
 `@jsonforms/core`, `@jsonforms/react` (3.8+), `@atomicjolt/atomic-elements` and `react` are peer
 dependencies.
 
-## The quickest setup: `useJsonForm`
+## The quickest setup: `useAtomicForm`
 
-`useJsonForm` holds the form's data and errors, wires up the atomic renderers and validation, and
+`useAtomicForm` holds the form's data and errors, wires up the atomic renderers and validation, and
 gives you `submit` and `reset`. Spread its `props` onto `<JsonForms>`:
 
 ```tsx
 import { JsonForms } from "@jsonforms/react";
 import { Button } from "@atomicjolt/atomic-elements";
-import { useJsonForm } from "@atomicjolt/jsonforms";
+import { useAtomicForm } from "@atomicjolt/jsonforms";
 
 // Keep schemas stable: define them outside the component, or memoize them.
 const schema = {
@@ -35,7 +35,7 @@ const schema = {
 };
 
 function ProfileForm({ profile, save }) {
-  const form = useJsonForm({ schema, data: profile, onSubmit: save });
+  const form = useAtomicForm({ schema, data: profile, onSubmit: save });
 
   return (
     <>
@@ -46,7 +46,7 @@ function ProfileForm({ profile, save }) {
 }
 ```
 
-Errors stay hidden until the first submit attempt. See [useJsonForm](./UseJsonForm.mdx) for everything it returns.
+Errors stay hidden until the first submit attempt. See [useAtomicForm](./UseAtomicForm.mdx) for everything it returns.
 
 ## Without the hook
 
@@ -76,7 +76,7 @@ const ajv = createAtomicAjv(); // create once
 
 ## What's in the box
 
-- **Controls** for text, number, boolean, enums (select, radio, combobox), multi-select, date,
+- **Controls** for text, number, boolean, enums (select, radio, combobox), multi-select, arrays, date,
   time and date-time. Try them in [Storybook](https://atomicjolt.github.io/atomic-libs/storybook/?path=/docs/json-forms-controls--overview); every option is in the
   [Options reference](./OptionsReference.mdx).
 - **Cells**, bare inputs for tables, for most of those types.

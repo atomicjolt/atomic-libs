@@ -15,6 +15,7 @@ import {
 import { withJsonFormsControlProps } from "@jsonforms/react";
 import { ComboBox, Item } from "@atomicjolt/atomic-elements";
 import { useControlProps } from "../../hooks/useControlProps.js";
+import { isMultiLine } from "../../util/uiOptions.js";
 import { fromText, toText } from "./textValue.js";
 
 /**
@@ -47,9 +48,10 @@ export function AtomicSuggestControl(props: ControlProps) {
   );
 }
 
-// `options.multi` asks for a textarea, which wins over suggestions.
+// `options.multi` (or `format: "textarea"`) asks for a textarea, which wins
+// over suggestions.
 const hasSuggest: Tester = (uischema) =>
-  Array.isArray(uischema.options?.suggest) && uischema.options?.multi !== true;
+  Array.isArray(uischema.options?.suggest) && !isMultiLine(uischema.options);
 
 // A plain string: enum / oneOf fields use the select controls, and date-like
 // formats the date controls, even with `options.suggest`.

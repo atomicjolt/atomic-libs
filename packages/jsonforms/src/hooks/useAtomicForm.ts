@@ -15,10 +15,11 @@ import equal from "fast-deep-equal";
 import { createAtomicAjv } from "../validation/createAtomicAjv.js";
 import { atomicTranslateError } from "../validation/translateError.js";
 import { atomicCells, atomicRenderers } from "../registry.js";
+import { fillClearedFields, type ClearedFields } from "../util/clearedFields.js";
 
 const defaultAjv = createAtomicAjv();
 
-export interface UseJsonFormOptions<T> {
+export interface UseAtomicFormOptions<T> {
   /** Must be referentially stable (memoise it). */
   schema: JsonSchema;
   /** Must be referentially stable (memoise it). */
@@ -27,6 +28,14 @@ export interface UseJsonFormOptions<T> {
   data: T;
   /** Called with the data when the form is submitted and valid. */
   onSubmit: (data: T) => void;
+  /**
+   * What a cleared field is submitted as: `"omit"` (default) leaves it
+   * `undefined`, which JSON drops; `"empty"` sends `""`, `[]` or `null` by
+   * type; a function decides per field. Only fields that had a value when the
+   * form loaded count as cleared. The form itself keeps `undefined`, so
+   * `required` still applies.
+   */
+  clearedFields?: ClearedFields;
   /** Cross-field / business rules. Build errors with `fieldError`. */
   validate?: (data: T) => ErrorObject[];
   /** Errors from the server. Each is dropped once its field's value changes. */
@@ -40,7 +49,7 @@ export interface UseJsonFormOptions<T> {
   config?: any;
 }
 
-export interface UseJsonFormResult<T> {
+export interface UseAtomicFormResult<T> {
   /** Current data. May hold a not-yet-valid value (e.g. unparseable text). */
   data: T;
   errors: ErrorObject[];
@@ -60,10 +69,11 @@ export interface UseJsonFormResult<T> {
   props: JsonFormsInitStateProps & JsonFormsReactProps;
 }
 
-export function useJsonForm<T>(options: UseJsonFormOptions<T>): UseJsonFormResult<T> {
+export function useAtomicForm<T>(options: UseAtomicFormOptions<T>): UseAtomicFormResult<T> {
   const {
     data: initialData,
     onSubmit,
+    clearedFields = "omit",
     validate,
     serverErrors,
     ajv = defaultAjv,
@@ -135,11 +145,11 @@ export function useJsonForm<T>(options: UseJsonFormOptions<T>): UseJsonFormResul
 
   const submit = useCallback(() => {
     if (isValid) {
-      onSubmit(data);
+      onSubmit(fillClearedFields(rest.schema, baseline.data, data, clearedFields));
     } else {
       setValidationMode("ValidateAndShow");
     }
-  }, [isValid, onSubmit, data]);
+  }, [isValid, onSubmit, data, rest.schema, baseline, clearedFields]);
 
   const reset = useCallback(() => {
     setData(structuredClone(baseline.data));

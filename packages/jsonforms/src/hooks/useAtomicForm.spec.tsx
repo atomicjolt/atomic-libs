@@ -4,7 +4,7 @@ import { userEvent } from "@testing-library/user-event";
 import { JsonForms } from "@jsonforms/react";
 import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
 import type { ErrorObject } from "ajv";
-import { useJsonForm, UseJsonFormOptions, UseJsonFormResult } from "./useJsonForm.js";
+import { useAtomicForm, UseAtomicFormOptions, UseAtomicFormResult } from "./useAtomicForm.js";
 import { fieldError } from "../validation/fieldError.js";
 
 interface Data {
@@ -29,12 +29,12 @@ const uischema = {
   ],
 } as UISchemaElement;
 
-function setup(options: Partial<UseJsonFormOptions<Data>> = {}) {
+function setup(options: Partial<UseAtomicFormOptions<Data>> = {}) {
   const onSubmit = vi.fn();
-  let form!: UseJsonFormResult<Data>;
+  let form!: UseAtomicFormResult<Data>;
 
-  function Harness(props: Partial<UseJsonFormOptions<Data>>) {
-    form = useJsonForm<Data>({ schema, uischema, data: {}, onSubmit, ...options, ...props });
+  function Harness(props: Partial<UseAtomicFormOptions<Data>>) {
+    form = useAtomicForm<Data>({ schema, uischema, data: {}, onSubmit, ...options, ...props });
     return <JsonForms {...form.props} />;
   }
 
@@ -42,14 +42,14 @@ function setup(options: Partial<UseJsonFormOptions<Data>> = {}) {
   return {
     onSubmit,
     form: () => form,
-    rerender: (props: Partial<UseJsonFormOptions<Data>>) =>
+    rerender: (props: Partial<UseAtomicFormOptions<Data>>) =>
       result.rerender(<Harness {...props} />),
   };
 }
 
 const nameInput = () => screen.getByRole("textbox", { name: /Name/ });
 
-describe("useJsonForm", () => {
+describe("useAtomicForm", () => {
   it("hides errors until a submit is attempted", async () => {
     const { form, onSubmit } = setup();
 
@@ -201,5 +201,36 @@ describe("useJsonForm", () => {
 
     await waitFor(() => expect(form().isValid).toBe(true));
     expect(screen.queryByText("Already taken")).not.toBeInTheDocument();
+  });
+  describe("clearedFields", () => {
+    it("leaves a cleared field out of the submitted data by default", async () => {
+      const { form, onSubmit } = setup({ data: { name: "Ada", email: "a@b.c" } });
+
+      await userEvent.clear(screen.getByRole("textbox", { name: /Email/ }));
+      await waitFor(() => expect(form().data.email).toBeUndefined());
+      act(() => form().submit());
+
+      expect(onSubmit).toHaveBeenCalledWith({ name: "Ada", email: undefined });
+    });
+
+    it('submits a cleared field as an empty value with "empty"', async () => {
+      const { form, onSubmit } = setup({ data: { name: "Ada", email: "a@b.c" }, clearedFields: "empty" });
+
+      await userEvent.clear(screen.getByRole("textbox", { name: /Email/ }));
+      await waitFor(() => expect(form().data.email).toBeUndefined());
+      act(() => form().submit());
+
+      expect(onSubmit).toHaveBeenCalledWith({ name: "Ada", email: "" });
+    });
+
+    it("still treats a cleared required field as missing", async () => {
+      const { form, onSubmit } = setup({ data: { name: "Ada" }, clearedFields: "empty" });
+
+      await userEvent.clear(nameInput());
+      await waitFor(() => expect(form().isValid).toBe(false));
+      act(() => form().submit());
+
+      expect(onSubmit).not.toHaveBeenCalled();
+    });
   });
 });

@@ -5,6 +5,7 @@ import {
   parseDate,
   parseTime,
   Time,
+  toCalendarDate,
   toZoned,
   ZonedDateTime,
   type CalendarDateTime,
@@ -26,12 +27,29 @@ function safely<T>(parse: () => T): T | null {
   }
 }
 
+// A date-time field shown as a date (`options.format: "date"`) holds an
+// instant; it shows as its local date.
 export function toDateValue(data: unknown): CalendarDate | null {
-  return typeof data === "string" ? safely(() => parseDate(data)) : null;
+  if (typeof data !== "string") return null;
+  if (data.includes("T")) return safely(() => toCalendarDate(parseAbsoluteToLocal(data)));
+  return safely(() => parseDate(data));
 }
 
 export function fromDateValue(value: DateValue | null): string | undefined {
   return value ? value.toString().slice(0, 10) : undefined;
+}
+
+/**
+ * A date picked for a date-time field shown as a date: an instant on that
+ * local date, keeping the time of day of the `previous` instant, or local
+ * midnight when there wasn't one.
+ */
+export function fromDateValueToInstant(value: DateValue | null, previous: unknown): string | undefined {
+  if (!value) return undefined;
+  const { year, month, day } = value;
+  const base = toDateTimeValue(previous);
+  if (base) return base.set({ year, month, day }).toAbsoluteString();
+  return toZoned(new CalendarDate(year, month, day), getLocalTimeZone()).toAbsoluteString();
 }
 
 export function toTimeValue(data: unknown): Time | null {

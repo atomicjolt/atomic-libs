@@ -2,8 +2,11 @@ import {
   CellProps,
   ControlProps,
   isDateControl,
+  and,
   isDateTimeControl,
   isTimeControl,
+  not,
+  optionIs,
   RankedTester,
   rankWith,
 } from "@jsonforms/core";
@@ -14,6 +17,7 @@ import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
 import {
   fromDateTimeValue,
   fromDateValue,
+  fromDateValueToInstant,
   fromTimeValue,
   toDateTimeValue,
   toDateValue,
@@ -21,11 +25,14 @@ import {
   type TimeValue,
 } from "../../util/dates.js";
 
-function dateProps({ data, path, handleChange, id }: ControlProps | CellProps) {
+function dateProps({ data, path, handleChange, id, schema }: ControlProps | CellProps) {
+  // A date-time field shown as a date keeps storing an instant.
+  const isInstant = schema.format === "date-time";
   return {
     id,
     value: toDateValue(data),
-    onChange: (value: DateValue | null) => handleChange(path, fromDateValue(value)),
+    onChange: (value: DateValue | null) =>
+      handleChange(path, isInstant ? fromDateValueToInstant(value, data) : fromDateValue(value)),
   };
 }
 
@@ -48,7 +55,11 @@ function dateTimeProps({ data, path, handleChange, id }: ControlProps | CellProp
   };
 }
 
-/** A `format: "date"` string field. Stores `YYYY-MM-DD`. */
+/**
+ * A `format: "date"` string field. Stores `YYYY-MM-DD`. A `format: "date-time"`
+ * field with `options.format: "date"` shows its local date and stores an
+ * instant, keeping the time of day it had.
+ */
 export function AtomicDateControl(props: ControlProps) {
   const { helpText, fieldProps } = useControlProps(props);
   if (!props.visible) return null;
@@ -86,10 +97,13 @@ export function AtomicDateTimeCell(props: CellProps) {
 
 export const atomicDateControlTester: RankedTester = rankWith(2, isDateControl);
 export const atomicTimeControlTester: RankedTester = rankWith(2, isTimeControl);
-export const atomicDateTimeControlTester: RankedTester = rankWith(2, isDateTimeControl);
+// `options.format: "date"` on a date-time field asks for the date control.
+const isFullDateTime = and(isDateTimeControl, not(optionIs("format", "date")));
+
+export const atomicDateTimeControlTester: RankedTester = rankWith(2, isFullDateTime);
 export const atomicDateCellTester: RankedTester = rankWith(2, isDateControl);
 export const atomicTimeCellTester: RankedTester = rankWith(2, isTimeControl);
-export const atomicDateTimeCellTester: RankedTester = rankWith(2, isDateTimeControl);
+export const atomicDateTimeCellTester: RankedTester = rankWith(2, isFullDateTime);
 
 export const AtomicDateControlRenderer = withJsonFormsControlProps(AtomicDateControl);
 export const AtomicTimeControlRenderer = withJsonFormsControlProps(AtomicTimeControl);

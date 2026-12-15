@@ -56,3 +56,14 @@ export {
   atomicTimeCellTester,
   atomicDateTimeCellTester,
 } from "./date/AtomicDateControls.js";
+
+export {
+  AtomicArrayControlRenderer as AtomicArrayControl,
+  atomicArrayControlTester,
+  type AtomicArrayControlOptions,
+} from "./array/AtomicArrayControl.js";
+
+export {
+  AtomicObjectArrayControlRenderer as AtomicObjectArrayControl,
+  atomicObjectArrayControlTester,
+} from "./array/AtomicObjectArrayControl.js";

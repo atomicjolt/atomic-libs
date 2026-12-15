@@ -97,6 +97,12 @@ describe("AtomicSuggestControl", () => {
     expect(screen.getByRole("textbox", { name: "Issuer" }).tagName).toBe("TEXTAREA");
   });
 
+  it('leaves options.format: "textarea" to the textarea', () => {
+    renderForm(schema, { uischema: controlFor("iss", { format: "textarea", suggest }) });
+    expect(screen.queryByRole("combobox", { name: "Issuer" })).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Issuer" }).tagName).toBe("TEXTAREA");
+  });
+
   it("leaves enum fields to the select controls", () => {
     renderForm(schema, { uischema: controlFor("color", { suggest: ["blue"] }) });
     expect(screen.queryByRole("combobox", { name: "Color" })).not.toBeInTheDocument();

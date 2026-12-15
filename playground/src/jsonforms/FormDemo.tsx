@@ -3,7 +3,7 @@ import { JsonForms } from "@jsonforms/react";
 import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
 import type { ErrorObject } from "ajv";
 import { Button, Flex, Heading, Text, ToggleSwitch } from "@atomicjolt/atomic-elements";
-import { devAtomicRenderers, atomicRenderers, fieldError, useJsonForm } from "@atomicjolt/jsonforms";
+import { devAtomicRenderers, atomicRenderers, fieldError, useAtomicForm } from "@atomicjolt/jsonforms";
 
 interface Profile {
   name?: string;
@@ -52,7 +52,7 @@ const uischema = {
 const initialData: Profile = { name: "Ada Lovelace" };
 const renderers = [...atomicRenderers, ...devAtomicRenderers];
 
-// Custom cross-field rule, passed to useJsonForm's `validate`.
+// Custom cross-field rule, passed to useAtomicForm's `validate`.
 const validate = (data: Profile) =>
   data.email?.endsWith("@example.com")
     ? [fieldError("email", "example.com addresses aren't allowed")]
@@ -63,7 +63,7 @@ export function FormDemo() {
   const [serverErrors, setServerErrors] = useState<ErrorObject[]>();
   const [submitted, setSubmitted] = useState<Profile>();
 
-  const form = useJsonForm<Profile>({
+  const form = useAtomicForm<Profile>({
     schema,
     uischema,
     data: initialData,
