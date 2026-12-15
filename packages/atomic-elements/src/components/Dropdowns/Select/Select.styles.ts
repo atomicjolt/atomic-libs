@@ -2,6 +2,11 @@ import { styled } from "styled-components";
 import mixins from "../../../styles/mixins";
 import { SkeletonLoader } from "../../Feedback/SkeletonLoader";
 
+/** The field around the select: dims it when disabled, like other fields. */
+export const StyledSelectField = styled.div`
+  ${mixins.FieldStatus}
+`;
+
 export const SelectWrapper = styled.div`
   position: relative;
   display: inline-block;

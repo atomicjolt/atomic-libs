@@ -3,20 +3,20 @@
 exports[`matches snapshot 1`] = `
 <DocumentFragment>
   <div
-    class="aje-input__select"
+    class="sc-hKVpXn fUTeIj aje-input__select"
   >
     <label
-      class="sc-gKkgUA fYBKfL"
+      class="sc-iCECmn kcRNwQ"
       for="select-:r0:-select"
     >
       Label
     </label>
     <div
-      class="sc-hKVpXn enuDXX"
+      class="sc-eCQgVK fUhzdF"
     >
       <select
         aria-describedby="select-:r0:-message"
-        class="sc-eCQgVK leFrZj"
+        class="sc-jSppWd gZjolw"
         id="select-:r0:-select"
       >
         <option
