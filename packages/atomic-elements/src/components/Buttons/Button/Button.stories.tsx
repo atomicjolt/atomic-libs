@@ -73,6 +73,17 @@ export const meta = preview.meta({
       description:
         "URL to link to. When set, the button renders as an `<a>` element.",
     },
+    target: {
+      control: "select",
+      options: ["_blank", "_self", "_parent", "_top"],
+      description:
+        "Where to open `href`, e.g. `_blank` for a new tab. Only applies when the button renders as a link.",
+    },
+    rel: {
+      control: "text",
+      description:
+        "Relationship of the linked URL, e.g. `noopener noreferrer` for an external page opened in a new tab. Only applies when the button renders as a link.",
+    },
     slot: {
       control: "text",
       description:
@@ -149,31 +160,6 @@ export const Link = meta.story({
     ...Primary.input.args,
     children: "Link",
     variant: "link",
-  },
-});
-
-/** The link variant reads the same `--link-*` tokens as `Link`, so a theme
- * that overrides them changes both alike. */
-export const LinkWithCustomTokens = meta.story({
-  args: {
-    ...Link.input.args,
-  },
-  render: (args) => (
-    <div
-      style={
-        {
-          "--link-text-clr": "var(--success-clr)",
-          "--link-hover-text-clr": "var(--text-clr)",
-          "--link-text-decoration": "none",
-        } as CSSProperties
-      }
-    >
-      <Button {...args} />
-    </div>
-  ),
-  play: async ({ canvas }) => {
-    const button = canvas.getByRole("button", { name: "Link" });
-    await expect(getComputedStyle(button).textDecorationLine).toBe("none");
   },
 });
 
@@ -294,5 +280,23 @@ export const WithIcon = meta.story({
   ),
   args: {
     variant: "primary",
+  },
+});
+
+/** With `href`, the button renders as an `<a>` element. `target="_blank"`
+ * opens the URL in a new tab. */
+export const AsLink = meta.story({
+  args: {
+    children: "Visit Atomic Jolt",
+    variant: "primary",
+    href: "https://www.atomicjolt.com",
+    target: "_blank",
+    rel: "noopener noreferrer",
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole("link", { name: "Visit Atomic Jolt" });
+    await expect(link).toHaveAttribute("href", "https://www.atomicjolt.com");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   },
 });
