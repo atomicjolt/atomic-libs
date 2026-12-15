@@ -25,6 +25,41 @@ describe("createAtomicAjv", () => {
     expect(validate("anything")).toBe(true);
   });
 
+  describe("a oneOf of schemas (not choices)", () => {
+    const schema = {
+      oneOf: [
+        { type: "string", format: "email" },
+        { type: "string", maxLength: 0 },
+      ],
+    };
+
+    it("accepts a value matching exactly one option", () => {
+      const validate = createAtomicAjv().compile(schema);
+      expect(validate("someone@example.com")).toBe(true);
+      expect(validate("")).toBe(true);
+    });
+
+    it("rejects a value matching no option", () => {
+      const validate = createAtomicAjv().compile(schema);
+      expect(validate("not an email")).toBe(false);
+    });
+
+    it("rejects a value matching more than one option", () => {
+      const validate = createAtomicAjv().compile({ oneOf: [{ type: "number" }, { minimum: 0 }] });
+      expect(validate(5)).toBe(false);
+      expect(validate(-5)).toBe(true);
+    });
+
+    it("validates options inside an object property", () => {
+      const validate = createAtomicAjv().compile({
+        type: "object",
+        properties: { contact: schema },
+      });
+      expect(validate({ contact: "someone@example.com" })).toBe(true);
+      expect(validate({ contact: "nope" })).toBe(false);
+    });
+  });
+
   it("treats an empty enum as no constraint", () => {
     const validate = createAtomicAjv().compile({ enum: [] });
     expect(validate("anything")).toBe(true);

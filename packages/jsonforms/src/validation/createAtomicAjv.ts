@@ -22,7 +22,9 @@ export interface CreateAtomicAjvOptions {
  * - AJV overflows the stack validating a `oneOf` with very many options
  *   (https://github.com/eclipsesource/jsonforms/issues/2271). Above
  *   `LARGE_ONEOF_THRESHOLD` options, `oneOf` is not validated. The UI only lets
- *   the user pick a listed option anyway.
+ *   the user pick a listed option anyway. Below it, a list of choices (every
+ *   option has a `const`) is checked against the consts; any other `oneOf`
+ *   needs the value to match exactly one option's schema.
  * - AJV rejects `enum: []` when compiling the schema. An empty enum is treated
  *   as "no constraint" so a schema whose options haven't loaded yet still renders.
  *   The rejection comes from AJV's meta-schema check, so that check is turned
@@ -30,6 +32,10 @@ export interface CreateAtomicAjvOptions {
  *
  * Create it once (module level or `useMemo`). A new instance recompiles every schema.
  */
+function isChoice(option: unknown): option is { const: unknown } {
+  return typeof option === "object" && option !== null && "const" in option;
+}
+
 export function createAtomicAjv(config: CreateAtomicAjvOptions = {}): Ajv {
   const { options, formats = {}, keywords = [] } = config;
   const ajv = createAjv({ useDefaults: true, validateSchema: false, ...options });
@@ -38,9 +44,19 @@ export function createAtomicAjv(config: CreateAtomicAjvOptions = {}): Ajv {
   ajv.addKeyword({
     keyword: "oneOf",
     schemaType: "array",
-    validate: (schema: any[], data: unknown) => {
-      if (schema.length > LARGE_ONEOF_THRESHOLD) return true;
-      return schema.some((option) => equal(option?.const, data));
+    compile: (schema: any[], _parentSchema, it) => {
+      if (schema.length > LARGE_ONEOF_THRESHOLD) return () => true;
+
+      // A list of choices ({ const, title }): the value is one of the consts.
+      if (schema.every(isChoice)) {
+        return (data: unknown) => schema.some((option) => equal(option.const, data));
+      }
+
+      // Any other oneOf: the value matches exactly one option's schema, as in
+      // JSON Schema. Each option is compiled on its own, so a `$ref` in an
+      // option must be resolvable without the surrounding schema.
+      const options = schema.map((option) => it.self.compile(option));
+      return (data: unknown) => options.filter((validate) => validate(data)).length === 1;
     },
   });
 
