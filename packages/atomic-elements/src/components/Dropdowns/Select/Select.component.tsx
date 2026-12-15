@@ -3,6 +3,7 @@ import { FieldInputProps } from "../../../types";
 import { useIds } from "../../../hooks/util";
 import {
   SelectWrapper,
+  StyledSelectField,
   StyledLoadingSelect,
   StyledSelect,
 } from "./Select.styles";
@@ -66,7 +67,7 @@ export const Select = React.forwardRef<
   });
 
   return (
-    <div {...renderProps}>
+    <StyledSelectField {...renderProps}>
       {label && <Label htmlFor={id}>{label}</Label>}
       {message && <Message id={messageId}>{message}</Message>}
 
@@ -104,7 +105,7 @@ export const Select = React.forwardRef<
           {error}
         </ErrorMessage>
       )}
-    </div>
+    </StyledSelectField>
   );
 });
 
