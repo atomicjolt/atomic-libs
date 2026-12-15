@@ -3,6 +3,8 @@ import {
   ControlProps,
   DispatchPropsOfMultiEnumControl,
   hasType,
+  not,
+  optionIs,
   JsonSchema,
   OwnPropsOfEnum,
   RankedTester,
@@ -58,12 +60,14 @@ const hasEnumItems = (schema: JsonSchema) =>
 
 /**
  * Arrays whose items are an enum or `oneOf` of consts, with or without
- * `uniqueItems`.
+ * `uniqueItems`, unless `options.format: "list"`.
  */
 export const atomicMultiSelectControlTester: RankedTester = rankWith(
   5,
   and(
     uiTypeIs("Control"),
+    // `options.format: "list"` asks for the array control instead.
+    not(optionIs("format", "list")),
     schemaMatches(
       (schema) => hasType(schema, "array") && !Array.isArray(schema.items),
     ),

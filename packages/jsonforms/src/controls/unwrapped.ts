@@ -14,6 +14,7 @@ import {
   AtomicSelectControl,
 } from "./enum/AtomicSelectControl.js";
 import { AtomicMultiSelectControl } from "./enum/AtomicMultiSelectControl.js";
+import { AtomicArrayControl } from "./array/AtomicArrayControl.js";
 import {
   AtomicDateCell,
   AtomicDateControl,
@@ -33,6 +34,7 @@ export const UnwrappedControls = {
   AtomicRadioControl,
   AtomicComboBoxControl,
   AtomicMultiSelectControl,
+  AtomicArrayControl,
   AtomicDateControl,
   AtomicTimeControl,
   AtomicDateTimeControl,

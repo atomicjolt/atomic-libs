@@ -18,6 +18,7 @@ import { FormDemo } from "./jsonforms/FormDemo";
 import { Sandbox } from "./jsonforms/Sandbox";
 import { Layouts } from "./jsonforms/Layouts";
 import { Rules } from "./jsonforms/Rules";
+import { Arrays } from "./jsonforms/Arrays";
 
 export interface Page {
   id: string;
@@ -58,6 +59,7 @@ export const sections: Section[] = [
       { id: "form", label: "useJsonForm", component: FormDemo },
       { id: "layouts", label: "Layouts", component: Layouts },
       { id: "rules", label: "Rules", component: Rules },
+      { id: "arrays", label: "Arrays", component: Arrays },
       { id: "sandbox", label: "Sandbox", component: Sandbox },
     ],
   },
