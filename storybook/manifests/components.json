@@ -1039,16 +1039,6 @@
         "$ref": "../services/core/story-docs/elements-formatting-formattable.json#/components/elements-formatting-formattable"
       }
     },
-    "json-forms-usejsonform": {
-      "id": "json-forms-usejsonform",
-      "name": "UseJsonFormDemo",
-      "docgen": {
-        "$ref": "../services/core/docgen/json-forms-usejsonform.json#/components/json-forms-usejsonform"
-      },
-      "stories": {
-        "$ref": "../services/core/story-docs/json-forms-usejsonform.json#/components/json-forms-usejsonform"
-      }
-    },
     "json-forms-controls": {
       "id": "json-forms-controls",
       "name": "JsonFormsStory",
@@ -1080,6 +1070,16 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/json-forms-rules.json#/components/json-forms-rules"
+      }
+    },
+    "json-forms-useatomicform": {
+      "id": "json-forms-useatomicform",
+      "name": "UseAtomicFormDemo",
+      "docgen": {
+        "$ref": "../services/core/docgen/json-forms-useatomicform.json#/components/json-forms-useatomicform"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/json-forms-useatomicform.json#/components/json-forms-useatomicform"
       }
     },
     "forms-validation": {

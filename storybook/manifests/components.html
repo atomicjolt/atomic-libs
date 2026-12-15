@@ -28931,7 +28931,7 @@ trigger?: &quot;focus&quot;</code></pre>
   </div>
 </article>
 <article
-  id="json-forms-usejsonform"
+  id="json-forms-useatomicform"
   class="card 
   has-error
   has-info
@@ -28940,28 +28940,28 @@ trigger?: &quot;focus&quot;</code></pre>
   
   no-doc-error"
   role="listitem"
-  aria-label="UseJsonFormDemo">
+  aria-label="UseAtomicFormDemo">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> UseJsonFormDemo</h2>
+      <h2><span class="status-dot dot-err"></span> UseAtomicFormDemo</h2>
       <div class="badges">
-        <label for="c-99-json-forms-usejsonform-err" class="badge err as-toggle">API error</label>
-        <label for="c-99-json-forms-usejsonform-info" class="badge info as-toggle">1 info</label>
-        <label for="c-99-json-forms-usejsonform-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-99-json-forms-useatomicform-err" class="badge err as-toggle">API error</label>
+        <label for="c-99-json-forms-useatomicform-info" class="badge info as-toggle">1 info</label>
+        <label for="c-99-json-forms-useatomicform-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./packages/jsonforms/src/stories/UseJsonForm.stories.tsx">json-forms-usejsonform · ./packages/jsonforms/src/stories/UseJsonForm.stories.tsx</div>
+    <div class="meta" title="./packages/jsonforms/src/stories/UseAtomicForm.stories.tsx">json-forms-useatomicform · ./packages/jsonforms/src/stories/UseAtomicForm.stories.tsx</div>
     
     
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-99-json-forms-usejsonform-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-99-json-forms-usejsonform-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-99-json-forms-usejsonform-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-99-json-forms-useatomicform-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-99-json-forms-useatomicform-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-99-json-forms-useatomicform-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -28972,16 +28972,16 @@ trigger?: &quot;focus&quot;</code></pre>
           
     <div class="note err">
       <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>No component file found for the &quot;UseJsonFormDemo&quot; component.
+      <div class="note-body"><pre><code>No component file found for the &quot;UseAtomicFormDemo&quot; component.
 
-./packages/jsonforms/src/stories/UseJsonForm.stories.tsx:
+./packages/jsonforms/src/stories/UseAtomicForm.stories.tsx:
 import preview from &quot;#.storybook/preview&quot;;
 import React, { useMemo, useState } from &quot;react&quot;;
 import type { JsonSchema, UISchemaElement } from &quot;@jsonforms/core&quot;;
 import type { ErrorObject } from &quot;ajv&quot;;
 import { JsonForms } from &quot;@jsonforms/react&quot;;
 import { Button, Flex, Text } from &quot;@atomicjolt/atomic-elements&quot;;
-import { useJsonForm } from &quot;../hooks/useJsonForm.js&quot;;
+import { useAtomicForm } from &quot;../hooks/useAtomicForm.js&quot;;
 import { fieldError } from &quot;../validation/fieldError.js&quot;;
 import { atomicRenderers, devAtomicRenderers } from &quot;../registry.js&quot;;
 import { control } from &quot;./JsonFormsStory.js&quot;;
@@ -29012,13 +29012,13 @@ const validate = (data: Profile) =&gt;
     ? [fieldError(&quot;email&quot;, &quot;example.com addresses aren&#39;t allowed&quot;)]
     : [];
 
-/** A profile form driven by `useJsonForm`, with its state shown underneath. */
-function UseJsonFormDemo() {
+/** A profile form driven by `useAtomicForm`, with its state shown underneath. */
+function UseAtomicFormDemo() {
   const [submitted, setSubmitted] = useState&lt;Profile&gt;();
   const [serverErrors, setServerErrors] = useState&lt;ErrorObject[]&gt;();
   const initialData = useMemo&lt;Profile&gt;(() =&gt; ({ name: &quot;Ada Lovelace&quot; }), []);
 
-  const form = useJsonForm&lt;Profile&gt;({
+  const form = useAtomicForm&lt;Profile&gt;({
     schema,
     uischema,
     data: initialData,
@@ -29055,15 +29055,15 @@ function UseJsonFormDemo() {
 }
 
 const meta = preview.meta({
-  title: &quot;useJsonForm&quot;,
-  component: UseJsonFormDemo,
+  title: &quot;useAtomicForm&quot;,
+  component: UseAtomicFormDemo,
   parameters: {
     docs: {
       description: {
         component:
-          &quot;A profile form driven by `useJsonForm`. Submit with the email empty, enter an &quot; +
+          &quot;A profile form driven by `useAtomicForm`. Submit with the email empty, enter an &quot; +
           &quot;`@example.com` address (a custom rule), or simulate a server error and then edit the &quot; +
-          &quot;name. The full API is in the [useJsonForm docs](https://atomicjolt.github.io/atomic-libs/jsonforms/UseJsonForm).&quot;,
+          &quot;name. The full API is in the [useAtomicForm docs](https://atomicjolt.github.io/atomic-libs/jsonforms/UseAtomicForm).&quot;,
       },
     },
   },
@@ -29103,7 +29103,7 @@ import { JsonForms } from '@jsonforms/react';</code></pre>
               </div>
               
               
-              <pre><code>const Example = () =&gt; &lt;UseJsonFormDemo /&gt;;</code></pre>
+              <pre><code>const Example = () =&gt; &lt;UseAtomicFormDemo /&gt;;</code></pre>
               
             </div>
         </div>
@@ -31000,28 +31000,28 @@ developer tool. Try it in dark.</div>
   
   no-doc-error"
   role="listitem"
-  aria-label="UseJsonFormDemo">
+  aria-label="UseAtomicFormDemo">
   <div class="head">
     <div class="title">
-      <h2><span class="status-dot dot-err"></span> UseJsonFormDemo</h2>
+      <h2><span class="status-dot dot-err"></span> UseAtomicFormDemo</h2>
       <div class="badges">
-        <label for="c-error-0-json-forms-usejsonform-err" class="badge err as-toggle">API error</label>
-        <label for="c-error-0-json-forms-usejsonform-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-0-json-forms-usejsonform-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-error-0-json-forms-useatomicform-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-json-forms-useatomicform-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-json-forms-useatomicform-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
     </div>
-    <div class="meta" title="./packages/jsonforms/src/stories/UseJsonForm.stories.tsx">json-forms-usejsonform · ./packages/jsonforms/src/stories/UseJsonForm.stories.tsx</div>
+    <div class="meta" title="./packages/jsonforms/src/stories/UseAtomicForm.stories.tsx">json-forms-useatomicform · ./packages/jsonforms/src/stories/UseAtomicForm.stories.tsx</div>
     
     
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-error-0-json-forms-usejsonform-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-error-0-json-forms-usejsonform-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-error-0-json-forms-usejsonform-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-error-0-json-forms-useatomicform-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-json-forms-useatomicform-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-json-forms-useatomicform-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -31032,16 +31032,16 @@ developer tool. Try it in dark.</div>
           
     <div class="note err">
       <div class="note-title">API error</div>
-      <div class="note-body"><pre><code>No component file found for the &quot;UseJsonFormDemo&quot; component.
+      <div class="note-body"><pre><code>No component file found for the &quot;UseAtomicFormDemo&quot; component.
 
-./packages/jsonforms/src/stories/UseJsonForm.stories.tsx:
+./packages/jsonforms/src/stories/UseAtomicForm.stories.tsx:
 import preview from &quot;#.storybook/preview&quot;;
 import React, { useMemo, useState } from &quot;react&quot;;
 import type { JsonSchema, UISchemaElement } from &quot;@jsonforms/core&quot;;
 import type { ErrorObject } from &quot;ajv&quot;;
 import { JsonForms } from &quot;@jsonforms/react&quot;;
 import { Button, Flex, Text } from &quot;@atomicjolt/atomic-elements&quot;;
-import { useJsonForm } from &quot;../hooks/useJsonForm.js&quot;;
+import { useAtomicForm } from &quot;../hooks/useAtomicForm.js&quot;;
 import { fieldError } from &quot;../validation/fieldError.js&quot;;
 import { atomicRenderers, devAtomicRenderers } from &quot;../registry.js&quot;;
 import { control } from &quot;./JsonFormsStory.js&quot;;
@@ -31072,13 +31072,13 @@ const validate = (data: Profile) =&gt;
     ? [fieldError(&quot;email&quot;, &quot;example.com addresses aren&#39;t allowed&quot;)]
     : [];
 
-/** A profile form driven by `useJsonForm`, with its state shown underneath. */
-function UseJsonFormDemo() {
+/** A profile form driven by `useAtomicForm`, with its state shown underneath. */
+function UseAtomicFormDemo() {
   const [submitted, setSubmitted] = useState&lt;Profile&gt;();
   const [serverErrors, setServerErrors] = useState&lt;ErrorObject[]&gt;();
   const initialData = useMemo&lt;Profile&gt;(() =&gt; ({ name: &quot;Ada Lovelace&quot; }), []);
 
-  const form = useJsonForm&lt;Profile&gt;({
+  const form = useAtomicForm&lt;Profile&gt;({
     schema,
     uischema,
     data: initialData,
@@ -31115,15 +31115,15 @@ function UseJsonFormDemo() {
 }
 
 const meta = preview.meta({
-  title: &quot;useJsonForm&quot;,
-  component: UseJsonFormDemo,
+  title: &quot;useAtomicForm&quot;,
+  component: UseAtomicFormDemo,
   parameters: {
     docs: {
       description: {
         component:
-          &quot;A profile form driven by `useJsonForm`. Submit with the email empty, enter an &quot; +
+          &quot;A profile form driven by `useAtomicForm`. Submit with the email empty, enter an &quot; +
           &quot;`@example.com` address (a custom rule), or simulate a server error and then edit the &quot; +
-          &quot;name. The full API is in the [useJsonForm docs](https://atomicjolt.github.io/atomic-libs/jsonforms/UseJsonForm).&quot;,
+          &quot;name. The full API is in the [useAtomicForm docs](https://atomicjolt.github.io/atomic-libs/jsonforms/UseAtomicForm).&quot;,
       },
     },
   },
@@ -31163,7 +31163,7 @@ import { JsonForms } from '@jsonforms/react';</code></pre>
               </div>
               
               
-              <pre><code>const Example = () =&gt; &lt;UseJsonFormDemo /&gt;;</code></pre>
+              <pre><code>const Example = () =&gt; &lt;UseAtomicFormDemo /&gt;;</code></pre>
               
             </div>
         </div>
@@ -35601,9 +35601,9 @@ npm install @atomicjolt/jsonforms @jsonforms/core @jsonforms/react @atomicjolt/a
 
 ```tsx
 import { JsonForms } from &quot;@jsonforms/react&quot;;
-import { useJsonForm } from &quot;@atomicjolt/jsonforms&quot;;
+import { useAtomicForm } from &quot;@atomicjolt/jsonforms&quot;;
 
-const form = useJsonForm({ schema, uischema, data, onSubmit: save });
+const form = useAtomicForm({ schema, uischema, data, onSubmit: save });
 
 &lt;JsonForms {...form.props} /&gt;;
 &lt;Button onPress={form.submit}&gt;Save&lt;/Button&gt;;
@@ -35614,7 +35614,7 @@ const form = useJsonForm({ schema, uischema, data, onSubmit: save });
 Every story renders a real form. Edit its `schema`, `uischema` and `data` in the Controls panel to
 try your own.
 
-- **[useJsonForm](?path=/docs/json-forms-usejsonform--overview):** the hook: submit, reset,
+- **[useAtomicForm](?path=/docs/json-forms-useatomicform--overview):** the hook: submit, reset,
   custom rules and server errors.
 - **[Controls](?path=/docs/json-forms-controls--overview):** which input each schema type and
   option renders.
@@ -35625,7 +35625,7 @@ try your own.
 
 ## Guides
 
-Setup, `useJsonForm`, validation, every UI schema option, and custom renderers are covered on the
+Setup, `useAtomicForm`, validation, every UI schema option, and custom renderers are covered on the
 [JSON Forms docs](https://atomicjolt.github.io/atomic-libs/jsonforms).
 
 ## Links
