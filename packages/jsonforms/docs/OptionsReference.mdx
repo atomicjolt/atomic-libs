@@ -12,18 +12,21 @@ they overlap, so existing UI schemas carry over.
 | Schema | UI schema options | Renders | Stores |
 |---|---|---|---|
 | `type: "string"` | | TextInput | string |
-| `type: "string"` | `multi: true` | TextAreaInput | string |
+| `type: "string"` | `multi: true` (or `format: "textarea"`) | TextAreaInput | string |
 | `type: "string"`, no `enum` / `oneOf` | `suggest: ["…"]` | ComboBox offering the suggestions; any text allowed | string |
 | `type: "number"` / `"integer"` | | NumberInput (integers have no decimals) | number |
 | `type: "boolean"` | | CheckBox | boolean |
 | `type: "boolean"` | `toggle: true` | ToggleSwitch | boolean |
 | `enum`, or `oneOf` of `const`s | | CustomSelect | the option's value |
 | `enum` / `oneOf` | `format: "radio"` | RadioGroup | the option's value |
-| `enum` / `oneOf` | `autocomplete: true` | ComboBox | the option's value |
+| `enum` / `oneOf` | `autocomplete: true` (or `format: "combobox"`) | ComboBox | the option's value |
 | `type: "array"`, `uniqueItems: true`, `enum` / `oneOf` items | | MultiSelect | array of values |
 | `format: "date"` | | DatePicker | `YYYY-MM-DD` |
 | `format: "time"` | | TimeInput | `HH:mm:ss` |
 | `format: "date-time"` | | DatePicker, to the minute | ISO instant (UTC) |
+
+`format: "textarea"` and `format: "combobox"` are other spellings of `multi: true` and
+`autocomplete: true`, in the style of `format: "radio"`. Use either; they behave the same.
 
 ## All controls
 
@@ -69,8 +72,8 @@ values, use an `enum` or `oneOf` with `autocomplete: true` instead.
 
 The list is static. If it comes from your API, build the uischema from the loaded data and memoize
 it on that data (`useJsonForm` needs a stable uischema). Fields with an `enum` / `oneOf`, or a
-`date`, `time` or `date-time` format, ignore `suggest`, and so does `multi: true`, which renders a
-textarea.
+`date`, `time` or `date-time` format, ignore `suggest`, and so does `multi: true` (or
+`format: "textarea"`), which renders a textarea.
 
 ## Group
 

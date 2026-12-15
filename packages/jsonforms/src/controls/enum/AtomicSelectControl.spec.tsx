@@ -74,6 +74,13 @@ describe("AtomicComboBoxControl", () => {
 
     await waitFor(() => expect(form.latestData()).toEqual({ color: "green" }));
   });
+
+  it.each(["color", "level"])('renders %s as a combobox for options.format: "combobox"', (property) => {
+    renderForm(schema, { uischema: controlFor(property, { format: "combobox" }) });
+
+    const label = property === "color" ? "Color" : "Level";
+    expect(screen.getByRole("combobox", { name: label })).toBeInTheDocument();
+  });
 });
 
 // A nullable choice: `null` must be one of the choices, or it fails `enum` /
