@@ -92,6 +92,9 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(
   }
 );
 
+/** Most frames a popover waits for its position to settle before showing */
+const MAX_SETTLE_FRAMES = 10;
+
 interface PopoverInternalProps extends PopoverProps {
   popoverRef: React.ForwardedRef<HTMLDivElement>;
   triggerRef: React.RefObject<HTMLElement | null>;
@@ -146,16 +149,29 @@ const PopoverInternal = (props: PopoverInternalProps) => {
 
   const transformOrigin = invertPlacementAxis(placementAxis ?? "bottom");
 
-  // A collection inside (a menu or listbox) lays its items out a frame after
-  // the popover first renders, so React Aria first places the popover for an
+  // A collection inside (a menu or listbox) lays its items out after the
+  // popover first renders, so React Aria first places the popover for an
   // empty one, then moves it, often flipping it to the other side, once it
-  // measures the real size. Stay invisible until that has happened, two
-  // animation frames after opening.
+  // measures the real size. How many frames that takes varies, so stay
+  // invisible until the popover holds still from one frame to the next, and
+  // show it anyway after MAX_SETTLE_FRAMES.
   const [isPositioned, setPositioned] = useState(false);
   useEffect(() => {
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => setPositioned(true));
-    });
+    let frame = 0;
+    let count = 0;
+    let last = "";
+    const check = () => {
+      const rect = internalRef.current?.getBoundingClientRect();
+      const now = rect ? `${rect.top},${rect.left},${rect.width},${rect.height}` : "";
+      count += 1;
+      if ((now && now === last) || count >= MAX_SETTLE_FRAMES) {
+        setPositioned(true);
+        return;
+      }
+      last = now;
+      frame = requestAnimationFrame(check);
+    };
+    frame = requestAnimationFrame(check);
     return () => cancelAnimationFrame(frame);
   }, []);
 
