@@ -1,4 +1,10 @@
-import React, { useCallback, useContext, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import {
   AriaPopoverProps,
   DismissButton,
@@ -140,6 +146,19 @@ const PopoverInternal = (props: PopoverInternalProps) => {
 
   const transformOrigin = invertPlacementAxis(placementAxis ?? "bottom");
 
+  // A collection inside (a menu or listbox) lays its items out a frame after
+  // the popover first renders, so React Aria first places the popover for an
+  // empty one, then moves it, often flipping it to the other side, once it
+  // measures the real size. Stay invisible until that has happened, two
+  // animation frames after opening.
+  const [isPositioned, setPositioned] = useState(false);
+  useEffect(() => {
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setPositioned(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <Overlay>
       <PopoverUnderlay {...underlayProps} className="aje-popover-underlay" />
@@ -154,6 +173,7 @@ const PopoverInternal = (props: PopoverInternalProps) => {
           "--trigger-width": `${triggerWidth}px`,
         }}
         $transformOrigin={transformOrigin}
+        data-positioned={isPositioned || undefined}
       >
         <DismissButton onDismiss={state.close} />
         {renderProps.children}

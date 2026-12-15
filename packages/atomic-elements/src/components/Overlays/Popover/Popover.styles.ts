@@ -19,7 +19,16 @@ export const PopoverContent = styled.div<{
   overflow-x: hidden;
 
   transform-origin: ${({ $transformOrigin }) => $transformOrigin || "top"};
-  animation: ${scale} 0.2s ease-in-out;
+
+  /* Transparent until React Aria has placed it for its real size, then
+     scales in from where it ends up. Not visibility: hidden, which would
+     stop a menu focusing its first item as it opens. */
+  &:not([data-positioned]) {
+    opacity: 0;
+  }
+  &[data-positioned] {
+    animation: ${scale} 0.2s ease-in-out;
+  }
 
   &.aje-popover--listbox {
     --popover-min-height: var(--listbox-item-height);
