@@ -12,18 +12,24 @@ they overlap, so existing UI schemas carry over.
 | Schema | UI schema options | Renders | Stores |
 |---|---|---|---|
 | `type: "string"` | | TextInput | string |
-| `type: "string"` | `multi: true` | TextAreaInput | string |
+| `type: "string"` | `multi: true` (or `format: "textarea"`) | TextAreaInput | string |
 | `type: "string"`, no `enum` / `oneOf` | `suggest: ["…"]` | ComboBox offering the suggestions; any text allowed | string |
 | `type: "number"` / `"integer"` | | NumberInput (integers have no decimals) | number |
 | `type: "boolean"` | | CheckBox | boolean |
 | `type: "boolean"` | `toggle: true` | ToggleSwitch | boolean |
 | `enum`, or `oneOf` of `const`s | | CustomSelect | the option's value |
 | `enum` / `oneOf` | `format: "radio"` | RadioGroup | the option's value |
-| `enum` / `oneOf` | `autocomplete: true` | ComboBox | the option's value |
-| `type: "array"`, `uniqueItems: true`, `enum` / `oneOf` items | | MultiSelect | array of values |
+| `enum` / `oneOf` | `autocomplete: true` (or `format: "combobox"`) | ComboBox | the option's value |
+| `type: "array"`, `enum` / `oneOf` items | | MultiSelect (editing drops repeats) | array of values |
+| `type: "array"`, `enum` / `oneOf` items | `format: "list"` | a list with one select per item | array of values (repeats allowed) |
+| `type: "array"`, any other items | | a list of items with add, remove and reorder buttons | array |
 | `format: "date"` | | DatePicker | `YYYY-MM-DD` |
 | `format: "time"` | | TimeInput | `HH:mm:ss` |
 | `format: "date-time"` | | DatePicker, to the minute | ISO instant (UTC) |
+| `format: "date-time"` | `format: "date"` | DatePicker, the local date only | ISO instant (UTC), keeping its time of day; local midnight if it was empty |
+
+`format: "textarea"` and `format: "combobox"` are other spellings of `multi: true` and
+`autocomplete: true`, in the style of `format: "radio"`. Use either; they behave the same.
 
 ## All controls
 
@@ -68,9 +74,47 @@ values, use an `enum` or `oneOf` with `autocomplete: true` instead.
 ```
 
 The list is static. If it comes from your API, build the uischema from the loaded data and memoize
-it on that data (`useJsonForm` needs a stable uischema). Fields with an `enum` / `oneOf`, or a
-`date`, `time` or `date-time` format, ignore `suggest`, and so does `multi: true`, which renders a
-textarea.
+it on that data (`useAtomicForm` needs a stable uischema). Fields with an `enum` / `oneOf`, or a
+`date`, `time` or `date-time` format, ignore `suggest`, and so does `multi: true` (or
+`format: "textarea"`), which renders a textarea.
+
+## Arrays
+
+An array whose items aren't a list of choices renders as a list: each item with the controls for its
+schema and buttons to move it up or down or remove it. The array's label is a heading (`h3`, size
+`"3"`; set `options.headingLevel` / `options.headingSize`) with a **+** button beside it to add an
+item. An empty list says "None yet. Use + to add one." A read-only form has no buttons.
+
+- **Scalar items** (strings, numbers, a choice per item) get one control each, with no visible
+  label and the buttons beside it. They're named for screen readers by the array's label and
+  position: "Tags 1", "Tags 2".
+- **Object items** each get a card with the buttons in its top right. Screen readers name the card
+  with the item schema's `title` (or the array's label) and position: "Contact 1". The card holds a `VerticalLayout` of
+  every property by default; `options.detail` takes a UI schema for each item instead, with scopes
+  relative to the item:
+
+  ```json
+  {
+    "type": "Control",
+    "scope": "#/properties/contacts",
+    "options": {
+      "detail": {
+        "type": "HorizontalLayout",
+        "elements": [
+          { "type": "Control", "scope": "#/properties/name" },
+          { "type": "Control", "scope": "#/properties/email" }
+        ]
+      }
+    }
+  }
+  ```
+
+- **New items** start from the item schema's defaults: `""` for a string, `{}` (plus any property
+  `default`s) for an object.
+- **Errors on the array itself**, such as `minItems`, show under the list.
+
+An array of `enum` / `oneOf` choices renders as a multi-select instead. `options.format: "list"`
+renders it as this list, one select per item, for when order matters or a value may repeat.
 
 ## Group
 

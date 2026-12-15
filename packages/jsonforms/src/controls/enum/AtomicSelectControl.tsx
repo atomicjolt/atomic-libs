@@ -17,6 +17,7 @@ import {
 } from "@jsonforms/react";
 import { ComboBox, CustomSelect, Item, Key, Radio, RadioGroup } from "@atomicjolt/atomic-elements";
 import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
+import { isAutocomplete } from "../../util/uiOptions.js";
 import { keyOf, valueOf } from "../../util/enumKeys.js";
 
 type EnumControlProps = ControlProps & OwnPropsOfEnum;
@@ -68,7 +69,7 @@ export function AtomicRadioControl(props: EnumControlProps) {
   );
 }
 
-/** An `enum` / `oneOf` field as a filterable combobox (`options.autocomplete: true`). */
+/** An `enum` / `oneOf` field as a filterable combobox (`options.autocomplete: true` or `format: "combobox"`). */
 export function AtomicComboBoxControl(props: EnumControlProps) {
   const { data, path, handleChange, visible, id, options = [] } = props;
   const { helpText, fieldProps } = useControlProps(props);
@@ -124,11 +125,11 @@ export const atomicOneOfRadioControlTester: RankedTester = rankWith(
 );
 export const atomicEnumComboBoxControlTester: RankedTester = rankWith(
   3,
-  and(isEnumControl, optionIs("autocomplete", true)),
+  and(isEnumControl, isAutocomplete),
 );
 export const atomicOneOfComboBoxControlTester: RankedTester = rankWith(
   3,
-  and(isOneOfEnumControl, optionIs("autocomplete", true)),
+  and(isOneOfEnumControl, isAutocomplete),
 );
 export const atomicEnumSelectCellTester: RankedTester = rankWith(2, isEnumControl);
 export const atomicOneOfSelectCellTester: RankedTester = rankWith(2, isOneOfEnumControl);

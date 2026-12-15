@@ -34,6 +34,8 @@ export const atomicRenderers: JsonFormsRendererRegistryEntry[] = [
   { tester: C.atomicEnumComboBoxControlTester, renderer: C.AtomicEnumComboBoxControl },
   { tester: C.atomicOneOfComboBoxControlTester, renderer: C.AtomicOneOfComboBoxControl },
   { tester: C.atomicMultiSelectControlTester, renderer: C.AtomicMultiSelectControl },
+  { tester: C.atomicArrayControlTester, renderer: C.AtomicArrayControl },
+  { tester: C.atomicObjectArrayControlTester, renderer: C.AtomicObjectArrayControl },
   { tester: C.atomicDateControlTester, renderer: C.AtomicDateControl },
   { tester: C.atomicTimeControlTester, renderer: C.AtomicTimeControl },
   { tester: C.atomicDateTimeControlTester, renderer: C.AtomicDateTimeControl },

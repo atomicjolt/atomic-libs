@@ -35,14 +35,14 @@ const ajv = createAtomicAjv({
 ## Error messages
 
 `atomicTranslateError` turns AJV's messages into user-facing text: "Required", "Must be a number",
-"Must be at least 3 characters", and so on. `useJsonForm` uses it by default. To change a message,
+"Must be at least 3 characters", and so on. `useAtomicForm` uses it by default. To change a message,
 pass an `i18n.translate` function: keys `error.<keyword>` (like `error.required`) win over the
 defaults.
 
 ## Custom rules: `validate`
 
 For rules the schema can't express, such as comparing two fields, pass `validate` to
-`useJsonForm`. Build errors with `fieldError`, which takes a dotted or `/` path:
+`useAtomicForm`. Build errors with `fieldError`, which takes a dotted or `/` path:
 
 ```ts
 const validate = (data) =>
@@ -59,7 +59,7 @@ changes:
 ```ts
 const [serverErrors, setServerErrors] = useState([]);
 
-const form = useJsonForm({
+const form = useAtomicForm({
   schema,
   data,
   serverErrors,
@@ -79,7 +79,31 @@ removes its key from the data, as JSON Forms' own renderers do. `JSON.stringify`
 out of the request body. For an API that treats a missing key as "unchanged" (a PATCH-style update),
 the field doesn't clear on the server.
 
-To send something else, give the property a `default`. `createAtomicAjv` turns on AJV's
+### `clearedFields`
+
+`useAtomicForm`'s `clearedFields` option fills cleared fields in when the form is submitted. The form
+keeps `undefined` while it's being edited, so `required` and type checks work as usual; only the data
+`onSubmit` receives changes.
+
+| `clearedFields` | A cleared field is submitted as |
+|---|---|
+| `"omit"` (default) | `undefined`, so JSON leaves it out |
+| `"empty"` | `""` for a string type, `[]` for an array, `null` for anything else |
+| `(path, schema) => value` | whatever the function returns for that field (`undefined` leaves it out) |
+
+A field counts as cleared if the schema describes it, it had a value when the form loaded, and it's
+now `undefined`. Nested objects are followed, with dotted paths (`"settings.color"`). Keys the
+schema doesn't describe are left alone, so a free-form object can still drop them.
+
+```tsx
+useAtomicForm({ schema, data, onSubmit: save, clearedFields: "empty" });
+```
+
+`fillClearedFields(schema, initial, data, clearedFields)` does the same outside the hook.
+
+### Schema defaults
+
+To send something else without the option, give the property a `default`. `createAtomicAjv` turns on AJV's
 `useDefaults`, so a removed key is filled back in from `default` as soon as the form validates:
 
 | Schema | A cleared field sends |
@@ -109,7 +133,7 @@ Things to know:
   allow `null` in the `type`.
 - **It depends on `useDefaults`.** A custom AJV instance without `useDefaults: true` leaves cleared
   keys out.
-- **Your data isn't changed.** `useJsonForm` applies defaults to a copy of `data`. `isDirty` and
+- **Your data isn't changed.** `useAtomicForm` applies defaults to a copy of `data`. `isDirty` and
   `reset()` use that copy, so a key filled from `default` doesn't count as a change.
 
 ## Nullable fields

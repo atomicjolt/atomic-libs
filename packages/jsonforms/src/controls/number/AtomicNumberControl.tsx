@@ -1,9 +1,13 @@
 import {
+  and,
   CellProps,
   ControlProps,
   hasType,
+  isEnumControl,
   isIntegerControl,
   isNumberControl,
+  isOneOfEnumControl,
+  not,
   or,
   RankedTester,
   rankWith,
@@ -12,7 +16,9 @@ import { withJsonFormsCellProps, withJsonFormsControlProps } from "@jsonforms/re
 import { NumberInput } from "@atomicjolt/atomic-elements";
 import { useCellProps, useControlProps } from "../../hooks/useControlProps.js";
 
-const tester = or(isNumberControl, isIntegerControl);
+// A number with `enum` / `oneOf` choices is a dropdown: the select testers
+// share this rank, so the number control has to step aside rather than tie.
+const tester = and(or(isNumberControl, isIntegerControl), not(or(isEnumControl, isOneOfEnumControl)));
 
 /** Number props shared by the control and the cell. */
 function numberProps(props: ControlProps | CellProps) {

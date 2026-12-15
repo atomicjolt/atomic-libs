@@ -59,6 +59,30 @@ describe("renderer selection", () => {
       control({ type: "array", uniqueItems: true, items: { oneOf: [{ const: 1 }] } }),
       C.AtomicMultiSelectControl,
     ],
+    ["array of strings", control({ type: "array", items: { type: "string" } }), C.AtomicArrayControl],
+    ["array of numbers", control({ type: "array", items: { type: "number" } }), C.AtomicArrayControl],
+    [
+      "array of $ref objects",
+      {
+        ...control({ type: "array", items: { $ref: "#/definitions/item" } }),
+        schema: {
+          type: "object",
+          definitions: { item: { type: "object", properties: { a: { type: "string" } } } },
+          properties: { field: { type: "array", items: { $ref: "#/definitions/item" } } },
+        },
+      },
+      C.AtomicObjectArrayControl,
+    ],
+    [
+      "array of objects",
+      control({ type: "array", items: { type: "object", properties: { a: { type: "string" } } } }),
+      C.AtomicObjectArrayControl,
+    ],
+    [
+      "array of choices + format list",
+      control({ type: "array", items: { type: "string", enum: ["a"] } }, { format: "list" }),
+      C.AtomicArrayControl,
+    ],
     ["date", control({ type: "string", format: "date" }), C.AtomicDateControl],
     ["time", control({ type: "string", format: "time" }), C.AtomicTimeControl],
     ["date-time", control({ type: "string", format: "date-time" }), C.AtomicDateTimeControl],
@@ -77,9 +101,9 @@ describe("renderer selection", () => {
     expect(winner(atomicRenderers, uischema, {})).toBe(expected);
   });
 
-  it("doesn't claim arrays that aren't unique enums", () => {
+  it("renders an array of choices as a multi-select, with or without uniqueItems", () => {
     const { uischema, schema } = control({ type: "array", items: { type: "string", enum: ["a"] } });
-    expect(winner(atomicRenderers, uischema, schema)).toBeUndefined();
+    expect(winner(atomicRenderers, uischema, schema)).toBe(C.AtomicMultiSelectControl);
   });
 
   it("falls back only when nothing else matches", () => {

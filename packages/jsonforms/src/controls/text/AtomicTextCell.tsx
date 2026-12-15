@@ -8,6 +8,7 @@ import { withJsonFormsCellProps } from "@jsonforms/react";
 import { FieldInput, FieldTextArea, TextField } from "@atomicjolt/atomic-elements";
 import { useCellProps } from "../../hooks/useControlProps.js";
 import { fromText, toText } from "./textValue.js";
+import { isMultiLine } from "../../util/uiOptions.js";
 
 /**
  * A string input with no label, description or error message. Composed from
@@ -25,7 +26,7 @@ export function AtomicTextCell(props: CellProps) {
       onChange={(value: string) => handleChange(path, fromText(value))}
       {...fieldProps}
     >
-      {options.multi ? <FieldTextArea /> : <FieldInput />}
+      {isMultiLine(options) ? <FieldTextArea /> : <FieldInput />}
     </TextField>
   );
 }

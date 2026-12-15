@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { controlFor, renderForm } from "../../testing/renderForm.js";
+import { renderCell } from "../../testing/renderCell.js";
 
 const schema = {
   type: "object",
@@ -36,6 +37,18 @@ describe("AtomicTextControl", () => {
 
   it("renders a textarea for options.multi", () => {
     renderForm(schema, { uischema: controlFor("name", { multi: true }) });
+
+    expect(screen.getByRole("textbox", { name: "Name" }).tagName).toBe("TEXTAREA");
+  });
+
+  it('renders a textarea for options.format: "textarea"', () => {
+    renderForm(schema, { uischema: controlFor("name", { format: "textarea" }) });
+
+    expect(screen.getByRole("textbox", { name: "Name" }).tagName).toBe("TEXTAREA");
+  });
+
+  it('renders a textarea cell for options.format: "textarea"', () => {
+    renderCell(schema, "name", { uiOptions: { format: "textarea" } });
 
     expect(screen.getByRole("textbox", { name: "Name" }).tagName).toBe("TEXTAREA");
   });
