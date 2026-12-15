@@ -20,8 +20,9 @@ import { keysOf, valueOf } from "../../util/enumKeys.js";
 type MultiEnumProps = ControlProps & OwnPropsOfEnum & DispatchPropsOfMultiEnumControl;
 
 /**
- * An array of unique `enum` / `oneOf` values as a multi-select. Deselecting
+ * An array of `enum` / `oneOf` values as a multi-select. Deselecting
  * everything stores `undefined`, matching how other cleared fields behave.
+ * A multi-select can't hold a value twice, so editing drops repeats.
  */
 export function AtomicMultiSelectControl(props: MultiEnumProps) {
   const { data, path, handleChange, visible, id, options = [] } = props;
@@ -55,13 +56,16 @@ const hasEnumItems = (schema: JsonSchema) =>
   schema.enum !== undefined ||
   (Array.isArray(schema.oneOf) && schema.oneOf.every((option) => "const" in option));
 
-/** Arrays with `uniqueItems: true` whose items are an enum or `oneOf` of consts. */
+/**
+ * Arrays whose items are an enum or `oneOf` of consts, with or without
+ * `uniqueItems`.
+ */
 export const atomicMultiSelectControlTester: RankedTester = rankWith(
   5,
   and(
     uiTypeIs("Control"),
     schemaMatches(
-      (schema) => hasType(schema, "array") && !Array.isArray(schema.items) && schema.uniqueItems === true,
+      (schema) => hasType(schema, "array") && !Array.isArray(schema.items),
     ),
     schemaSubPathMatches("items", (schema, rootSchema) =>
       hasEnumItems((schema.$ref && resolveSchema(rootSchema, schema.$ref, rootSchema)) || schema),

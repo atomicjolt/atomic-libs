@@ -20,7 +20,7 @@ they overlap, so existing UI schemas carry over.
 | `enum`, or `oneOf` of `const`s | | CustomSelect | the option's value |
 | `enum` / `oneOf` | `format: "radio"` | RadioGroup | the option's value |
 | `enum` / `oneOf` | `autocomplete: true` (or `format: "combobox"`) | ComboBox | the option's value |
-| `type: "array"`, `uniqueItems: true`, `enum` / `oneOf` items | | MultiSelect | array of values |
+| `type: "array"`, `enum` / `oneOf` items | | MultiSelect (editing drops repeats) | array of values |
 | `format: "date"` | | DatePicker | `YYYY-MM-DD` |
 | `format: "time"` | | TimeInput | `HH:mm:ss` |
 | `format: "date-time"` | | DatePicker, to the minute | ISO instant (UTC) |

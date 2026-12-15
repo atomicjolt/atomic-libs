@@ -77,9 +77,9 @@ describe("renderer selection", () => {
     expect(winner(atomicRenderers, uischema, {})).toBe(expected);
   });
 
-  it("doesn't claim arrays that aren't unique enums", () => {
+  it("renders an array of choices as a multi-select, with or without uniqueItems", () => {
     const { uischema, schema } = control({ type: "array", items: { type: "string", enum: ["a"] } });
-    expect(winner(atomicRenderers, uischema, schema)).toBeUndefined();
+    expect(winner(atomicRenderers, uischema, schema)).toBe(C.AtomicMultiSelectControl);
   });
 
   it("falls back only when nothing else matches", () => {
