@@ -53,11 +53,11 @@ describe("AtomicArrayControl", () => {
   it("adds the first item to an empty array, which says it's empty", async () => {
     const form = renderForm(schema, { uischema: controlFor("urls") });
 
-    expect(screen.getByText("No items")).toBeInTheDocument();
+    expect(screen.getByText("None yet. Use + to add one.")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Add Redirect URLs" }));
 
     await waitFor(() => expect(form.latestData().urls).toHaveLength(1));
-    expect(screen.queryByText("No items")).not.toBeInTheDocument();
+    expect(screen.queryByText("None yet. Use + to add one.")).not.toBeInTheDocument();
   });
 
   it("removes an item", async () => {
@@ -153,5 +153,32 @@ describe("AtomicArrayControl", () => {
 
     expect(screen.getByRole("group", { name: "Allowed redirects" })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Allowed redirects 1" })).toBeInTheDocument();
+  });
+  it("titles object items with the item schema's title", () => {
+    const titled: JsonSchema = {
+      type: "object",
+      properties: {
+        deployments: {
+          type: "array",
+          title: "Deployments",
+          items: { type: "object", title: "Deployment", properties: { id: { type: "string", title: "ID" } } },
+        },
+      },
+    };
+    renderForm(titled, { uischema: controlFor("deployments"), data: { deployments: [{ id: "a" }] } });
+
+    const item = screen.getByRole("group", { name: "Deployment 1" });
+    expect(within(item).getByText("Deployment 1")).toBeInTheDocument();
+    expect(within(item).getByRole("button", { name: "Remove Deployment 1" })).toBeInTheDocument();
+  });
+
+  it("shows the label as a heading", () => {
+    renderForm(schema, { uischema: controlFor("urls"), data: { urls: [] } });
+    expect(screen.getByRole("heading", { name: "Redirect URLs", level: 3 })).toBeInTheDocument();
+  });
+
+  it("says the list is empty without inviting an add in a readonly form", () => {
+    renderForm(schema, { uischema: controlFor("urls"), readonly: true });
+    expect(screen.getByText("None")).toBeInTheDocument();
   });
 });

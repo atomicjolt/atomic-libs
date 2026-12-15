@@ -18,8 +18,9 @@ const examples: ArrayExample[] = [
     title: "A list of values",
     description: (
       <>
-        An array of strings: one input per item, with buttons to reorder and remove items and an{" "}
-        <strong>Add</strong> button. Each input is named by the array's label and position.
+        An array of strings: one input per item, with buttons to reorder and remove it. The label is a
+        heading with a <strong>+</strong> button to add an item. Each input is named by the array's
+        label and position.
       </>
     ),
     schema: {
@@ -39,8 +40,10 @@ const examples: ArrayExample[] = [
     title: "A list of objects",
     description: (
       <>
-        Each item renders its fields. Without <code>options.detail</code>, that's a vertical layout
-        of every property; required fields and validation work per item.
+        Each item is a card with its fields, titled by the item schema's <code>title</code> and its
+        position, with the move and remove buttons in its header. Without{" "}
+        <code>options.detail</code>, the fields are a vertical layout of every property; required
+        fields and validation work per item.
       </>
     ),
     schema: {
@@ -51,6 +54,7 @@ const examples: ArrayExample[] = [
           title: "Deployments",
           items: {
             type: "object",
+            title: "Deployment",
             required: ["deploymentId"],
             properties: {
               deploymentId: { type: "string", title: "Deployment ID" },
@@ -63,7 +67,12 @@ const examples: ArrayExample[] = [
     },
     validationMode: "ValidateAndShow",
     uischema: control("deployments"),
-    data: { deployments: [{ deploymentId: "1:abc", clientId: "10000000000001", active: true }] },
+    data: {
+      deployments: [
+        { deploymentId: "1:abc", clientId: "10000000000001", active: true },
+        { deploymentId: "2:def", clientId: "10000000000002", active: false },
+      ],
+    },
   },
   {
     title: "Laying out each item",
@@ -81,6 +90,7 @@ const examples: ArrayExample[] = [
           title: "Contacts",
           items: {
             type: "object",
+            title: "Contact",
             properties: {
               name: { type: "string", title: "Name" },
               email: { type: "string", title: "Email" },
@@ -136,7 +146,7 @@ const examples: ArrayExample[] = [
     description: (
       <>
         Errors on the array itself, such as <code>minItems</code> and <code>maxItems</code>, show
-        under the list.
+        under the list. An empty list says so in place of the items.
       </>
     ),
     schema: {
