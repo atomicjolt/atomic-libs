@@ -40,8 +40,9 @@ const examples: ArrayExample[] = [
     title: "A list of objects",
     description: (
       <>
-        Each item is a card with its fields, titled by the item schema's <code>title</code> and its
-        position, with the move and remove buttons in its header. Without{" "}
+        Each item is a card with its fields and the move and remove buttons in its top right.
+        Screen readers name each card from the item schema's <code>title</code> and its position
+        ("Deployment 1"). Without{" "}
         <code>options.detail</code>, the fields are a vertical layout of every property; required
         fields and validation work per item.
       </>

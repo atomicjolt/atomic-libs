@@ -154,7 +154,7 @@ describe("AtomicArrayControl", () => {
     expect(screen.getByRole("group", { name: "Allowed redirects" })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Allowed redirects 1" })).toBeInTheDocument();
   });
-  it("titles object items with the item schema's title", () => {
+  it("names object items with the item schema's title", () => {
     const titled: JsonSchema = {
       type: "object",
       properties: {
@@ -168,8 +168,9 @@ describe("AtomicArrayControl", () => {
     renderForm(titled, { uischema: controlFor("deployments"), data: { deployments: [{ id: "a" }] } });
 
     const item = screen.getByRole("group", { name: "Deployment 1" });
-    expect(within(item).getByText("Deployment 1")).toBeInTheDocument();
     expect(within(item).getByRole("button", { name: "Remove Deployment 1" })).toBeInTheDocument();
+    // The name is for screen readers; the card shows no title.
+    expect(within(item).queryByText("Deployment 1")).not.toBeInTheDocument();
   });
 
   it("shows the label as a heading", () => {

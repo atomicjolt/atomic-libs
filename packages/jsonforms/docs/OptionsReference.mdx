@@ -88,8 +88,8 @@ item. An empty list says "None yet. Use + to add one." A read-only form has no b
 - **Scalar items** (strings, numbers, a choice per item) get one control each, with no visible
   label and the buttons beside it. They're named for screen readers by the array's label and
   position: "Tags 1", "Tags 2".
-- **Object items** each get a card titled with the item schema's `title` (or the array's label) and
-  position, "Contact 1", with the buttons in the card's header. The card holds a `VerticalLayout` of
+- **Object items** each get a card with the buttons in its top right. Screen readers name the card
+  with the item schema's `title` (or the array's label) and position: "Contact 1". The card holds a `VerticalLayout` of
   every property by default; `options.detail` takes a UI schema for each item instead, with scopes
   relative to the item:
 

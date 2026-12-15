@@ -45,10 +45,11 @@ export interface AtomicArrayControlOptions {
  * - Scalar items (strings, numbers, choices, ...) get one control each, with
  *   no visible label, and move / remove buttons beside it. They're named
  *   "<label> 1", "<label> 2", ...
- * - Object items each get a card titled "<item title> 1" (the item schema's
- *   `title`, else the array's label), with the move / remove buttons in its
- *   header. The card holds `options.detail` (a uischema whose scopes are
- *   relative to the item) or, without it, a VerticalLayout of every property.
+ * - Object items each get a card with the move / remove buttons in its top
+ *   right. The card is named "<item title> 1" for screen readers (the item
+ *   schema's `title`, else the array's label). It holds `options.detail` (a
+ *   uischema whose scopes are relative to the item) or, without it, a
+ *   VerticalLayout of every property.
  *
  * An array of `enum` / `oneOf` choices renders as a multi-select instead,
  * unless `options.format: "list"` asks for this control. A read-only form has
@@ -140,10 +141,7 @@ export function AtomicArrayControl(props: ArrayControlProps) {
   const objectItem = (index: number) => (
     <div key={index} role="group" aria-label={itemName(index)}>
       <Card>
-        <Card.Header $justify="space-between" $align="center">
-          <Card.Title>{itemName(index)}</Card.Title>
-          {actions(index)}
-        </Card.Header>
+        {enabled && <Card.Header $justify="end">{actions(index)}</Card.Header>}
         {/* Straight in the card, not a Card.Panel: the panel's fill would
             sit behind the inputs' own fill. */}
         <div>{dispatch(index, objectUiSchema!)}</div>
