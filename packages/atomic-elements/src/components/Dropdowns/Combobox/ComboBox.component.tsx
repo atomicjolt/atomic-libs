@@ -12,10 +12,11 @@ import { IconButton } from "../../Buttons/IconButton";
 import { Popover } from "../../Overlays/Popover";
 import { ListBox } from "../ListBox";
 import { ComboInput, Input } from "../../Fields";
+import { ComboBoxField } from "@components/Fields/ComboBoxField";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { FloatingFieldInputWrapper } from "@components/Internal/FloatingFieldInputWrapper";
-import { StyledComboBoxField, StyledLoadingComboBox } from "./Combobox.styles";
-import { resolveFieldStyleProps } from "@hooks/useRenderProps";
+import { StyledLoadingComboBox } from "./Combobox.styles";
+import { composeClassName } from "@hooks/useRenderProps";
 import { useLoading } from "@components/Feedback/Loading";
 
 export interface ComboBoxProps<T>
@@ -48,11 +49,17 @@ export const ComboBox = forwardRef(function ComboBox<T extends object>(
 
   const { isLoading, loadingLabel } = useLoading(props);
 
-  const fieldStyle = resolveFieldStyleProps(props);
+  // ComboBoxField takes className and style as given; only the variant class
+  // is added here.
+  const { className, variant: _variant, ...fieldProps } = props;
+  const fieldClassName = composeClassName(
+    className,
+    `aje-combobox--${variant}`
+  );
 
   if (isLoading) {
     return (
-      <StyledComboBoxField {...props} {...fieldStyle} ref={ref}>
+      <ComboBoxField {...fieldProps} className={fieldClassName} ref={ref}>
         <FloatingFieldInputWrapper
           label={label}
           message={message}
@@ -70,12 +77,12 @@ export const ComboBox = forwardRef(function ComboBox<T extends object>(
             />
           </StyledLoadingComboBox>
         </FloatingFieldInputWrapper>
-      </StyledComboBoxField>
+      </ComboBoxField>
     );
   }
 
   return (
-    <StyledComboBoxField {...props} {...fieldStyle} ref={ref}>
+    <ComboBoxField {...fieldProps} className={fieldClassName} ref={ref}>
       <FloatingFieldInputWrapper
         label={label}
         message={message}
@@ -99,7 +106,7 @@ export const ComboBox = forwardRef(function ComboBox<T extends object>(
       <Popover maxHeight={maxHeight} placement={dropdownPlacement}>
         <ListBox items={props.items}>{props.children}</ListBox>
       </Popover>
-    </StyledComboBoxField>
+    </ComboBoxField>
   );
 }) as <T extends object>(
   props: ComboBoxProps<T> & { ref?: React.Ref<HTMLInputElement> }

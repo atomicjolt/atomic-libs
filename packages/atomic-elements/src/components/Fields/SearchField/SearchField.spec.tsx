@@ -3,6 +3,7 @@ import { render } from "@testing-library/react";
 import { SearchField } from ".";
 import { Label } from "../Atoms/Label";
 import { Input } from "../Atoms/Input";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("SearchField", () => {
   describe("size", () => {
@@ -27,4 +28,14 @@ describe("SearchField", () => {
       expect(container.firstElementChild).not.toHaveClass("is-medium");
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-field__search",
+  render: (props) => (
+    <SearchField {...props}>
+      <Label>Label</Label>
+      <Input />
+    </SearchField>
+  ),
 });

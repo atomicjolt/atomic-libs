@@ -3,6 +3,7 @@ import { render } from "@testing-library/react";
 import { Field } from ".";
 import { Label } from "../Atoms/Label";
 import { Input } from "../Atoms/Input";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("Field", () => {
   describe("size", () => {
@@ -27,4 +28,14 @@ describe("Field", () => {
       expect(container.firstElementChild).not.toHaveClass("is-medium");
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-field",
+  render: (props) => (
+    <Field {...props}>
+      <Label>Label</Label>
+      <Input />
+    </Field>
+  ),
 });

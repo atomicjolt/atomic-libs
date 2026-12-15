@@ -3,6 +3,7 @@ import { render } from "@testing-library/react";
 import { NumberField } from ".";
 import { Label } from "../Atoms/Label";
 import { Input } from "../Atoms/Input";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("NumberField", () => {
   describe("size", () => {
@@ -27,4 +28,14 @@ describe("NumberField", () => {
       expect(container.firstElementChild).not.toHaveClass("is-medium");
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-input__number",
+  render: (props) => (
+    <NumberField {...props}>
+      <Label>Label</Label>
+      <Input />
+    </NumberField>
+  ),
 });

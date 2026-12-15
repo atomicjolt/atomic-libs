@@ -6,17 +6,18 @@ import {
   FieldInputProps,
   HasVariant,
 } from "../../../types";
-import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
+import {
+  composeClassName,
+  fieldRenderValues,
+  useRenderProps,
+} from "@hooks/useRenderProps";
 import { useTranslations } from "@hooks/useTranslations";
 import { Popover } from "../../Overlays/Popover";
 import { ListBox } from "../ListBox";
 import { SelectField } from "@components/Fields/SelectField";
 import { FloatingFieldInputWrapper } from "@components/Internal/FloatingFieldInputWrapper";
-import {
-  StyledLoadingSelect,
-  StyledLoadingSelectField,
-  StyledSelectField,
-} from "./CustomSelect.styles";
+import { SelectFieldWrapper } from "@components/Fields/SelectField/SelectField.styles";
+import { StyledLoadingSelect } from "./CustomSelect.styles";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
 import { useLoading } from "@components/Feedback/Loading";
@@ -56,7 +57,12 @@ export const CustomSelect = forwardRef(function CustomSelect<T extends object>(
 
   const { isLoading, loadingLabel } = useLoading(props);
 
-  const renderProps = useRenderProps({
+  // SelectField takes className and style as given; only the variant class
+  // is added here.
+  const { className, variant: _variant, ...fieldProps } = props;
+
+  // While loading there is no SelectField, so its wrapper is rendered here.
+  const loadingRenderProps = useRenderProps({
     componentClassName: "aje-select",
     variant,
     size,
@@ -69,7 +75,7 @@ export const CustomSelect = forwardRef(function CustomSelect<T extends object>(
 
   if (isLoading) {
     return (
-      <StyledLoadingSelectField {...renderProps}>
+      <SelectFieldWrapper {...loadingRenderProps}>
         <FloatingFieldInputWrapper
           floating={variant === "floating"}
           label={label}
@@ -87,12 +93,16 @@ export const CustomSelect = forwardRef(function CustomSelect<T extends object>(
             />
           </StyledLoadingSelect>
         </FloatingFieldInputWrapper>
-      </StyledLoadingSelectField>
+      </SelectFieldWrapper>
     );
   }
 
   return (
-    <StyledSelectField {...props} {...renderProps} ref={ref}>
+    <SelectField
+      {...fieldProps}
+      className={composeClassName(className, `aje-select--${variant}`)}
+      ref={ref}
+    >
       <FloatingFieldInputWrapper
         floating={variant === "floating"}
         label={label}
@@ -110,7 +120,7 @@ export const CustomSelect = forwardRef(function CustomSelect<T extends object>(
       <Popover maxHeight={maxHeight} placement={dropdownPlacement}>
         <ListBox items={props.items}>{props.children}</ListBox>
       </Popover>
-    </StyledSelectField>
+    </SelectField>
   );
 }) as <T extends object>(
   props: CustomSelectProps<T> & React.RefAttributes<HTMLButtonElement>

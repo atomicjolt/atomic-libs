@@ -5,14 +5,17 @@ import { ListBox } from "../ListBox";
 import { FloatingFieldInputWrapper } from "@components/Internal/FloatingFieldInputWrapper";
 import { Button } from "@components/Buttons/Button";
 import { MaterialIcon } from "@components/Icons/MaterialIcon";
-import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
-import { MultiSelectStateContext } from "@components/Fields/MultiSelectField";
 import {
-  ButtonText,
-  StyledLoadingMultiSelect,
-  StyledLoadingMultiSelectField,
-  StyledMultiSelectField,
-} from "./MultiSelect.styles";
+  composeClassName,
+  fieldRenderValues,
+  useRenderProps,
+} from "@hooks/useRenderProps";
+import {
+  MultiSelectField,
+  MultiSelectStateContext,
+} from "@components/Fields/MultiSelectField";
+import { MultiSelectFieldWrapper } from "@components/Fields/MultiSelectField/MultiSelectField.styles";
+import { ButtonText, StyledLoadingMultiSelect } from "./MultiSelect.styles";
 import { AriaMultiSelectProps } from "../../Fields/MultiSelectField";
 import { useLoading } from "@components/Feedback/Loading";
 
@@ -53,7 +56,13 @@ export function MultiSelect<T extends object>(props: MultiSelectProps<T>) {
 
   const { isLoading, loadingLabel } = useLoading(props);
 
-  const renderProps = useRenderProps({
+  // MultiSelectField takes className and style as given; only the variant
+  // class is added here.
+  const { className, variant: _variant, ...fieldProps } = props;
+
+  // While loading there is no MultiSelectField, so its wrapper is rendered
+  // here.
+  const loadingRenderProps = useRenderProps({
     componentClassName: "aje-multiselect",
     variant,
     size,
@@ -66,7 +75,7 @@ export function MultiSelect<T extends object>(props: MultiSelectProps<T>) {
 
   if (isLoading) {
     return (
-      <StyledLoadingMultiSelectField {...renderProps}>
+      <MultiSelectFieldWrapper {...loadingRenderProps}>
         <FloatingFieldInputWrapper
           label={label}
           message={message}
@@ -84,12 +93,16 @@ export function MultiSelect<T extends object>(props: MultiSelectProps<T>) {
             />
           </StyledLoadingMultiSelect>
         </FloatingFieldInputWrapper>
-      </StyledLoadingMultiSelectField>
+      </MultiSelectFieldWrapper>
     );
   }
 
   return (
-    <StyledMultiSelectField {...props} {...renderProps} ref={ref}>
+    <MultiSelectField
+      {...fieldProps}
+      className={composeClassName(className, `aje-multiselect--${variant}`)}
+      ref={ref}
+    >
       <FloatingFieldInputWrapper
         label={label}
         message={message}
@@ -108,7 +121,7 @@ export function MultiSelect<T extends object>(props: MultiSelectProps<T>) {
       <Popover maxHeight={maxHeight} placement={dropdownPlacement}>
         <ListBox items={props.items}>{props.children!}</ListBox>
       </Popover>
-    </StyledMultiSelectField>
+    </MultiSelectField>
   );
 }
 

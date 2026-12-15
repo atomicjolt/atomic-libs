@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { ChipGroupField } from ".";
 import { Chip } from "@components/Chips/Chip";
 import { Label } from "../Atoms/Label";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("ChipGroupField", () => {
   const chips = [
@@ -143,4 +144,17 @@ describe("ChipGroupField", () => {
       }
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-chip-group",
+  render: (props) => (
+    <ChipGroupField {...props}>
+      <Label>Label</Label>
+      <ChipGroupField.List>
+        <Chip>Chip</Chip>
+      </ChipGroupField.List>
+    </ChipGroupField>
+  ),
+  flags: ["isInvalid", "isDisabled", "isRequired"],
 });

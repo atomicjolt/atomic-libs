@@ -3,6 +3,7 @@ import { describe, test, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SearchInput } from ".";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("matches snapshot", () => {
   test("displays without button", () => {
@@ -64,4 +65,9 @@ describe("inside a form", () => {
 
     expect(formSubmit).toHaveBeenCalledTimes(1);
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-field__search",
+  render: (props) => <SearchInput label="Label" {...props} />,
 });

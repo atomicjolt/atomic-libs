@@ -2,6 +2,7 @@ import { describe, test, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { CustomSelect } from ".";
 import { Item } from "../../Collection";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("matches snapshots", () => {
   const shared = {
@@ -54,4 +55,19 @@ describe("matches snapshots", () => {
 
     expect(result.asFragment()).toMatchSnapshot();
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-select",
+  render: (props) => (
+    <CustomSelect label="Label" {...props}>
+      <Item id="a">Apple</Item>
+      <Item id="b">Banana</Item>
+    </CustomSelect>
+  ),
+  variants: [
+    ["floating", "aje-select--floating"],
+    ["ghost", "aje-select--ghost"],
+  ],
+  loading: true,
 });

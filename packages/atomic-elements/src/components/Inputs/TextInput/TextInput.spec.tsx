@@ -2,6 +2,7 @@ import React from "react";
 import { describe, test, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { TextInput } from ".";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("matches snapshot", () => {
   const shared = {
@@ -22,4 +23,10 @@ describe("matches snapshot", () => {
     const result = render(<TextInput variant="floating" {...shared} />);
     expect(result.asFragment()).toMatchSnapshot();
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-input__text",
+  render: (props) => <TextInput label="Label" {...props} />,
+  variants: [["floating", "aje-input--floating"]],
 });

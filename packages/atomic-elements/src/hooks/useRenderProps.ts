@@ -1,6 +1,7 @@
 import classNames, { Argument } from "classnames";
 import React, { useMemo } from "react";
 import { ExtendedSize, FieldStatusProps } from "..";
+import type { RenderClassName, RenderStyle } from "../types";
 
 interface UseRenderPropsOptions<T extends {}> {
   readonly componentClassName: Argument;
@@ -113,35 +114,33 @@ export function fieldRenderValues(
   };
 }
 
-interface FieldStyleProps extends Partial<FieldStatusProps> {
-  readonly className?:
-    | Argument
-    | Argument[]
-    | ((props: FieldStatusProps) => Argument | Argument[]);
-  readonly style?:
-    | React.CSSProperties
-    | ((props: FieldStatusProps) => React.CSSProperties);
+/**
+ * Adds classes to a `className` that may be a function of render values,
+ * without calling it: the component it is passed to calls it with its own
+ * values. Use it to add a class to a field before passing the caller's
+ * `className` on to the field.
+ */
+export function composeClassName<T>(
+  className: RenderClassName<T> | undefined,
+  ...extra: Argument[]
+): RenderClassName<T> {
+  if (typeof className === "function") {
+    return (values: T) => classNames(className(values), ...extra);
+  }
+  return classNames(className, ...extra);
 }
 
 /**
- * Resolves a field input's `className` and `style`, given as values or as
- * functions of its status props, to plain values. For an input that passes
- * them on to a styled wrapper: styled-components drops a function
- * `className`.
+ * Puts default styles under a `style` that may be a function of render
+ * values, without calling it: the component it is passed to calls it with its
+ * own values. The caller's styles win over the defaults.
  */
-export function resolveFieldStyleProps(props: FieldStyleProps): {
-  className?: string;
-  style?: React.CSSProperties;
-} {
-  const values = fieldRenderValues(props);
-  const { className, style } = props;
-  return {
-    className:
-      className === undefined
-        ? undefined
-        : classNames(
-            typeof className === "function" ? className(values) : className
-          ),
-    style: typeof style === "function" ? style(values) : style,
-  };
+export function composeStyle<T>(
+  style: RenderStyle<T> | undefined,
+  defaults: React.CSSProperties
+): RenderStyle<T> {
+  if (typeof style === "function") {
+    return (values: T) => ({ ...defaults, ...style(values) });
+  }
+  return { ...defaults, ...style };
 }

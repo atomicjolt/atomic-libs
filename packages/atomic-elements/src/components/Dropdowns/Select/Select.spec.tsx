@@ -2,6 +2,7 @@ import React from "react";
 import { describe, test, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { Select } from ".";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 test("matches snapshot", () => {
   const result = render(
@@ -52,4 +53,13 @@ describe("Select error message", () => {
     );
     expect(getByText("Pick an option")).toBeTruthy();
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-input__select",
+  render: (props) => (
+    <Select label="Label" {...props}>
+      <option value="a">Apple</option>
+    </Select>
+  ),
 });
