@@ -1,5 +1,24 @@
 # @atomicjolt/jsonforms
 
+## 0.3.0
+
+### Minor Changes
+
+- 35eaa36: Add `AtomicArrayControl` (arrays of plain values) and `AtomicObjectArrayControl` (arrays of objects): an array whose items aren't a list of choices renders as a list, each item with the controls for its schema, plus buttons to add, remove and reorder items (none in a read-only form). Scalar items get one unlabelled control each, named "<label> 1", "<label> 2" for screen readers. Object items render every property in a `VerticalLayout`, or the UI schema in `options.detail` (scopes relative to the item). Errors on the array itself, such as `minItems`, show under the list. An array of `enum` / `oneOf` choices still renders as a multi-select; `options.format: "list"` renders it with this control instead, one select per item.
+
+  The array's label is a heading (`options.headingLevel` / `options.headingSize`, default `h3` at size `"3"`) with a + button beside it to add an item. Object items each sit in a card with the move and remove buttons in its top right; screen readers name the card with the item schema's `title` (or the array's label) and its position. An empty list says "None yet. Use + to add one." ("None" when read-only).
+
+- 877487b: Add a `clearedFields` option to `useJsonForm` for APIs that only update the keys they receive. A cleared field holds `undefined`, which JSON leaves out, so such an API kept the old value. `clearedFields: "empty"` submits a cleared field as `""` (strings), `[]` (arrays) or `null` (anything else); a function `(path, schema) => value` decides per field. Only fields that had a value when the form loaded count, nested objects are followed, and keys the schema doesn't describe are left alone. The form keeps `undefined` while editing, so `required` still applies. The default, `"omit"`, is unchanged. `fillClearedFields` is exported for use outside the hook.
+- 6839e62: **Breaking:** rename `useJsonForm` to `useAtomicForm`, and its `UseJsonFormOptions` / `UseJsonFormResult` types to `UseAtomicFormOptions` / `UseAtomicFormResult`. The old name was one letter away from `@jsonforms/react`'s `useJsonForms`, which reads the form state inside a renderer.
+
+### Patch Changes
+
+- 9e9e4dc: A `format: "date-time"` field with `options.format: "date"` (JSON Forms' way to show a date-time as a date) now shows its date. It used to render the date control, which couldn't read an ISO instant, so the field showed empty. The date control now shows the instant's local date. A picked date is stored as an instant that keeps the time of day the field had, or local midnight if it was empty, so the value still matches `date-time`. Plain `format: "date"` fields still store `YYYY-MM-DD`.
+- bbb3f0c: `options.format: "textarea"` and `options.format: "combobox"` now work as other spellings of `multi: true` and `autocomplete: true`, like `format: "radio"`. A string field with `format: "textarea"` renders a textarea (control and cell) and ignores `suggest`. An `enum` / `oneOf` field with `format: "combobox"` renders the filterable ComboBox.
+- 6d9de21: An array whose items are an `enum` or a `oneOf` of consts now renders as a multi-select whether or not it has `uniqueItems: true`. Without `uniqueItems` nothing rendered it, so it showed the dev fallback. A multi-select can't hold a value twice, so editing such a field drops repeated values.
+- 843ecb7: A `number` or `integer` field with `enum` or `oneOf` choices now renders as a dropdown, as a string field with choices does. It used to tie with the number control and render as a number input, showing the stored value (such as `1`) instead of its title. This also covers nullable types such as `["number", "null"]`, and cells.
+- 56469f1: `createAtomicAjv` validates a `oneOf` of schemas again. Its `oneOf` replacement only compared the value with each option's `const`, so a `oneOf` whose options are schemas (`[{ type: "string", format: "email" }, { type: "string", maxLength: 0 }]`) rejected every value. Lists of choices (every option has a `const`) are still checked against the consts, and lists over `LARGE_ONEOF_THRESHOLD` are still skipped. Any other `oneOf` now needs the value to match exactly one option, as in JSON Schema.
+
 ## 0.2.0
 
 ### Minor Changes
