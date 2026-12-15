@@ -60,10 +60,23 @@ describe("renderer selection", () => {
       C.AtomicMultiSelectControl,
     ],
     ["array of strings", control({ type: "array", items: { type: "string" } }), C.AtomicArrayControl],
+    ["array of numbers", control({ type: "array", items: { type: "number" } }), C.AtomicArrayControl],
+    [
+      "array of $ref objects",
+      {
+        ...control({ type: "array", items: { $ref: "#/definitions/item" } }),
+        schema: {
+          type: "object",
+          definitions: { item: { type: "object", properties: { a: { type: "string" } } } },
+          properties: { field: { type: "array", items: { $ref: "#/definitions/item" } } },
+        },
+      },
+      C.AtomicObjectArrayControl,
+    ],
     [
       "array of objects",
       control({ type: "array", items: { type: "object", properties: { a: { type: "string" } } } }),
-      C.AtomicArrayControl,
+      C.AtomicObjectArrayControl,
     ],
     [
       "array of choices + format list",

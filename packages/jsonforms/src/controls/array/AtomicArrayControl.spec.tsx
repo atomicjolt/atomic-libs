@@ -85,45 +85,6 @@ describe("AtomicArrayControl", () => {
     expect(screen.getByRole("button", { name: "Move Redirect URLs 2 down" })).toBeDisabled();
   });
 
-  it("renders an object item's fields, generated from the item schema", async () => {
-    const form = renderForm(schema, {
-      uischema: controlFor("contacts"),
-      data: { contacts: [{ name: "Ada", email: "ada@example.com" }] },
-    });
-
-    const item = screen.getByRole("group", { name: "Contacts 1" });
-    expect(within(item).getByRole("textbox", { name: "Name" })).toHaveValue("Ada");
-
-    await userEvent.type(within(item).getByRole("textbox", { name: "Email" }), "m");
-    await waitFor(() =>
-      expect(form.latestData()).toEqual({ contacts: [{ name: "Ada", email: "ada@example.comm" }] }),
-    );
-  });
-
-  it("lays out an object item with options.detail", () => {
-    const detail = {
-      type: "HorizontalLayout",
-      elements: [{ type: "Control", scope: "#/properties/email", label: "Work email" }],
-    };
-    renderForm(schema, {
-      uischema: controlFor("contacts", { detail }),
-      data: { contacts: [{ name: "Ada", email: "ada@example.com" }] },
-    });
-
-    const item = screen.getByRole("group", { name: "Contacts 1" });
-    expect(within(item).getByRole("textbox", { name: "Work email" })).toHaveValue("ada@example.com");
-    expect(within(item).queryByRole("textbox", { name: "Name" })).not.toBeInTheDocument();
-  });
-
-  it("adds an empty object item", async () => {
-    const form = renderForm(schema, { uischema: controlFor("contacts") });
-
-    await userEvent.click(screen.getByRole("button", { name: "Add Contacts" }));
-
-    expect(await screen.findByRole("group", { name: "Contacts 1" })).toBeInTheDocument();
-    await waitFor(() => expect(form.latestData().contacts).toEqual([{}]));
-  });
-
   it("renders an array of choices one select per item with options.format: \"list\"", () => {
     renderForm(schema, { uischema: controlFor("states", { format: "list" }), data: { states: ["UT", "ID"] } });
 
@@ -154,25 +115,6 @@ describe("AtomicArrayControl", () => {
     expect(screen.getByRole("group", { name: "Allowed redirects" })).toBeInTheDocument();
     expect(screen.getByRole("textbox", { name: "Allowed redirects 1" })).toBeInTheDocument();
   });
-  it("names object items with the item schema's title", () => {
-    const titled: JsonSchema = {
-      type: "object",
-      properties: {
-        deployments: {
-          type: "array",
-          title: "Deployments",
-          items: { type: "object", title: "Deployment", properties: { id: { type: "string", title: "ID" } } },
-        },
-      },
-    };
-    renderForm(titled, { uischema: controlFor("deployments"), data: { deployments: [{ id: "a" }] } });
-
-    const item = screen.getByRole("group", { name: "Deployment 1" });
-    expect(within(item).getByRole("button", { name: "Remove Deployment 1" })).toBeInTheDocument();
-    // The name is for screen readers; the card shows no title.
-    expect(within(item).queryByText("Deployment 1")).not.toBeInTheDocument();
-  });
-
   it("shows the label as a heading", () => {
     renderForm(schema, { uischema: controlFor("urls"), data: { urls: [] } });
     expect(screen.getByRole("heading", { name: "Redirect URLs", level: 3 })).toBeInTheDocument();
