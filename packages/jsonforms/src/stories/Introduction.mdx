@@ -14,9 +14,9 @@ npm install @atomicjolt/jsonforms @jsonforms/core @jsonforms/react @atomicjolt/a
 
 ```tsx
 import { JsonForms } from "@jsonforms/react";
-import { useJsonForm } from "@atomicjolt/jsonforms";
+import { useAtomicForm } from "@atomicjolt/jsonforms";
 
-const form = useJsonForm({ schema, uischema, data, onSubmit: save });
+const form = useAtomicForm({ schema, uischema, data, onSubmit: save });
 
 <JsonForms {...form.props} />;
 <Button onPress={form.submit}>Save</Button>;
@@ -27,7 +27,7 @@ const form = useJsonForm({ schema, uischema, data, onSubmit: save });
 Every story renders a real form. Edit its `schema`, `uischema` and `data` in the Controls panel to
 try your own.
 
-- **[useJsonForm](?path=/docs/json-forms-usejsonform--overview):** the hook: submit, reset,
+- **[useAtomicForm](?path=/docs/json-forms-useatomicform--overview):** the hook: submit, reset,
   custom rules and server errors.
 - **[Controls](?path=/docs/json-forms-controls--overview):** which input each schema type and
   option renders.
@@ -38,7 +38,7 @@ try your own.
 
 ## Guides
 
-Setup, `useJsonForm`, validation, every UI schema option, and custom renderers are covered on the
+Setup, `useAtomicForm`, validation, every UI schema option, and custom renderers are covered on the
 [JSON Forms docs](https://atomicjolt.github.io/atomic-libs/jsonforms).
 
 ## Links

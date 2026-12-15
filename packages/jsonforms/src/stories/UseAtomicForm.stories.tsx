@@ -4,7 +4,7 @@ import type { JsonSchema, UISchemaElement } from "@jsonforms/core";
 import type { ErrorObject } from "ajv";
 import { JsonForms } from "@jsonforms/react";
 import { Button, Flex, Text } from "@atomicjolt/atomic-elements";
-import { useJsonForm } from "../hooks/useJsonForm.js";
+import { useAtomicForm } from "../hooks/useAtomicForm.js";
 import { fieldError } from "../validation/fieldError.js";
 import { atomicRenderers, devAtomicRenderers } from "../registry.js";
 import { control } from "./JsonFormsStory.js";
@@ -35,13 +35,13 @@ const validate = (data: Profile) =>
     ? [fieldError("email", "example.com addresses aren't allowed")]
     : [];
 
-/** A profile form driven by `useJsonForm`, with its state shown underneath. */
-function UseJsonFormDemo() {
+/** A profile form driven by `useAtomicForm`, with its state shown underneath. */
+function UseAtomicFormDemo() {
   const [submitted, setSubmitted] = useState<Profile>();
   const [serverErrors, setServerErrors] = useState<ErrorObject[]>();
   const initialData = useMemo<Profile>(() => ({ name: "Ada Lovelace" }), []);
 
-  const form = useJsonForm<Profile>({
+  const form = useAtomicForm<Profile>({
     schema,
     uischema,
     data: initialData,
@@ -78,15 +78,15 @@ function UseJsonFormDemo() {
 }
 
 const meta = preview.meta({
-  title: "useJsonForm",
-  component: UseJsonFormDemo,
+  title: "useAtomicForm",
+  component: UseAtomicFormDemo,
   parameters: {
     docs: {
       description: {
         component:
-          "A profile form driven by `useJsonForm`. Submit with the email empty, enter an " +
+          "A profile form driven by `useAtomicForm`. Submit with the email empty, enter an " +
           "`@example.com` address (a custom rule), or simulate a server error and then edit the " +
-          "name. The full API is in the [useJsonForm docs](https://atomicjolt.github.io/atomic-libs/jsonforms/UseJsonForm).",
+          "name. The full API is in the [useAtomicForm docs](https://atomicjolt.github.io/atomic-libs/jsonforms/UseAtomicForm).",
       },
     },
   },
