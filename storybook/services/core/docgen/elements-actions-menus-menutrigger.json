@@ -11,6 +11,25 @@
         "exportName": "MenuTrigger",
         "filePath": "packages/atomic-elements/src/components/Dropdowns/Menu/MenuTrigger.tsx",
         "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of the component.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuTriggerProps",
+              "fileName": "packages/atomic-elements/src/components/Dropdowns/Menu/MenuTrigger.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuTriggerProps",
+                "fileName": "packages/atomic-elements/src/components/Dropdowns/Menu/MenuTrigger.tsx"
+              }
+            ]
+          },
           "trigger": {
             "name": "trigger",
             "required": false,
@@ -97,29 +116,25 @@
                 "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
               }
             ]
-          },
-          "children": {
-            "name": "children",
-            "required": true,
-            "type": {
-              "name": "ReactNode"
-            },
-            "description": "",
-            "defaultValue": null,
-            "parent": {
-              "name": "HasChildren",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "HasChildren",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
           }
         }
       },
       "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content of the component.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          },
+          "control": false
+        },
         "trigger": {
           "name": "trigger",
           "description": "How the menu is triggered.",
@@ -178,22 +193,10 @@
           "table": {
             "type": {
               "summary": "(isOpen: boolean) => void"
-            }
-          }
-        },
-        "children": {
-          "name": "children",
-          "description": "",
-          "type": {
-            "required": true,
-            "name": "other",
-            "value": "ReactNode"
+            },
+            "category": "Events"
           },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
+          "control": false
         }
       }
     }

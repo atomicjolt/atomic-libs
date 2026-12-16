@@ -275,7 +275,8 @@
             "type": {
               "summary": "ReactNode | ((data: unknown) => ReactNode)"
             }
-          }
+          },
+          "control": false
         },
         "data": {
           "name": "data",
@@ -303,38 +304,9 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "Loading status, when true, a loading state will be rendered.\nWhen omitted, falls back to the loading state of the nearest `<Loading>` ancestor.",
-          "type": {
-            "required": false,
-            "name": "boolean"
           },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "Label announced to screen readers while loading.\nOnly used when `renderLoading` is a component, not an element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            },
-            "defaultValue": {
-              "summary": "the ambient `Loading` label, or \"Loading\""
-            }
+          "control": {
+            "type": "text"
           }
         },
         "loadingMessage": {
@@ -349,6 +321,9 @@
             "type": {
               "summary": "ReactNode"
             }
+          },
+          "control": {
+            "type": "text"
           }
         },
         "loadingPlacement": {
@@ -407,21 +382,8 @@
             "defaultValue": {
               "summary": "ThreeDotLoader"
             }
-          }
-        },
-        "error": {
-          "name": "error",
-          "description": "An error. When present, an error state will be rendered",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactNode"
           },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
+          "control": false
         },
         "renderError": {
           "name": "renderError",
@@ -438,6 +400,59 @@
             "defaultValue": {
               "summary": "(props: ErrorStateProps) => {\n  const { error } = props;\n  return <ErrorBanner>{error}</ErrorBanner>;\n}"
             }
+          },
+          "control": false
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Loading status, when true, a loading state will be rendered.\nWhen omitted, falls back to the loading state of the nearest `<Loading>` ancestor.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.\nOnly used when `renderLoading` is a component, not an element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "the ambient `Loading` label, or \"Loading\""
+            },
+            "category": "State"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "An error. When present, an error state will be rendered",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
           }
         }
       }

@@ -173,7 +173,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Name of the Field",
+            "description": "Name of the field, submitted with form data.",
             "defaultValue": null,
             "parent": {
               "name": "FieldDomProps",
@@ -239,20 +239,8 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "Id applied to the underlying file input.",
-          "type": {
-            "required": false,
-            "name": "string"
           },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
+          "control": false
         },
         "accept": {
           "name": "accept",
@@ -323,6 +311,19 @@
             }
           }
         },
+        "name": {
+          "name": "name",
+          "description": "Name of the field, submitted with form data.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
         "onSelect": {
           "name": "onSelect",
           "description": "Callback function that is called when a file is selected",
@@ -334,12 +335,14 @@
           "table": {
             "type": {
               "summary": "(files: FileList) => void"
-            }
-          }
+            },
+            "category": "Events"
+          },
+          "control": false
         },
-        "name": {
-          "name": "name",
-          "description": "Name of the Field",
+        "id": {
+          "name": "id",
+          "description": "Id applied to the underlying file input.",
           "type": {
             "required": false,
             "name": "string"
@@ -347,7 +350,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         }
       }

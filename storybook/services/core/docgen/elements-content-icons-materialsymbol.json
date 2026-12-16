@@ -17607,7 +17607,7 @@
         },
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -17617,35 +17617,8 @@
             "type": {
               "summary": "RenderChildren<never>"
             }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<never>"
           },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<never>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<never> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<never> | undefined"
-            }
-          }
+          "control": false
         },
         "fill": {
           "name": "fill",
@@ -17723,22 +17696,6 @@
             }
           }
         },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
         "isFocusable": {
           "name": "isFocusable",
           "description": "",
@@ -17753,6 +17710,56 @@
             "defaultValue": {
               "summary": "false"
             }
+          }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "State"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

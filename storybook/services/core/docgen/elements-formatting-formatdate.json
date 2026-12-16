@@ -688,7 +688,8 @@
             "type": {
               "summary": "FormatterChildren<string>"
             }
-          }
+          },
+          "control": false
         },
         "fallback": {
           "name": "fallback",
@@ -702,6 +703,9 @@
             "type": {
               "summary": "ReactNode"
             }
+          },
+          "control": {
+            "type": "text"
           }
         },
         "calendar": {
@@ -714,7 +718,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "localeMatcher": {
@@ -732,7 +737,8 @@
           "table": {
             "type": {
               "summary": "\"best fit\" | \"lookup\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "weekday": {
@@ -751,7 +757,8 @@
           "table": {
             "type": {
               "summary": "\"long\" | \"short\" | \"narrow\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "era": {
@@ -770,7 +777,8 @@
           "table": {
             "type": {
               "summary": "\"long\" | \"short\" | \"narrow\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "year": {
@@ -788,7 +796,8 @@
           "table": {
             "type": {
               "summary": "\"numeric\" | \"2-digit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "month": {
@@ -809,7 +818,8 @@
           "table": {
             "type": {
               "summary": "\"numeric\" | \"2-digit\" | \"long\" | \"short\" | \"narrow\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "day": {
@@ -827,7 +837,8 @@
           "table": {
             "type": {
               "summary": "\"numeric\" | \"2-digit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "hour": {
@@ -845,7 +856,8 @@
           "table": {
             "type": {
               "summary": "\"numeric\" | \"2-digit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "minute": {
@@ -863,7 +875,8 @@
           "table": {
             "type": {
               "summary": "\"numeric\" | \"2-digit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "second": {
@@ -881,7 +894,8 @@
           "table": {
             "type": {
               "summary": "\"numeric\" | \"2-digit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "timeZoneName": {
@@ -903,7 +917,8 @@
           "table": {
             "type": {
               "summary": "\"short\" | \"long\" | \"shortOffset\" | \"longOffset\" | \"shortGeneric\" | \"longGeneric\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "formatMatcher": {
@@ -921,7 +936,8 @@
           "table": {
             "type": {
               "summary": "\"best fit\" | \"basic\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "hour12": {
@@ -934,7 +950,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "timeZone": {
@@ -947,7 +964,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "dayPeriod": {
@@ -966,7 +984,8 @@
           "table": {
             "type": {
               "summary": "\"narrow\" | \"short\" | \"long\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "numberingSystem": {
@@ -979,7 +998,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "dateStyle": {
@@ -999,7 +1019,8 @@
           "table": {
             "type": {
               "summary": "\"full\" | \"long\" | \"medium\" | \"short\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "timeStyle": {
@@ -1019,7 +1040,8 @@
           "table": {
             "type": {
               "summary": "\"full\" | \"long\" | \"medium\" | \"short\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "hourCycle": {
@@ -1039,7 +1061,8 @@
           "table": {
             "type": {
               "summary": "\"h11\" | \"h12\" | \"h23\" | \"h24\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "fractionalSecondDigits": {
@@ -1058,7 +1081,8 @@
           "table": {
             "type": {
               "summary": "1 | 2 | 3"
-            }
+            },
+            "category": "Formatting"
           }
         }
       }

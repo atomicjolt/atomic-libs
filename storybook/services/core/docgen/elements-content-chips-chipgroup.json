@@ -332,18 +332,75 @@
             "name": "className",
             "required": false,
             "type": {
-              "name": "Argument | Argument[]"
+              "name": "RenderClassName<FieldStatusProps>"
             },
-            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "PresentationProps",
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<FieldStatusProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": null,
+            "parent": {
+              "name": "DomProps",
               "fileName": "packages/atomic-elements/src/types/common.ts"
             },
             "declarations": [
               {
-                "name": "PresentationProps",
+                "name": "DomProps",
                 "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the field, submitted with form data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldDomProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldDomProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
               }
             ]
           },
@@ -374,50 +431,12 @@
             "description": "Size of the component",
             "defaultValue": null,
             "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
-          "id": {
-            "name": "id",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Unique id for the component",
-            "defaultValue": null,
-            "parent": {
-              "name": "DomProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "DomProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
-          "name": {
-            "name": "name",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Name of the Field",
-            "defaultValue": null,
-            "parent": {
-              "name": "FieldDomProps",
+              "name": "FieldInputProps",
               "fileName": "packages/atomic-elements/src/types/fields.ts"
             },
             "declarations": [
               {
-                "name": "FieldDomProps",
+                "name": "FieldInputProps",
                 "fileName": "packages/atomic-elements/src/types/fields.ts"
               }
             ]
@@ -428,7 +447,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+            "description": "Label shown with the field. Labels are always Sentence case.\nWithout a visible label, provide `aria-label` or `aria-labelledby`.",
             "defaultValue": null,
             "parent": {
               "name": "HelpTextProps",
@@ -447,7 +466,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "description": "Whether the field is disabled and can't be interacted with.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -466,7 +485,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field must be interacted with. Should be indicated in the UI",
+            "description": "Whether a value is required before the form is submitted.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -485,7 +504,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -504,7 +523,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "For additional information (ex. date format mm/dd/yy)",
+            "description": "Help text shown with the field, such as an expected date format (mm/dd/yy).",
             "defaultValue": null,
             "parent": {
               "name": "HelpMessageProps",
@@ -523,7 +542,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Error message for the field",
+            "description": "Error message, shown when the field is invalid (`isInvalid`).",
             "defaultValue": null,
             "parent": {
               "name": "HelpMessageProps",
@@ -542,7 +561,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -561,7 +580,7 @@
             "type": {
               "name": "string"
             },
-            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "description": "Label announced to screen readers while loading.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -610,7 +629,8 @@
             "type": {
               "summary": "CollectionChildren<object>"
             }
-          }
+          },
+          "control": false
         },
         "items": {
           "name": "items",
@@ -626,23 +646,9 @@
             }
           }
         },
-        "disabledKeys": {
-          "name": "disabledKeys",
-          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Iterable<Key>"
-          },
-          "table": {
-            "type": {
-              "summary": "Iterable<Key>"
-            }
-          }
-        },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "Defines a string value that labels the current element.",
+        "name": {
+          "name": "name",
+          "description": "Name of the field, submitted with form data.",
           "type": {
             "required": false,
             "name": "string"
@@ -650,165 +656,6 @@
           "table": {
             "type": {
               "summary": "string"
-            }
-          }
-        },
-        "aria-labelledby": {
-          "name": "aria-labelledby",
-          "description": "Identifies the element (or elements) that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-describedby": {
-          "name": "aria-describedby",
-          "description": "Identifies the element (or elements) that describes the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-details": {
-          "name": "aria-details",
-          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "selectionMode": {
-          "name": "selectionMode",
-          "description": "The type of selection that is allowed in the collection.",
-          "type": {
-            "required": false,
-            "raw": "\"none\" | \"single\" | \"multiple\"",
-            "name": "enum",
-            "value": [
-              "none",
-              "single",
-              "multiple"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"none\" | \"single\" | \"multiple\""
-            }
-          }
-        },
-        "disallowEmptySelection": {
-          "name": "disallowEmptySelection",
-          "description": "Whether the collection allows empty selection.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "selectedKeys": {
-          "name": "selectedKeys",
-          "description": "The currently selected keys in the collection (controlled).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "\"all\" | Iterable<Key> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "\"all\" | Iterable<Key> | undefined"
-            }
-          }
-        },
-        "defaultSelectedKeys": {
-          "name": "defaultSelectedKeys",
-          "description": "The initial selected keys in the collection (uncontrolled).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "\"all\" | Iterable<Key> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "\"all\" | Iterable<Key> | undefined"
-            }
-          }
-        },
-        "onSelectionChange": {
-          "name": "onSelectionChange",
-          "description": "Handler that is called when the selection changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(keys: Selection) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(keys: Selection) => void"
-            }
-          }
-        },
-        "selectionBehavior": {
-          "name": "selectionBehavior",
-          "description": "How multiple selection should behave in the collection.",
-          "type": {
-            "required": false,
-            "raw": "\"toggle\" | \"replace\"",
-            "name": "enum",
-            "value": [
-              "toggle",
-              "replace"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"toggle\" | \"replace\""
-            }
-          }
-        },
-        "onRemove": {
-          "name": "onRemove",
-          "description": "Handler that is called when a user deletes a tag.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(keys: Set<Key>) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(keys: Set<Key>) => void"
-            }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Argument | Argument[]"
-          },
-          "table": {
-            "type": {
-              "summary": "Argument | Argument[]"
             }
           }
         },
@@ -833,6 +680,316 @@
             }
           }
         },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the field is disabled and can't be interacted with.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Whether a value is required before the form is submitted.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "State"
+          }
+        },
+        "disabledKeys": {
+          "name": "disabledKeys",
+          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            },
+            "category": "Selection"
+          }
+        },
+        "selectionMode": {
+          "name": "selectionMode",
+          "description": "The type of selection that is allowed in the collection.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"single\" | \"multiple\""
+            },
+            "category": "Selection"
+          }
+        },
+        "disallowEmptySelection": {
+          "name": "disallowEmptySelection",
+          "description": "Whether the collection allows empty selection.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "Selection"
+          }
+        },
+        "selectedKeys": {
+          "name": "selectedKeys",
+          "description": "The currently selected keys in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            },
+            "category": "Selection"
+          }
+        },
+        "defaultSelectedKeys": {
+          "name": "defaultSelectedKeys",
+          "description": "The initial selected keys in the collection (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            },
+            "category": "Selection"
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Handler that is called when the selection changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Selection) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Selection) => void"
+            },
+            "category": "Selection"
+          },
+          "control": false
+        },
+        "selectionBehavior": {
+          "name": "selectionBehavior",
+          "description": "How multiple selection should behave in the collection.",
+          "type": {
+            "required": false,
+            "raw": "\"toggle\" | \"replace\"",
+            "name": "enum",
+            "value": [
+              "toggle",
+              "replace"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"toggle\" | \"replace\""
+            },
+            "category": "Selection"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label shown with the field. Labels are always Sentence case.\nWithout a visible label, provide `aria-label` or `aria-labelledby`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "Help text shown with the field, such as an expected date format (mm/dd/yy).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message, shown when the field is invalid (`isInvalid`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Handler that is called when a user deletes a tag.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Set<Key>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Set<Key>) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
         "id": {
           "name": "id",
           "description": "Unique id for the component",
@@ -843,127 +1000,41 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
-        "name": {
-          "name": "name",
-          "description": "Name of the Field",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "label": {
-          "name": "label",
-          "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "ReactNode"
+            "value": "RenderClassName<FieldStatusProps>"
           },
           "table": {
             "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
-          "type": {
-            "required": false,
-            "name": "boolean"
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
           },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
+          "control": {
+            "type": "text"
           }
         },
-        "isRequired": {
-          "name": "isRequired",
-          "description": "Field must be interacted with. Should be indicated in the UI",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isInvalid": {
-          "name": "isInvalid",
-          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "message": {
-          "name": "message",
-          "description": "For additional information (ex. date format mm/dd/yy)",
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "ReactNode"
+            "value": "RenderStyle<FieldStatusProps> | undefined"
           },
           "table": {
             "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "error": {
-          "name": "error",
-          "description": "Error message for the field",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactNode"
-          },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "aria accessibility label to inform screen-readers that it is loading",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
+              "summary": "RenderStyle<FieldStatusProps> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

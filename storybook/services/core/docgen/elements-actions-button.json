@@ -672,7 +672,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -691,7 +691,7 @@
             "type": {
               "name": "string"
             },
-            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "description": "Label announced to screen readers while loading.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -905,19 +905,6 @@
             }
           }
         },
-        "id": {
-          "name": "id",
-          "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
         "href": {
           "name": "href",
           "description": "A URL to link to if elementType=\"a\".",
@@ -957,75 +944,6 @@
             }
           }
         },
-        "aria-expanded": {
-          "name": "aria-expanded",
-          "description": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "boolean | \"true\" | \"false\" | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean | \"true\" | \"false\" | undefined"
-            }
-          }
-        },
-        "aria-haspopup": {
-          "name": "aria-haspopup",
-          "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
-            }
-          }
-        },
-        "aria-controls": {
-          "name": "aria-controls",
-          "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-pressed": {
-          "name": "aria-pressed",
-          "description": "Indicates the current \"pressed\" state of toggle buttons.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
-            }
-          }
-        },
-        "aria-current": {
-          "name": "aria-current",
-          "description": "Indicates whether this element represents the current item within a container or set of related elements.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "boolean | \"location\" | \"time\" | \"date\" | \"true\" | \"false\" | \"page\" | \"step\" | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean | \"location\" | \"time\" | \"date\" | \"true\" | \"false\" | \"page\" | \"step\" | undefined"
-            }
-          }
-        },
         "type": {
           "name": "type",
           "description": "The behavior of the button when used in an HTML form.",
@@ -1048,283 +966,9 @@
             }
           }
         },
-        "preventFocusOnPress": {
-          "name": "preventFocusOnPress",
-          "description": "Whether to prevent focus from moving to the button when pressing it.\n\nCaution, this can make the button inaccessible and should only be used when alternative keyboard interaction is provided,\nsuch as ComboBox's MenuTrigger or a NumberField's increment/decrement control.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "Defines a string value that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-labelledby": {
-          "name": "aria-labelledby",
-          "description": "Identifies the element (or elements) that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-describedby": {
-          "name": "aria-describedby",
-          "description": "Identifies the element (or elements) that describes the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-details": {
-          "name": "aria-details",
-          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "onFocus": {
-          "name": "onFocus",
-          "description": "Handler that is called when the element receives focus.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: FocusEvent<Element, Element>) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: FocusEvent<Element, Element>) => void"
-            }
-          }
-        },
-        "onBlur": {
-          "name": "onBlur",
-          "description": "Handler that is called when the element loses focus.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: FocusEvent<Element, Element>) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: FocusEvent<Element, Element>) => void"
-            }
-          }
-        },
-        "onFocusChange": {
-          "name": "onFocusChange",
-          "description": "Handler that is called when the element's focus status changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(isFocused: boolean) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(isFocused: boolean) => void"
-            }
-          }
-        },
-        "onKeyDown": {
-          "name": "onKeyDown",
-          "description": "Handler that is called when a key is pressed.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: KeyboardEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: KeyboardEvent) => void"
-            }
-          }
-        },
-        "onKeyUp": {
-          "name": "onKeyUp",
-          "description": "Handler that is called when a key is released.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: KeyboardEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: KeyboardEvent) => void"
-            }
-          }
-        },
-        "elementType": {
-          "name": "elementType",
-          "description": "The HTML element or React element used to render the button, e.g. 'div', 'a', or `RouterLink`.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "JSXElementConstructor<any> | \"button\" | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "JSXElementConstructor<any> | \"button\" | undefined"
-            },
-            "defaultValue": {
-              "summary": "'button'"
-            }
-          }
-        },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "Whether the button is disabled.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "onPress": {
-          "name": "onPress",
-          "description": "Handler that is called when the press is released over the target.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "onPressStart": {
-          "name": "onPressStart",
-          "description": "Handler that is called when a press interaction starts.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "onPressEnd": {
-          "name": "onPressEnd",
-          "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "onPressChange": {
-          "name": "onPressChange",
-          "description": "Handler that is called when the press state changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(isPressed: boolean) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(isPressed: boolean) => void"
-            }
-          }
-        },
-        "onPressUp": {
-          "name": "onPressUp",
-          "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "excludeFromTabOrder": {
-          "name": "excludeFromTabOrder",
-          "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "aria accessibility label to inform screen-readers that it is loading",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -1334,35 +978,8 @@
             "type": {
               "summary": "RenderChildren<ButtonRenderProps>"
             }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<ButtonRenderProps>"
           },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<ButtonRenderProps>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<ButtonRenderProps> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<ButtonRenderProps> | undefined"
-            }
-          }
+          "control": false
         },
         "variant": {
           "name": "variant",
@@ -1391,6 +1008,432 @@
               "summary": "string | null | undefined"
             }
           }
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the button is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "State"
+          }
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Handler that is called when the element receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Handler that is called when the element loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<Element, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the element's focus status changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isFocused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isFocused: boolean) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Handler that is called when a key is pressed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onKeyUp": {
+          "name": "onKeyUp",
+          "description": "Handler that is called when a key is released.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPress": {
+          "name": "onPress",
+          "description": "Handler that is called when the press is released over the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressStart": {
+          "name": "onPressStart",
+          "description": "Handler that is called when a press interaction starts.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressEnd": {
+          "name": "onPressEnd",
+          "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressChange": {
+          "name": "onPressChange",
+          "description": "Handler that is called when the press state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isPressed: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isPressed: boolean) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressUp": {
+          "name": "onPressUp",
+          "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "id": {
+          "name": "id",
+          "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-expanded": {
+          "name": "aria-expanded",
+          "description": "Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"true\" | \"false\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"true\" | \"false\" | undefined"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-haspopup": {
+          "name": "aria-haspopup",
+          "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-controls": {
+          "name": "aria-controls",
+          "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-pressed": {
+          "name": "aria-pressed",
+          "description": "Indicates the current \"pressed\" state of toggle buttons.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"true\" | \"false\" | \"mixed\" | undefined"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-current": {
+          "name": "aria-current",
+          "description": "Indicates whether this element represents the current item within a container or set of related elements.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"location\" | \"time\" | \"date\" | \"true\" | \"false\" | \"page\" | \"step\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"location\" | \"time\" | \"date\" | \"true\" | \"false\" | \"page\" | \"step\" | undefined"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "excludeFromTabOrder": {
+          "name": "excludeFromTabOrder",
+          "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<ButtonRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<ButtonRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<ButtonRenderProps> | undefined"
+            },
+            "category": "Render Props"
+          }
+        },
+        "preventFocusOnPress": {
+          "name": "preventFocusOnPress",
+          "description": "Whether to prevent focus from moving to the button when pressing it.\n\nCaution, this can make the button inaccessible and should only be used when alternative keyboard interaction is provided,\nsuch as ComboBox's MenuTrigger or a NumberField's increment/decrement control.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "Advanced"
+          }
+        },
+        "elementType": {
+          "name": "elementType",
+          "description": "The HTML element or React element used to render the button, e.g. 'div', 'a', or `RouterLink`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "JSXElementConstructor<any> | \"button\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "JSXElementConstructor<any> | \"button\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "'button'"
+            },
+            "category": "Advanced"
+          },
+          "control": false
         }
       }
     }

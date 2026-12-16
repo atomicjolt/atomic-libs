@@ -97,7 +97,8 @@
             "type": {
               "summary": "FormatterChildren<T>"
             }
-          }
+          },
+          "control": false
         },
         "fallback": {
           "name": "fallback",
@@ -111,6 +112,9 @@
             "type": {
               "summary": "ReactNode"
             }
+          },
+          "control": {
+            "type": "text"
           }
         }
       }

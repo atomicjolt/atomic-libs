@@ -90,6 +90,21 @@
         }
       },
       "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Content of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          },
+          "control": false
+        },
         "onDismiss": {
           "name": "onDismiss",
           "description": "Callback for when the user clicks the \"dismiss\" button.\nWhen it's not present the button will not be rendered",
@@ -101,26 +116,14 @@
           "table": {
             "type": {
               "summary": "() => void"
-            }
-          }
-        },
-        "children": {
-          "name": "children",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderChildren<never>"
+            },
+            "category": "Events"
           },
-          "table": {
-            "type": {
-              "summary": "RenderChildren<never>"
-            }
-          }
+          "control": false
         },
         "className": {
           "name": "className",
-          "description": "",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -128,13 +131,17 @@
           },
           "table": {
             "type": {
-              "summary": "RenderClassName<never>"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
         "style": {
           "name": "style",
-          "description": "",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -143,7 +150,8 @@
           "table": {
             "type": {
               "summary": "RenderStyle<never> | undefined"
-            }
+            },
+            "category": "Render Props"
           }
         }
       }

@@ -4,57 +4,39 @@
       "id": "elements-inputs-selection-checkbox",
       "name": "CheckBox",
       "path": "./packages/atomic-elements/src/components/Inputs/CheckBox/CheckBox.stories.tsx",
-      "import": "import { CheckBox } from '@atomicjolt/atomic-elements';",
+      "import": "import { CheckBox } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
       "stories": {
         "elements-inputs-selection-checkbox--primary": {
           "id": "elements-inputs-selection-checkbox--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <CheckBox>Checkbox Label</CheckBox>;",
+          "snippet": "const Primary = () => (\n  <CheckBox onFocus={fn()} onBlur={fn()} onFocusChange={fn()}>\n    Checkbox Label\n  </CheckBox>\n);",
           "template": [
-            "const Primary = () => <CheckBox",
-            {
-              "kind": "attrs",
-              "spread": true,
-              "except": [
-                "children"
-              ],
-              "separator": " ",
-              "text": "",
-              "space": " "
-            },
-            ">",
-            {
-              "kind": "text",
-              "arg": "children",
-              "text": "Checkbox Label"
-            },
-            "</CheckBox>;"
-          ]
-        },
-        "elements-inputs-selection-checkbox--loading": {
-          "id": "elements-inputs-selection-checkbox--loading",
-          "name": "Loading",
-          "snippet": "const Loading = () => (\n  <CheckBox isLoading loadingLabel=\"Loading\">\n    Checkbox Label\n  </CheckBox>\n);",
-          "template": [
-            "const Loading = () => (\n  <CheckBox",
+            "const Primary = () => (\n  <CheckBox",
             {
               "kind": "attr",
-              "arg": "isLoading",
-              "text": " isLoading",
+              "arg": "onFocus",
+              "text": " onFocus={fn()}",
               "space": " "
             },
             {
               "kind": "attr",
-              "arg": "loadingLabel",
-              "text": " loadingLabel=\"Loading\"",
+              "arg": "onBlur",
+              "text": " onBlur={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFocusChange",
+              "text": " onFocusChange={fn()}",
               "space": " "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
-                "isLoading",
-                "loadingLabel",
+                "onFocus",
+                "onBlur",
+                "onFocusChange",
                 "children"
               ],
               "separator": " ",
@@ -71,12 +53,91 @@
             "\n  </CheckBox>\n);"
           ]
         },
+        "elements-inputs-selection-checkbox--loading": {
+          "id": "elements-inputs-selection-checkbox--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n  <CheckBox\n    onFocus={fn()}\n    onBlur={fn()}\n    onFocusChange={fn()}\n    isLoading\n    loadingLabel=\"Loading\"\n  >\n    Checkbox Label\n  </CheckBox>\n);",
+          "template": [
+            "const Loading = () => (\n  <CheckBox",
+            {
+              "kind": "attr",
+              "arg": "onFocus",
+              "text": "\n    onFocus={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFocusChange",
+              "text": "\n    onFocusChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isLoading",
+              "text": "\n    isLoading",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "loadingLabel",
+              "text": "\n    loadingLabel=\"Loading\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onFocus",
+                "onBlur",
+                "onFocusChange",
+                "isLoading",
+                "loadingLabel",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Checkbox Label",
+              "space": "\n    "
+            },
+            "\n  </CheckBox>\n);"
+          ]
+        },
         "elements-inputs-selection-checkbox--indeterminate": {
           "id": "elements-inputs-selection-checkbox--indeterminate",
           "name": "Indeterminate",
-          "snippet": "const Indeterminate = () => <CheckBox isIndeterminate>Checkbox Label</CheckBox>;",
+          "snippet": "const Indeterminate = () => (\n  <CheckBox onFocus={fn()} onBlur={fn()} onFocusChange={fn()} isIndeterminate>\n    Checkbox Label\n  </CheckBox>\n);",
           "template": [
-            "const Indeterminate = () => <CheckBox",
+            "const Indeterminate = () => (\n  <CheckBox",
+            {
+              "kind": "attr",
+              "arg": "onFocus",
+              "text": " onFocus={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": " onBlur={fn()}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFocusChange",
+              "text": " onFocusChange={fn()}",
+              "space": " "
+            },
             {
               "kind": "attr",
               "arg": "isIndeterminate",
@@ -87,6 +148,9 @@
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onFocus",
+                "onBlur",
+                "onFocusChange",
                 "isIndeterminate",
                 "children"
               ],
@@ -98,42 +162,64 @@
             {
               "kind": "text",
               "arg": "children",
-              "text": "Checkbox Label"
+              "text": "\n    Checkbox Label",
+              "space": "\n    "
             },
-            "</CheckBox>;"
+            "\n  </CheckBox>\n);"
           ]
         },
         "elements-inputs-selection-checkbox--with-error": {
           "id": "elements-inputs-selection-checkbox--with-error",
           "name": "With Error",
-          "snippet": "const WithError = () => (\n  <CheckBox isInvalid error=\"You must accept the terms\">\n    Checkbox Label\n  </CheckBox>\n);",
+          "snippet": "const WithError = () => (\n  <CheckBox\n    onFocus={fn()}\n    onBlur={fn()}\n    onFocusChange={fn()}\n    isInvalid\n    error=\"You must accept the terms\"\n  >\n    Checkbox Label\n  </CheckBox>\n);",
           "template": [
             "const WithError = () => (\n  <CheckBox",
             {
               "kind": "attr",
+              "arg": "onFocus",
+              "text": "\n    onFocus={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onBlur",
+              "text": "\n    onBlur={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onFocusChange",
+              "text": "\n    onFocusChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
               "arg": "isInvalid",
-              "text": " isInvalid",
-              "space": " "
+              "text": "\n    isInvalid",
+              "space": "\n    "
             },
             {
               "kind": "attr",
               "arg": "error",
-              "text": " error=\"You must accept the terms\"",
-              "space": " "
+              "text": "\n    error=\"You must accept the terms\"",
+              "space": "\n    "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onFocus",
+                "onBlur",
+                "onFocusChange",
                 "isInvalid",
                 "error",
                 "children"
               ],
-              "separator": " ",
+              "separator": "\n    ",
               "text": "",
-              "space": " "
+              "space": "\n    "
             },
-            ">",
+            "\n  >",
             {
               "kind": "text",
               "arg": "children",

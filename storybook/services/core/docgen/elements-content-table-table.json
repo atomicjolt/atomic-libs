@@ -892,7 +892,7 @@
             },
             "children": {
               "name": "children",
-              "description": "",
+              "description": "Content of the component.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -902,7 +902,8 @@
                 "type": {
                   "summary": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
                 }
-              }
+              },
+              "control": false
             }
           }
         },
@@ -1321,19 +1322,6 @@
                 }
               }
             },
-            "id": {
-              "name": "id",
-              "description": "",
-              "type": {
-                "required": false,
-                "name": "string"
-              },
-              "table": {
-                "type": {
-                  "summary": "string"
-                }
-              }
-            },
             "colSpan": {
               "name": "colSpan",
               "description": "The number of columns to span",
@@ -1359,6 +1347,9 @@
                 "type": {
                   "summary": "ReactNode"
                 }
+              },
+              "control": {
+                "type": "text"
               }
             },
             "childColumns": {
@@ -1488,7 +1479,7 @@
             },
             "children": {
               "name": "children",
-              "description": "",
+              "description": "Content of the component.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -1498,11 +1489,26 @@
                 "type": {
                   "summary": "RenderChildren<TableColumnRenderProps>"
                 }
+              },
+              "control": false
+            },
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "Accessibility"
               }
             },
             "className": {
               "name": "className",
-              "description": "",
+              "description": "Class names for the root element. A function receives the render state.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -1510,13 +1516,17 @@
               },
               "table": {
                 "type": {
-                  "summary": "RenderClassName<TableColumnRenderProps>"
-                }
+                  "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+                },
+                "category": "Render Props"
+              },
+              "control": {
+                "type": "text"
               }
             },
             "style": {
               "name": "style",
-              "description": "",
+              "description": "Inline styles for the root element. A function receives the render state.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -1525,7 +1535,8 @@
               "table": {
                 "type": {
                   "summary": "RenderStyle<TableColumnRenderProps> | undefined"
-                }
+                },
+                "category": "Render Props"
               }
             }
           }
@@ -1711,7 +1722,8 @@
                 "type": {
                   "summary": "ReactNode | (() => ReactNode)"
                 }
-              }
+              },
+              "control": false
             },
             "children": {
               "name": "children",
@@ -1725,7 +1737,8 @@
                 "type": {
                   "summary": "ReactNode | ((item: object) => ReactNode)"
                 }
-              }
+              },
+              "control": false
             },
             "items": {
               "name": "items",
@@ -1738,35 +1751,6 @@
               "table": {
                 "type": {
                   "summary": "Iterable<object>"
-                }
-              }
-            },
-            "isLoading": {
-              "name": "isLoading",
-              "description": "Whether the table is in a loading state",
-              "type": {
-                "required": false,
-                "name": "boolean"
-              },
-              "table": {
-                "type": {
-                  "summary": "boolean"
-                }
-              }
-            },
-            "loadingLabel": {
-              "name": "loadingLabel",
-              "description": "Label announced to screen readers while loading",
-              "type": {
-                "required": false,
-                "name": "string"
-              },
-              "table": {
-                "type": {
-                  "summary": "string"
-                },
-                "defaultValue": {
-                  "summary": "\"Loading\""
                 }
               }
             },
@@ -1784,6 +1768,37 @@
                 "defaultValue": {
                   "summary": "10"
                 }
+              }
+            },
+            "isLoading": {
+              "name": "isLoading",
+              "description": "Whether the table is in a loading state",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "State"
+              }
+            },
+            "loadingLabel": {
+              "name": "loadingLabel",
+              "description": "Label announced to screen readers while loading",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "defaultValue": {
+                  "summary": "\"Loading\""
+                },
+                "category": "State"
               }
             }
           }
@@ -1979,23 +1994,9 @@
             }
           },
           "argTypes": {
-            "onAction": {
-              "name": "onAction",
-              "description": "Callback when a user clicks on or otherwise interacts with the cell",
-              "type": {
-                "required": false,
-                "name": "function",
-                "value": "() => void"
-              },
-              "table": {
-                "type": {
-                  "summary": "() => void"
-                }
-              }
-            },
             "children": {
               "name": "children",
-              "description": "",
+              "description": "Content of the component.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -2005,7 +2006,8 @@
                 "type": {
                   "summary": "ReactNode | ReactNode[] | ((column: object) => ReactNode)"
                 }
-              }
+              },
+              "control": false
             },
             "columns": {
               "name": "columns",
@@ -2042,33 +2044,21 @@
                 }
               }
             },
-            "className": {
-              "name": "className",
-              "description": "",
+            "onAction": {
+              "name": "onAction",
+              "description": "Callback when a user clicks on or otherwise interacts with the cell",
               "type": {
                 "required": false,
-                "name": "other",
-                "value": "RenderClassName<never>"
+                "name": "function",
+                "value": "() => void"
               },
               "table": {
                 "type": {
-                  "summary": "RenderClassName<never>"
-                }
-              }
-            },
-            "style": {
-              "name": "style",
-              "description": "",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "RenderStyle<never> | undefined"
+                  "summary": "() => void"
+                },
+                "category": "Events"
               },
-              "table": {
-                "type": {
-                  "summary": "RenderStyle<never> | undefined"
-                }
-              }
+              "control": false
             },
             "id": {
               "name": "id",
@@ -2080,7 +2070,41 @@
               "table": {
                 "type": {
                   "summary": "string"
-                }
+                },
+                "category": "Accessibility"
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "Class names for the root element. A function receives the render state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+                },
+                "category": "Render Props"
+              },
+              "control": {
+                "type": "text"
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Inline styles for the root element. A function receives the render state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                },
+                "category": "Render Props"
               }
             }
           }
@@ -2382,7 +2406,8 @@
                 "type": {
                   "summary": "ReactNode"
                 }
-              }
+              },
+              "control": false
             },
             "textValue": {
               "name": "textValue",
@@ -2423,20 +2448,6 @@
                 }
               }
             },
-            "onAction": {
-              "name": "onAction",
-              "description": "Callback when a user clicks on or otherwise interacts with the cell",
-              "type": {
-                "required": false,
-                "name": "function",
-                "value": "() => void"
-              },
-              "table": {
-                "type": {
-                  "summary": "() => void"
-                }
-              }
-            },
             "isStatic": {
               "name": "isStatic",
               "description": "Controls whether the text in the cell is selectable. When isStatic is false users will not be able to select text inside of the cell",
@@ -2469,33 +2480,21 @@
                 }
               }
             },
-            "className": {
-              "name": "className",
-              "description": "",
+            "onAction": {
+              "name": "onAction",
+              "description": "Callback when a user clicks on or otherwise interacts with the cell",
               "type": {
                 "required": false,
-                "name": "other",
-                "value": "RenderClassName<never>"
+                "name": "function",
+                "value": "() => void"
               },
               "table": {
                 "type": {
-                  "summary": "RenderClassName<never>"
-                }
-              }
-            },
-            "style": {
-              "name": "style",
-              "description": "",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "RenderStyle<never> | undefined"
+                  "summary": "() => void"
+                },
+                "category": "Events"
               },
-              "table": {
-                "type": {
-                  "summary": "RenderStyle<never> | undefined"
-                }
-              }
+              "control": false
             },
             "id": {
               "name": "id",
@@ -2507,7 +2506,41 @@
               "table": {
                 "type": {
                   "summary": "string"
-                }
+                },
+                "category": "Accessibility"
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "Class names for the root element. A function receives the render state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<never>"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+                },
+                "category": "Render Props"
+              },
+              "control": {
+                "type": "text"
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Inline styles for the root element. A function receives the render state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<never> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<never> | undefined"
+                },
+                "category": "Render Props"
               }
             }
           }
@@ -2652,19 +2685,6 @@
                 }
               }
             },
-            "id": {
-              "name": "id",
-              "description": "",
-              "type": {
-                "required": false,
-                "name": "string"
-              },
-              "table": {
-                "type": {
-                  "summary": "string"
-                }
-              }
-            },
             "as": {
               "name": "as",
               "description": "",
@@ -2677,11 +2697,12 @@
                 "type": {
                   "summary": "ComponentType<{}> | undefined"
                 }
-              }
+              },
+              "control": false
             },
             "children": {
               "name": "children",
-              "description": "",
+              "description": "Content of the component.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -2691,11 +2712,26 @@
                 "type": {
                   "summary": "RenderChildren<never>"
                 }
+              },
+              "control": false
+            },
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "Accessibility"
               }
             },
             "className": {
               "name": "className",
-              "description": "",
+              "description": "Class names for the root element. A function receives the render state.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -2703,13 +2739,17 @@
               },
               "table": {
                 "type": {
-                  "summary": "RenderClassName<never>"
-                }
+                  "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+                },
+                "category": "Render Props"
+              },
+              "control": {
+                "type": "text"
               }
             },
             "style": {
               "name": "style",
-              "description": "",
+              "description": "Inline styles for the root element. A function receives the render state.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -2718,7 +2758,8 @@
               "table": {
                 "type": {
                   "summary": "RenderStyle<never> | undefined"
-                }
+                },
+                "category": "Render Props"
               }
             }
           }
@@ -2738,27 +2779,9 @@
             }
           }
         },
-        "selectionBehavior": {
-          "name": "selectionBehavior",
-          "description": "The selection behavior for the table.",
-          "type": {
-            "required": false,
-            "raw": "\"toggle\" | \"replace\"",
-            "name": "enum",
-            "value": [
-              "toggle",
-              "replace"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"toggle\" | \"replace\""
-            }
-          }
-        },
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -2768,7 +2791,8 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
+          },
+          "control": false
         },
         "isSticky": {
           "name": "isSticky",
@@ -2780,19 +2804,6 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
             }
           }
         },
@@ -2883,167 +2894,6 @@
             }
           }
         },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "Defines a string value that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-labelledby": {
-          "name": "aria-labelledby",
-          "description": "Identifies the element (or elements) that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-describedby": {
-          "name": "aria-describedby",
-          "description": "Identifies the element (or elements) that describes the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-details": {
-          "name": "aria-details",
-          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "layoutDelegate": {
-          "name": "layoutDelegate",
-          "description": "The layout object for the table. Computes what content is visible and how to position and style them.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "LayoutDelegate"
-          },
-          "table": {
-            "type": {
-              "summary": "LayoutDelegate"
-            }
-          }
-        },
-        "layout": {
-          "name": "layout",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "DeprecatedLayout"
-          },
-          "table": {
-            "type": {
-              "summary": "DeprecatedLayout"
-            }
-          }
-        },
-        "isVirtualized": {
-          "name": "isVirtualized",
-          "description": "Whether the grid uses virtual scrolling.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "disallowTypeAhead": {
-          "name": "disallowTypeAhead",
-          "description": "Whether typeahead navigation is disabled.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "keyboardDelegate": {
-          "name": "keyboardDelegate",
-          "description": "An optional keyboard delegate implementation for type to select,\nto override the default.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "KeyboardDelegate"
-          },
-          "table": {
-            "type": {
-              "summary": "KeyboardDelegate"
-            }
-          }
-        },
-        "focusMode": {
-          "name": "focusMode",
-          "description": "Whether initial grid focus should be placed on the grid row or grid cell.",
-          "type": {
-            "required": false,
-            "raw": "\"row\" | \"cell\"",
-            "name": "enum",
-            "value": [
-              "row",
-              "cell"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"row\" | \"cell\""
-            },
-            "defaultValue": {
-              "summary": "'row'"
-            }
-          }
-        },
-        "getRowText": {
-          "name": "getRowText",
-          "description": "A function that returns the text that should be announced by assistive technology when a row is added or removed from selection.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(key: Key) => string"
-          },
-          "table": {
-            "type": {
-              "summary": "(key: Key) => string"
-            },
-            "defaultValue": {
-              "summary": "key => state.collection.getItem(key)?.textValue"
-            }
-          }
-        },
         "scrollRef": {
           "name": "scrollRef",
           "description": "The ref attached to the scrollable body. Used to provided automatic scrolling on item focus for non-virtualized grids.",
@@ -3055,123 +2905,8 @@
           "table": {
             "type": {
               "summary": "RefObject<HTMLElement | null>"
-            }
-          }
-        },
-        "onRowAction": {
-          "name": "onRowAction",
-          "description": "Handler that is called when a user performs an action on the row.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(key: Key) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(key: Key) => void"
-            }
-          }
-        },
-        "onCellAction": {
-          "name": "onCellAction",
-          "description": "Handler that is called when a user performs an action on the cell.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(key: Key) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(key: Key) => void"
-            }
-          }
-        },
-        "selectionMode": {
-          "name": "selectionMode",
-          "description": "The type of selection that is allowed in the collection.",
-          "type": {
-            "required": false,
-            "raw": "\"none\" | \"single\" | \"multiple\"",
-            "name": "enum",
-            "value": [
-              "none",
-              "single",
-              "multiple"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"none\" | \"single\" | \"multiple\""
-            }
-          }
-        },
-        "disallowEmptySelection": {
-          "name": "disallowEmptySelection",
-          "description": "Whether the collection allows empty selection.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "selectedKeys": {
-          "name": "selectedKeys",
-          "description": "The currently selected keys in the collection (controlled).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "\"all\" | Iterable<Key> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "\"all\" | Iterable<Key> | undefined"
-            }
-          }
-        },
-        "defaultSelectedKeys": {
-          "name": "defaultSelectedKeys",
-          "description": "The initial selected keys in the collection (uncontrolled).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "\"all\" | Iterable<Key> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "\"all\" | Iterable<Key> | undefined"
-            }
-          }
-        },
-        "onSelectionChange": {
-          "name": "onSelectionChange",
-          "description": "Handler that is called when the selection changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(keys: Selection) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(keys: Selection) => void"
-            }
-          }
-        },
-        "disabledKeys": {
-          "name": "disabledKeys",
-          "description": "The currently disabled keys in the collection (controlled).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Iterable<Key>"
-          },
-          "table": {
-            "type": {
-              "summary": "Iterable<Key>"
-            }
+            },
+            "disable": true
           }
         },
         "sortDescriptor": {
@@ -3188,20 +2923,6 @@
             }
           }
         },
-        "onSortChange": {
-          "name": "onSortChange",
-          "description": "Handler that is called when the sorted column or direction changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(descriptor: SortDescriptor) => any"
-          },
-          "table": {
-            "type": {
-              "summary": "(descriptor: SortDescriptor) => any"
-            }
-          }
-        },
         "searchDescriptor": {
           "name": "searchDescriptor",
           "description": "Object representing the current search state of the table",
@@ -3213,48 +2934,6 @@
           "table": {
             "type": {
               "summary": "SearchDescriptor"
-            }
-          }
-        },
-        "onSearchChange": {
-          "name": "onSearchChange",
-          "description": "Handler called whenever a change is made to the searchDescriptor",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(descriptor: SearchDescriptor) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(descriptor: SearchDescriptor) => void"
-            }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<never>"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<never>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<never> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<never> | undefined"
             }
           }
         },
@@ -3286,6 +2965,184 @@
             }
           }
         },
+        "selectionBehavior": {
+          "name": "selectionBehavior",
+          "description": "The selection behavior for the table.",
+          "type": {
+            "required": false,
+            "raw": "\"toggle\" | \"replace\"",
+            "name": "enum",
+            "value": [
+              "toggle",
+              "replace"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"toggle\" | \"replace\""
+            },
+            "category": "Selection"
+          }
+        },
+        "selectionMode": {
+          "name": "selectionMode",
+          "description": "The type of selection that is allowed in the collection.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"single\" | \"multiple\""
+            },
+            "category": "Selection"
+          }
+        },
+        "disallowEmptySelection": {
+          "name": "disallowEmptySelection",
+          "description": "Whether the collection allows empty selection.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "Selection"
+          }
+        },
+        "selectedKeys": {
+          "name": "selectedKeys",
+          "description": "The currently selected keys in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            },
+            "category": "Selection"
+          }
+        },
+        "defaultSelectedKeys": {
+          "name": "defaultSelectedKeys",
+          "description": "The initial selected keys in the collection (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"all\" | Iterable<Key> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"all\" | Iterable<Key> | undefined"
+            },
+            "category": "Selection"
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Handler that is called when the selection changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(keys: Selection) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(keys: Selection) => void"
+            },
+            "category": "Selection"
+          },
+          "control": false
+        },
+        "disabledKeys": {
+          "name": "disabledKeys",
+          "description": "The currently disabled keys in the collection (controlled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            },
+            "category": "Selection"
+          }
+        },
+        "onRowAction": {
+          "name": "onRowAction",
+          "description": "Handler that is called when a user performs an action on the row.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onCellAction": {
+          "name": "onCellAction",
+          "description": "Handler that is called when a user performs an action on the cell.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onSortChange": {
+          "name": "onSortChange",
+          "description": "Handler that is called when the sorted column or direction changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(descriptor: SortDescriptor) => any"
+          },
+          "table": {
+            "type": {
+              "summary": "(descriptor: SortDescriptor) => any"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onSearchChange": {
+          "name": "onSearchChange",
+          "description": "Handler called whenever a change is made to the searchDescriptor",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(descriptor: SearchDescriptor) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(descriptor: SearchDescriptor) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
         "onExpandedChange": {
           "name": "onExpandedChange",
           "description": "Handler that is called when items are expanded or collapsed.",
@@ -3297,8 +3154,230 @@
           "table": {
             "type": {
               "summary": "(keys: Set<Key>) => any"
-            }
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "id": {
+          "name": "id",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
           }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            },
+            "category": "Render Props"
+          }
+        },
+        "layoutDelegate": {
+          "name": "layoutDelegate",
+          "description": "The layout object for the table. Computes what content is visible and how to position and style them.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LayoutDelegate"
+          },
+          "table": {
+            "type": {
+              "summary": "LayoutDelegate"
+            },
+            "category": "Advanced"
+          }
+        },
+        "layout": {
+          "name": "layout",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DeprecatedLayout"
+          },
+          "table": {
+            "type": {
+              "summary": "DeprecatedLayout"
+            },
+            "category": "Advanced"
+          }
+        },
+        "isVirtualized": {
+          "name": "isVirtualized",
+          "description": "Whether the grid uses virtual scrolling.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "Advanced"
+          }
+        },
+        "disallowTypeAhead": {
+          "name": "disallowTypeAhead",
+          "description": "Whether typeahead navigation is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "Advanced"
+          }
+        },
+        "keyboardDelegate": {
+          "name": "keyboardDelegate",
+          "description": "An optional keyboard delegate implementation for type to select,\nto override the default.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "KeyboardDelegate"
+          },
+          "table": {
+            "type": {
+              "summary": "KeyboardDelegate"
+            },
+            "category": "Advanced"
+          }
+        },
+        "focusMode": {
+          "name": "focusMode",
+          "description": "Whether initial grid focus should be placed on the grid row or grid cell.",
+          "type": {
+            "required": false,
+            "raw": "\"row\" | \"cell\"",
+            "name": "enum",
+            "value": [
+              "row",
+              "cell"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"cell\""
+            },
+            "defaultValue": {
+              "summary": "'row'"
+            },
+            "category": "Advanced"
+          }
+        },
+        "getRowText": {
+          "name": "getRowText",
+          "description": "A function that returns the text that should be announced by assistive technology when a row is added or removed from selection.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => string"
+            },
+            "defaultValue": {
+              "summary": "key => state.collection.getItem(key)?.textValue"
+            },
+            "category": "Advanced"
+          },
+          "control": false
         }
       }
     }

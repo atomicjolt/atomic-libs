@@ -513,32 +513,6 @@
             }
           }
         },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isInvalid": {
-          "name": "isInvalid",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
         "value": {
           "name": "value",
           "description": "The current value (controlled).",
@@ -564,20 +538,6 @@
           "table": {
             "type": {
               "summary": "CalendarDate | CalendarDateTime | ZonedDateTime | null | undefined"
-            }
-          }
-        },
-        "onChange": {
-          "name": "onChange",
-          "description": "Handler that is called when the value changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(value: CalendarDate | CalendarDateTime | ZonedDateTime) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(value: CalendarDate | CalendarDateTime | ZonedDateTime) => void"
             }
           }
         },
@@ -621,7 +581,8 @@
             "type": {
               "summary": "(date: DateValue) => boolean"
             }
-          }
+          },
+          "control": false
         },
         "autoFocus": {
           "name": "autoFocus",
@@ -664,20 +625,6 @@
           "table": {
             "type": {
               "summary": "DateValue | null | undefined"
-            }
-          }
-        },
-        "onFocusChange": {
-          "name": "onFocusChange",
-          "description": "Handler that is called when the focused date changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(date: CalendarDate) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(date: CalendarDate) => void"
             }
           }
         },
@@ -725,6 +672,81 @@
             }
           }
         },
+        "children": {
+          "name": "children",
+          "description": "Content of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          },
+          "control": false
+        },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Handler that is called when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: CalendarDate | CalendarDateTime | ZonedDateTime) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: CalendarDate | CalendarDateTime | ZonedDateTime) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the focused date changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: CalendarDate) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: CalendarDate) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
         "aria-label": {
           "name": "aria-label",
           "description": "Defines a string value that labels the current element.",
@@ -735,7 +757,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-labelledby": {
@@ -748,7 +771,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-describedby": {
@@ -761,7 +785,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-details": {
@@ -774,26 +799,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
-          }
-        },
-        "children": {
-          "name": "children",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderChildren<never>"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderChildren<never>"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "className": {
           "name": "className",
-          "description": "",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -801,13 +813,17 @@
           },
           "table": {
             "type": {
-              "summary": "RenderClassName<never>"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
         "style": {
           "name": "style",
-          "description": "",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -816,7 +832,8 @@
           "table": {
             "type": {
               "summary": "RenderStyle<never> | undefined"
-            }
+            },
+            "category": "Render Props"
           }
         }
       }

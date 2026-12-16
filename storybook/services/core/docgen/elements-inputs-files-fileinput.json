@@ -96,18 +96,77 @@
             "name": "className",
             "required": false,
             "type": {
-              "name": "Argument | Argument[]"
+              "name": "RenderClassName<FieldStatusProps>"
             },
-            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "PresentationProps",
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<FieldStatusProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Unique id for the component",
+            "defaultValue": {
+              "value": "useId(props.id)"
+            },
+            "parent": {
+              "name": "DomProps",
               "fileName": "packages/atomic-elements/src/types/common.ts"
             },
             "declarations": [
               {
-                "name": "PresentationProps",
+                "name": "DomProps",
                 "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name of the field, submitted with form data.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldDomProps",
+              "fileName": "packages/atomic-elements/src/types/fields.ts"
+            },
+            "declarations": [
+              {
+                "name": "FieldDomProps",
+                "fileName": "packages/atomic-elements/src/types/fields.ts"
               }
             ]
           },
@@ -140,52 +199,12 @@
               "value": "\"medium\""
             },
             "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
-          "id": {
-            "name": "id",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Unique id for the component",
-            "defaultValue": {
-              "value": "useId(props.id)"
-            },
-            "parent": {
-              "name": "DomProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "DomProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
-          "name": {
-            "name": "name",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Name of the Field",
-            "defaultValue": null,
-            "parent": {
-              "name": "FieldDomProps",
+              "name": "FieldInputProps",
               "fileName": "packages/atomic-elements/src/types/fields.ts"
             },
             "declarations": [
               {
-                "name": "FieldDomProps",
+                "name": "FieldInputProps",
                 "fileName": "packages/atomic-elements/src/types/fields.ts"
               }
             ]
@@ -196,7 +215,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
+            "description": "Label shown with the field. Labels are always Sentence case.\nWithout a visible label, provide `aria-label` or `aria-labelledby`.",
             "defaultValue": null,
             "parent": {
               "name": "HelpTextProps",
@@ -215,7 +234,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "description": "Whether the field is disabled and can't be interacted with.",
             "defaultValue": {
               "value": "false"
             },
@@ -236,7 +255,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field must be interacted with. Should be indicated in the UI",
+            "description": "Whether a value is required before the form is submitted.",
             "defaultValue": {
               "value": "false"
             },
@@ -257,7 +276,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
             "defaultValue": {
               "value": "false"
             },
@@ -278,7 +297,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "For additional information (ex. date format mm/dd/yy)",
+            "description": "Help text shown with the field, such as an expected date format (mm/dd/yy).",
             "defaultValue": null,
             "parent": {
               "name": "HelpMessageProps",
@@ -297,7 +316,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "Error message for the field",
+            "description": "Error message, shown when the field is invalid (`isInvalid`).",
             "defaultValue": null,
             "parent": {
               "name": "HelpMessageProps",
@@ -316,7 +335,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -335,7 +354,7 @@
             "type": {
               "name": "string"
             },
-            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "description": "Label announced to screen readers while loading.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -354,7 +373,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Defines a string value that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -373,7 +392,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -392,7 +411,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that describes the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -411,7 +430,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -479,20 +498,6 @@
             }
           }
         },
-        "onChange": {
-          "name": "onChange",
-          "description": "Called with the selected or dropped file, or null",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(f: File | null) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(f: File | null) => void"
-            }
-          }
-        },
         "placeholder": {
           "name": "placeholder",
           "description": "Text shown when no file is selected",
@@ -526,17 +531,16 @@
             }
           }
         },
-        "className": {
-          "name": "className",
-          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+        "name": {
+          "name": "name",
+          "description": "Name of the field, submitted with form data.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "Argument | Argument[]"
+            "name": "string"
           },
           "table": {
             "type": {
-              "summary": "Argument | Argument[]"
+              "summary": "string"
             }
           }
         },
@@ -564,6 +568,155 @@
             }
           }
         },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the field is disabled and can't be interacted with.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "State"
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Whether a value is required before the form is submitted.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "State"
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "State"
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "State"
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label shown with the field. Labels are always Sentence case.\nWithout a visible label, provide `aria-label` or `aria-labelledby`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "Help text shown with the field, such as an expected date format (mm/dd/yy).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message, shown when the field is invalid (`isInvalid`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called with the selected or dropped file, or null",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(f: File | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(f: File | null) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
         "id": {
           "name": "id",
           "description": "Unique id for the component",
@@ -577,141 +730,13 @@
             },
             "defaultValue": {
               "summary": "useId(props.id)"
-            }
-          }
-        },
-        "name": {
-          "name": "name",
-          "description": "Name of the Field",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "label": {
-          "name": "label",
-          "description": "A visible label for the field. Labels are always Sentence case.\nIf you do not provide a label, you should provide an aria-label or aria-labelledby attribute.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactNode"
-          },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
             },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "isRequired": {
-          "name": "isRequired",
-          "description": "Field must be interacted with. Should be indicated in the UI",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "isInvalid": {
-          "name": "isInvalid",
-          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "message": {
-          "name": "message",
-          "description": "For additional information (ex. date format mm/dd/yy)",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactNode"
-          },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "error": {
-          "name": "error",
-          "description": "Error message for the field",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactNode"
-          },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "aria accessibility label to inform screen-readers that it is loading",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
+            "category": "Accessibility"
           }
         },
         "aria-label": {
           "name": "aria-label",
-          "description": "",
+          "description": "Defines a string value that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -719,12 +744,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-labelledby": {
           "name": "aria-labelledby",
-          "description": "",
+          "description": "Identifies the element (or elements) that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -732,12 +758,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-describedby": {
           "name": "aria-describedby",
-          "description": "",
+          "description": "Identifies the element (or elements) that describes the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -745,12 +772,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-details": {
           "name": "aria-details",
-          "description": "",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -758,7 +786,41 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<FieldStatusProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<FieldStatusProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<FieldStatusProps> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

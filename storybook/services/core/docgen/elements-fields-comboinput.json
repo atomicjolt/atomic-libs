@@ -124,7 +124,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -143,7 +143,7 @@
             "type": {
               "name": "string"
             },
-            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "description": "Label announced to screen readers while loading.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -170,7 +170,8 @@
           "table": {
             "type": {
               "summary": "RefObject<HTMLInputElement | null>"
-            }
+            },
+            "disable": true
           }
         },
         "padding": {
@@ -194,7 +195,7 @@
         },
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -204,11 +205,40 @@
             "type": {
               "summary": "RenderChildren<never>"
             }
+          },
+          "control": false
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "State"
           }
         },
         "className": {
           "name": "className",
-          "description": "",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -216,13 +246,17 @@
           },
           "table": {
             "type": {
-              "summary": "RenderClassName<never>"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
         "style": {
           "name": "style",
-          "description": "",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -231,33 +265,8 @@
           "table": {
             "type": {
               "summary": "RenderStyle<never> | undefined"
-            }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "aria accessibility label to inform screen-readers that it is loading",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
+            },
+            "category": "Render Props"
           }
         }
       }

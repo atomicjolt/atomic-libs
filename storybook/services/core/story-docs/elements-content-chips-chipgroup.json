@@ -9,9 +9,15 @@
         "elements-content-chips-chipgroup--primary": {
           "id": "elements-content-chips-chipgroup--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <ChipGroup label=\"Chip Group\">\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
+          "snippet": "const Primary = () => <ChipGroup onSelectionChange={fn()} label=\"Chip Group\">\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
           "template": [
             "const Primary = () => <ChipGroup",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": " onSelectionChange={fn()}",
+              "space": " "
+            },
             {
               "kind": "attr",
               "arg": "label",
@@ -22,6 +28,7 @@
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "label",
                 "children"
               ],
@@ -35,42 +42,55 @@
         "elements-content-chips-chipgroup--remove-chip": {
           "id": "elements-content-chips-chipgroup--remove-chip",
           "name": "Remove Chip",
-          "snippet": "const RemoveChip = () => <ChipGroup label=\"Chip Group\" onRemove={fn()}>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
+          "snippet": "const RemoveChip = () => <ChipGroup\n  onSelectionChange={fn()}\n  label=\"Chip Group\"\n  onRemove={fn()}\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
           "template": [
             "const RemoveChip = () => <ChipGroup",
             {
               "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
               "arg": "label",
-              "text": " label=\"Chip Group\"",
-              "space": " "
+              "text": "\n  label=\"Chip Group\"",
+              "space": "\n  "
             },
             {
               "kind": "attr",
               "arg": "onRemove",
-              "text": " onRemove={fn()}",
-              "space": " "
+              "text": "\n  onRemove={fn()}",
+              "space": "\n  "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "label",
                 "onRemove",
                 "children"
               ],
-              "separator": " ",
+              "separator": "\n  ",
               "text": "",
-              "space": " "
+              "space": "\n  "
             },
-            ">\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;"
+            "\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;"
           ]
         },
         "elements-content-chips-chipgroup--multiple-selection": {
           "id": "elements-content-chips-chipgroup--multiple-selection",
           "name": "Multiple Selection",
-          "snippet": "const MultipleSelection = () => <ChipGroup\n  label=\"Chip Group\"\n  selectionMode=\"multiple\"\n  defaultSelectedKeys={[\"news\", \"shopping\"]}\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
+          "snippet": "const MultipleSelection = () => <ChipGroup\n  onSelectionChange={fn()}\n  label=\"Chip Group\"\n  selectionMode=\"multiple\"\n  defaultSelectedKeys={[\"news\", \"shopping\"]}\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
           "template": [
             "const MultipleSelection = () => <ChipGroup",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
             {
               "kind": "attr",
               "arg": "label",
@@ -93,6 +113,7 @@
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "label",
                 "selectionMode",
                 "defaultSelectedKeys",
@@ -108,9 +129,15 @@
         "elements-content-chips-chipgroup--disabled-chips": {
           "id": "elements-content-chips-chipgroup--disabled-chips",
           "name": "Disabled Chips",
-          "snippet": "const DisabledChips = () => <ChipGroup\n  label=\"Chip Group\"\n  disabledKeys={[\"shopping\"]}\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
+          "snippet": "const DisabledChips = () => <ChipGroup\n  onSelectionChange={fn()}\n  label=\"Chip Group\"\n  disabledKeys={[\"shopping\"]}\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
           "template": [
             "const DisabledChips = () => <ChipGroup",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
             {
               "kind": "attr",
               "arg": "label",
@@ -127,6 +154,7 @@
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "label",
                 "disabledKeys",
                 "children"
@@ -141,42 +169,55 @@
         "elements-content-chips-chipgroup--inline-label": {
           "id": "elements-content-chips-chipgroup--inline-label",
           "name": "Inline Label",
-          "snippet": "const InlineLabel = () => <ChipGroup label=\"Chip Group\" labelPlacement=\"inline\">\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
+          "snippet": "const InlineLabel = () => <ChipGroup\n  onSelectionChange={fn()}\n  label=\"Chip Group\"\n  labelPlacement=\"inline\"\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
           "template": [
             "const InlineLabel = () => <ChipGroup",
             {
               "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
               "arg": "label",
-              "text": " label=\"Chip Group\"",
-              "space": " "
+              "text": "\n  label=\"Chip Group\"",
+              "space": "\n  "
             },
             {
               "kind": "attr",
               "arg": "labelPlacement",
-              "text": " labelPlacement=\"inline\"",
-              "space": " "
+              "text": "\n  labelPlacement=\"inline\"",
+              "space": "\n  "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "label",
                 "labelPlacement",
                 "children"
               ],
-              "separator": " ",
+              "separator": "\n  ",
               "text": "",
-              "space": " "
+              "space": "\n  "
             },
-            ">\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;"
+            "\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;"
           ]
         },
         "elements-content-chips-chipgroup--with-message": {
           "id": "elements-content-chips-chipgroup--with-message",
           "name": "With Message",
-          "snippet": "const WithMessage = () => <ChipGroup\n  label=\"Chip Group\"\n  message=\"Pick the topics you're interested in\"\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
+          "snippet": "const WithMessage = () => <ChipGroup\n  onSelectionChange={fn()}\n  label=\"Chip Group\"\n  message=\"Pick the topics you're interested in\"\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
           "template": [
             "const WithMessage = () => <ChipGroup",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
             {
               "kind": "attr",
               "arg": "label",
@@ -193,6 +234,7 @@
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "label",
                 "message",
                 "children"
@@ -207,9 +249,15 @@
         "elements-content-chips-chipgroup--with-error": {
           "id": "elements-content-chips-chipgroup--with-error",
           "name": "With Error",
-          "snippet": "const WithError = () => <ChipGroup\n  label=\"Chip Group\"\n  isInvalid\n  error=\"Pick at least one topic\"\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
+          "snippet": "const WithError = () => <ChipGroup\n  onSelectionChange={fn()}\n  label=\"Chip Group\"\n  isInvalid\n  error=\"Pick at least one topic\"\n>\n  <Chip id=\"news\">News</Chip>\n  <Chip id=\"travel\">Travel</Chip>\n  <Chip id=\"gaming\">Gaming</Chip>\n  <Chip id=\"shopping\">Shopping</Chip>\n</ChipGroup>;",
           "template": [
             "const WithError = () => <ChipGroup",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
             {
               "kind": "attr",
               "arg": "label",
@@ -232,6 +280,7 @@
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "label",
                 "isInvalid",
                 "error",

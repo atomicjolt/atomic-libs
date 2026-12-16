@@ -187,7 +187,8 @@
             "type": {
               "summary": "FormatterChildren<Iterable<string>>"
             }
-          }
+          },
+          "control": false
         },
         "fallback": {
           "name": "fallback",
@@ -201,6 +202,9 @@
             "type": {
               "summary": "ReactNode"
             }
+          },
+          "control": {
+            "type": "text"
           }
         },
         "localeMatcher": {
@@ -218,7 +222,8 @@
           "table": {
             "type": {
               "summary": "\"lookup\" | \"best fit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "type": {
@@ -237,7 +242,8 @@
           "table": {
             "type": {
               "summary": "\"conjunction\" | \"disjunction\" | \"unit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "style": {
@@ -256,7 +262,8 @@
           "table": {
             "type": {
               "summary": "\"long\" | \"short\" | \"narrow\""
-            }
+            },
+            "category": "Formatting"
           }
         }
       }

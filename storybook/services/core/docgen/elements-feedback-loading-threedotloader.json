@@ -38,7 +38,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Defines a string value that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -57,7 +57,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -76,7 +76,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that describes the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -95,7 +95,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -304,116 +304,6 @@
             }
           }
         },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-labelledby": {
-          "name": "aria-labelledby",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-describedby": {
-          "name": "aria-describedby",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-details": {
-          "name": "aria-details",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<{ isLoading: boolean; }>"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<{ isLoading: boolean; }>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<{ isLoading: boolean; }> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<{ isLoading: boolean; }> | undefined"
-            }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "Whether the loader is in a loading state, when true,\nchildren is rendered, when false, a checkmark animation\nis displayed",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "true"
-            }
-          }
-        },
-        "message": {
-          "name": "message",
-          "description": "An optional message to display with the loader",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactNode"
-          },
-          "table": {
-            "type": {
-              "summary": "ReactNode"
-            }
-          }
-        },
         "size": {
           "name": "size",
           "description": "Size of the loader. Also sets the size of the checkmark shown when\nloading finishes",
@@ -478,6 +368,130 @@
             "defaultValue": {
               "summary": "\"vertical\""
             }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the loader is in a loading state, when true,\nchildren is rendered, when false, a checkmark animation\nis displayed",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "State"
+          }
+        },
+        "message": {
+          "name": "message",
+          "description": "An optional message to display with the loader",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "category": "Helper Text"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<{ isLoading: boolean; }>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<{ isLoading: boolean; }> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<{ isLoading: boolean; }> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

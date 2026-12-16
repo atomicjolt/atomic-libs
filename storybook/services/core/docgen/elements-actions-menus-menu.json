@@ -796,34 +796,6 @@
             }
           },
           "argTypes": {
-            "id": {
-              "name": "id",
-              "description": "Id for this item",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "Key | undefined"
-              },
-              "table": {
-                "type": {
-                  "summary": "Key | undefined"
-                }
-              }
-            },
-            "onAction": {
-              "name": "onAction",
-              "description": "Associated callback when an action is performed on this item",
-              "type": {
-                "required": false,
-                "name": "function",
-                "value": "() => void"
-              },
-              "table": {
-                "type": {
-                  "summary": "() => void"
-                }
-              }
-            },
             "textValue": {
               "name": "textValue",
               "description": "A string representation of the item's contents, used for features like typeahead.",
@@ -837,22 +809,9 @@
                 }
               }
             },
-            "aria-label": {
-              "name": "aria-label",
-              "description": "An accessibility label for this item.",
-              "type": {
-                "required": false,
-                "name": "string"
-              },
-              "table": {
-                "type": {
-                  "summary": "string"
-                }
-              }
-            },
             "children": {
               "name": "children",
-              "description": "",
+              "description": "Content of the component.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -862,52 +821,12 @@
                 "type": {
                   "summary": "RenderChildren<ItemRenderProps>"
                 }
-              }
-            },
-            "className": {
-              "name": "className",
-              "description": "",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "RenderClassName<ItemRenderProps>"
               },
-              "table": {
-                "type": {
-                  "summary": "RenderClassName<ItemRenderProps>"
-                }
-              }
-            },
-            "style": {
-              "name": "style",
-              "description": "",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "RenderStyle<ItemRenderProps> | undefined"
-              },
-              "table": {
-                "type": {
-                  "summary": "RenderStyle<ItemRenderProps> | undefined"
-                }
-              }
+              "control": false
             },
             "href": {
               "name": "href",
               "description": "A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href).",
-              "type": {
-                "required": false,
-                "name": "string"
-              },
-              "table": {
-                "type": {
-                  "summary": "string"
-                }
-              }
-            },
-            "hrefLang": {
-              "name": "hrefLang",
-              "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
               "type": {
                 "required": false,
                 "name": "string"
@@ -945,6 +864,98 @@
                 }
               }
             },
+            "onAction": {
+              "name": "onAction",
+              "description": "Associated callback when an action is performed on this item",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "() => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "() => void"
+                },
+                "category": "Events"
+              },
+              "control": false
+            },
+            "id": {
+              "name": "id",
+              "description": "Id for this item",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Key | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Key | undefined"
+                },
+                "category": "Accessibility"
+              }
+            },
+            "aria-label": {
+              "name": "aria-label",
+              "description": "An accessibility label for this item.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "Accessibility"
+              }
+            },
+            "className": {
+              "name": "className",
+              "description": "Class names for the root element. A function receives the render state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderClassName<ItemRenderProps>"
+              },
+              "table": {
+                "type": {
+                  "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+                },
+                "category": "Render Props"
+              },
+              "control": {
+                "type": "text"
+              }
+            },
+            "style": {
+              "name": "style",
+              "description": "Inline styles for the root element. A function receives the render state.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderStyle<ItemRenderProps> | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderStyle<ItemRenderProps> | undefined"
+                },
+                "category": "Render Props"
+              }
+            },
+            "hrefLang": {
+              "name": "hrefLang",
+              "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "Advanced"
+              }
+            },
             "download": {
               "name": "download",
               "description": "Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download).",
@@ -956,7 +967,8 @@
               "table": {
                 "type": {
                   "summary": "string | boolean | undefined"
-                }
+                },
+                "category": "Advanced"
               }
             },
             "ping": {
@@ -969,7 +981,8 @@
               "table": {
                 "type": {
                   "summary": "string"
-                }
+                },
+                "category": "Advanced"
               }
             },
             "referrerPolicy": {
@@ -994,7 +1007,8 @@
               "table": {
                 "type": {
                   "summary": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\""
-                }
+                },
+                "category": "Advanced"
               }
             },
             "routerOptions": {
@@ -1008,7 +1022,8 @@
               "table": {
                 "type": {
                   "summary": "undefined"
-                }
+                },
+                "category": "Advanced"
               }
             }
           }
@@ -1202,20 +1217,6 @@
             }
           },
           "argTypes": {
-            "id": {
-              "name": "id",
-              "description": "",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "Key | undefined"
-              },
-              "table": {
-                "type": {
-                  "summary": "Key | undefined"
-                }
-              }
-            },
             "title": {
               "name": "title",
               "description": "Rendered contents of the section, e.g. a header.",
@@ -1228,19 +1229,9 @@
                 "type": {
                   "summary": "ReactNode"
                 }
-              }
-            },
-            "aria-label": {
-              "name": "aria-label",
-              "description": "An accessibility label for the section.",
-              "type": {
-                "required": false,
-                "name": "string"
               },
-              "table": {
-                "type": {
-                  "summary": "string"
-                }
+              "control": {
+                "type": "text"
               }
             },
             "children": {
@@ -1271,9 +1262,38 @@
                 }
               }
             },
+            "id": {
+              "name": "id",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "Key | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "Key | undefined"
+                },
+                "category": "Accessibility"
+              }
+            },
+            "aria-label": {
+              "name": "aria-label",
+              "description": "An accessibility label for the section.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                },
+                "category": "Accessibility"
+              }
+            },
             "className": {
               "name": "className",
-              "description": "",
+              "description": "Class names for the root element. A function receives the render state.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -1281,13 +1301,17 @@
               },
               "table": {
                 "type": {
-                  "summary": "RenderClassName<object>"
-                }
+                  "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+                },
+                "category": "Render Props"
+              },
+              "control": {
+                "type": "text"
               }
             },
             "style": {
               "name": "style",
-              "description": "",
+              "description": "Inline styles for the root element. A function receives the render state.",
               "type": {
                 "required": false,
                 "name": "other",
@@ -1296,7 +1320,8 @@
               "table": {
                 "type": {
                   "summary": "RenderStyle<object> | undefined"
-                }
+                },
+                "category": "Render Props"
               }
             }
           }
@@ -1317,47 +1342,6 @@
             }
           }
         },
-        "shouldFocusWrap": {
-          "name": "shouldFocusWrap",
-          "description": "Whether keyboard navigation is circular.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "onAction": {
-          "name": "onAction",
-          "description": "Handler that is called when an item is selected.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(key: Key) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(key: Key) => void"
-            }
-          }
-        },
-        "onClose": {
-          "name": "onClose",
-          "description": "Handler that is called when the menu should close after selecting an item.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "() => void"
-          },
-          "table": {
-            "type": {
-              "summary": "() => void"
-            }
-          }
-        },
         "children": {
           "name": "children",
           "description": "The contents of the collection.",
@@ -1370,7 +1354,8 @@
             "type": {
               "summary": "CollectionChildren<unknown>"
             }
-          }
+          },
+          "control": false
         },
         "items": {
           "name": "items",
@@ -1397,7 +1382,8 @@
           "table": {
             "type": {
               "summary": "Iterable<Key>"
-            }
+            },
+            "category": "Selection"
           }
         },
         "selectionMode": {
@@ -1416,7 +1402,8 @@
           "table": {
             "type": {
               "summary": "\"none\" | \"single\" | \"multiple\""
-            }
+            },
+            "category": "Selection"
           }
         },
         "disallowEmptySelection": {
@@ -1429,7 +1416,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "Selection"
           }
         },
         "selectedKeys": {
@@ -1443,7 +1431,8 @@
           "table": {
             "type": {
               "summary": "\"all\" | Iterable<Key> | undefined"
-            }
+            },
+            "category": "Selection"
           }
         },
         "defaultSelectedKeys": {
@@ -1457,7 +1446,8 @@
           "table": {
             "type": {
               "summary": "\"all\" | Iterable<Key> | undefined"
-            }
+            },
+            "category": "Selection"
           }
         },
         "onSelectionChange": {
@@ -1471,8 +1461,42 @@
           "table": {
             "type": {
               "summary": "(keys: Selection) => void"
-            }
-          }
+            },
+            "category": "Selection"
+          },
+          "control": false
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "Handler that is called when an item is selected.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Handler that is called when the menu should close after selecting an item.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "Events"
+          },
+          "control": false
         },
         "id": {
           "name": "id",
@@ -1484,7 +1508,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-label": {
@@ -1497,7 +1522,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-labelledby": {
@@ -1510,7 +1536,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-describedby": {
@@ -1523,7 +1550,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-details": {
@@ -1536,12 +1564,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "className": {
           "name": "className",
-          "description": "",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -1549,13 +1578,17 @@
           },
           "table": {
             "type": {
-              "summary": "RenderClassName<never>"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
         "style": {
           "name": "style",
-          "description": "",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -1564,7 +1597,22 @@
           "table": {
             "type": {
               "summary": "RenderStyle<never> | undefined"
-            }
+            },
+            "category": "Render Props"
+          }
+        },
+        "shouldFocusWrap": {
+          "name": "shouldFocusWrap",
+          "description": "Whether keyboard navigation is circular.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "Advanced"
           }
         }
       }

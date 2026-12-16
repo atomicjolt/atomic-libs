@@ -57,7 +57,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Defines a string value that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -76,7 +76,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -95,7 +95,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that describes the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -114,7 +114,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -161,7 +161,7 @@
         },
         "aria-label": {
           "name": "aria-label",
-          "description": "",
+          "description": "Defines a string value that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -169,12 +169,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-labelledby": {
           "name": "aria-labelledby",
-          "description": "",
+          "description": "Identifies the element (or elements) that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -182,12 +183,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-describedby": {
           "name": "aria-describedby",
-          "description": "",
+          "description": "Identifies the element (or elements) that describes the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -195,12 +197,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-details": {
           "name": "aria-details",
-          "description": "",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -208,7 +211,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         }
       }

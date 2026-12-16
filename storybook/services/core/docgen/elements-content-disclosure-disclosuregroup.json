@@ -130,7 +130,7 @@
       "argTypes": {
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": true,
             "name": "other",
@@ -140,24 +140,12 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
+          },
+          "control": false
         },
         "allowsMultipleExpanded": {
           "name": "allowsMultipleExpanded",
           "description": "Whether multiple items can be expanded at the same time.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "Whether all items are disabled.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -196,6 +184,20 @@
             }
           }
         },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether all items are disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
         "onExpandedChange": {
           "name": "onExpandedChange",
           "description": "Handler that is called when items are expanded or collapsed.",
@@ -207,8 +209,10 @@
           "table": {
             "type": {
               "summary": "(keys: Set<Key>) => any"
-            }
-          }
+            },
+            "category": "Events"
+          },
+          "control": false
         }
       }
     }

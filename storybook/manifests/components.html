@@ -620,13 +620,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/103 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/103 infos</a><span class="filter-pill ok" aria-disabled="true">407 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">37/407 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">19 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">6/103 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">10/103 infos</a><span class="filter-pill ok" aria-disabled="true">408 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">37/408 incomplete snippets</a><a class="filter-pill ok" data-k="docs" href="#filter-docs">19 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>0.1s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -1206,8 +1206,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -1219,7 +1219,7 @@ key?: Key | null | undefined
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -1418,8 +1418,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -1431,7 +1431,7 @@ key?: Key | null | undefined
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -1581,12 +1581,24 @@ variant?: SuggestStrings&lt;ButtonVariants&gt; | undefined</code></pre>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Animations/BouncingDots/index.tsx::BouncingDots</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 className?: RenderClassName&lt;never&gt;
@@ -1654,7 +1666,7 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
       <div class="badges">
         <label for="c-4-elements-actions-button-props" class="badge ok as-toggle">41 prop types</label>
         
-        <label for="c-4-elements-actions-button-stories" class="badge ok as-toggle">14 stories</label>
+        <label for="c-4-elements-actions-button-stories" class="badge ok as-toggle">15 stories</label>
         
         
       </div>
@@ -1774,8 +1786,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -1787,7 +1799,7 @@ key?: Key | null | undefined
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -1906,7 +1918,18 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Primary = () =&gt; &lt;Button variant=&quot;primary&quot; onPress={fn()}&gt;Primary&lt;/Button&gt;;</code></pre>
+              <pre><code>const Primary = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
+  &gt;
+    Primary
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1917,7 +1940,14 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Secondary = () =&gt; (
-  &lt;Button variant=&quot;secondary&quot; onPress={fn()}&gt;
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;secondary&quot;
+  &gt;
     Secondary
   &lt;/Button&gt;
 );</code></pre>
@@ -1930,7 +1960,18 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Link = () =&gt; &lt;Button variant=&quot;link&quot; onPress={fn()}&gt;Link&lt;/Button&gt;;</code></pre>
+              <pre><code>const Link = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;link&quot;
+  &gt;
+    Link
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1940,7 +1981,18 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Error = () =&gt; &lt;Button variant=&quot;error&quot; onPress={fn()}&gt;Error&lt;/Button&gt;;</code></pre>
+              <pre><code>const Error = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;error&quot;
+  &gt;
+    Error
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1950,7 +2002,18 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Success = () =&gt; &lt;Button variant=&quot;success&quot; onPress={fn()}&gt;Success&lt;/Button&gt;;</code></pre>
+              <pre><code>const Success = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;success&quot;
+  &gt;
+    Success
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1961,7 +2024,14 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Inverted = () =&gt; (
-  &lt;Button variant=&quot;inverted&quot; onPress={fn()}&gt;
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;inverted&quot;
+  &gt;
     Inverted
   &lt;/Button&gt;
 );</code></pre>
@@ -1974,7 +2044,18 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Content = () =&gt; &lt;Button variant=&quot;content&quot; onPress={fn()}&gt;Content&lt;/Button&gt;;</code></pre>
+              <pre><code>const Content = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;content&quot;
+  &gt;
+    Content
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1984,7 +2065,18 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Border = () =&gt; &lt;Button variant=&quot;border&quot; onPress={fn()}&gt;Border&lt;/Button&gt;;</code></pre>
+              <pre><code>const Border = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;border&quot;
+  &gt;
+    Border
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -1994,7 +2086,18 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Ghost = () =&gt; &lt;Button variant=&quot;ghost&quot; onPress={fn()}&gt;Ghost&lt;/Button&gt;;</code></pre>
+              <pre><code>const Ghost = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;ghost&quot;
+  &gt;
+    Ghost
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -2005,7 +2108,15 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Disabled = () =&gt; (
-  &lt;Button variant=&quot;primary&quot; onPress={fn()} isDisabled&gt;
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
+    isDisabled
+  &gt;
     Disabled
   &lt;/Button&gt;
 );</code></pre>
@@ -2019,13 +2130,37 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Sizes = () =&gt; &lt;Flex $gap=&quot;8px&quot; $align=&quot;center&quot;&gt;
-  &lt;Button variant=&quot;primary&quot; onPress={fn()} size=&quot;small&quot;&gt;
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
+    size=&quot;small&quot;
+  &gt;
     Small
   &lt;/Button&gt;
-  &lt;Button variant=&quot;primary&quot; onPress={fn()} size=&quot;medium&quot;&gt;
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
+    size=&quot;medium&quot;
+  &gt;
     Medium
   &lt;/Button&gt;
-  &lt;Button variant=&quot;primary&quot; onPress={fn()} size=&quot;large&quot;&gt;
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
+    size=&quot;large&quot;
+  &gt;
     Large
   &lt;/Button&gt;
 &lt;/Flex&gt;;</code></pre>
@@ -2039,7 +2174,16 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Loading = () =&gt; (
-  &lt;Button variant=&quot;primary&quot; onPress={fn()} isLoading loadingLabel=&quot;Now Loading&quot;&gt;
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
+    isLoading
+    loadingLabel=&quot;Now Loading&quot;
+  &gt;
     Primary
   &lt;/Button&gt;
 );</code></pre>
@@ -2054,8 +2198,12 @@ import { fn } from 'storybook/test';</code></pre>
               
               <pre><code>const LoadingComplete = () =&gt; (
   &lt;Button
-    variant=&quot;primary&quot;
     onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
     isLoading
     loadingLabel=&quot;Now Loading&quot;
     loadingComplete
@@ -2072,10 +2220,42 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const WithIcon = () =&gt; &lt;Button variant=&quot;primary&quot;&gt;
+              <pre><code>const WithIcon = () =&gt; &lt;Button
+  onPress={fn()}
+  onPressStart={fn()}
+  onPressEnd={fn()}
+  onPressChange={fn()}
+  onPressUp={fn()}
+  variant=&quot;primary&quot;
+&gt;
   &lt;MaterialIcon icon=&quot;add&quot; /&gt;
   Primary
 &lt;/Button&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">As Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With `href`, the button renders as an `&lt;a&gt;` element. `target=&quot;_blank&quot;`
+opens the URL in a new tab.</div>
+              <pre><code>const AsLink = () =&gt; (
+  &lt;Button
+    onPress={fn()}
+    onPressStart={fn()}
+    onPressEnd={fn()}
+    onPressChange={fn()}
+    onPressUp={fn()}
+    variant=&quot;primary&quot;
+    href=&quot;https://www.atomicjolt.com&quot;
+    target=&quot;_blank&quot;
+    rel=&quot;noopener noreferrer&quot;
+  &gt;
+    Visit Atomic Jolt
+  &lt;/Button&gt;
+);</code></pre>
               
             </div>
         </div>
@@ -2229,8 +2409,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -2246,7 +2426,7 @@ isMerged?: boolean
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -3203,7 +3383,7 @@ className?: RenderClassName&lt;CheckBoxRenderProps&gt;
 defaultSelected?: boolean
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -3216,7 +3396,7 @@ error?: ReactNode
 excludeFromTabOrder?: boolean
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean = false
 
@@ -3227,24 +3407,24 @@ isDisabled?: boolean = false
 isIndeterminate?: boolean = false
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean = false
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean = false
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean = false
 
@@ -3256,12 +3436,12 @@ isSelected?: boolean
 key?: Key | null | undefined
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -3326,7 +3506,8 @@ value?: string</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { CheckBox } from '@atomicjolt/atomic-elements';</code></pre>
+                <pre><code>import { CheckBox } from '@atomicjolt/atomic-elements';
+import { fn } from 'storybook/test';</code></pre>
               </div>
           
           
@@ -3337,7 +3518,11 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const Primary = () =&gt; &lt;CheckBox&gt;Checkbox Label&lt;/CheckBox&gt;;</code></pre>
+              <pre><code>const Primary = () =&gt; (
+  &lt;CheckBox onFocus={fn()} onBlur={fn()} onFocusChange={fn()}&gt;
+    Checkbox Label
+  &lt;/CheckBox&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -3348,7 +3533,13 @@ value?: string</code></pre>
               
               
               <pre><code>const Loading = () =&gt; (
-  &lt;CheckBox isLoading loadingLabel=&quot;Loading&quot;&gt;
+  &lt;CheckBox
+    onFocus={fn()}
+    onBlur={fn()}
+    onFocusChange={fn()}
+    isLoading
+    loadingLabel=&quot;Loading&quot;
+  &gt;
     Checkbox Label
   &lt;/CheckBox&gt;
 );</code></pre>
@@ -3361,7 +3552,11 @@ value?: string</code></pre>
               </div>
               
               
-              <pre><code>const Indeterminate = () =&gt; &lt;CheckBox isIndeterminate&gt;Checkbox Label&lt;/CheckBox&gt;;</code></pre>
+              <pre><code>const Indeterminate = () =&gt; (
+  &lt;CheckBox onFocus={fn()} onBlur={fn()} onFocusChange={fn()} isIndeterminate&gt;
+    Checkbox Label
+  &lt;/CheckBox&gt;
+);</code></pre>
               
             </div>
             <div class="note ok">
@@ -3372,7 +3567,13 @@ value?: string</code></pre>
               
               
               <pre><code>const WithError = () =&gt; (
-  &lt;CheckBox isInvalid error=&quot;You must accept the terms&quot;&gt;
+  &lt;CheckBox
+    onFocus={fn()}
+    onBlur={fn()}
+    onFocusChange={fn()}
+    isInvalid
+    error=&quot;You must accept the terms&quot;
+  &gt;
     Checkbox Label
   &lt;/CheckBox&gt;
 );</code></pre>
@@ -3764,7 +3965,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ChipGroup</h2>
       <div class="badges">
-        <label for="c-11-elements-content-chips-chipgroup-props" class="badge ok as-toggle">27 prop types</label>
+        <label for="c-11-elements-content-chips-chipgroup-props" class="badge ok as-toggle">28 prop types</label>
         
         <label for="c-11-elements-content-chips-chipgroup-stories" class="badge ok as-toggle">7 stories</label>
         
@@ -3793,7 +3994,7 @@ import { fn } from 'storybook/test';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">27 prop types</span>
+              <span class="badge ok">28 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Chips/ChipGroup/index.tsx::ChipGroup</code></pre>
             <pre><code>Props:</code></pre>
@@ -3822,11 +4023,7 @@ aria-labelledby?: string
  */
 children: CollectionChildren&lt;object&gt;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * The initial selected keys in the collection (uncontrolled).
@@ -3844,7 +4041,7 @@ disabledKeys?: Iterable&lt;Key&gt;
 disallowEmptySelection?: boolean
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -3854,24 +4051,24 @@ error?: ReactNode
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -3881,8 +4078,8 @@ isRequired?: boolean
 items?: Iterable&lt;object&gt;
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
@@ -3893,17 +4090,17 @@ label?: ReactNode
 labelPlacement?: &quot;above&quot; | &quot;inline&quot; = &quot;above&quot;
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -3935,7 +4132,9 @@ selectionMode?: &quot;none&quot; | &quot;single&quot; | &quot;multiple&quot;
 /**
  * Size of the component
  */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;</code></pre>
+size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -3959,7 +4158,7 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Primary = () =&gt; &lt;ChipGroup label=&quot;Chip Group&quot;&gt;
+              <pre><code>const Primary = () =&gt; &lt;ChipGroup onSelectionChange={fn()} label=&quot;Chip Group&quot;&gt;
   &lt;Chip id=&quot;news&quot;&gt;News&lt;/Chip&gt;
   &lt;Chip id=&quot;travel&quot;&gt;Travel&lt;/Chip&gt;
   &lt;Chip id=&quot;gaming&quot;&gt;Gaming&lt;/Chip&gt;
@@ -3974,7 +4173,11 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const RemoveChip = () =&gt; &lt;ChipGroup label=&quot;Chip Group&quot; onRemove={fn()}&gt;
+              <pre><code>const RemoveChip = () =&gt; &lt;ChipGroup
+  onSelectionChange={fn()}
+  label=&quot;Chip Group&quot;
+  onRemove={fn()}
+&gt;
   &lt;Chip id=&quot;news&quot;&gt;News&lt;/Chip&gt;
   &lt;Chip id=&quot;travel&quot;&gt;Travel&lt;/Chip&gt;
   &lt;Chip id=&quot;gaming&quot;&gt;Gaming&lt;/Chip&gt;
@@ -3990,6 +4193,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const MultipleSelection = () =&gt; &lt;ChipGroup
+  onSelectionChange={fn()}
   label=&quot;Chip Group&quot;
   selectionMode=&quot;multiple&quot;
   defaultSelectedKeys={[&quot;news&quot;, &quot;shopping&quot;]}
@@ -4009,6 +4213,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const DisabledChips = () =&gt; &lt;ChipGroup
+  onSelectionChange={fn()}
   label=&quot;Chip Group&quot;
   disabledKeys={[&quot;shopping&quot;]}
 &gt;
@@ -4026,7 +4231,11 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const InlineLabel = () =&gt; &lt;ChipGroup label=&quot;Chip Group&quot; labelPlacement=&quot;inline&quot;&gt;
+              <pre><code>const InlineLabel = () =&gt; &lt;ChipGroup
+  onSelectionChange={fn()}
+  label=&quot;Chip Group&quot;
+  labelPlacement=&quot;inline&quot;
+&gt;
   &lt;Chip id=&quot;news&quot;&gt;News&lt;/Chip&gt;
   &lt;Chip id=&quot;travel&quot;&gt;Travel&lt;/Chip&gt;
   &lt;Chip id=&quot;gaming&quot;&gt;Gaming&lt;/Chip&gt;
@@ -4042,6 +4251,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const WithMessage = () =&gt; &lt;ChipGroup
+  onSelectionChange={fn()}
   label=&quot;Chip Group&quot;
   message=&quot;Pick the topics you&#39;re interested in&quot;
 &gt;
@@ -4060,6 +4270,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const WithError = () =&gt; &lt;ChipGroup
+  onSelectionChange={fn()}
   label=&quot;Chip Group&quot;
   isInvalid
   error=&quot;Pick at least one topic&quot;
@@ -4124,17 +4335,29 @@ import { fn } from 'storybook/test';</code></pre>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Fields/ChipGroupField/index.ts::ChipGroupField</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 children: ReactNode
 
-className?: RenderClassName&lt;never&gt;
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * The initial selected keys in the collection (uncontrolled).
@@ -4157,18 +4380,18 @@ disallowEmptySelection?: boolean
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -4211,7 +4434,7 @@ selectionMode?: &quot;none&quot; | &quot;single&quot; | &quot;multiple&quot;
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
 
-style?: RenderStyle&lt;never&gt; | undefined</code></pre>
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -4235,7 +4458,7 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Primary = () =&gt; &lt;ChipGroupField&gt;
+              <pre><code>const Primary = () =&gt; &lt;ChipGroupField onSelectionChange={fn()}&gt;
   &lt;Label&gt;Label&lt;/Label&gt;
   &lt;ChipGroupField.List&gt;
     &lt;Chip id=&quot;news&quot;&gt;News&lt;/Chip&gt;
@@ -4253,7 +4476,10 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Removable = () =&gt; &lt;ChipGroupField onRemove={fn()}&gt;
+              <pre><code>const Removable = () =&gt; &lt;ChipGroupField
+  onSelectionChange={fn()}
+  onRemove={fn()}
+&gt;
   &lt;Label&gt;Label&lt;/Label&gt;
   &lt;ChipGroupField.List&gt;
     &lt;Chip id=&quot;news&quot;&gt;News&lt;/Chip&gt;
@@ -4272,6 +4498,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Selectable = () =&gt; &lt;ChipGroupField
+  onSelectionChange={fn()}
   selectionMode=&quot;multiple&quot;
   defaultSelectedKeys={[&quot;news&quot;, &quot;gaming&quot;]}
 &gt;
@@ -4293,7 +4520,7 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Invalid = () =&gt; &lt;ChipGroupField isInvalid&gt;
+              <pre><code>const Invalid = () =&gt; &lt;ChipGroupField onSelectionChange={fn()} isInvalid&gt;
   &lt;Label&gt;Interests&lt;/Label&gt;
   &lt;ChipGroupField.List&gt;
     &lt;Chip id=&quot;news&quot;&gt;News&lt;/Chip&gt;
@@ -4325,7 +4552,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ComboBox</h2>
       <div class="badges">
-        <label for="c-13-elements-inputs-selection-combobox-props" class="badge ok as-toggle">45 prop types</label>
+        <label for="c-13-elements-inputs-selection-combobox-props" class="badge ok as-toggle">46 prop types</label>
         
         <label for="c-13-elements-inputs-selection-combobox-stories" class="badge ok as-toggle">8 stories</label>
         
@@ -4354,7 +4581,7 @@ import { fn } from 'storybook/test';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">45 prop types</span>
+              <span class="badge ok">46 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Dropdowns/Combobox/index.tsx::ComboBox</code></pre>
             <pre><code>Props:</code></pre>
@@ -4393,11 +4620,7 @@ autoFocus?: boolean
  */
 children: CollectionChildren&lt;object&gt;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * The default value of the ComboBox input (uncontrolled).
@@ -4425,7 +4648,7 @@ disabledKeys?: Iterable&lt;Key&gt;
 dropdownPlacement?: &quot;bottom&quot; | &quot;bottom left&quot; | &quot;bottom right&quot; | &quot;bottom start&quot; | &quot;bottom end&quot; | &quot;top&quot; | &quot;top left&quot; | &quot;top right&quot; | &quot;top start&quot; | &quot;top end&quot; | &quot;left&quot; | &quot;left top&quot; | &quot;left bottom&quot; | &quot;start&quot; | &quot;start top&quot; | &quot;start bottom&quot; | &quot;right&quot; | &quot;right top&quot; | &quot;right bottom&quot; | &quot;end&quot; | &quot;end top&quot; | &quot;end bottom&quot; = &quot;bottom start&quot;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -4450,29 +4673,29 @@ id?: string
 inputValue?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -4482,13 +4705,13 @@ isRequired?: boolean
 items?: Iterable&lt;object&gt;
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -4503,12 +4726,12 @@ maxHeight?: number = 300
 menuTrigger?: &quot;focus&quot; | &quot;input&quot; | &quot;manual&quot; = &#39;input&#39;
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -4579,6 +4802,8 @@ shouldFocusWrap?: boolean
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
 
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
+
 /**
  * Visual style of the component.
  */
@@ -4606,15 +4831,9 @@ variant?: SuggestStrings&lt;&quot;default&quot; | &quot;floating&quot;&gt; | und
               
               
               <pre><code>const Primary = () =&gt; &lt;ComboBox label=&quot;Combobox label&quot; menuTrigger=&quot;focus&quot;&gt;
-  &lt;Item id=&quot;1&quot;&gt;
-    Option 1
-  &lt;/Item&gt;
-  &lt;Item id=&quot;2&quot;&gt;
-    Option 2
-  &lt;/Item&gt;
-  &lt;Item id=&quot;3&quot;&gt;
-    Option 3
-  &lt;/Item&gt;
+  &lt;Item id=&quot;1&quot;&gt;Option 1&lt;/Item&gt;
+  &lt;Item id=&quot;2&quot;&gt;Option 2&lt;/Item&gt;
+  &lt;Item id=&quot;3&quot;&gt;Option 3&lt;/Item&gt;
 &lt;/ComboBox&gt;;</code></pre>
               
             </div>
@@ -4630,15 +4849,9 @@ variant?: SuggestStrings&lt;&quot;default&quot; | &quot;floating&quot;&gt; | und
   menuTrigger=&quot;focus&quot;
   variant=&quot;floating&quot;
 &gt;
-  &lt;Item id=&quot;1&quot;&gt;
-    Option 1
-  &lt;/Item&gt;
-  &lt;Item id=&quot;2&quot;&gt;
-    Option 2
-  &lt;/Item&gt;
-  &lt;Item id=&quot;3&quot;&gt;
-    Option 3
-  &lt;/Item&gt;
+  &lt;Item id=&quot;1&quot;&gt;Option 1&lt;/Item&gt;
+  &lt;Item id=&quot;2&quot;&gt;Option 2&lt;/Item&gt;
+  &lt;Item id=&quot;3&quot;&gt;Option 3&lt;/Item&gt;
 &lt;/ComboBox&gt;;</code></pre>
               
             </div>
@@ -4655,15 +4868,9 @@ variant?: SuggestStrings&lt;&quot;default&quot; | &quot;floating&quot;&gt; | und
   isLoading
   loadingLabel=&quot;Loading&quot;
 &gt;
-  &lt;Item id=&quot;1&quot;&gt;
-    Option 1
-  &lt;/Item&gt;
-  &lt;Item id=&quot;2&quot;&gt;
-    Option 2
-  &lt;/Item&gt;
-  &lt;Item id=&quot;3&quot;&gt;
-    Option 3
-  &lt;/Item&gt;
+  &lt;Item id=&quot;1&quot;&gt;Option 1&lt;/Item&gt;
+  &lt;Item id=&quot;2&quot;&gt;Option 2&lt;/Item&gt;
+  &lt;Item id=&quot;3&quot;&gt;Option 3&lt;/Item&gt;
 &lt;/ComboBox&gt;;</code></pre>
               
             </div>
@@ -4681,15 +4888,9 @@ variant?: SuggestStrings&lt;&quot;default&quot; | &quot;floating&quot;&gt; | und
   icon=&quot;arrow_drop_down&quot;
   size=&quot;large&quot;
 &gt;
-  &lt;Item id=&quot;1&quot;&gt;
-    Option 1
-  &lt;/Item&gt;
-  &lt;Item id=&quot;2&quot;&gt;
-    Option 2
-  &lt;/Item&gt;
-  &lt;Item id=&quot;3&quot;&gt;
-    Option 3
-  &lt;/Item&gt;
+  &lt;Item id=&quot;1&quot;&gt;Option 1&lt;/Item&gt;
+  &lt;Item id=&quot;2&quot;&gt;Option 2&lt;/Item&gt;
+  &lt;Item id=&quot;3&quot;&gt;Option 3&lt;/Item&gt;
 &lt;/ComboBox&gt;;</code></pre>
               
             </div>
@@ -4704,66 +4905,26 @@ variant?: SuggestStrings&lt;&quot;default&quot; | &quot;floating&quot;&gt; | und
   label=&quot;Combobox label&quot;
   menuTrigger=&quot;focus&quot;
 &gt;
-  &lt;Item id=&quot;1&quot;&gt;
-    Option 1
-  &lt;/Item&gt;
-  &lt;Item id=&quot;2&quot;&gt;
-    Option 2
-  &lt;/Item&gt;
-  &lt;Item id=&quot;3&quot;&gt;
-    Option 3
-  &lt;/Item&gt;
-  &lt;Item id=&quot;4&quot;&gt;
-    Option 4
-  &lt;/Item&gt;
-  &lt;Item id=&quot;5&quot;&gt;
-    Option 5
-  &lt;/Item&gt;
-  &lt;Item id=&quot;6&quot;&gt;
-    Option 6
-  &lt;/Item&gt;
-  &lt;Item id=&quot;7&quot;&gt;
-    Option 7
-  &lt;/Item&gt;
-  &lt;Item id=&quot;8&quot;&gt;
-    Option 8
-  &lt;/Item&gt;
-  &lt;Item id=&quot;9&quot;&gt;
-    Option 9
-  &lt;/Item&gt;
-  &lt;Item id=&quot;10&quot;&gt;
-    Option 10
-  &lt;/Item&gt;
-  &lt;Item id=&quot;11&quot;&gt;
-    Option 11
-  &lt;/Item&gt;
-  &lt;Item id=&quot;12&quot;&gt;
-    Option 12
-  &lt;/Item&gt;
-  &lt;Item id=&quot;13&quot;&gt;
-    Option 13
-  &lt;/Item&gt;
-  &lt;Item id=&quot;14&quot;&gt;
-    Option 14
-  &lt;/Item&gt;
-  &lt;Item id=&quot;15&quot;&gt;
-    Option 15
-  &lt;/Item&gt;
-  &lt;Item id=&quot;16&quot;&gt;
-    Option 16
-  &lt;/Item&gt;
-  &lt;Item id=&quot;17&quot;&gt;
-    Option 17
-  &lt;/Item&gt;
-  &lt;Item id=&quot;18&quot;&gt;
-    Option 18
-  &lt;/Item&gt;
-  &lt;Item id=&quot;19&quot;&gt;
-    Option 19
-  &lt;/Item&gt;
-  &lt;Item id=&quot;20&quot;&gt;
-    Option 20
-  &lt;/Item&gt;
+  &lt;Item id=&quot;1&quot;&gt;Option 1&lt;/Item&gt;
+  &lt;Item id=&quot;2&quot;&gt;Option 2&lt;/Item&gt;
+  &lt;Item id=&quot;3&quot;&gt;Option 3&lt;/Item&gt;
+  &lt;Item id=&quot;4&quot;&gt;Option 4&lt;/Item&gt;
+  &lt;Item id=&quot;5&quot;&gt;Option 5&lt;/Item&gt;
+  &lt;Item id=&quot;6&quot;&gt;Option 6&lt;/Item&gt;
+  &lt;Item id=&quot;7&quot;&gt;Option 7&lt;/Item&gt;
+  &lt;Item id=&quot;8&quot;&gt;Option 8&lt;/Item&gt;
+  &lt;Item id=&quot;9&quot;&gt;Option 9&lt;/Item&gt;
+  &lt;Item id=&quot;10&quot;&gt;Option 10&lt;/Item&gt;
+  &lt;Item id=&quot;11&quot;&gt;Option 11&lt;/Item&gt;
+  &lt;Item id=&quot;12&quot;&gt;Option 12&lt;/Item&gt;
+  &lt;Item id=&quot;13&quot;&gt;Option 13&lt;/Item&gt;
+  &lt;Item id=&quot;14&quot;&gt;Option 14&lt;/Item&gt;
+  &lt;Item id=&quot;15&quot;&gt;Option 15&lt;/Item&gt;
+  &lt;Item id=&quot;16&quot;&gt;Option 16&lt;/Item&gt;
+  &lt;Item id=&quot;17&quot;&gt;Option 17&lt;/Item&gt;
+  &lt;Item id=&quot;18&quot;&gt;Option 18&lt;/Item&gt;
+  &lt;Item id=&quot;19&quot;&gt;Option 19&lt;/Item&gt;
+  &lt;Item id=&quot;20&quot;&gt;Option 20&lt;/Item&gt;
 &lt;/ComboBox&gt;;</code></pre>
               
             </div>
@@ -4800,15 +4961,9 @@ variant?: SuggestStrings&lt;&quot;default&quot; | &quot;floating&quot;&gt; | und
   allowsCustomValue
   message=&quot;Pick an option or type your own&quot;
 &gt;
-  &lt;Item id=&quot;1&quot;&gt;
-    Option 1
-  &lt;/Item&gt;
-  &lt;Item id=&quot;2&quot;&gt;
-    Option 2
-  &lt;/Item&gt;
-  &lt;Item id=&quot;3&quot;&gt;
-    Option 3
-  &lt;/Item&gt;
+  &lt;Item id=&quot;1&quot;&gt;Option 1&lt;/Item&gt;
+  &lt;Item id=&quot;2&quot;&gt;Option 2&lt;/Item&gt;
+  &lt;Item id=&quot;3&quot;&gt;Option 3&lt;/Item&gt;
 &lt;/ComboBox&gt;;</code></pre>
               
             </div>
@@ -4825,15 +4980,9 @@ variant?: SuggestStrings&lt;&quot;default&quot; | &quot;floating&quot;&gt; | und
   isInvalid
   error=&quot;Please select an option&quot;
 &gt;
-  &lt;Item id=&quot;1&quot;&gt;
-    Option 1
-  &lt;/Item&gt;
-  &lt;Item id=&quot;2&quot;&gt;
-    Option 2
-  &lt;/Item&gt;
-  &lt;Item id=&quot;3&quot;&gt;
-    Option 3
-  &lt;/Item&gt;
+  &lt;Item id=&quot;1&quot;&gt;Option 1&lt;/Item&gt;
+  &lt;Item id=&quot;2&quot;&gt;Option 2&lt;/Item&gt;
+  &lt;Item id=&quot;3&quot;&gt;Option 3&lt;/Item&gt;
 &lt;/ComboBox&gt;;</code></pre>
               
             </div>
@@ -5040,29 +5189,29 @@ id?: string
 inputValue?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -5074,7 +5223,7 @@ key?: Key | null | undefined
 labelElementType?: ElementType | undefined = &#39;label&#39;
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -5084,7 +5233,7 @@ loadingLabel?: string
 menuTrigger?: &quot;focus&quot; | &quot;input&quot; | &quot;manual&quot; = &quot;input&quot;
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -5275,13 +5424,13 @@ className?: RenderClassName&lt;never&gt;
 inputRef?: RefObject&lt;HTMLInputElement | null&gt;
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -5679,7 +5828,8 @@ title: string</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { ConfirmationModal } from '@atomicjolt/atomic-elements';</code></pre>
+                <pre><code>import { ConfirmationModal } from '@atomicjolt/atomic-elements';
+import { fn } from 'storybook/test';</code></pre>
               </div>
           
           
@@ -5692,6 +5842,7 @@ title: string</code></pre>
               
               <pre><code>const Primary = () =&gt; (
   &lt;ConfirmationModal
+    onOpenChange={fn()}
     isOpen
     title=&quot;Delete Post?&quot;
     confirmText=&quot;Delete&quot;
@@ -5722,7 +5873,7 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> CustomSelect</h2>
       <div class="badges">
-        <label for="c-18-elements-inputs-selection-customselect-props" class="badge ok as-toggle">34 prop types</label>
+        <label for="c-18-elements-inputs-selection-customselect-props" class="badge ok as-toggle">35 prop types</label>
         
         <label for="c-18-elements-inputs-selection-customselect-stories" class="badge ok as-toggle">6 stories</label>
         
@@ -5752,7 +5903,7 @@ allow for consistent styling &amp; an extended feature set</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">34 prop types</span>
+              <span class="badge ok">35 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Dropdowns/CustomSelect/index.tsx::CustomSelect</code></pre>
             <pre><code>Props:</code></pre>
@@ -5766,11 +5917,7 @@ autoFocus?: boolean
  */
 children: CollectionChildren&lt;object&gt;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * Sets the default open state of the menu.
@@ -5793,7 +5940,7 @@ disabledKeys?: Iterable&lt;Key&gt;
 dropdownPlacement?: &quot;bottom&quot; | &quot;bottom left&quot; | &quot;bottom right&quot; | &quot;bottom start&quot; | &quot;bottom end&quot; | &quot;top&quot; | &quot;top left&quot; | &quot;top right&quot; | &quot;top start&quot; | &quot;top end&quot; | &quot;left&quot; | &quot;left top&quot; | &quot;left bottom&quot; | &quot;start&quot; | &quot;start top&quot; | &quot;start bottom&quot; | &quot;right&quot; | &quot;right top&quot; | &quot;right bottom&quot; | &quot;end&quot; | &quot;end top&quot; | &quot;end bottom&quot; = &quot;bottom start&quot;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -5803,19 +5950,19 @@ error?: ReactNode
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -5825,12 +5972,12 @@ isLoading?: boolean
 isOpen?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -5842,13 +5989,13 @@ items?: Iterable&lt;object&gt;
 key?: Key | null | undefined
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -5858,12 +6005,12 @@ loadingLabel?: string
 maxHeight?: number = 300
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -5923,6 +6070,8 @@ selectedKey?: Key | null | undefined
  * Size of the component
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * Visual style of the component.
@@ -6335,23 +6484,23 @@ id?: string
 isDateUnavailable?: (date: DateValue) =&gt; boolean
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -6371,7 +6520,7 @@ maxValue?: DateValue | null | undefined
 minValue?: DateValue | null | undefined
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -6644,7 +6793,7 @@ import { parseZonedDateTime, parseDate } from '@internationalized/date';</code><
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DateInput</h2>
       <div class="badges">
-        <label for="c-20-elements-inputs-date-time-dateinput-props" class="badge ok as-toggle">34 prop types</label>
+        <label for="c-20-elements-inputs-date-time-dateinput-props" class="badge ok as-toggle">35 prop types</label>
         
         <label for="c-20-elements-inputs-date-time-dateinput-stories" class="badge ok as-toggle">12 stories · 1 incomplete</label>
         
@@ -6675,7 +6824,7 @@ from a calendar popup as well, use `DatePicker`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">34 prop types</span>
+              <span class="badge ok">35 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/DateAndTimes/DateInput/index.tsx::DateInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -6704,11 +6853,7 @@ aria-labelledby?: string
  */
 autoFocus?: boolean
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * The default value (uncontrolled).
@@ -6716,7 +6861,7 @@ className?: Argument | Argument[]
 defaultValue?: DateValue | null | undefined
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -6746,40 +6891,40 @@ id?: string
 isDateUnavailable?: (date: DateValue) =&gt; boolean
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -6789,7 +6934,7 @@ loadingLabel?: string
 maxValue?: DateValue | null | undefined
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -6799,7 +6944,7 @@ message?: ReactNode
 minValue?: DateValue | null | undefined
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -6848,6 +6993,8 @@ shouldForceLeadingZeros?: boolean
  * Size of the component
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * The current value (controlled).
@@ -7107,7 +7254,7 @@ import { parseZonedDateTime } from '@internationalized/date';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DatePicker</h2>
       <div class="badges">
-        <label for="c-21-elements-inputs-date-time-datepicker-props" class="badge ok as-toggle">40 prop types</label>
+        <label for="c-21-elements-inputs-date-time-datepicker-props" class="badge ok as-toggle">41 prop types</label>
         
         <label for="c-21-elements-inputs-date-time-datepicker-stories" class="badge ok as-toggle">13 stories · 1 incomplete</label>
         
@@ -7141,7 +7288,7 @@ library to your app to create and read values; see
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">40 prop types</span>
+              <span class="badge ok">41 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/DateAndTimes/DatePicker/index.tsx::DatePicker</code></pre>
             <pre><code>Props:</code></pre>
@@ -7175,11 +7322,7 @@ autoFocus?: boolean
  */
 calendarSize?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; = &quot;small&quot;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * Whether the overlay is open by default (uncontrolled).
@@ -7192,7 +7335,7 @@ defaultOpen?: boolean
 defaultValue?: DateValue | null | undefined
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -7227,19 +7370,19 @@ id?: string
 isDateUnavailable?: (date: DateValue) =&gt; boolean
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -7249,23 +7392,23 @@ isLoading?: boolean
 isOpen?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -7275,7 +7418,7 @@ loadingLabel?: string
 maxValue?: DateValue | null | undefined
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -7285,7 +7428,7 @@ message?: ReactNode
 minValue?: DateValue | null | undefined
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -7344,6 +7487,8 @@ shouldForceLeadingZeros?: boolean
  * Size of the component
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * The current value (controlled).
@@ -8331,7 +8476,7 @@ and icon for you.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Divider</h2>
       <div class="badges">
-        <label for="c-26-elements-layout-divider-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-26-elements-layout-divider-props" class="badge ok as-toggle">10 prop types</label>
         
         <label for="c-26-elements-layout-divider-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -8360,16 +8505,28 @@ and icon for you.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">9 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Content/Divider/index.tsx::Divider</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 /**
@@ -8377,11 +8534,7 @@ aria-labelledby?: string
  */
 as?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined = &quot;div&quot;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;never&gt;
 
 /**
  * Unique id for the component
@@ -8398,7 +8551,9 @@ orientation?: &quot;horizontal&quot; | &quot;vertical&quot; = &quot;horizontal&q
  * When &quot;horizontal&quot; it&#39;s the top &amp; bottom margin and when
  * &quot;vertical&quot; it&#39;s the left &amp; right margin
  */
-spacing?: string | number | undefined = the `--divider-margin-main` theme variable</code></pre>
+spacing?: string | number | undefined = the `--divider-margin-main` theme variable
+
+style?: RenderStyle&lt;never&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -8488,12 +8643,24 @@ where one or multiple objects can be dragged and dropped</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/DragAndDrop/DropZone/index.tsx::DropZone</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 children?: RenderChildren&lt;DropZoneRenderProps&gt;
@@ -9128,7 +9295,7 @@ resetKeys?: any[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ErrorMessage</h2>
       <div class="badges">
-        <label for="c-31-elements-fields-parts-errormessage-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-31-elements-fields-parts-errormessage-props" class="badge ok as-toggle">6 prop types</label>
         
         <label for="c-31-elements-fields-parts-errormessage-stories" class="badge ok as-toggle">1 story</label>
         
@@ -9157,7 +9324,7 @@ resetKeys?: any[]</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Fields/Atoms/ErrorMessage/index.tsx::ErrorMessage</code></pre>
             <pre><code>Props:</code></pre>
@@ -9166,16 +9333,9 @@ resetKeys?: any[]</code></pre>
  */
 as?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined = &quot;p&quot;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+children?: ReactNode
 
-/**
- * Unique id for the component
- */
-id?: string
+className?: RenderClassName&lt;never&gt;
 
 /**
  * Whether the error is shown. Nothing renders unless this is true.
@@ -9186,7 +9346,9 @@ isInvalid?: boolean
 /**
  * Size of the component
  */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;</code></pre>
+size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;never&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -9337,7 +9499,8 @@ title: string</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { ErrorModal } from '@atomicjolt/atomic-elements';</code></pre>
+                <pre><code>import { ErrorModal } from '@atomicjolt/atomic-elements';
+import { fn } from 'storybook/test';</code></pre>
               </div>
           
           
@@ -9349,7 +9512,13 @@ title: string</code></pre>
               
               
               <pre><code>const Primary = () =&gt; (
-  &lt;ErrorModal isOpen title=&quot;Error&quot; buttonText=&quot;Close&quot; isCentered&gt;
+  &lt;ErrorModal
+    onOpenChange={fn()}
+    isOpen
+    title=&quot;Error&quot;
+    buttonText=&quot;Close&quot;
+    isCentered
+  &gt;
     An error has occurred
   &lt;/ErrorModal&gt;
 );</code></pre>
@@ -9442,23 +9611,23 @@ className?: RenderClassName&lt;FieldRenderProps&gt;
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -9468,7 +9637,7 @@ isRequired?: boolean
 labelElementType?: ElementType | undefined = &#39;label&#39;
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -9528,7 +9697,7 @@ style?: RenderStyle&lt;FieldRenderProps&gt; | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FileInput</h2>
       <div class="badges">
-        <label for="c-34-elements-inputs-files-fileinput-props" class="badge ok as-toggle">22 prop types</label>
+        <label for="c-34-elements-inputs-files-fileinput-props" class="badge ok as-toggle">23 prop types</label>
         
         <label for="c-34-elements-inputs-files-fileinput-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -9559,7 +9728,7 @@ Check out [FileTrigger](?path=/docs/elements-actions-filetrigger--overview) for 
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">22 prop types</span>
+              <span class="badge ok">23 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/FileInput/index.tsx::FileInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -9570,22 +9739,30 @@ Check out [FileTrigger](?path=/docs/elements-actions-filetrigger--overview) for 
  */
 acceptedFileTypes?: string[]
 
+/**
+ * Identifies the element (or elements) that describes the object.
+ */
 aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -9600,47 +9777,47 @@ file?: File | null | undefined
 id?: string = useId(props.id)
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean = false
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean = false
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean = false
 
 key?: Key | null | undefined
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -9664,7 +9841,9 @@ ref?: Ref&lt;HTMLInputElement&gt; | undefined
 /**
  * Size of the component
  */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;</code></pre>
+size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -9832,7 +10011,7 @@ id?: string
 key?: Key | null | undefined
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -10879,12 +11058,24 @@ value?: T | null | undefined</code></pre>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Format/FormatTable/index.tsx::FormatTable</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 /**
@@ -11506,8 +11697,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -11519,7 +11710,7 @@ key?: Key | null | undefined
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -11677,7 +11868,7 @@ variant?: SuggestStrings&lt;ButtonVariants&gt; | undefined = &quot;border&quot;<
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> IconMenu</h2>
       <div class="badges">
-        <label for="c-47-elements-actions-menus-iconmenu-props" class="badge ok as-toggle">30 prop types</label>
+        <label for="c-47-elements-actions-menus-iconmenu-props" class="badge ok as-toggle">28 prop types</label>
         
         <label for="c-47-elements-actions-menus-iconmenu-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -11706,7 +11897,7 @@ variant?: SuggestStrings&lt;ButtonVariants&gt; | undefined = &quot;border&quot;<
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">30 prop types</span>
+              <span class="badge ok">28 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Dropdowns/IconMenu/index.tsx::IconMenu</code></pre>
             <pre><code>Props:</code></pre>
@@ -11744,12 +11935,6 @@ buttonVariant?: ButtonVariants | undefined
  * The contents of the collection.
  */
 children: ((ReactElement&lt;SectionProps&lt;{}&gt;, string | JSXElementConstructor&lt;any&gt;&gt; | ReactElement&lt;ItemProps&lt;{}&gt;, string | JSXElementConstructor&lt;...&gt;&gt; | CollectionElement&lt;...&gt;[] | ((item: {}) =&gt; CollectionElement&lt;...&gt;)) &amp; (ReactElement&lt;...&gt; | ... 2 more ... | ((item: ElementItemProps&lt;...&gt;) =&gt; CollectionElement&lt;...&gt;))) | null
-
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
 
 /**
  * Whether the overlay is open by default (uncontrolled).
@@ -11793,8 +11978,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -11809,7 +11994,7 @@ isOpen?: boolean
 items?: Iterable&lt;{}&gt;
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -11852,11 +12037,6 @@ selectionMode?: &quot;none&quot; | &quot;single&quot; | &quot;multiple&quot;
  * Whether keyboard navigation is circular.
  */
 shouldFocusWrap?: boolean
-
-/**
- * Size of the component
- */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;
 
 /**
  * How the menu is triggered.
@@ -12175,25 +12355,16 @@ title?: ReactNode</code></pre>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Fields/Atoms/Input/index.tsx::Input</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+            <pre><code>className?: RenderClassName&lt;never&gt;
 
 /**
- * Unique id for the component
- */
-id?: string
-
-/**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -12202,7 +12373,9 @@ loadingLabel?: string
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;
 
-slot?: string | null | undefined</code></pre>
+slot?: string | null | undefined
+
+style?: RenderStyle&lt;never&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -13472,7 +13645,7 @@ import { control, when } from './JsonFormsStory.js';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Label</h2>
       <div class="badges">
-        <label for="c-52-elements-fields-parts-label-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-52-elements-fields-parts-label-props" class="badge ok as-toggle">5 prop types</label>
         
         <label for="c-52-elements-fields-parts-label-stories" class="badge ok as-toggle">1 story</label>
         
@@ -13501,7 +13674,7 @@ import { control, when } from './JsonFormsStory.js';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="badge ok">5 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Fields/Atoms/Label/index.tsx::Label</code></pre>
             <pre><code>Props:</code></pre>
@@ -13510,21 +13683,16 @@ import { control, when } from './JsonFormsStory.js';</code></pre>
  */
 as?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined = &quot;label&quot;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+children?: ReactNode
 
-/**
- * Unique id for the component
- */
-id?: string
+className?: RenderClassName&lt;never&gt;
 
 /**
  * Size of the component
  */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;</code></pre>
+size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;
+
+style?: RenderStyle&lt;never&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -14224,24 +14392,16 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Primary = () =&gt; &lt;ListBox
+  onSelectionChange={fn()}
   aria-label=&quot;Categories&quot;
   selectionMode=&quot;single&quot;
   defaultSelectedKeys={[&quot;news&quot;]}
   selectionBehavior=&quot;toggle&quot;
-  onSelectionChange={fn()}
 &gt;
-  &lt;Item id=&quot;news&quot;&gt;
-    News
-  &lt;/Item&gt;
-  &lt;Item id=&quot;travel&quot;&gt;
-    Travel
-  &lt;/Item&gt;
-  &lt;Item id=&quot;gaming&quot;&gt;
-    Gaming
-  &lt;/Item&gt;
-  &lt;Item id=&quot;shopping&quot;&gt;
-    Shopping
-  &lt;/Item&gt;
+  &lt;Item id=&quot;news&quot;&gt;News&lt;/Item&gt;
+  &lt;Item id=&quot;travel&quot;&gt;Travel&lt;/Item&gt;
+  &lt;Item id=&quot;gaming&quot;&gt;Gaming&lt;/Item&gt;
+  &lt;Item id=&quot;shopping&quot;&gt;Shopping&lt;/Item&gt;
 &lt;/ListBox&gt;;</code></pre>
               
             </div>
@@ -14253,24 +14413,16 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const MultipleSelection = () =&gt; &lt;ListBox
+  onSelectionChange={fn()}
   aria-label=&quot;Categories&quot;
   selectionMode=&quot;multiple&quot;
   defaultSelectedKeys={[&quot;news&quot;, &quot;gaming&quot;]}
   selectionBehavior=&quot;toggle&quot;
-  onSelectionChange={fn()}
 &gt;
-  &lt;Item id=&quot;news&quot;&gt;
-    News
-  &lt;/Item&gt;
-  &lt;Item id=&quot;travel&quot;&gt;
-    Travel
-  &lt;/Item&gt;
-  &lt;Item id=&quot;gaming&quot;&gt;
-    Gaming
-  &lt;/Item&gt;
-  &lt;Item id=&quot;shopping&quot;&gt;
-    Shopping
-  &lt;/Item&gt;
+  &lt;Item id=&quot;news&quot;&gt;News&lt;/Item&gt;
+  &lt;Item id=&quot;travel&quot;&gt;Travel&lt;/Item&gt;
+  &lt;Item id=&quot;gaming&quot;&gt;Gaming&lt;/Item&gt;
+  &lt;Item id=&quot;shopping&quot;&gt;Shopping&lt;/Item&gt;
 &lt;/ListBox&gt;;</code></pre>
               
             </div>
@@ -14282,24 +14434,16 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const WithSections = () =&gt; &lt;ListBox
+  onSelectionChange={fn()}
   aria-label=&quot;Categories&quot;
   selectionMode=&quot;single&quot;
   defaultSelectedKeys={[&quot;news&quot;]}
   selectionBehavior=&quot;toggle&quot;
-  onSelectionChange={fn()}
 &gt;
-  &lt;Item id=&quot;news&quot;&gt;
-    News
-  &lt;/Item&gt;
-  &lt;Item id=&quot;travel&quot;&gt;
-    Travel
-  &lt;/Item&gt;
-  &lt;Item id=&quot;gaming&quot;&gt;
-    Gaming
-  &lt;/Item&gt;
-  &lt;Item id=&quot;shopping&quot;&gt;
-    Shopping
-  &lt;/Item&gt;
+  &lt;Item id=&quot;news&quot;&gt;News&lt;/Item&gt;
+  &lt;Item id=&quot;travel&quot;&gt;Travel&lt;/Item&gt;
+  &lt;Item id=&quot;gaming&quot;&gt;Gaming&lt;/Item&gt;
+  &lt;Item id=&quot;shopping&quot;&gt;Shopping&lt;/Item&gt;
   &lt;Section title=&quot;Section Title&quot;&gt;
     &lt;Item id={4}&gt;Option 4&lt;/Item&gt;
     &lt;Item id={5}&gt;Option 5&lt;/Item&gt;
@@ -14523,12 +14667,24 @@ of a loading animation and an optional message.</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Feedback/Loader/index.tsx::Loader</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 children?: RenderChildren&lt;{ isLoading: boolean; }&gt;
@@ -14693,7 +14849,7 @@ style?: RenderStyle&lt;{ isLoading: boolean; }&gt; | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Loading</h2>
       <div class="badges">
-        <label for="c-57-elements-feedback-loading-loading-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-57-elements-feedback-loading-loading-props" class="badge ok as-toggle">6 prop types</label>
         
         <label for="c-57-elements-feedback-loading-loading-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -14725,17 +14881,13 @@ take priority over the ambient state.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Feedback/Loading/index.tsx::Loading</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>children?: ReactNode
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;LoadingProps&gt;
 
 /**
  * Unique id for the component
@@ -14743,15 +14895,17 @@ className?: Argument | Argument[]
 id?: string
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
-loadingLabel?: string</code></pre>
+loadingLabel?: string
+
+style?: RenderStyle&lt;LoadingProps&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -15822,7 +15976,10 @@ When the target element is pressed, the menu will open.</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Dropdowns/Menu/MenuTrigger.tsx::MenuTrigger</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>children: ReactNode
+            <pre><code>/**
+ * Content of the component.
+ */
+children: ReactNode
 
 /**
  * Whether the overlay is open by default (uncontrolled).
@@ -15854,7 +16011,8 @@ trigger?: &quot;press&quot; | &quot;longPress&quot; = &#39;press&#39;</code></pr
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, IconButton, Item, MaterialIcon, Menu, MenuTrigger, Popover } from '@atomicjolt/atomic-elements';</code></pre>
+                <pre><code>import { Button, IconButton, Item, MaterialIcon, Menu, MenuTrigger, Popover } from '@atomicjolt/atomic-elements';
+import { fn } from 'storybook/test';</code></pre>
               </div>
           
           
@@ -15865,7 +16023,7 @@ trigger?: &quot;press&quot; | &quot;longPress&quot; = &#39;press&#39;</code></pr
               </div>
               
               
-              <pre><code>const Primary = () =&gt; &lt;MenuTrigger&gt;
+              <pre><code>const Primary = () =&gt; &lt;MenuTrigger onOpenChange={fn()}&gt;
   &lt;Button key=&quot;button&quot;&gt;
     Open Me
     &lt;MaterialIcon icon=&quot;arrow_drop_down&quot; /&gt;
@@ -15887,7 +16045,7 @@ trigger?: &quot;press&quot; | &quot;longPress&quot; = &#39;press&#39;</code></pr
               </div>
               
               
-              <pre><code>const IconButtonTrigger = () =&gt; &lt;MenuTrigger&gt;
+              <pre><code>const IconButtonTrigger = () =&gt; &lt;MenuTrigger onOpenChange={fn()}&gt;
   &lt;IconButton key=&quot;button&quot; icon=&quot;arrow_drop_down&quot; aria-label=&quot;Open menu&quot; /&gt;
   &lt;Popover placement=&quot;bottom left&quot; key=&quot;popover&quot;&gt;
     &lt;Menu&gt;
@@ -15919,7 +16077,7 @@ trigger?: &quot;press&quot; | &quot;longPress&quot; = &#39;press&#39;</code></pr
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Message</h2>
       <div class="badges">
-        <label for="c-63-elements-fields-parts-message-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-63-elements-fields-parts-message-props" class="badge ok as-toggle">5 prop types</label>
         
         <label for="c-63-elements-fields-parts-message-stories" class="badge ok as-toggle">1 story</label>
         
@@ -15948,7 +16106,7 @@ trigger?: &quot;press&quot; | &quot;longPress&quot; = &#39;press&#39;</code></pr
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="badge ok">5 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Fields/Atoms/Message/index.tsx::Message</code></pre>
             <pre><code>Props:</code></pre>
@@ -15957,21 +16115,16 @@ trigger?: &quot;press&quot; | &quot;longPress&quot; = &#39;press&#39;</code></pr
  */
 as?: ElementType&lt;any, keyof IntrinsicElements&gt; | undefined
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+children?: ReactNode
 
-/**
- * Unique id for the component
- */
-id?: string
+className?: RenderClassName&lt;never&gt;
 
 /**
  * Size of the component
  */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;auto&quot;</code></pre>
+size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;auto&quot;
+
+style?: RenderStyle&lt;never&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -16127,7 +16280,8 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
   TextAreaInput,
   TextInput,
   View,
-} from '@atomicjolt/atomic-elements';</code></pre>
+} from '@atomicjolt/atomic-elements';
+import { fn } from 'storybook/test';</code></pre>
               </div>
           
           
@@ -16141,7 +16295,7 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
 to push the close button to the end), `Modal.Body` (adds space above and
 below) and `Modal.Footer` (right-aligns its buttons). Each part is
 optional. `isOpen` keeps this one open.</div>
-              <pre><code>const Primary = () =&gt; &lt;Modal isOpen&gt;
+              <pre><code>const Primary = () =&gt; &lt;Modal onOpenChange={fn()} isOpen&gt;
   &lt;Modal.Header&gt;
     &lt;Modal.Title&gt;Title&lt;/Modal.Title&gt;
     &lt;IconButton icon=&quot;close&quot; variant=&quot;ghost&quot; /&gt;
@@ -16171,7 +16325,7 @@ it from the modal&#39;s buttons. Without a trigger, control the modal with
   return (
     &lt;OverlayTrigger&gt;
       &lt;Button&gt;Open Modal&lt;/Button&gt;
-      &lt;Modal&gt;
+      &lt;Modal onOpenChange={fn()}&gt;
         {(close) =&gt; (
           &lt;&gt;
             &lt;Modal.Header&gt;
@@ -16261,7 +16415,7 @@ stays inside it until the modal closes. Then it returns to the button that
 opened it.</div>
               <pre><code>const WithForm = () =&gt; &lt;OverlayTrigger&gt;
   &lt;Button&gt;Edit profile&lt;/Button&gt;
-  &lt;Modal $width=&quot;480px&quot;&gt;
+  &lt;Modal $width=&quot;480px&quot; onOpenChange={fn()}&gt;
     {(close) =&gt; (
       &lt;&gt;
         &lt;Modal.Header&gt;
@@ -16320,6 +16474,7 @@ opened it.</div>
 whole modal scrolls, header and footer included. To keep them in view, cap
 the modal&#39;s height and let only `Modal.Body` scroll, as here.</div>
               <pre><code>const LongContent = () =&gt; &lt;Modal
+  onOpenChange={fn()}
   isOpen
   style={{ display: &quot;flex&quot;, flexDirection: &quot;column&quot; }}
   {...{ &quot;$maxHeight&quot;: &quot;80vh&quot; }}
@@ -16355,7 +16510,7 @@ the modal&#39;s height and let only `Modal.Body` scroll, as here.</div>
               <div class="hint">The same parts work for small, single-purpose modals. Size the modal with
 style props, here `$width`.</div>
               <pre><code>const PopupModal = () =&gt; (
-  &lt;Modal isOpen {...{ &quot;$width&quot;: &quot;400px&quot; }}&gt;
+  &lt;Modal onOpenChange={fn()} isOpen {...{ &quot;$width&quot;: &quot;400px&quot; }}&gt;
     &lt;&gt;
       &lt;Modal.Header&gt;
         &lt;MaterialIcon icon=&quot;check&quot; /&gt;
@@ -16387,7 +16542,7 @@ style props, here `$width`.</div>
               <div class="hint">The parts are optional: a modal can hold any content. This one lays out
 its own content with `Flex`, and sets `$width` to keep it compact.</div>
               <pre><code>const WithCustomContent = () =&gt; (
-  &lt;Modal isOpen {...{ &quot;$width&quot;: &quot;420px&quot; }}&gt;
+  &lt;Modal onOpenChange={fn()} isOpen {...{ &quot;$width&quot;: &quot;420px&quot; }}&gt;
     &lt;Flex $direction=&quot;column&quot; $align=&quot;center&quot; $gap=&quot;3&quot;&gt;
       &lt;View
         $bg=&quot;accent-clr-subtle&quot;
@@ -16426,7 +16581,7 @@ its own content with `Flex`, and sets `$width` to keep it compact.</div>
               
               <div class="hint">A modal sits near the top of the viewport by default. `isCentered` centers
 it vertically.</div>
-              <pre><code>const Centered = () =&gt; &lt;Modal isOpen isCentered&gt;
+              <pre><code>const Centered = () =&gt; &lt;Modal onOpenChange={fn()} isOpen isCentered&gt;
   &lt;Modal.Header&gt;
     &lt;Modal.Title&gt;Title&lt;/Modal.Title&gt;
     &lt;IconButton icon=&quot;close&quot; variant=&quot;ghost&quot; /&gt;
@@ -16461,7 +16616,7 @@ it vertically.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> MultiSelect</h2>
       <div class="badges">
-        <label for="c-65-elements-inputs-selection-multiselect-props" class="badge ok as-toggle">34 prop types</label>
+        <label for="c-65-elements-inputs-selection-multiselect-props" class="badge ok as-toggle">35 prop types</label>
         
         <label for="c-65-elements-inputs-selection-multiselect-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -16490,7 +16645,7 @@ it vertically.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">34 prop types</span>
+              <span class="badge ok">35 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Dropdowns/MultiSelect/index.tsx::MultiSelect</code></pre>
             <pre><code>Props:</code></pre>
@@ -16504,11 +16659,7 @@ autoFocus?: boolean
  */
 children?: CollectionChildren&lt;object&gt; | undefined
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * A pre-constructed collection to use instead of building one from items and children.
@@ -16536,7 +16687,7 @@ disabledKeys?: Iterable&lt;Key&gt;
 dropdownPlacement?: &quot;bottom&quot; | &quot;bottom left&quot; | &quot;bottom right&quot; | &quot;bottom start&quot; | &quot;bottom end&quot; | &quot;top&quot; | &quot;top left&quot; | &quot;top right&quot; | &quot;top start&quot; | &quot;top end&quot; | &quot;left&quot; | &quot;left top&quot; | &quot;left bottom&quot; | &quot;start&quot; | &quot;start top&quot; | &quot;start bottom&quot; | &quot;right&quot; | &quot;right top&quot; | &quot;right bottom&quot; | &quot;end&quot; | &quot;end top&quot; | &quot;end bottom&quot; = &quot;bottom start&quot;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -16546,19 +16697,19 @@ error?: ReactNode
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -16568,12 +16719,12 @@ isLoading?: boolean
 isOpen?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -16583,13 +16734,13 @@ isRequired?: boolean
 items?: Iterable&lt;object&gt;
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -16599,12 +16750,12 @@ loadingLabel?: string
 maxHeight?: number = 300
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -16662,6 +16813,8 @@ selectionPlaceholder?: string = &quot;Items selected&quot;
  * Size of the component
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * Visual style of the field.
@@ -16938,13 +17091,13 @@ disabledKeys?: Iterable&lt;Key&gt;
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
@@ -16954,12 +17107,12 @@ isInvalid?: boolean
 isOpen?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -16976,7 +17129,7 @@ key?: Key | null | undefined
 labelElementType?: ElementType | undefined = &#39;label&#39;
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -17448,8 +17601,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -17461,7 +17614,7 @@ key?: Key | null | undefined
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -17724,29 +17877,29 @@ id?: string
 incrementAriaLabel?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -17761,7 +17914,7 @@ isWheelDisabled?: boolean
 labelElementType?: ElementType | undefined = &#39;label&#39;
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -17776,7 +17929,7 @@ maxValue?: number
 minValue?: number
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -18021,7 +18174,7 @@ value?: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NumberInput</h2>
       <div class="badges">
-        <label for="c-69-elements-inputs-text-numberinput-props" class="badge ok as-toggle">46 prop types</label>
+        <label for="c-69-elements-inputs-text-numberinput-props" class="badge ok as-toggle">47 prop types</label>
         
         <label for="c-69-elements-inputs-text-numberinput-stories" class="badge ok as-toggle">8 stories</label>
         
@@ -18053,7 +18206,7 @@ set its `value` to `NaN`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">46 prop types</span>
+              <span class="badge ok">47 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/NumberInput/index.tsx::NumberInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -18082,11 +18235,7 @@ aria-labelledby?: string
  */
 autoFocus?: boolean
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * A custom aria-label for the decrement button. If not provided, the localized string &quot;Decrement&quot; is used.
@@ -18099,7 +18248,7 @@ decrementAriaLabel?: string
 defaultValue?: number
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -18120,29 +18269,29 @@ id?: string
 incrementAriaLabel?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -18154,13 +18303,13 @@ isWheelDisabled?: boolean
 key?: Key | null | undefined
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -18170,7 +18319,7 @@ loadingLabel?: string
 maxValue?: number
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -18180,7 +18329,7 @@ message?: ReactNode
 minValue?: number
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -18280,6 +18429,8 @@ size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&q
  * The amount that the input value changes with each increment or decrement &quot;tick&quot;.
  */
 step?: number
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * The current value (controlled).
@@ -18497,7 +18648,10 @@ it.</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Overlays/OverlayTrigger/index.tsx::OverlayTrigger</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>children: ReactNode
+            <pre><code>/**
+ * Content of the component.
+ */
+children: ReactNode
 
 /**
  * Whether the overlay is open by default (uncontrolled).
@@ -18529,7 +18683,8 @@ type?: &quot;dialog&quot; | &quot;menu&quot; | &quot;listbox&quot; | &quot;tree&
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Button, Flex, IconButton, Modal, OverlayTrigger, Popover, Pressable, Text } from '@atomicjolt/atomic-elements';</code></pre>
+                <pre><code>import { Button, Flex, IconButton, Modal, OverlayTrigger, Popover, Pressable, Text } from '@atomicjolt/atomic-elements';
+import { fn } from 'storybook/test';</code></pre>
               </div>
           
           
@@ -18543,7 +18698,7 @@ type?: &quot;dialog&quot; | &quot;menu&quot; | &quot;listbox&quot; | &quot;tree&
 the trigger opens the overlay; it closes on Escape, or for a popover, a
 click outside. The trigger can be any component that handles presses, like
 `Button` or `IconButton`.</div>
-              <pre><code>const Primary = () =&gt; &lt;OverlayTrigger&gt;
+              <pre><code>const Primary = () =&gt; &lt;OverlayTrigger onOpenChange={fn()}&gt;
   &lt;Button variant=&quot;secondary&quot;&gt;What&#39;s new?&lt;/Button&gt;
   &lt;Popover variant=&quot;popup&quot; style={{ width: &quot;280px&quot; }}&gt;
     &lt;Flex $direction=&quot;column&quot; $gap=&quot;2&quot;&gt;
@@ -18566,7 +18721,7 @@ click outside. The trigger can be any component that handles presses, like
               
               <div class="hint">The same trigger opens a `Modal`. Pass the modal&#39;s children as a function
 to get `close`, and call it from the modal&#39;s buttons.</div>
-              <pre><code>const WithModal = () =&gt; &lt;OverlayTrigger&gt;
+              <pre><code>const WithModal = () =&gt; &lt;OverlayTrigger onOpenChange={fn()}&gt;
   &lt;Button&gt;Delete project&lt;/Button&gt;
   &lt;Modal $width=&quot;420px&quot;&gt;
     {(close) =&gt; (
@@ -18637,7 +18792,7 @@ to get `close`, and call it from the modal&#39;s buttons.</div>
 wrap it in `Pressable`. The element must still be focusable and have an
 interactive role, as this one does with `tabIndex={0}` and `role=&quot;button&quot;`,
 so keyboard and screen reader users can use it.</div>
-              <pre><code>const CustomTriggerTarget = () =&gt; &lt;OverlayTrigger&gt;
+              <pre><code>const CustomTriggerTarget = () =&gt; &lt;OverlayTrigger onOpenChange={fn()}&gt;
   &lt;Pressable&gt;
     &lt;span
       role=&quot;button&quot;
@@ -18725,12 +18880,24 @@ for navigating through pages.</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Pagination/Pagination/index.tsx::Pagination</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 children?: RenderChildren&lt;PaginationRenderProps&gt;
@@ -18994,8 +19161,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -19005,7 +19172,7 @@ isLoading?: boolean
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -19205,8 +19372,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -19216,7 +19383,7 @@ isLoading?: boolean
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -19416,8 +19583,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -19427,7 +19594,7 @@ isLoading?: boolean
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -19627,8 +19794,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -19638,7 +19805,7 @@ isLoading?: boolean
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -19830,8 +19997,8 @@ id?: string
 isDisabled?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -19841,7 +20008,7 @@ isLoading?: boolean
 loadingComplete?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -19981,7 +20148,7 @@ totalPages?: number</code></pre>
       <div class="row">
         <span class="ex-name">Pagination.PageSize</span>
         <span class="badge ok">
-          32 prop types
+          33 prop types
         </span>
       </div>
       <div class="hint">./packages/atomic-elements/src/components/Pagination/Pagination/index.tsx</div>
@@ -20003,11 +20170,7 @@ autoFocus?: boolean
  */
 children: CollectionChildren&lt;object&gt;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * Sets the default open state of the menu.
@@ -20030,7 +20193,7 @@ disabledKeys?: Iterable&lt;Key&gt;
 dropdownPlacement?: &quot;bottom&quot; | &quot;bottom left&quot; | &quot;bottom right&quot; | &quot;bottom start&quot; | &quot;bottom end&quot; | &quot;top&quot; | &quot;top left&quot; | &quot;top right&quot; | &quot;top start&quot; | &quot;top end&quot; | &quot;left&quot; | &quot;left top&quot; | &quot;left bottom&quot; | &quot;start&quot; | &quot;start top&quot; | &quot;start bottom&quot; | &quot;right&quot; | &quot;right top&quot; | &quot;right bottom&quot; | &quot;end&quot; | &quot;end top&quot; | &quot;end bottom&quot;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -20040,19 +20203,19 @@ error?: ReactNode
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -20062,12 +20225,12 @@ isLoading?: boolean
 isOpen?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -20077,13 +20240,13 @@ isRequired?: boolean
 items?: Iterable&lt;object&gt;
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -20093,12 +20256,12 @@ loadingLabel?: string
 maxHeight?: number
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -20151,6 +20314,8 @@ selectedKey?: Key | null | undefined
  * Size of the component
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * Visual style of the component.
@@ -20898,50 +21063,50 @@ className?: RenderClassName&lt;FieldStatusProps&gt;
 defaultValue?: string | null | undefined
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -21198,7 +21363,7 @@ children?: RenderChildren&lt;RadioRenderProps&gt;
 className?: RenderClassName&lt;RadioRenderProps&gt;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -21214,7 +21379,7 @@ id?: string
 isDisabled?: boolean
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -21636,29 +21801,29 @@ id?: string
 inputMode?: &quot;none&quot; | &quot;text&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;email&quot; | &quot;numeric&quot; | &quot;decimal&quot; | &quot;search&quot;
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -21670,7 +21835,7 @@ key?: Key | null | undefined
 labelElementType?: ElementType | undefined = &#39;label&#39;
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -21685,7 +21850,7 @@ maxLength?: number
 minLength?: number
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -21908,7 +22073,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SearchInput</h2>
       <div class="badges">
-        <label for="c-77-elements-inputs-text-searchinput-props" class="badge ok as-toggle">54 prop types</label>
+        <label for="c-77-elements-inputs-text-searchinput-props" class="badge ok as-toggle">55 prop types</label>
         
         <label for="c-77-elements-inputs-text-searchinput-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -21939,7 +22104,7 @@ yourself, see `SearchField`.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">54 prop types</span>
+              <span class="badge ok">55 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/SearchInput/index.tsx::SearchInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -22004,11 +22169,7 @@ autoCorrect?: string
  */
 autoFocus?: boolean
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * The default value (uncontrolled).
@@ -22021,7 +22182,7 @@ defaultValue?: string
 enterKeyHint?: &quot;enter&quot; | &quot;done&quot; | &quot;go&quot; | &quot;next&quot; | &quot;previous&quot; | &quot;search&quot; | &quot;send&quot;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -22044,42 +22205,42 @@ id?: string
 inputMode?: &quot;none&quot; | &quot;text&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;email&quot; | &quot;numeric&quot; | &quot;decimal&quot; | &quot;search&quot;
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
 key?: Key | null | undefined
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -22089,7 +22250,7 @@ loadingLabel?: string
 maxLength?: number
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -22099,7 +22260,7 @@ message?: ReactNode
 minLength?: number
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -22210,6 +22371,8 @@ size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&q
  */
 spellCheck?: string
 
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
+
 /**
  * The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).
  */
@@ -22285,7 +22448,7 @@ import { fn } from 'storybook/test';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Select</h2>
       <div class="badges">
-        <label for="c-78-elements-inputs-selection-select-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-78-elements-inputs-selection-select-props" class="badge ok as-toggle">14 prop types</label>
         
         <label for="c-78-elements-inputs-selection-select-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -22314,18 +22477,14 @@ import { fn } from 'storybook/test';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">13 prop types</span>
+              <span class="badge ok">14 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Dropdowns/Select/index.tsx::Select</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+            <pre><code>className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -22335,45 +22494,45 @@ error?: ReactNode
 id?: string = inputId
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean = false
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean = false
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean = false
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -22385,7 +22544,9 @@ onChange?: (value: SelectValue) =&gt; void
 /**
  * Size of the component
  */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;</code></pre>
+size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -22561,13 +22722,13 @@ excludeFromTabOrder?: boolean
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
@@ -22577,12 +22738,12 @@ isInvalid?: boolean
 isOpen?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -22594,7 +22755,7 @@ key?: Key | null | undefined
 labelElementType?: ElementType | undefined = &#39;label&#39;
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -22690,7 +22851,13 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const Primary = () =&gt; &lt;SelectField onSelectionChange={fn()} onOpenChange={fn()}&gt;
+              <pre><code>const Primary = () =&gt; &lt;SelectField
+  onFocus={fn()}
+  onBlur={fn()}
+  onFocusChange={fn()}
+  onSelectionChange={fn()}
+  onOpenChange={fn()}
+&gt;
   &lt;Label&gt;Select an item&lt;/Label&gt;
   &lt;Message&gt;Choose an item from the list&lt;/Message&gt;
   &lt;Button variant=&quot;dropdown&quot;&gt;
@@ -22716,6 +22883,9 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const WithSections = () =&gt; &lt;SelectField
+  onFocus={fn()}
+  onBlur={fn()}
+  onFocusChange={fn()}
   onSelectionChange={fn()}
   onOpenChange={fn()}
 &gt;
@@ -22916,8 +23086,7 @@ You provide svg elements as children to the component and it will animate a grad
             <pre><code>Component: packages/atomic-elements/src/components/Feedback/SkeletonLoader/index.tsx::SkeletonLoader</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
+ * Class names for the svg element.
  */
 className?: Argument | Argument[]
 
@@ -23227,12 +23396,24 @@ in a button whose own label already says it&#39;s loading.</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Feedback/SpinnerLoader/index.tsx::SpinnerLoader</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 className?: RenderClassName&lt;{ isLoading: boolean; }&gt;
@@ -23831,7 +24012,7 @@ export const OnACard = meta.story({
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Overview</span>
+                <span class="ex-name">Docs</span>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./packages/atomic-elements/src/docs/StyleProps.mdx</div>
@@ -24290,6 +24471,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const Primary = () =&gt; &lt;Table
+  onSelectionChange={fn()}
   aria-label=&quot;Pokemon&quot;
   onCellAction={fn()}
   onRowAction={fn()}
@@ -24333,7 +24515,10 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const NestedColumns = () =&gt; &lt;Table aria-label=&quot;Pokemon stats&quot;&gt;
+              <pre><code>const NestedColumns = () =&gt; &lt;Table
+  onSelectionChange={fn()}
+  aria-label=&quot;Pokemon stats&quot;
+&gt;
   &lt;Table.Header&gt;
     &lt;Table.Column title=&quot;Basic Info&quot; showDivider&gt;
       &lt;Table.Column id=&quot;name&quot; isRowHeader&gt;
@@ -24394,6 +24579,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const MultipleSelection = () =&gt; &lt;Table
+  onSelectionChange={fn()}
   aria-label=&quot;Pokemon&quot;
   onCellAction={fn()}
   onRowAction={fn()}
@@ -24439,6 +24625,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const SingleSelection = () =&gt; &lt;Table
+  onSelectionChange={fn()}
   aria-label=&quot;Pokemon&quot;
   onCellAction={fn()}
   onRowAction={fn()}
@@ -24506,7 +24693,7 @@ import { fn } from 'storybook/test';</code></pre>
 
   return (
     &lt;Table
-      aria-label=&quot;Sortable Pokemon&quot;
+      onSelectionChange={fn()} aria-label=&quot;Sortable Pokemon&quot;
       sortDescriptor={sortDescriptor}
       onSortChange={setSortDescriptor}
     &gt;
@@ -24618,6 +24805,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const CustomizeIcons = () =&gt; &lt;Table
+  onSelectionChange={fn()}
   aria-label=&quot;Pokemon&quot;
   sortDescriptor={{
     column: &quot;name&quot;,
@@ -24675,7 +24863,7 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const LoadingState = () =&gt; &lt;Table aria-label=&quot;Pokemon&quot;&gt;
+              <pre><code>const LoadingState = () =&gt; &lt;Table onSelectionChange={fn()} aria-label=&quot;Pokemon&quot;&gt;
   &lt;Table.Header&gt;
     &lt;Table.Column isRowHeader&gt;Name&lt;/Table.Column&gt;
     &lt;Table.Column&gt;Type&lt;/Table.Column&gt;
@@ -24692,7 +24880,10 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const RenderEmptyTable = () =&gt; &lt;Table aria-label=&quot;Empty table&quot;&gt;
+              <pre><code>const RenderEmptyTable = () =&gt; &lt;Table
+  onSelectionChange={fn()}
+  aria-label=&quot;Empty table&quot;
+&gt;
   &lt;Table.Header&gt;
     &lt;Table.Column isRowHeader&gt;Name&lt;/Table.Column&gt;
     &lt;Table.Column&gt;Type&lt;/Table.Column&gt;
@@ -24714,7 +24905,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const WithTableBottom = () =&gt; &lt;&gt;
-  &lt;Table aria-label=&quot;Pokemon&quot; hasBottom&gt;
+  &lt;Table onSelectionChange={fn()} aria-label=&quot;Pokemon&quot; hasBottom&gt;
     &lt;Table.Header&gt;
       &lt;Table.Column isRowHeader&gt;Name&lt;/Table.Column&gt;
       &lt;Table.Column&gt;Type&lt;/Table.Column&gt;
@@ -24762,7 +24953,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const WithPagination = () =&gt; &lt;&gt;
-  &lt;Table aria-label=&quot;Pokemon&quot; hasBottom&gt;
+  &lt;Table onSelectionChange={fn()} aria-label=&quot;Pokemon&quot; hasBottom&gt;
     &lt;Table.Header&gt;
       &lt;Table.Column isRowHeader&gt;Name&lt;/Table.Column&gt;
       &lt;Table.Column&gt;Type&lt;/Table.Column&gt;
@@ -24820,6 +25011,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const StickyRowHeader = () =&gt; &lt;Table
+  onSelectionChange={fn()}
   aria-label=&quot;Pokemon&quot;
   isSticky
   style={{
@@ -24881,6 +25073,7 @@ import { fn } from 'storybook/test';</code></pre>
               
               
               <pre><code>const WithStripedRows = () =&gt; &lt;Table
+  onSelectionChange={fn()}
   aria-label=&quot;Pokemon&quot;
   onCellAction={fn()}
   onRowAction={fn()}
@@ -24925,7 +25118,10 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const WithRightAlignedColumns = () =&gt; &lt;Table aria-label=&quot;Pokemon&quot;&gt;
+              <pre><code>const WithRightAlignedColumns = () =&gt; &lt;Table
+  onSelectionChange={fn()}
+  aria-label=&quot;Pokemon&quot;
+&gt;
   &lt;Table.Header&gt;
     &lt;Table.Column isRowHeader&gt;Name&lt;/Table.Column&gt;
     &lt;Table.Column align=&quot;right&quot;&gt;Type&lt;/Table.Column&gt;
@@ -24963,7 +25159,10 @@ import { fn } from 'storybook/test';</code></pre>
               </div>
               
               
-              <pre><code>const UpperCaseColumnHeaders = () =&gt; &lt;Table aria-label=&quot;Pokemon&quot;&gt;
+              <pre><code>const UpperCaseColumnHeaders = () =&gt; &lt;Table
+  onSelectionChange={fn()}
+  aria-label=&quot;Pokemon&quot;
+&gt;
   &lt;Table.Header&gt;
     &lt;Table.Column isRowHeader&gt;
       &lt;Text $transform=&quot;uppercase&quot;&gt;Name&lt;/Text&gt;
@@ -25033,7 +25232,11 @@ again.</div>
   });
 
   return (
-    &lt;Table aria-label=&quot;Reorderable Pokémon&quot; dragAndDropHooks={dragAndDropHooks}&gt;
+    &lt;Table
+      onSelectionChange={fn()}
+      aria-label=&quot;Reorderable Pokémon&quot;
+      dragAndDropHooks={dragAndDropHooks}
+    &gt;
       &lt;Table.Header&gt;
         &lt;Table.Column id=&quot;drag&quot; width={56} aria-label=&quot;Order&quot;&gt;
           {&quot;&quot;}
@@ -25047,7 +25250,11 @@ again.</div>
         {(row) =&gt; (
           &lt;Table.Row id={row.id}&gt;
             &lt;Table.Cell&gt;
-              &lt;IconButton slot=&quot;drag&quot; icon=&quot;drag_indicator&quot; aria-label={`Drag ${row.name}`} /&gt;
+              &lt;IconButton
+                slot=&quot;drag&quot;
+                icon=&quot;drag_indicator&quot;
+                aria-label={`Drag ${row.name}`}
+              /&gt;
             &lt;/Table.Cell&gt;
             &lt;Table.Cell&gt;{row.name}&lt;/Table.Cell&gt;
             &lt;Table.Cell&gt;{row.type}&lt;/Table.Cell&gt;
@@ -25439,12 +25646,24 @@ given an aria-label or aria-labelledby.</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Content/Table/index.tsx::Table</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 /**
@@ -26090,32 +26309,25 @@ style?: RenderStyle&lt;never&gt; | undefined</code></pre>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Fields/Atoms/TextArea/index.tsx::TextArea</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+            <pre><code>className?: RenderClassName&lt;never&gt;
 
 /**
- * Unique id for the component
- */
-id?: string
-
-/**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
 /**
  * Size of the component
  */
-size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;</code></pre>
+size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot;
+
+style?: RenderStyle&lt;never&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -26173,7 +26385,7 @@ size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&q
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextAreaInput</h2>
       <div class="badges">
-        <label for="c-91-elements-inputs-text-textareainput-props" class="badge ok as-toggle">55 prop types</label>
+        <label for="c-91-elements-inputs-text-textareainput-props" class="badge ok as-toggle">56 prop types</label>
         
         <label for="c-91-elements-inputs-text-textareainput-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -26202,7 +26414,7 @@ size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&q
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">55 prop types</span>
+              <span class="badge ok">56 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/TextAreaInput/index.tsx::TextAreaInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -26267,11 +26479,7 @@ autoCorrect?: string
  */
 autoFocus?: boolean
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * Visible width in average character widths (the `cols` attribute of the textarea)
@@ -26289,7 +26497,7 @@ defaultValue?: string
 enterKeyHint?: &quot;enter&quot; | &quot;done&quot; | &quot;go&quot; | &quot;next&quot; | &quot;previous&quot; | &quot;search&quot; | &quot;send&quot;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -26312,42 +26520,42 @@ id?: string
 inputMode?: &quot;none&quot; | &quot;text&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;email&quot; | &quot;numeric&quot; | &quot;decimal&quot; | &quot;search&quot;
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
 key?: Key | null | undefined
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -26357,7 +26565,7 @@ loadingLabel?: string
 maxLength?: number
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -26367,7 +26575,7 @@ message?: ReactNode
 minLength?: number
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -26477,6 +26685,8 @@ size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&q
  * An enumerated attribute that defines whether the element may be checked for spelling errors. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck).
  */
 spellCheck?: string
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).
@@ -26686,29 +26896,29 @@ id?: string
 inputMode?: &quot;none&quot; | &quot;text&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;email&quot; | &quot;numeric&quot; | &quot;decimal&quot; | &quot;search&quot;
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
@@ -26718,7 +26928,7 @@ isRequired?: boolean
 labelElementType?: ElementType | undefined = &#39;label&#39;
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -26733,7 +26943,7 @@ maxLength?: number
 minLength?: number
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -26930,7 +27140,7 @@ value?: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextInput</h2>
       <div class="badges">
-        <label for="c-93-elements-inputs-text-textinput-props" class="badge ok as-toggle">53 prop types</label>
+        <label for="c-93-elements-inputs-text-textinput-props" class="badge ok as-toggle">54 prop types</label>
         
         <label for="c-93-elements-inputs-text-textinput-stories" class="badge ok as-toggle">3 stories</label>
         
@@ -26961,7 +27171,7 @@ text and `NumberInput` for numbers.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">53 prop types</span>
+              <span class="badge ok">54 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/TextInput/index.tsx::TextInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -27026,11 +27236,7 @@ autoCorrect?: string
  */
 autoFocus?: boolean
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * The default value (uncontrolled).
@@ -27043,7 +27249,7 @@ defaultValue?: string
 enterKeyHint?: &quot;enter&quot; | &quot;done&quot; | &quot;go&quot; | &quot;next&quot; | &quot;previous&quot; | &quot;search&quot; | &quot;send&quot;
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -27066,42 +27272,42 @@ id?: string
 inputMode?: &quot;none&quot; | &quot;text&quot; | &quot;tel&quot; | &quot;url&quot; | &quot;email&quot; | &quot;numeric&quot; | &quot;decimal&quot; | &quot;search&quot;
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
 key?: Key | null | undefined
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -27111,7 +27317,7 @@ loadingLabel?: string
 maxLength?: number
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -27121,7 +27327,7 @@ message?: ReactNode
 minLength?: number
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -27221,6 +27427,8 @@ size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&q
  * An enumerated attribute that defines whether the element may be checked for spelling errors. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/spellcheck).
  */
 spellCheck?: string
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * The type of input to render. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdeftype).
@@ -27828,12 +28036,24 @@ developer tool. Try it in dark.</div>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Feedback/ThreeDotLoader/index.tsx::ThreeDotLoader</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>aria-describedby?: string
+            <pre><code>/**
+ * Identifies the element (or elements) that describes the object.
+ */
+aria-describedby?: string
 
+/**
+ * Identifies the element (or elements) that provide a detailed, extended description for the object.
+ */
 aria-details?: string
 
+/**
+ * Defines a string value that labels the current element.
+ */
 aria-label?: string
 
+/**
+ * Identifies the element (or elements) that labels the current element.
+ */
 aria-labelledby?: string
 
 className?: RenderClassName&lt;{ isLoading: boolean; }&gt;
@@ -27922,7 +28142,7 @@ style?: RenderStyle&lt;{ isLoading: boolean; }&gt; | undefined</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TimeInput</h2>
       <div class="badges">
-        <label for="c-96-elements-inputs-date-time-timeinput-props" class="badge ok as-toggle">33 prop types</label>
+        <label for="c-96-elements-inputs-date-time-timeinput-props" class="badge ok as-toggle">34 prop types</label>
         
         <label for="c-96-elements-inputs-date-time-timeinput-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -27952,7 +28172,7 @@ style?: RenderStyle&lt;{ isLoading: boolean; }&gt; | undefined</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">33 prop types</span>
+              <span class="badge ok">34 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/DateAndTimes/TimeInput/index.tsx::TimeInput</code></pre>
             <pre><code>Props:</code></pre>
@@ -27981,11 +28201,7 @@ aria-labelledby?: string
  */
 autoFocus?: boolean
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;FieldStatusProps&gt;
 
 /**
  * The default value (uncontrolled).
@@ -27993,7 +28209,7 @@ className?: Argument | Argument[]
 defaultValue?: TimeValue | null | undefined
 
 /**
- * Error message for the field
+ * Error message, shown when the field is invalid (`isInvalid`).
  */
 error?: ReactNode
 
@@ -28018,40 +28234,40 @@ hourCycle?: 12 | 24
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
 /**
- * Field cannot be modified. Should be made to not look like a editable field
+ * Whether the value can be selected but not changed.
  */
 isReadOnly?: boolean
 
 /**
- * Field must be interacted with. Should be indicated in the UI
+ * Whether a value is required before the form is submitted.
  */
 isRequired?: boolean
 
 /**
- * A visible label for the field. Labels are always Sentence case.
- * If you do not provide a label, you should provide an aria-label or aria-labelledby attribute.
+ * Label shown with the field. Labels are always Sentence case.
+ * Without a visible label, provide `aria-label` or `aria-labelledby`.
  */
 label?: ReactNode
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
@@ -28061,7 +28277,7 @@ loadingLabel?: string
 maxValue?: TimeValue | null | undefined
 
 /**
- * For additional information (ex. date format mm/dd/yy)
+ * Help text shown with the field, such as an expected date format (mm/dd/yy).
  */
 message?: ReactNode
 
@@ -28071,7 +28287,7 @@ message?: ReactNode
 minValue?: TimeValue | null | undefined
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -28121,6 +28337,8 @@ shouldForceLeadingZeros?: boolean
  * Size of the component
  */
 size?: &quot;small&quot; | &quot;medium&quot; | &quot;large&quot; | &quot;auto&quot; | &quot;full&quot; = &quot;medium&quot;
+
+style?: RenderStyle&lt;FieldStatusProps&gt; | undefined
 
 /**
  * The current value (controlled).
@@ -28230,7 +28448,7 @@ import { parseZonedDateTime } from '@internationalized/date';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ToggleSwitch</h2>
       <div class="badges">
-        <label for="c-97-elements-inputs-selection-toggleswitch-props" class="badge ok as-toggle">27 prop types</label>
+        <label for="c-97-elements-inputs-selection-toggleswitch-props" class="badge ok as-toggle">28 prop types</label>
         
         <label for="c-97-elements-inputs-selection-toggleswitch-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -28259,7 +28477,7 @@ import { parseZonedDateTime } from '@internationalized/date';</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">27 prop types</span>
+              <span class="badge ok">28 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Inputs/ToggleSwitch/index.tsx::ToggleSwitch</code></pre>
             <pre><code>Props:</code></pre>
@@ -28303,11 +28521,7 @@ children?: ReactNode
  */
 childrenPosition?: &quot;left&quot; | &quot;right&quot; = &quot;left&quot;
 
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
+className?: RenderClassName&lt;never&gt;
 
 /**
  * Whether the Switch should be selected (uncontrolled).
@@ -28328,19 +28542,19 @@ excludeFromTabOrder?: boolean
 id?: string
 
 /**
- * Field cannot be interacted with, should be de-emphasized in the UI
+ * Whether the field is disabled and can&#39;t be interacted with.
  */
 isDisabled?: boolean
 
 /**
- * Field has an error. Should be made to look like an error.
- * Controls whether the value of `error` is displayed
+ * Whether the current value is invalid. Shows the error state and the
+ * `error` message.
  */
 isInvalid?: boolean
 
 /**
- * When loading is true, the content will be replaced with a spinner.
- * When it is false, the content will be shown normally
+ * Whether the component shows its loading state: the content is
+ * replaced with a spinner.
  */
 isLoading?: boolean
 
@@ -28352,12 +28566,12 @@ isSelected?: boolean
 key?: Key | null | undefined
 
 /**
- * aria accessibility label to inform screen-readers that it is loading
+ * Label announced to screen readers while loading.
  */
 loadingLabel?: string
 
 /**
- * Name of the Field
+ * Name of the field, submitted with form data.
  */
 name?: string
 
@@ -28397,6 +28611,8 @@ onKeyUp?: (e: KeyboardEvent) =&gt; void
  * (or call the ref with `null` if you passed a callback ref).
  */
 ref?: Ref&lt;HTMLInputElement&gt; | undefined
+
+style?: RenderStyle&lt;never&gt; | undefined
 
 /**
  * The value of the input element, used when submitting an HTML form. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefvalue).
@@ -28852,7 +29068,7 @@ a delay. Keyboard focus always opens a tooltip immediately.</div>
       <div class="row">
         <span class="ex-name">ToolTipTrigger</span>
         <span class="badge ok">
-          9 prop types
+          8 prop types
         </span>
       </div>
       <div class="hint">./packages/atomic-elements/src/components/Overlays/ToolTip/index.tsx</div>
@@ -28865,12 +29081,6 @@ a delay. Keyboard focus always opens a tooltip immediately.</div>
       
           <pre><code>Component: packages/atomic-elements/src/components/Overlays/ToolTip/index.tsx::ToolTipTrigger (react-component-meta)</code></pre>
           <pre><code>children: [ReactElement&lt;any, string | JSXElementConstructor&lt;any&gt;&gt;, ReactElement&lt;ToolTipProps, string | JSXElementConstructor&lt;any&gt;&gt;]
-
-/**
- * Add classes to the root element of the component.
- * Refer to this for possible values: https://github.com/JedWatson/classnames#readme
- */
-className?: Argument | Argument[]
 
 /**
  * The delay time for the tooltip to close. [See guidelines](https://spectrum.adobe.com/page/tooltip/#Warmup-and-cooldown).
@@ -30327,7 +30537,7 @@ export const OnACard = meta.story({
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Overview</span>
+                <span class="ex-name">Docs</span>
                 <span class="badge ok">doc ok</span>
               </div>
               <div class="hint">./packages/atomic-elements/src/docs/StyleProps.mdx</div>
@@ -31179,22 +31389,22 @@ import { JsonForms } from '@jsonforms/react';</code></pre>
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Welcome</h2>
       <div class="badges">
         
-        <label for="doc-0-welcome-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-0-welcome-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./.storybook/Welcome.mdx">welcome--overview · ./.storybook/Welcome.mdx</div>
+    <div class="meta" title="./.storybook/Welcome.mdx">welcome--docs · ./.storybook/Welcome.mdx</div>
     <div># Atomic Libs Storybook Live, interactive examples for Atomic Jolt&#39;s React packages. Every...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-0-welcome-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-0-welcome-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -31244,22 +31454,22 @@ each package, starting with Atomic Elements&#39;
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-1-elements-introduction-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-1-elements-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/Introduction.mdx">elements-introduction--overview · ./packages/atomic-elements/src/Introduction.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/Introduction.mdx">elements-introduction--docs · ./packages/atomic-elements/src/Introduction.mdx</div>
     <div># Atomic Elements `@atomicjolt/atomic-elements` is Atomic Jolt&#39;s React component library, ...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-1-elements-introduction-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-1-elements-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -31334,22 +31544,22 @@ Migrating between versions is on the
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Installation</h2>
       <div class="badges">
         
-        <label for="doc-2-elements-installation-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-2-elements-installation-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Installation.mdx">elements-installation--overview · ./packages/atomic-elements/src/docs/Installation.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Installation.mdx">elements-installation--docs · ./packages/atomic-elements/src/docs/Installation.mdx</div>
     <div># Installation This page takes you from an empty React app to a rendered component. ## 1. ...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-2-elements-installation-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-2-elements-installation-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -31556,22 +31766,22 @@ to list the Storybook documentation to check it works.
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Foundations/Design Tokens</h2>
       <div class="badges">
         
-        <label for="doc-3-elements-foundations-design-tokens-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-3-elements-foundations-design-tokens-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/DesignTokens.mdx">elements-foundations-design-tokens--overview · ./packages/atomic-elements/src/docs/DesignTokens.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/DesignTokens.mdx">elements-foundations-design-tokens--docs · ./packages/atomic-elements/src/docs/DesignTokens.mdx</div>
     <div># Design Tokens Every color, font, size and spacing value in Atomic Elements is a **token*...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-3-elements-foundations-design-tokens-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-3-elements-foundations-design-tokens-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -32283,22 +32493,22 @@ Grouped by component. Open a group to see its tokens.
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Foundations/Icons/Icon Gallery</h2>
       <div class="badges">
         
-        <label for="doc-4-elements-foundations-icons-icon-gallery-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-4-elements-foundations-icons-icon-gallery-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Icons/IconGallery.mdx">elements-foundations-icons-icon-gallery--overview · ./packages/atomic-elements/src/docs/Icons/IconGallery.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Icons/IconGallery.mdx">elements-foundations-icons-icon-gallery--docs · ./packages/atomic-elements/src/docs/Icons/IconGallery.mdx</div>
     <div># Icon Gallery Every icon name the library&#39;s types accept. Search by name, then click an i...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-4-elements-foundations-icons-icon-gallery-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-4-elements-foundations-icons-icon-gallery-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -32335,22 +32545,22 @@ For every name as plain text (to search or copy in bulk), see
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Foundations/Icons/Icon Names</h2>
       <div class="badges">
         
-        <label for="doc-5-elements-foundations-icons-icon-names-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-5-elements-foundations-icons-icon-names-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Icons/IconNames.mdx">elements-foundations-icons-icon-names--overview · ./packages/atomic-elements/src/docs/Icons/IconNames.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Icons/IconNames.mdx">elements-foundations-icons-icon-names--docs · ./packages/atomic-elements/src/docs/Icons/IconNames.mdx</div>
     <div># Icon Names Every icon name the library&#39;s types accept, as plain text. To browse them vis...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-5-elements-foundations-icons-icon-names-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-5-elements-foundations-icons-icon-names-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33318,22 +33528,22 @@ zoom_in zoom_in_map zoom_out zoom_out_map
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Theming/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-6-elements-theming-introduction-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-6-elements-theming-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/Introduction.mdx">elements-theming-introduction--overview · ./packages/atomic-elements/src/docs/Theming/Introduction.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/Introduction.mdx">elements-theming-introduction--docs · ./packages/atomic-elements/src/docs/Theming/Introduction.mdx</div>
     <div># Theming Every color, font, size and spacing value in Atomic Elements is a **token**: a n...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-6-elements-theming-introduction-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-6-elements-theming-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33636,22 +33846,22 @@ heights behind components&#39; `size` prop.
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Theming/Color Schemes</h2>
       <div class="badges">
         
-        <label for="doc-7-elements-theming-color-schemes-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-7-elements-theming-color-schemes-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/ColorSchemes.mdx">elements-theming-color-schemes--overview · ./packages/atomic-elements/src/docs/Theming/ColorSchemes.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/ColorSchemes.mdx">elements-theming-color-schemes--docs · ./packages/atomic-elements/src/docs/Theming/ColorSchemes.mdx</div>
     <div># Color Schemes Atomic Elements ships two color schemes, `light` and `dark`. A color schem...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-7-elements-theming-color-schemes-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-7-elements-theming-color-schemes-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -33855,22 +34065,22 @@ behind white text, such as primary buttons and selected items.
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Theming/Variants</h2>
       <div class="badges">
         
-        <label for="doc-8-elements-theming-variants-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-8-elements-theming-variants-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/Variants.mdx">elements-theming-variants--overview · ./packages/atomic-elements/src/docs/Theming/Variants.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/Variants.mdx">elements-theming-variants--docs · ./packages/atomic-elements/src/docs/Theming/Variants.mdx</div>
     <div># Variants Many components take a `variant` prop that picks a preset style or layout. Ther...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-8-elements-theming-variants-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-8-elements-theming-variants-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34039,22 +34249,22 @@ For a layout that no variant provides, build the field yourself with the
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Theming/CSS Layers</h2>
       <div class="badges">
         
-        <label for="doc-9-elements-theming-css-layers-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-9-elements-theming-css-layers-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/CSSLayers.mdx">elements-theming-css-layers--overview · ./packages/atomic-elements/src/docs/Theming/CSSLayers.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Theming/CSSLayers.mdx">elements-theming-css-layers--docs · ./packages/atomic-elements/src/docs/Theming/CSSLayers.mdx</div>
     <div># CSS Layers Atomic Elements puts all of its styles, including the theme&#39;s CSS variables, ...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-9-elements-theming-css-layers-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-9-elements-theming-css-layers-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34186,22 +34396,22 @@ overriding a link-styled `Button`. See [Migrating](https://atomicjolt.github.io/
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Guides/Choosing Components</h2>
       <div class="badges">
         
-        <label for="doc-10-elements-guides-choosing-components-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-10-elements-guides-choosing-components-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/ChoosingComponents.mdx">elements-guides-choosing-components--overview · ./packages/atomic-elements/src/docs/Guides/ChoosingComponents.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/ChoosingComponents.mdx">elements-guides-choosing-components--docs · ./packages/atomic-elements/src/docs/Guides/ChoosingComponents.mdx</div>
     <div># Choosing components Several components do similar jobs. This page says which one fits wh...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-10-elements-guides-choosing-components-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-10-elements-guides-choosing-components-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34388,22 +34598,22 @@ compose your own layout, for example with a clear button.
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Guides/Fields</h2>
       <div class="badges">
         
-        <label for="doc-11-elements-guides-fields-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-11-elements-guides-fields-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Fields.mdx">elements-guides-fields--overview · ./packages/atomic-elements/src/docs/Guides/Fields.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Fields.mdx">elements-guides-fields--docs · ./packages/atomic-elements/src/docs/Guides/Fields.mdx</div>
     <div># Fields Atomic Elements gives you two ways to build a form input. Both handle labelling, ...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-11-elements-guides-fields-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-11-elements-guides-fields-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -34793,22 +35003,22 @@ and `onChange`, compute `isInvalid`, and pass the message as `error`.
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Guides/Collections</h2>
       <div class="badges">
         
-        <label for="doc-12-elements-guides-collections-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-12-elements-guides-collections-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Collections.mdx">elements-guides-collections--overview · ./packages/atomic-elements/src/docs/Guides/Collections.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Collections.mdx">elements-guides-collections--docs · ./packages/atomic-elements/src/docs/Guides/Collections.mdx</div>
     <div># Collections Many components display a list of items: `CustomSelect`, `MultiSelect`, `Com...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-12-elements-guides-collections-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-12-elements-guides-collections-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35083,22 +35293,22 @@ plain-text version. It&#39;s used for type-ahead and read by screen readers:
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Guides/Links and Routing</h2>
       <div class="badges">
         
-        <label for="doc-13-elements-guides-links-and-routing-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-13-elements-guides-links-and-routing-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Routing.mdx">elements-guides-links-and-routing--overview · ./packages/atomic-elements/src/docs/Guides/Routing.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Routing.mdx">elements-guides-links-and-routing--docs · ./packages/atomic-elements/src/docs/Guides/Routing.mdx</div>
     <div># Links and routing Several components render as a link when you give them an `href`. They...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-13-elements-guides-links-and-routing-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-13-elements-guides-links-and-routing-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35206,22 +35416,22 @@ routers and for typing router options.
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Guides/Accessibility</h2>
       <div class="badges">
         
-        <label for="doc-14-elements-guides-accessibility-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-14-elements-guides-accessibility-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Accessibility.mdx">elements-guides-accessibility--overview · ./packages/atomic-elements/src/docs/Guides/Accessibility.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Accessibility.mdx">elements-guides-accessibility--docs · ./packages/atomic-elements/src/docs/Guides/Accessibility.mdx</div>
     <div># Accessibility Atomic Elements components are built on [React Aria](https://react-spectru...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-14-elements-guides-accessibility-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-14-elements-guides-accessibility-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35385,22 +35595,22 @@ import { LiveMessage } from &quot;@atomicjolt/atomic-elements&quot;;
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Elements/Guides/Localization</h2>
       <div class="badges">
         
-        <label for="doc-15-elements-guides-localization-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-15-elements-guides-localization-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Localization.mdx">elements-guides-localization--overview · ./packages/atomic-elements/src/docs/Guides/Localization.mdx</div>
+    <div class="meta" title="./packages/atomic-elements/src/docs/Guides/Localization.mdx">elements-guides-localization--docs · ./packages/atomic-elements/src/docs/Guides/Localization.mdx</div>
     <div># Localization Atomic Elements formats dates, times and numbers for the user&#39;s locale, and...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-15-elements-guides-localization-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-15-elements-guides-localization-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35563,22 +35773,22 @@ i18n library where it matters:
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> JSON Forms/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-16-json-forms-introduction-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-16-json-forms-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/jsonforms/src/stories/Introduction.mdx">json-forms-introduction--overview · ./packages/jsonforms/src/stories/Introduction.mdx</div>
+    <div class="meta" title="./packages/jsonforms/src/stories/Introduction.mdx">json-forms-introduction--docs · ./packages/jsonforms/src/stories/Introduction.mdx</div>
     <div># JSON Forms `@atomicjolt/jsonforms` renders [JSON Forms](https://jsonforms.io) with atomi...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-16-json-forms-introduction-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-16-json-forms-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -35642,22 +35852,22 @@ Setup, `useAtomicForm`, validation, every UI schema option, and custom renderers
 <article
   class="card is-doc no-doc-error"
   role="listitem"
-  aria-label="Overview">
+  aria-label="Docs">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Forms/Introduction</h2>
       <div class="badges">
         
-        <label for="doc-17-forms-introduction-overview-content" class="badge ok as-toggle">view content</label>
+        <label for="doc-17-forms-introduction-docs-content" class="badge ok as-toggle">view content</label>
       </div>
     </div>
-    <div class="meta" title="./packages/forms/lib/stories/Introduction.mdx">forms-introduction--overview · ./packages/forms/lib/stories/Introduction.mdx</div>
+    <div class="meta" title="./packages/forms/lib/stories/Introduction.mdx">forms-introduction--docs · ./packages/forms/lib/stories/Introduction.mdx</div>
     <div># Forms `@atomicjolt/forms` connects atomic-elements inputs to [react-hook-form](https://r...</div>
   </div>
 
   <!-- Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="doc-17-forms-introduction-overview-content" class="tg tg-content" type="checkbox" hidden />
+  <input id="doc-17-forms-introduction-docs-content" class="tg tg-content" type="checkbox" hidden />
 
   <div class="panels">
     

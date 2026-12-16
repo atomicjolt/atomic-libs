@@ -11,13 +11,13 @@
         "exportName": "Message",
         "filePath": "packages/atomic-elements/src/components/Fields/Atoms/Message/index.tsx",
         "props": {
-          "as": {
-            "name": "as",
+          "children": {
+            "name": "children",
             "required": false,
             "type": {
-              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+              "name": "ReactNode"
             },
-            "description": "Element or component to render as. Renders a `<p>` when unset.",
+            "description": "",
             "defaultValue": null,
             "parent": {
               "name": "MessageProps",
@@ -27,44 +27,6 @@
               {
                 "name": "MessageProps",
                 "fileName": "packages/atomic-elements/src/components/Fields/Atoms/Message/Message.component.tsx"
-              }
-            ]
-          },
-          "id": {
-            "name": "id",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Unique id for the component",
-            "defaultValue": null,
-            "parent": {
-              "name": "DomProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "DomProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
-          "className": {
-            "name": "className",
-            "required": false,
-            "type": {
-              "name": "Argument | Argument[]"
-            },
-            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-            "defaultValue": null,
-            "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
               }
             ]
           },
@@ -97,59 +59,90 @@
               "value": "\"auto\""
             },
             "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
+              "name": "MessageProps",
+              "fileName": "packages/atomic-elements/src/components/Fields/Atoms/Message/Message.component.tsx"
             },
             "declarations": [
               {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
+                "name": "MessageProps",
+                "fileName": "packages/atomic-elements/src/components/Fields/Atoms/Message/Message.component.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "description": "Element or component to render as. Renders a `<p>` when unset.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MessageProps",
+              "fileName": "packages/atomic-elements/src/components/Fields/Atoms/Message/Message.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageProps",
+                "fileName": "packages/atomic-elements/src/components/Fields/Atoms/Message/Message.component.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
               }
             ]
           }
         }
       },
       "argTypes": {
-        "as": {
-          "name": "as",
-          "description": "Element or component to render as. Renders a `<p>` when unset.",
+        "children": {
+          "name": "children",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+            "value": "ReactNode"
           },
           "table": {
             "type": {
-              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+              "summary": "ReactNode"
             }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "Unique id for the component",
-          "type": {
-            "required": false,
-            "name": "string"
           },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Argument | Argument[]"
-          },
-          "table": {
-            "type": {
-              "summary": "Argument | Argument[]"
-            }
-          }
+          "control": false
         },
         "size": {
           "name": "size",
@@ -173,6 +166,54 @@
             "defaultValue": {
               "summary": "\"auto\""
             }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Element or component to render as. Renders a `<p>` when unset.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            }
+          },
+          "control": false
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

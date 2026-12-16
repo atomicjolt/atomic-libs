@@ -83,25 +83,6 @@
               }
             ]
           },
-          "className": {
-            "name": "className",
-            "required": false,
-            "type": {
-              "name": "Argument | Argument[]"
-            },
-            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-            "defaultValue": null,
-            "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
           "id": {
             "name": "id",
             "required": false,
@@ -121,13 +102,51 @@
               }
             ]
           },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<never>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<never> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
           "aria-label": {
             "name": "aria-label",
             "required": false,
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Defines a string value that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -146,7 +165,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -165,7 +184,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that describes the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -184,7 +203,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -253,21 +272,8 @@
             "defaultValue": {
               "summary": "\"div\""
             }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Argument | Argument[]"
           },
-          "table": {
-            "type": {
-              "summary": "Argument | Argument[]"
-            }
-          }
+          "control": false
         },
         "id": {
           "name": "id",
@@ -279,12 +285,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-label": {
           "name": "aria-label",
-          "description": "",
+          "description": "Defines a string value that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -292,12 +299,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-labelledby": {
           "name": "aria-labelledby",
-          "description": "",
+          "description": "Identifies the element (or elements) that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -305,12 +313,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-describedby": {
           "name": "aria-describedby",
-          "description": "",
+          "description": "Identifies the element (or elements) that describes the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -318,12 +327,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-details": {
           "name": "aria-details",
-          "description": "",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -331,7 +341,41 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

@@ -246,7 +246,7 @@
             "name": "className",
             "required": false,
             "type": {
-              "name": "RenderClassName<never>"
+              "name": "RenderClassName<FieldStatusProps>"
             },
             "description": "",
             "defaultValue": null,
@@ -265,7 +265,7 @@
             "name": "style",
             "required": false,
             "type": {
-              "name": "RenderStyle<never> | undefined"
+              "name": "RenderStyle<FieldStatusProps> | undefined"
             },
             "description": "",
             "defaultValue": null,
@@ -305,7 +305,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Defines a string value that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -324,7 +324,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -343,7 +343,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that describes the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -362,7 +362,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -381,7 +381,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "description": "Whether the field is disabled and can't be interacted with.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -400,7 +400,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field must be interacted with. Should be indicated in the UI",
+            "description": "Whether a value is required before the form is submitted.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -419,7 +419,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -475,7 +475,7 @@
       "argTypes": {
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": true,
             "name": "other",
@@ -485,39 +485,8 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
-        },
-        "onRemove": {
-          "name": "onRemove",
-          "description": "Handler called when a user deletes a chip",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(removed: Set<Key>) => void"
           },
-          "table": {
-            "type": {
-              "summary": "(removed: Set<Key>) => void"
-            }
-          }
-        },
-        "selectionBehavior": {
-          "name": "selectionBehavior",
-          "description": "How multiple selection should behave in the collection.",
-          "type": {
-            "required": false,
-            "raw": "\"toggle\" | \"replace\"",
-            "name": "enum",
-            "value": [
-              "toggle",
-              "replace"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"toggle\" | \"replace\""
-            }
-          }
+          "control": false
         },
         "size": {
           "name": "size",
@@ -543,6 +512,67 @@
             }
           }
         },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the field is disabled and can't be interacted with.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Whether a value is required before the form is submitted.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "selectionBehavior": {
+          "name": "selectionBehavior",
+          "description": "How multiple selection should behave in the collection.",
+          "type": {
+            "required": false,
+            "raw": "\"toggle\" | \"replace\"",
+            "name": "enum",
+            "value": [
+              "toggle",
+              "replace"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"toggle\" | \"replace\""
+            },
+            "category": "Selection"
+          }
+        },
         "selectionMode": {
           "name": "selectionMode",
           "description": "The type of selection that is allowed in the collection.",
@@ -559,7 +589,8 @@
           "table": {
             "type": {
               "summary": "\"none\" | \"single\" | \"multiple\""
-            }
+            },
+            "category": "Selection"
           }
         },
         "disallowEmptySelection": {
@@ -572,7 +603,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "Selection"
           }
         },
         "selectedKeys": {
@@ -586,7 +618,8 @@
           "table": {
             "type": {
               "summary": "\"all\" | Iterable<Key> | undefined"
-            }
+            },
+            "category": "Selection"
           }
         },
         "defaultSelectedKeys": {
@@ -600,7 +633,8 @@
           "table": {
             "type": {
               "summary": "\"all\" | Iterable<Key> | undefined"
-            }
+            },
+            "category": "Selection"
           }
         },
         "onSelectionChange": {
@@ -614,8 +648,10 @@
           "table": {
             "type": {
               "summary": "(keys: Selection) => void"
-            }
-          }
+            },
+            "category": "Selection"
+          },
+          "control": false
         },
         "disabledKeys": {
           "name": "disabledKeys",
@@ -628,36 +664,25 @@
           "table": {
             "type": {
               "summary": "Iterable<Key>"
-            }
+            },
+            "category": "Selection"
           }
         },
-        "className": {
-          "name": "className",
-          "description": "",
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Handler called when a user deletes a chip",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "RenderClassName<never>"
+            "name": "function",
+            "value": "(removed: Set<Key>) => void"
           },
           "table": {
             "type": {
-              "summary": "RenderClassName<never>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<never> | undefined"
+              "summary": "(removed: Set<Key>) => void"
+            },
+            "category": "Events"
           },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<never> | undefined"
-            }
-          }
+          "control": false
         },
         "id": {
           "name": "id",
@@ -669,12 +694,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-label": {
           "name": "aria-label",
-          "description": "",
+          "description": "Defines a string value that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -682,12 +708,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-labelledby": {
           "name": "aria-labelledby",
-          "description": "",
+          "description": "Identifies the element (or elements) that labels the current element.",
           "type": {
             "required": false,
             "name": "string"
@@ -695,12 +722,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-describedby": {
           "name": "aria-describedby",
-          "description": "",
+          "description": "Identifies the element (or elements) that describes the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -708,12 +736,13 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
         "aria-details": {
           "name": "aria-details",
-          "description": "",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
           "type": {
             "required": false,
             "name": "string"
@@ -721,46 +750,41 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
-            "name": "boolean"
+            "name": "other",
+            "value": "RenderClassName<FieldStatusProps>"
           },
           "table": {
             "type": {
-              "summary": "boolean"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
-        "isRequired": {
-          "name": "isRequired",
-          "description": "Field must be interacted with. Should be indicated in the UI",
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
-            "name": "boolean"
+            "name": "other",
+            "value": "RenderStyle<FieldStatusProps> | undefined"
           },
           "table": {
             "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isInvalid": {
-          "name": "isInvalid",
-          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
+              "summary": "RenderStyle<FieldStatusProps> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

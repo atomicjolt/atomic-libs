@@ -610,115 +610,8 @@
           "table": {
             "type": {
               "summary": "RefObject<HTMLElement | null>"
-            }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "Id applied to the popover element",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "arrowSize": {
-          "name": "arrowSize",
-          "description": "Cross size of the overlay arrow in pixels.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
             },
-            "defaultValue": {
-              "summary": "0"
-            }
-          }
-        },
-        "boundaryElement": {
-          "name": "boundaryElement",
-          "description": "Element that that serves as the positioning boundary.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Element"
-          },
-          "table": {
-            "type": {
-              "summary": "Element"
-            },
-            "defaultValue": {
-              "summary": "document.body"
-            }
-          }
-        },
-        "scrollRef": {
-          "name": "scrollRef",
-          "description": "A ref for the scrollable region within the overlay.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RefObject<Element | null>"
-          },
-          "table": {
-            "type": {
-              "summary": "RefObject<Element | null>"
-            },
-            "defaultValue": {
-              "summary": "overlayRef"
-            }
-          }
-        },
-        "shouldUpdatePosition": {
-          "name": "shouldUpdatePosition",
-          "description": "Whether the overlay should update its position automatically.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "true"
-            }
-          }
-        },
-        "maxHeight": {
-          "name": "maxHeight",
-          "description": "The maxHeight specified for the overlay element.\nBy default, it will take all space up to the current viewport height.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            }
-          }
-        },
-        "arrowBoundaryOffset": {
-          "name": "arrowBoundaryOffset",
-          "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "0"
-            }
+            "disable": true
           }
         },
         "placement": {
@@ -762,70 +655,6 @@
             }
           }
         },
-        "containerPadding": {
-          "name": "containerPadding",
-          "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "12"
-            }
-          }
-        },
-        "offset": {
-          "name": "offset",
-          "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "0"
-            }
-          }
-        },
-        "crossOffset": {
-          "name": "crossOffset",
-          "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "0"
-            }
-          }
-        },
-        "shouldFlip": {
-          "name": "shouldFlip",
-          "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "true"
-            }
-          }
-        },
         "groupRef": {
           "name": "groupRef",
           "description": "An optional ref for a group of popovers, e.g. submenus.\nWhen provided, this element is used to detect outside interactions\nand hiding elements from assistive technologies instead of the popoverRef.",
@@ -837,7 +666,8 @@
           "table": {
             "type": {
               "summary": "RefObject<Element | null>"
-            }
+            },
+            "disable": true
           }
         },
         "isNonModal": {
@@ -850,36 +680,6 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
-          }
-        },
-        "isKeyboardDismissDisabled": {
-          "name": "isKeyboardDismissDisabled",
-          "description": "Whether pressing the escape key to close the popover should be disabled.\n\nMost popovers should not use this option. When set to true, an alternative\nway to close the popover with a keyboard must be provided.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "false"
-            }
-          }
-        },
-        "shouldCloseOnInteractOutside": {
-          "name": "shouldCloseOnInteractOutside",
-          "description": "When user interacts with the argument element outside of the popover ref,\nreturn true if onClose should be called. This gives you a chance to filter\nout interaction with elements that should not dismiss the popover.\nBy default, onClose will always be called on interaction outside the popover ref.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(element: Element) => boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "(element: Element) => boolean"
             }
           }
         },
@@ -909,23 +709,9 @@
             }
           }
         },
-        "onOpenChange": {
-          "name": "onOpenChange",
-          "description": "Handler that is called when the overlay's open state changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(isOpen: boolean) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(isOpen: boolean) => void"
-            }
-          }
-        },
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -935,35 +721,8 @@
             "type": {
               "summary": "RenderChildren<PopoverRenderProps>"
             }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<PopoverRenderProps>"
           },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<PopoverRenderProps>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<PopoverRenderProps> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<PopoverRenderProps> | undefined"
-            }
-          }
+          "control": false
         },
         "variant": {
           "name": "variant",
@@ -978,6 +737,272 @@
               "summary": "SuggestStrings<\"menu\" | \"listbox\" | \"popup\" | \"datepicker\"> | undefined"
             }
           }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Handler that is called when the overlay's open state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "id": {
+          "name": "id",
+          "description": "Id applied to the popover element",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "arrowSize": {
+          "name": "arrowSize",
+          "description": "Cross size of the overlay arrow in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "Positioning"
+          }
+        },
+        "boundaryElement": {
+          "name": "boundaryElement",
+          "description": "Element that that serves as the positioning boundary.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Element"
+          },
+          "table": {
+            "type": {
+              "summary": "Element"
+            },
+            "defaultValue": {
+              "summary": "document.body"
+            },
+            "category": "Positioning"
+          }
+        },
+        "scrollRef": {
+          "name": "scrollRef",
+          "description": "A ref for the scrollable region within the overlay.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<Element | null>"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<Element | null>"
+            },
+            "defaultValue": {
+              "summary": "overlayRef"
+            },
+            "disable": true,
+            "category": "Positioning"
+          }
+        },
+        "shouldUpdatePosition": {
+          "name": "shouldUpdatePosition",
+          "description": "Whether the overlay should update its position automatically.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "Positioning"
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "The maxHeight specified for the overlay element.\nBy default, it will take all space up to the current viewport height.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "category": "Positioning"
+          }
+        },
+        "arrowBoundaryOffset": {
+          "name": "arrowBoundaryOffset",
+          "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "Positioning"
+          }
+        },
+        "containerPadding": {
+          "name": "containerPadding",
+          "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "12"
+            },
+            "category": "Positioning"
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "Positioning"
+          }
+        },
+        "crossOffset": {
+          "name": "crossOffset",
+          "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "Positioning"
+          }
+        },
+        "shouldFlip": {
+          "name": "shouldFlip",
+          "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "Positioning"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<PopoverRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<PopoverRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<PopoverRenderProps> | undefined"
+            },
+            "category": "Render Props"
+          }
+        },
+        "isKeyboardDismissDisabled": {
+          "name": "isKeyboardDismissDisabled",
+          "description": "Whether pressing the escape key to close the popover should be disabled.\n\nMost popovers should not use this option. When set to true, an alternative\nway to close the popover with a keyboard must be provided.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            },
+            "category": "Advanced"
+          }
+        },
+        "shouldCloseOnInteractOutside": {
+          "name": "shouldCloseOnInteractOutside",
+          "description": "When user interacts with the argument element outside of the popover ref,\nreturn true if onClose should be called. This gives you a chance to filter\nout interaction with elements that should not dismiss the popover.\nBy default, onClose will always be called on interaction outside the popover ref.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(element: Element) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(element: Element) => boolean"
+            },
+            "category": "Advanced"
+          },
+          "control": false
         }
       }
     }

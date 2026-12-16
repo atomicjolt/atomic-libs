@@ -113,7 +113,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "description": "Whether the field is disabled and can't be interacted with.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -132,7 +132,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field cannot be modified. Should be made to not look like a editable field",
+            "description": "Whether the value can be selected but not changed.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -151,7 +151,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field must be interacted with. Should be indicated in the UI",
+            "description": "Whether a value is required before the form is submitted.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -170,7 +170,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -305,7 +305,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Name of the Field",
+            "description": "Name of the field, submitted with form data.",
             "defaultValue": null,
             "parent": {
               "name": "FieldDomProps",
@@ -1000,7 +1000,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -1019,7 +1019,7 @@
             "type": {
               "name": "string"
             },
-            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "description": "Label announced to screen readers while loading.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -1061,7 +1061,7 @@
         },
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -1071,173 +1071,12 @@
             "type": {
               "summary": "RenderChildren<FieldRenderProps>"
             }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<FieldRenderProps>"
           },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<FieldRenderProps>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<FieldRenderProps> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<FieldRenderProps> | undefined"
-            }
-          }
-        },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isReadOnly": {
-          "name": "isReadOnly",
-          "description": "Field cannot be modified. Should be made to not look like a editable field",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isRequired": {
-          "name": "isRequired",
-          "description": "Field must be interacted with. Should be indicated in the UI",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isInvalid": {
-          "name": "isInvalid",
-          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "Unique id for the component",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "Defines a string value that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-labelledby": {
-          "name": "aria-labelledby",
-          "description": "Identifies the element (or elements) that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-describedby": {
-          "name": "aria-describedby",
-          "description": "Identifies the element (or elements) that describes the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-details": {
-          "name": "aria-details",
-          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "labelElementType": {
-          "name": "labelElementType",
-          "description": "The HTML element used to render the label, e.g. 'label', or 'span'.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ElementType | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "ElementType | undefined"
-            },
-            "defaultValue": {
-              "summary": "'label'"
-            }
-          }
+          "control": false
         },
         "name": {
           "name": "name",
-          "description": "Name of the Field",
+          "description": "Name of the field, submitted with form data.",
           "type": {
             "required": false,
             "name": "string"
@@ -1274,20 +1113,6 @@
             }
           }
         },
-        "onChange": {
-          "name": "onChange",
-          "description": "Handler that is called when the value changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(value: string) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(value: string) => void"
-            }
-          }
-        },
         "autoFocus": {
           "name": "autoFocus",
           "description": "Whether the element should receive focus on render.",
@@ -1298,102 +1123,6 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
-          }
-        },
-        "aria-activedescendant": {
-          "name": "aria-activedescendant",
-          "description": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-autocomplete": {
-          "name": "aria-autocomplete",
-          "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made.",
-          "type": {
-            "required": false,
-            "raw": "\"none\" | \"inline\" | \"list\" | \"both\"",
-            "name": "enum",
-            "value": [
-              "none",
-              "inline",
-              "list",
-              "both"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"none\" | \"inline\" | \"list\" | \"both\""
-            }
-          }
-        },
-        "aria-haspopup": {
-          "name": "aria-haspopup",
-          "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
-            }
-          }
-        },
-        "aria-controls": {
-          "name": "aria-controls",
-          "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "enterKeyHint": {
-          "name": "enterKeyHint",
-          "description": "An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint].",
-          "type": {
-            "required": false,
-            "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
-            "name": "enum",
-            "value": [
-              "enter",
-              "done",
-              "go",
-              "next",
-              "previous",
-              "search",
-              "send"
-            ]
-          },
-          "table": {
-            "type": {
-              "summary": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\""
-            }
-          }
-        },
-        "autoComplete": {
-          "name": "autoComplete",
-          "description": "Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete).",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
             }
           }
         },
@@ -1440,6 +1169,582 @@
             }
           }
         },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Whether the field is disabled and can't be interacted with.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isReadOnly": {
+          "name": "isReadOnly",
+          "description": "Whether the value can be selected but not changed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isRequired": {
+          "name": "isRequired",
+          "description": "Whether a value is required before the form is submitted.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "State"
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Handler that is called when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "Handler that is called when the user copies text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncopy).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ClipboardEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ClipboardEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onCut": {
+          "name": "onCut",
+          "description": "Handler that is called when the user cuts text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncut).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ClipboardEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ClipboardEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPaste": {
+          "name": "onPaste",
+          "description": "Handler that is called when the user pastes text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/onpaste).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ClipboardEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ClipboardEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onCompositionStart": {
+          "name": "onCompositionStart",
+          "description": "Handler that is called when a text composition system starts a new text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CompositionEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "CompositionEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onCompositionEnd": {
+          "name": "onCompositionEnd",
+          "description": "Handler that is called when a text composition system completes or cancels the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CompositionEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "CompositionEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onCompositionUpdate": {
+          "name": "onCompositionUpdate",
+          "description": "Handler that is called when a new character is received in the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CompositionEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "CompositionEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Handler that is called when text in the input is selected. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/select_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onBeforeInput": {
+          "name": "onBeforeInput",
+          "description": "Handler that is called when the input value is about to be modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onInput": {
+          "name": "onInput",
+          "description": "Handler that is called when the input value is modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "FormEventHandler<HTMLInputElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "FormEventHandler<HTMLInputElement>"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onFocus": {
+          "name": "onFocus",
+          "description": "Handler that is called when the element receives focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onBlur": {
+          "name": "onBlur",
+          "description": "Handler that is called when the element loses focus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onFocusChange": {
+          "name": "onFocusChange",
+          "description": "Handler that is called when the element's focus status changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isFocused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isFocused: boolean) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onKeyDown": {
+          "name": "onKeyDown",
+          "description": "Handler that is called when a key is pressed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onKeyUp": {
+          "name": "onKeyUp",
+          "description": "Handler that is called when a key is released.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: KeyboardEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-activedescendant": {
+          "name": "aria-activedescendant",
+          "description": "Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-autocomplete": {
+          "name": "aria-autocomplete",
+          "description": "Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be\npresented if they are made.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"inline\" | \"list\" | \"both\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "inline",
+              "list",
+              "both"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"inline\" | \"list\" | \"both\""
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-haspopup": {
+          "name": "aria-haspopup",
+          "description": "Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"grid\" | \"menu\" | \"true\" | \"false\" | \"dialog\" | \"listbox\" | \"tree\" | undefined"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-controls": {
+          "name": "aria-controls",
+          "description": "Identifies the element (or elements) whose contents or presence are controlled by the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-errormessage": {
+          "name": "aria-errormessage",
+          "description": "Identifies the element that provides an error message for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "excludeFromTabOrder": {
+          "name": "excludeFromTabOrder",
+          "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<FieldRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<FieldRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<FieldRenderProps> | undefined"
+            },
+            "category": "Render Props"
+          }
+        },
+        "labelElementType": {
+          "name": "labelElementType",
+          "description": "The HTML element used to render the label, e.g. 'label', or 'span'.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "'label'"
+            },
+            "category": "Advanced"
+          },
+          "control": false
+        },
+        "enterKeyHint": {
+          "name": "enterKeyHint",
+          "description": "An enumerated attribute that defines what action label or icon to preset for the enter key on virtual keyboards. See [https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/enterkeyhint].",
+          "type": {
+            "required": false,
+            "raw": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\"",
+            "name": "enum",
+            "value": [
+              "enter",
+              "done",
+              "go",
+              "next",
+              "previous",
+              "search",
+              "send"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"enter\" | \"done\" | \"go\" | \"next\" | \"previous\" | \"search\" | \"send\""
+            },
+            "category": "Advanced"
+          }
+        },
+        "autoComplete": {
+          "name": "autoComplete",
+          "description": "Describes the type of autocomplete functionality the input should provide if any. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefautocomplete).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Advanced"
+          }
+        },
         "inputMode": {
           "name": "inputMode",
           "description": "Hints at the type of data that might be entered by the user while editing the element or its contents. See [MDN](https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute).",
@@ -1461,7 +1766,8 @@
           "table": {
             "type": {
               "summary": "\"none\" | \"text\" | \"tel\" | \"url\" | \"email\" | \"numeric\" | \"decimal\" | \"search\""
-            }
+            },
+            "category": "Advanced"
           }
         },
         "autoCorrect": {
@@ -1474,7 +1780,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Advanced"
           }
         },
         "spellCheck": {
@@ -1487,255 +1794,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
-          }
-        },
-        "aria-errormessage": {
-          "name": "aria-errormessage",
-          "description": "Identifies the element that provides an error message for the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "onCopy": {
-          "name": "onCopy",
-          "description": "Handler that is called when the user copies text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncopy).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ClipboardEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "ClipboardEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onCut": {
-          "name": "onCut",
-          "description": "Handler that is called when the user cuts text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/oncut).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ClipboardEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "ClipboardEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onPaste": {
-          "name": "onPaste",
-          "description": "Handler that is called when the user pastes text. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/onpaste).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ClipboardEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "ClipboardEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onCompositionStart": {
-          "name": "onCompositionStart",
-          "description": "Handler that is called when a text composition system starts a new text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionstart_event).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "CompositionEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "CompositionEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onCompositionEnd": {
-          "name": "onCompositionEnd",
-          "description": "Handler that is called when a text composition system completes or cancels the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "CompositionEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "CompositionEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onCompositionUpdate": {
-          "name": "onCompositionUpdate",
-          "description": "Handler that is called when a new character is received in the current text composition session. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionupdate_event).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "CompositionEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "CompositionEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onSelect": {
-          "name": "onSelect",
-          "description": "Handler that is called when text in the input is selected. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element/select_event).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "ReactEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "ReactEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onBeforeInput": {
-          "name": "onBeforeInput",
-          "description": "Handler that is called when the input value is about to be modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/beforeinput_event).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "FormEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "FormEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onInput": {
-          "name": "onInput",
-          "description": "Handler that is called when the input value is modified. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/input_event).",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "FormEventHandler<HTMLInputElement>"
-          },
-          "table": {
-            "type": {
-              "summary": "FormEventHandler<HTMLInputElement>"
-            }
-          }
-        },
-        "onFocus": {
-          "name": "onFocus",
-          "description": "Handler that is called when the element receives focus.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
-            }
-          }
-        },
-        "onBlur": {
-          "name": "onBlur",
-          "description": "Handler that is called when the element loses focus.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: FocusEvent<HTMLInputElement, Element>) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: FocusEvent<HTMLInputElement, Element>) => void"
-            }
-          }
-        },
-        "onFocusChange": {
-          "name": "onFocusChange",
-          "description": "Handler that is called when the element's focus status changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(isFocused: boolean) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(isFocused: boolean) => void"
-            }
-          }
-        },
-        "onKeyDown": {
-          "name": "onKeyDown",
-          "description": "Handler that is called when a key is pressed.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: KeyboardEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: KeyboardEvent) => void"
-            }
-          }
-        },
-        "onKeyUp": {
-          "name": "onKeyUp",
-          "description": "Handler that is called when a key is released.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: KeyboardEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: KeyboardEvent) => void"
-            }
-          }
-        },
-        "excludeFromTabOrder": {
-          "name": "excludeFromTabOrder",
-          "description": "Whether to exclude the element from the sequential tab order. If true,\nthe element will not be focusable via the keyboard by tabbing. This should\nbe avoided except in rare scenarios where an alternative means of accessing\nthe element or its functionality via the keyboard is available.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "aria accessibility label to inform screen-readers that it is loading",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
+            },
+            "category": "Advanced"
           }
         }
       }

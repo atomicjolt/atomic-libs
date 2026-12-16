@@ -191,7 +191,7 @@
       "argTypes": {
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -201,7 +201,8 @@
             "type": {
               "summary": "ModalChildren"
             }
-          }
+          },
+          "control": false
         },
         "centered": {
           "name": "centered",
@@ -248,34 +249,6 @@
             }
           }
         },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<never>"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<never>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<never> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<never> | undefined"
-            }
-          }
-        },
         "isOpen": {
           "name": "isOpen",
           "description": "Whether the overlay is open by default (controlled).",
@@ -313,7 +286,42 @@
           "table": {
             "type": {
               "summary": "(isOpen: boolean) => void"
-            }
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

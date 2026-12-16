@@ -30,25 +30,6 @@
               }
             ]
           },
-          "className": {
-            "name": "className",
-            "required": false,
-            "type": {
-              "name": "Argument | Argument[]"
-            },
-            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-            "defaultValue": null,
-            "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
           "id": {
             "name": "id",
             "required": false,
@@ -68,13 +49,51 @@
               }
             ]
           },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "RenderClassName<LoadingProps>"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "RenderStyle<LoadingProps> | undefined"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
+            },
+            "declarations": [
+              {
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
+              }
+            ]
+          },
           "isLoading": {
             "name": "isLoading",
             "required": false,
             "type": {
               "name": "boolean"
             },
-            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -93,7 +112,7 @@
             "type": {
               "name": "string"
             },
-            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "description": "Label announced to screen readers while loading.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -111,7 +130,7 @@
       "argTypes": {
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -121,20 +140,35 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
+          },
+          "control": false
         },
-        "className": {
-          "name": "className",
-          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "Argument | Argument[]"
+            "name": "boolean"
           },
           "table": {
             "type": {
-              "summary": "Argument | Argument[]"
-            }
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "State"
           }
         },
         "id": {
@@ -147,33 +181,41 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
-            "name": "boolean"
+            "name": "other",
+            "value": "RenderClassName<LoadingProps>"
           },
           "table": {
             "type": {
-              "summary": "boolean"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "aria accessibility label to inform screen-readers that it is loading",
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
-            "name": "string"
+            "name": "other",
+            "value": "RenderStyle<LoadingProps> | undefined"
           },
           "table": {
             "type": {
-              "summary": "string"
-            }
+              "summary": "RenderStyle<LoadingProps> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

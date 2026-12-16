@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{Bt as t,Rt as n,St as r,n as i,r as a,zt as o}from"./iframe-DUNBFU4O.js";import{n as s,t as c}from"./MaterialIcon.component-B3GhWlie.js";import{n as l,t as u}from"./Button.component-CFPVkTwx.js";import{n as d,t as f}from"./Modal.component-DG8nqInM.js";import{c as p,f as m}from"./helpers-CEMSm09r.js";import{n as h,t as g}from"./Text.component-Cql-PtDO.js";function _(e){let{title:t,children:n,buttonText:r=`Close`,onClose:i,...a}=e;return(0,v.jsx)(f,{$width:`400px`,...a,children:e=>(0,v.jsxs)(v.Fragment,{children:[(0,v.jsxs)(f.Header,{$justify:`start`,children:[(0,v.jsx)(c,{icon:`error`}),(0,v.jsx)(f.Title,{children:t})]}),(0,v.jsx)(f.Body,{children:(0,v.jsx)(g,{$size:`3`,children:n})}),(0,v.jsx)(f.Footer,{children:(0,v.jsx)(u,{variant:`error`,type:`button`,onPress:()=>{i?.(),e()},children:r})})]})})}var v;function y(){return(y=e((()=>{n(),l(),s(),d(),h(),v=r()})))()}var b,x,S,C;function w(){return(w=e((()=>{o(),i(),m(),y(),t(),{fn:b}=__STORYBOOK_MODULE_TEST__,x=a.meta({title:`Overlays/Modals/ErrorModal`,component:_,args:{onOpenChange:b()},parameters:{docs:{story:{inline:!1,height:`400px`}}},argTypes:{...p,$width:{table:{defaultValue:{summary:`"400px"`}}}}}),S=x.story({args:{isOpen:!0,title:`Error`,children:`An error has occurred`,buttonText:`Close`,isCentered:!0}}),C=[`Primary`],S.input.parameters={...S.input.parameters,docs:{...S.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    isOpen: true,
+    title: "Error",
+    children: "An error has occurred",
+    buttonText: "Close",
+    isCentered: true,
+  },
+})`,...S.input.parameters?.docs?.source}}}})))()}w();export{S as Primary,C as __namedExportsOrder};

@@ -209,7 +209,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Defines a string value that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -228,7 +228,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that labels the current element.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -247,7 +247,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that describes the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -266,7 +266,7 @@
             "type": {
               "name": "string"
             },
-            "description": "",
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
             "defaultValue": null,
             "parent": {
               "name": "AriaLabelProps",
@@ -282,75 +282,20 @@
         }
       },
       "argTypes": {
-        "onDropEnter": {
-          "name": "onDropEnter",
-          "description": "Handler that is called when a valid drag enters the drop target.",
+        "children": {
+          "name": "children",
+          "description": "Content of the component.",
           "type": {
             "required": false,
-            "name": "function",
-            "value": "(e: DropEnterEvent) => void"
+            "name": "other",
+            "value": "RenderChildren<DropZoneRenderProps>"
           },
           "table": {
             "type": {
-              "summary": "(e: DropEnterEvent) => void"
+              "summary": "RenderChildren<DropZoneRenderProps>"
             }
-          }
-        },
-        "onDropMove": {
-          "name": "onDropMove",
-          "description": "Handler that is called when a valid drag is moved within the drop target.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: DropMoveEvent) => void"
           },
-          "table": {
-            "type": {
-              "summary": "(e: DropMoveEvent) => void"
-            }
-          }
-        },
-        "onDropActivate": {
-          "name": "onDropActivate",
-          "description": "Handler that is called after a valid drag is held over the drop target for a period of time",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: DropActivateEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: DropActivateEvent) => void"
-            }
-          }
-        },
-        "onDropExit": {
-          "name": "onDropExit",
-          "description": "Handler called when a valid drag exits the drop target.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: DropExitEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: DropExitEvent) => void"
-            }
-          }
-        },
-        "onDrop": {
-          "name": "onDrop",
-          "description": "Handler that is called when a valid drag is dropped on the drop target.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: DropEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: DropEvent) => void"
-            }
-          }
+          "control": false
         },
         "isDisabled": {
           "name": "isDisabled",
@@ -365,8 +310,89 @@
             },
             "defaultValue": {
               "summary": "false"
-            }
+            },
+            "category": "State"
           }
+        },
+        "onDropEnter": {
+          "name": "onDropEnter",
+          "description": "Handler that is called when a valid drag enters the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropEnterEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropEnterEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onDropMove": {
+          "name": "onDropMove",
+          "description": "Handler that is called when a valid drag is moved within the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropMoveEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropMoveEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onDropActivate": {
+          "name": "onDropActivate",
+          "description": "Handler that is called after a valid drag is held over the drop target for a period of time",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropActivateEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropActivateEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onDropExit": {
+          "name": "onDropExit",
+          "description": "Handler called when a valid drag exits the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropExitEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropExitEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onDrop": {
+          "name": "onDrop",
+          "description": "Handler that is called when a valid drag is dropped on the drop target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: DropEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: DropEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
         },
         "id": {
           "name": "id",
@@ -378,26 +404,69 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Accessibility"
           }
         },
-        "children": {
-          "name": "children",
-          "description": "",
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "RenderChildren<DropZoneRenderProps>"
+            "name": "string"
           },
           "table": {
             "type": {
-              "summary": "RenderChildren<DropZoneRenderProps>"
-            }
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
           }
         },
         "className": {
           "name": "className",
-          "description": "",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -405,13 +474,17 @@
           },
           "table": {
             "type": {
-              "summary": "RenderClassName<DropZoneRenderProps>"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
         "style": {
           "name": "style",
-          "description": "",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -420,59 +493,8 @@
           "table": {
             "type": {
               "summary": "RenderStyle<DropZoneRenderProps> | undefined"
-            }
-          }
-        },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-labelledby": {
-          "name": "aria-labelledby",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-describedby": {
-          "name": "aria-describedby",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-details": {
-          "name": "aria-details",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
+            },
+            "category": "Render Props"
           }
         }
       }

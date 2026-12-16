@@ -218,7 +218,8 @@
             "type": {
               "summary": "FormatterChildren<string>"
             }
-          }
+          },
+          "control": false
         },
         "fallback": {
           "name": "fallback",
@@ -232,6 +233,9 @@
             "type": {
               "summary": "ReactNode"
             }
+          },
+          "control": {
+            "type": "text"
           }
         },
         "minUnit": {
@@ -302,7 +306,8 @@
           "table": {
             "type": {
               "summary": "\"long\" | \"short\" | \"narrow\""
-            }
+            },
+            "category": "Render Props"
           }
         }
       }

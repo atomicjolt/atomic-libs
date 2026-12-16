@@ -11,6 +11,64 @@
         "exportName": "ErrorMessage",
         "filePath": "packages/atomic-elements/src/components/Fields/Atoms/ErrorMessage/index.tsx",
         "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ErrorMessageProps",
+              "fileName": "packages/atomic-elements/src/components/Fields/Atoms/ErrorMessage/ErrorMessage.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorMessageProps",
+                "fileName": "packages/atomic-elements/src/components/Fields/Atoms/ErrorMessage/ErrorMessage.component.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"full\""
+                }
+              ]
+            },
+            "description": "Size of the component",
+            "defaultValue": {
+              "value": "\"medium\""
+            },
+            "parent": {
+              "name": "ErrorMessageProps",
+              "fileName": "packages/atomic-elements/src/components/Fields/Atoms/ErrorMessage/ErrorMessage.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ErrorMessageProps",
+                "fileName": "packages/atomic-elements/src/components/Fields/Atoms/ErrorMessage/ErrorMessage.component.tsx"
+              }
+            ]
+          },
           "as": {
             "name": "as",
             "required": false,
@@ -51,142 +109,61 @@
               }
             ]
           },
-          "id": {
-            "name": "id",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Unique id for the component",
-            "defaultValue": null,
-            "parent": {
-              "name": "DomProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "DomProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
-          },
           "className": {
             "name": "className",
             "required": false,
             "type": {
-              "name": "Argument | Argument[]"
+              "name": "RenderClassName<never>"
             },
-            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
             },
             "declarations": [
               {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
               }
             ]
           },
-          "size": {
-            "name": "size",
+          "style": {
+            "name": "style",
             "required": false,
             "type": {
-              "name": "enum",
-              "raw": "\"small\" | \"medium\" | \"large\" | \"auto\" | \"full\"",
-              "value": [
-                {
-                  "value": "\"small\""
-                },
-                {
-                  "value": "\"medium\""
-                },
-                {
-                  "value": "\"large\""
-                },
-                {
-                  "value": "\"auto\""
-                },
-                {
-                  "value": "\"full\""
-                }
-              ]
+              "name": "RenderStyle<never> | undefined"
             },
-            "description": "Size of the component",
-            "defaultValue": {
-              "value": "\"medium\""
-            },
+            "description": "",
+            "defaultValue": null,
             "parent": {
-              "name": "PresentationProps",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
             },
             "declarations": [
               {
-                "name": "PresentationProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
               }
             ]
           }
         }
       },
       "argTypes": {
-        "as": {
-          "name": "as",
-          "description": "Element or component to render as.",
+        "children": {
+          "name": "children",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+            "value": "ReactNode"
           },
           "table": {
             "type": {
-              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
-            },
-            "defaultValue": {
-              "summary": "\"p\""
+              "summary": "ReactNode"
             }
-          }
-        },
-        "isInvalid": {
-          "name": "isInvalid",
-          "description": "Whether the error is shown. Nothing renders unless this is true.\nSet automatically when used inside a Field.",
-          "type": {
-            "required": false,
-            "name": "boolean"
           },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "Unique id for the component",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Argument | Argument[]"
-          },
-          "table": {
-            "type": {
-              "summary": "Argument | Argument[]"
-            }
-          }
+          "control": false
         },
         "size": {
           "name": "size",
@@ -210,6 +187,71 @@
             "defaultValue": {
               "summary": "\"medium\""
             }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Element or component to render as.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType<any, keyof IntrinsicElements> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType<any, keyof IntrinsicElements> | undefined"
+            },
+            "defaultValue": {
+              "summary": "\"p\""
+            }
+          },
+          "control": false
+        },
+        "isInvalid": {
+          "name": "isInvalid",
+          "description": "Whether the error is shown. Nothing renders unless this is true.\nSet automatically when used inside a Field.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<never> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<never> | undefined"
+            },
+            "category": "Render Props"
           }
         }
       }

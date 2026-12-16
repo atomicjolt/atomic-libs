@@ -124,7 +124,8 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
+          },
+          "control": false
         },
         "fallback": {
           "name": "fallback",
@@ -138,35 +139,8 @@
             "type": {
               "summary": "ReactNode | ((error: Error, reset: () => void) => ReactNode)"
             }
-          }
-        },
-        "onError": {
-          "name": "onError",
-          "description": "Callback invoked when an error is caught.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(error: Error, errorInfo: ErrorInfo) => void"
           },
-          "table": {
-            "type": {
-              "summary": "(error: Error, errorInfo: ErrorInfo) => void"
-            }
-          }
-        },
-        "onReset": {
-          "name": "onReset",
-          "description": "Callback invoked when the error boundary is reset.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "() => void"
-          },
-          "table": {
-            "type": {
-              "summary": "() => void"
-            }
-          }
+          "control": false
         },
         "resetKeys": {
           "name": "resetKeys",
@@ -185,6 +159,38 @@
               "summary": "any[]"
             }
           }
+        },
+        "onError": {
+          "name": "onError",
+          "description": "Callback invoked when an error is caught.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: Error, errorInfo: ErrorInfo) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: Error, errorInfo: ErrorInfo) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onReset": {
+          "name": "onReset",
+          "description": "Callback invoked when the error boundary is reset.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "Events"
+          },
+          "control": false
         }
       }
     }

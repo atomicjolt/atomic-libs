@@ -519,7 +519,8 @@
             "type": {
               "summary": "FormatterChildren<string>"
             }
-          }
+          },
+          "control": false
         },
         "fallback": {
           "name": "fallback",
@@ -533,6 +534,9 @@
             "type": {
               "summary": "ReactNode"
             }
+          },
+          "control": {
+            "type": "text"
           }
         },
         "localeMatcher": {
@@ -550,12 +554,13 @@
           "table": {
             "type": {
               "summary": "\"lookup\" | \"best fit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "style": {
           "name": "style",
-          "description": "",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "raw": "\"currency\" | \"decimal\" | \"percent\" | \"unit\"",
@@ -570,7 +575,8 @@
           "table": {
             "type": {
               "summary": "\"currency\" | \"decimal\" | \"percent\" | \"unit\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "currency": {
@@ -583,7 +589,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "currencyDisplay": {
@@ -603,7 +610,8 @@
           "table": {
             "type": {
               "summary": "\"code\" | \"name\" | \"narrowSymbol\" | \"symbol\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "useGrouping": {
@@ -616,7 +624,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "minimumIntegerDigits": {
@@ -629,7 +638,8 @@
           "table": {
             "type": {
               "summary": "number"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "minimumFractionDigits": {
@@ -642,7 +652,8 @@
           "table": {
             "type": {
               "summary": "number"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "maximumFractionDigits": {
@@ -655,7 +666,8 @@
           "table": {
             "type": {
               "summary": "number"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "minimumSignificantDigits": {
@@ -668,7 +680,8 @@
           "table": {
             "type": {
               "summary": "number"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "maximumSignificantDigits": {
@@ -681,7 +694,8 @@
           "table": {
             "type": {
               "summary": "number"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "numberingSystem": {
@@ -694,7 +708,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "compactDisplay": {
@@ -712,7 +727,8 @@
           "table": {
             "type": {
               "summary": "\"short\" | \"long\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "notation": {
@@ -732,7 +748,8 @@
           "table": {
             "type": {
               "summary": "\"standard\" | \"scientific\" | \"engineering\" | \"compact\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "signDisplay": {
@@ -752,7 +769,8 @@
           "table": {
             "type": {
               "summary": "\"always\" | \"auto\" | \"exceptZero\" | \"never\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "unit": {
@@ -765,7 +783,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Formatting"
           }
         },
         "unitDisplay": {
@@ -784,7 +803,8 @@
           "table": {
             "type": {
               "summary": "\"short\" | \"long\" | \"narrow\""
-            }
+            },
+            "category": "Formatting"
           }
         },
         "currencySign": {
@@ -802,7 +822,8 @@
           "table": {
             "type": {
               "summary": "\"standard\" | \"accounting\""
-            }
+            },
+            "category": "Formatting"
           }
         }
       }

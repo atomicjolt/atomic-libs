@@ -4,53 +4,60 @@
       "id": "elements-overlays-modals-errormodal",
       "name": "ErrorModal",
       "path": "./packages/atomic-elements/src/components/Overlays/ErrorModal/ErrorModal.stories.tsx",
-      "import": "import { ErrorModal } from '@atomicjolt/atomic-elements';",
+      "import": "import { ErrorModal } from '@atomicjolt/atomic-elements';\nimport { fn } from 'storybook/test';",
       "stories": {
         "elements-overlays-modals-errormodal--primary": {
           "id": "elements-overlays-modals-errormodal--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => (\n  <ErrorModal isOpen title=\"Error\" buttonText=\"Close\" isCentered>\n    An error has occurred\n  </ErrorModal>\n);",
+          "snippet": "const Primary = () => (\n  <ErrorModal\n    onOpenChange={fn()}\n    isOpen\n    title=\"Error\"\n    buttonText=\"Close\"\n    isCentered\n  >\n    An error has occurred\n  </ErrorModal>\n);",
           "template": [
             "const Primary = () => (\n  <ErrorModal",
             {
               "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={fn()}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
               "arg": "isOpen",
-              "text": " isOpen",
-              "space": " "
+              "text": "\n    isOpen",
+              "space": "\n    "
             },
             {
               "kind": "attr",
               "arg": "title",
-              "text": " title=\"Error\"",
-              "space": " "
+              "text": "\n    title=\"Error\"",
+              "space": "\n    "
             },
             {
               "kind": "attr",
               "arg": "buttonText",
-              "text": " buttonText=\"Close\"",
-              "space": " "
+              "text": "\n    buttonText=\"Close\"",
+              "space": "\n    "
             },
             {
               "kind": "attr",
               "arg": "isCentered",
-              "text": " isCentered",
-              "space": " "
+              "text": "\n    isCentered",
+              "space": "\n    "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onOpenChange",
                 "isOpen",
                 "title",
                 "buttonText",
                 "isCentered",
                 "children"
               ],
-              "separator": " ",
+              "separator": "\n    ",
               "text": "",
-              "space": " "
+              "space": "\n    "
             },
-            ">",
+            "\n  >",
             {
               "kind": "text",
               "arg": "children",

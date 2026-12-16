@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{Bt as t,Rt as n,St as r,n as i,r as a,zt as o}from"./iframe-DUNBFU4O.js";import{n as s,t as c}from"./Button.component-CFPVkTwx.js";import{n as l,t as u}from"./Modal.component-DG8nqInM.js";import{c as d,f}from"./helpers-CEMSm09r.js";import{n as p,t as m}from"./Text.component-Cql-PtDO.js";function h(e){let{title:t,children:n,confirmText:r,rejectText:i=`Cancel`,onConfirm:a,onReject:o,...s}=e;return(0,g.jsx)(u,{$width:`400px`,...s,children:e=>(0,g.jsxs)(g.Fragment,{children:[(0,g.jsx)(u.Header,{children:(0,g.jsx)(u.Title,{children:t})}),(0,g.jsx)(u.Body,{children:(0,g.jsx)(m,{$size:`3`,children:n})}),(0,g.jsxs)(u.Footer,{children:[(0,g.jsx)(c,{variant:`secondary`,onPress:()=>{o?.(),e()},children:i}),(0,g.jsx)(c,{variant:`primary`,onPress:()=>{a?.(),e()},children:r})]})]})})}var g;function _(){return(_=e((()=>{n(),s(),p(),l(),g=r()})))()}var v,y,b,x;function S(){return(S=e((()=>{o(),i(),f(),_(),t(),{fn:v}=__STORYBOOK_MODULE_TEST__,y=a.meta({title:`Overlays/Modals/ConfirmationModal`,component:h,args:{onOpenChange:v()},parameters:{docs:{story:{inline:!1,height:`400px`}}},argTypes:{...d,$width:{table:{defaultValue:{summary:`"400px"`}}}}}),b=y.story({args:{isOpen:!0,title:`Delete Post?`,children:`Are you sure you want to delete this post? This action cannot be undone.`,confirmText:`Delete`,isCentered:!0}}),x=[`Primary`],b.input.parameters={...b.input.parameters,docs:{...b.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    isOpen: true,
+    title: "Delete Post?",
+    children:
+      "Are you sure you want to delete this post? This action cannot be undone.",
+    confirmText: "Delete",
+    isCentered: true,
+  },
+})`,...b.input.parameters?.docs?.source}}}})))()}S();export{b as Primary,x as __namedExportsOrder};

@@ -11,11 +11,11 @@
         "$ref": "../services/core/story-docs/elements-foundations-style-props.json#/components/elements-foundations-style-props"
       },
       "docs": {
-        "elements-foundations-style-props--overview": {
-          "id": "elements-foundations-style-props--overview",
-          "name": "Overview",
+        "elements-foundations-style-props--docs": {
+          "id": "elements-foundations-style-props--docs",
+          "name": "Docs",
           "mdx": {
-            "$ref": "../services/addon-docs/mdx/elements-foundations-style-props.json#/components/elements-foundations-style-props/docs/elements-foundations-style-props--overview"
+            "$ref": "../services/addon-docs/mdx/elements-foundations-style-props.json#/components/elements-foundations-style-props/docs/elements-foundations-style-props--docs"
           },
           "summary": "# Style Props Props that start with `$` set CSS directly on a component: ``. Use them for ..."
         }

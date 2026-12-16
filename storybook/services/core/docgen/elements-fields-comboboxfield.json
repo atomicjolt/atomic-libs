@@ -354,7 +354,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Name of the Field",
+            "description": "Name of the field, submitted with form data.",
             "defaultValue": null,
             "parent": {
               "name": "FieldDomProps",
@@ -412,7 +412,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+            "description": "Whether the field is disabled and can't be interacted with.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -431,7 +431,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field cannot be modified. Should be made to not look like a editable field",
+            "description": "Whether the value can be selected but not changed.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -450,7 +450,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field must be interacted with. Should be indicated in the UI",
+            "description": "Whether a value is required before the form is submitted.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -469,7 +469,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+            "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
             "defaultValue": null,
             "parent": {
               "name": "FieldStatusProps",
@@ -509,7 +509,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
+            "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -528,7 +528,7 @@
             "type": {
               "name": "string"
             },
-            "description": "aria accessibility label to inform screen-readers that it is loading",
+            "description": "Label announced to screen readers while loading.",
             "defaultValue": null,
             "parent": {
               "name": "LoadingProps",
@@ -584,7 +584,7 @@
       "argTypes": {
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -594,21 +594,8 @@
             "type": {
               "summary": "ReactNode"
             }
-          }
-        },
-        "onSelectionChange": {
-          "name": "onSelectionChange",
-          "description": "Handler called when the selection changes",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(key: Key | null) => void"
           },
-          "table": {
-            "type": {
-              "summary": "(key: Key | null) => void"
-            }
-          }
+          "control": false
         },
         "allowsCustomValue": {
           "name": "allowsCustomValue",
@@ -646,34 +633,6 @@
           "table": {
             "type": {
               "summary": "string"
-            }
-          }
-        },
-        "onInputChange": {
-          "name": "onInputChange",
-          "description": "Called when the input text changes",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(value: string) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(value: string) => void"
-            }
-          }
-        },
-        "onOpenChange": {
-          "name": "onOpenChange",
-          "description": "Called when the menu opens or closes",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(isOpen: boolean, menuTrigger?: MenuTriggerAction | undefined) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(isOpen: boolean, menuTrigger?: MenuTriggerAction | undefined) => void"
             }
           }
         },
@@ -727,102 +686,9 @@
             }
           }
         },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<FieldRenderProps>"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<FieldRenderProps>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<FieldRenderProps> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<FieldRenderProps> | undefined"
-            }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "Unique id for the component",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "Defines a string value that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-labelledby": {
-          "name": "aria-labelledby",
-          "description": "Identifies the element (or elements) that labels the current element.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-describedby": {
-          "name": "aria-describedby",
-          "description": "Identifies the element (or elements) that describes the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "aria-details": {
-          "name": "aria-details",
-          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
         "name": {
           "name": "name",
-          "description": "Name of the Field",
+          "description": "Name of the field, submitted with form data.",
           "type": {
             "required": false,
             "name": "string"
@@ -859,7 +725,7 @@
         },
         "isDisabled": {
           "name": "isDisabled",
-          "description": "Field cannot be interacted with, should be de-emphasized in the UI",
+          "description": "Whether the field is disabled and can't be interacted with.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -867,12 +733,13 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "State"
           }
         },
         "isReadOnly": {
           "name": "isReadOnly",
-          "description": "Field cannot be modified. Should be made to not look like a editable field",
+          "description": "Whether the value can be selected but not changed.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -880,12 +747,13 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "State"
           }
         },
         "isRequired": {
           "name": "isRequired",
-          "description": "Field must be interacted with. Should be indicated in the UI",
+          "description": "Whether a value is required before the form is submitted.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -893,12 +761,13 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "State"
           }
         },
         "isInvalid": {
           "name": "isInvalid",
-          "description": "Field has an error. Should be made to look like an error.\nControls whether the value of `error` is displayed",
+          "description": "Whether the current value is invalid. Shows the error state and the\n`error` message.",
           "type": {
             "required": false,
             "name": "boolean"
@@ -906,7 +775,187 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "State"
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Whether the component shows its loading state: the content is\nreplaced with a spinner.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "loadingLabel": {
+          "name": "loadingLabel",
+          "description": "Label announced to screen readers while loading.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "State"
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Handler called when the selection changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key | null) => void"
+            },
+            "category": "Selection"
+          },
+          "control": false
+        },
+        "onInputChange": {
+          "name": "onInputChange",
+          "description": "Called when the input text changes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the menu opens or closes",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean, menuTrigger?: MenuTriggerAction | undefined) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean, menuTrigger?: MenuTriggerAction | undefined) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "id": {
+          "name": "id",
+          "description": "Unique id for the component",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Defines a string value that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-labelledby": {
+          "name": "aria-labelledby",
+          "description": "Identifies the element (or elements) that labels the current element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-describedby": {
+          "name": "aria-describedby",
+          "description": "Identifies the element (or elements) that describes the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-details": {
+          "name": "aria-details",
+          "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<FieldRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<FieldRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<FieldRenderProps> | undefined"
+            },
+            "category": "Render Props"
           }
         },
         "labelElementType": {
@@ -923,34 +972,10 @@
             },
             "defaultValue": {
               "summary": "'label'"
-            }
-          }
-        },
-        "isLoading": {
-          "name": "isLoading",
-          "description": "When loading is true, the content will be replaced with a spinner.\nWhen it is false, the content will be shown normally",
-          "type": {
-            "required": false,
-            "name": "boolean"
+            },
+            "category": "Advanced"
           },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "loadingLabel": {
-          "name": "loadingLabel",
-          "description": "aria accessibility label to inform screen-readers that it is loading",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
+          "control": false
         }
       }
     }

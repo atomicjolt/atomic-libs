@@ -485,32 +485,13 @@
                     "fileName": "node_modules/@react-types/overlays/src/index.d.ts"
                   }
                 ]
-              },
-              "className": {
-                "name": "className",
-                "required": false,
-                "type": {
-                  "name": "Argument | Argument[]"
-                },
-                "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-                "defaultValue": null,
-                "parent": {
-                  "name": "HasClassName",
-                  "fileName": "packages/atomic-elements/src/types/common.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "HasClassName",
-                    "fileName": "packages/atomic-elements/src/types/common.ts"
-                  }
-                ]
               }
             }
           },
           "argTypes": {
             "children": {
               "name": "children",
-              "description": "",
+              "description": "Content of the component.",
               "type": {
                 "required": true,
                 "name": "other",
@@ -520,20 +501,8 @@
                 "type": {
                   "summary": "[ReactElement<any, string | JSXElementConstructor<any>>, ReactElement<ToolTipProps, string | JSXElementConstructor<any>>]"
                 }
-              }
-            },
-            "isDisabled": {
-              "name": "isDisabled",
-              "description": "Whether the tooltip should be disabled, independent from the trigger.",
-              "type": {
-                "required": false,
-                "name": "boolean"
               },
-              "table": {
-                "type": {
-                  "summary": "boolean"
-                }
-              }
+              "control": false
             },
             "delay": {
               "name": "delay",
@@ -610,6 +579,20 @@
                 }
               }
             },
+            "isDisabled": {
+              "name": "isDisabled",
+              "description": "Whether the tooltip should be disabled, independent from the trigger.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "category": "State"
+              }
+            },
             "onOpenChange": {
               "name": "onOpenChange",
               "description": "Handler that is called when the overlay's open state changes.",
@@ -621,22 +604,10 @@
               "table": {
                 "type": {
                   "summary": "(isOpen: boolean) => void"
-                }
-              }
-            },
-            "className": {
-              "name": "className",
-              "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-              "type": {
-                "required": false,
-                "name": "other",
-                "value": "Argument | Argument[]"
+                },
+                "category": "Events"
               },
-              "table": {
-                "type": {
-                  "summary": "Argument | Argument[]"
-                }
-              }
+              "control": false
             }
           }
         },
@@ -675,7 +646,7 @@
           "argTypes": {
             "children": {
               "name": "children",
-              "description": "",
+              "description": "Content of the component.",
               "type": {
                 "required": true,
                 "name": "other",
@@ -685,7 +656,8 @@
                 "type": {
                   "summary": "ReactElement<any, string | JSXElementConstructor<any>>"
                 }
-              }
+              },
+              "control": false
             }
           }
         }
@@ -702,7 +674,8 @@
           "table": {
             "type": {
               "summary": "RefObject<Element | null>"
-            }
+            },
+            "disable": true
           }
         },
         "placement": {
@@ -744,70 +717,6 @@
             }
           }
         },
-        "containerPadding": {
-          "name": "containerPadding",
-          "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "12"
-            }
-          }
-        },
-        "offset": {
-          "name": "offset",
-          "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "0"
-            }
-          }
-        },
-        "crossOffset": {
-          "name": "crossOffset",
-          "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "0"
-            }
-          }
-        },
-        "shouldFlip": {
-          "name": "shouldFlip",
-          "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            },
-            "defaultValue": {
-              "summary": "true"
-            }
-          }
-        },
         "isOpen": {
           "name": "isOpen",
           "description": "Whether the element is rendered.",
@@ -818,22 +727,6 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
-          }
-        },
-        "arrowBoundaryOffset": {
-          "name": "arrowBoundaryOffset",
-          "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
-          "type": {
-            "required": false,
-            "name": "number"
-          },
-          "table": {
-            "type": {
-              "summary": "number"
-            },
-            "defaultValue": {
-              "summary": "0"
             }
           }
         },
@@ -850,6 +743,21 @@
             }
           }
         },
+        "children": {
+          "name": "children",
+          "description": "Content of the component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<never>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<never>"
+            }
+          },
+          "control": false
+        },
         "onOpenChange": {
           "name": "onOpenChange",
           "description": "Handler that is called when the overlay's open state changes.",
@@ -861,26 +769,99 @@
           "table": {
             "type": {
               "summary": "(isOpen: boolean) => void"
-            }
-          }
+            },
+            "category": "Events"
+          },
+          "control": false
         },
-        "children": {
-          "name": "children",
-          "description": "",
+        "containerPadding": {
+          "name": "containerPadding",
+          "description": "The placement padding that should be applied between the element and its\nsurrounding container.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "RenderChildren<never>"
+            "name": "number"
           },
           "table": {
             "type": {
-              "summary": "RenderChildren<never>"
-            }
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "12"
+            },
+            "category": "Positioning"
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "The additional offset applied along the main axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "Positioning"
+          }
+        },
+        "crossOffset": {
+          "name": "crossOffset",
+          "description": "The additional offset applied along the cross axis between the element and its\nanchor element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "Positioning"
+          }
+        },
+        "shouldFlip": {
+          "name": "shouldFlip",
+          "description": "Whether the element should flip its orientation (e.g. top to bottom or left to right) when\nthere is insufficient room for it to render completely.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            },
+            "category": "Positioning"
+          }
+        },
+        "arrowBoundaryOffset": {
+          "name": "arrowBoundaryOffset",
+          "description": "The minimum distance the arrow's edge should be from the edge of the overlay element.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            },
+            "category": "Positioning"
           }
         },
         "className": {
           "name": "className",
-          "description": "",
+          "description": "Class names for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -888,13 +869,17 @@
           },
           "table": {
             "type": {
-              "summary": "RenderClassName<never>"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         },
         "style": {
           "name": "style",
-          "description": "",
+          "description": "Inline styles for the root element. A function receives the render state.",
           "type": {
             "required": false,
             "name": "other",
@@ -903,7 +888,8 @@
           "table": {
             "type": {
               "summary": "RenderStyle<never> | undefined"
-            }
+            },
+            "category": "Render Props"
           }
         }
       }

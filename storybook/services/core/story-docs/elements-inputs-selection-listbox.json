@@ -9,9 +9,15 @@
         "elements-inputs-selection-listbox--primary": {
           "id": "elements-inputs-selection-listbox--primary",
           "name": "Primary",
-          "snippet": "const Primary = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;",
+          "snippet": "const Primary = () => <ListBox\n  onSelectionChange={fn()}\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n>\n  <Item id=\"news\">News</Item>\n  <Item id=\"travel\">Travel</Item>\n  <Item id=\"gaming\">Gaming</Item>\n  <Item id=\"shopping\">Shopping</Item>\n</ListBox>;",
           "template": [
             "const Primary = () => <ListBox",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
             {
               "kind": "attr",
               "arg": "aria-label",
@@ -37,35 +43,35 @@
               "space": "\n  "
             },
             {
-              "kind": "attr",
-              "arg": "onSelectionChange",
-              "text": "\n  onSelectionChange={fn()}",
-              "space": "\n  "
-            },
-            {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "aria-label",
                 "selectionMode",
                 "defaultSelectedKeys",
                 "selectionBehavior",
-                "onSelectionChange",
                 "children"
               ],
               "separator": "\n  ",
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;"
+            "\n>\n  <Item id=\"news\">News</Item>\n  <Item id=\"travel\">Travel</Item>\n  <Item id=\"gaming\">Gaming</Item>\n  <Item id=\"shopping\">Shopping</Item>\n</ListBox>;"
           ]
         },
         "elements-inputs-selection-listbox--multiple-selection": {
           "id": "elements-inputs-selection-listbox--multiple-selection",
           "name": "Multiple Selection",
-          "snippet": "const MultipleSelection = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"multiple\"\n  defaultSelectedKeys={[\"news\", \"gaming\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;",
+          "snippet": "const MultipleSelection = () => <ListBox\n  onSelectionChange={fn()}\n  aria-label=\"Categories\"\n  selectionMode=\"multiple\"\n  defaultSelectedKeys={[\"news\", \"gaming\"]}\n  selectionBehavior=\"toggle\"\n>\n  <Item id=\"news\">News</Item>\n  <Item id=\"travel\">Travel</Item>\n  <Item id=\"gaming\">Gaming</Item>\n  <Item id=\"shopping\">Shopping</Item>\n</ListBox>;",
           "template": [
             "const MultipleSelection = () => <ListBox",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
             {
               "kind": "attr",
               "arg": "aria-label",
@@ -91,35 +97,35 @@
               "space": "\n  "
             },
             {
-              "kind": "attr",
-              "arg": "onSelectionChange",
-              "text": "\n  onSelectionChange={fn()}",
-              "space": "\n  "
-            },
-            {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "aria-label",
                 "selectionMode",
                 "defaultSelectedKeys",
                 "selectionBehavior",
-                "onSelectionChange",
                 "children"
               ],
               "separator": "\n  ",
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n</ListBox>;"
+            "\n>\n  <Item id=\"news\">News</Item>\n  <Item id=\"travel\">Travel</Item>\n  <Item id=\"gaming\">Gaming</Item>\n  <Item id=\"shopping\">Shopping</Item>\n</ListBox>;"
           ]
         },
         "elements-inputs-selection-listbox--with-sections": {
           "id": "elements-inputs-selection-listbox--with-sections",
           "name": "With Sections",
-          "snippet": "const WithSections = () => <ListBox\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n  onSelectionChange={fn()}\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;",
+          "snippet": "const WithSections = () => <ListBox\n  onSelectionChange={fn()}\n  aria-label=\"Categories\"\n  selectionMode=\"single\"\n  defaultSelectedKeys={[\"news\"]}\n  selectionBehavior=\"toggle\"\n>\n  <Item id=\"news\">News</Item>\n  <Item id=\"travel\">Travel</Item>\n  <Item id=\"gaming\">Gaming</Item>\n  <Item id=\"shopping\">Shopping</Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;",
           "template": [
             "const WithSections = () => <ListBox",
+            {
+              "kind": "attr",
+              "arg": "onSelectionChange",
+              "text": "\n  onSelectionChange={fn()}",
+              "space": "\n  "
+            },
             {
               "kind": "attr",
               "arg": "aria-label",
@@ -145,27 +151,21 @@
               "space": "\n  "
             },
             {
-              "kind": "attr",
-              "arg": "onSelectionChange",
-              "text": "\n  onSelectionChange={fn()}",
-              "space": "\n  "
-            },
-            {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "onSelectionChange",
                 "aria-label",
                 "selectionMode",
                 "defaultSelectedKeys",
                 "selectionBehavior",
-                "onSelectionChange",
                 "children"
               ],
               "separator": "\n  ",
               "text": "",
               "space": "\n  "
             },
-            "\n>\n  <Item id=\"news\">\n    News\n  </Item>\n  <Item id=\"travel\">\n    Travel\n  </Item>\n  <Item id=\"gaming\">\n    Gaming\n  </Item>\n  <Item id=\"shopping\">\n    Shopping\n  </Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;"
+            "\n>\n  <Item id=\"news\">News</Item>\n  <Item id=\"travel\">Travel</Item>\n  <Item id=\"gaming\">Gaming</Item>\n  <Item id=\"shopping\">Shopping</Item>\n  <Section title=\"Section Title\">\n    <Item id={4}>Option 4</Item>\n    <Item id={5}>Option 5</Item>\n  </Section>\n</ListBox>;"
           ]
         }
       }

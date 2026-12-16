@@ -609,61 +609,6 @@
             }
           }
         },
-        "onRemove": {
-          "name": "onRemove",
-          "description": "Handler that is called when the user\nclicks the remove button for the chip",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "isDisabled": {
-          "name": "isDisabled",
-          "description": "Marks the chip as disabled (`aria-disabled`) and disables its remove button",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
-            }
-          }
-        },
-        "id": {
-          "name": "id",
-          "description": "Id for this item",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Key | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "Key | undefined"
-            }
-          }
-        },
-        "onAction": {
-          "name": "onAction",
-          "description": "Associated callback when an action is performed on this item",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "() => void"
-          },
-          "table": {
-            "type": {
-              "summary": "() => void"
-            }
-          }
-        },
         "textValue": {
           "name": "textValue",
           "description": "A string representation of the item's contents, used for features like typeahead.",
@@ -677,22 +622,9 @@
             }
           }
         },
-        "aria-label": {
-          "name": "aria-label",
-          "description": "An accessibility label for this item.",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
         "children": {
           "name": "children",
-          "description": "",
+          "description": "Content of the component.",
           "type": {
             "required": false,
             "name": "other",
@@ -702,52 +634,12 @@
             "type": {
               "summary": "RenderChildren<ItemRenderProps>"
             }
-          }
-        },
-        "className": {
-          "name": "className",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderClassName<ItemRenderProps>"
           },
-          "table": {
-            "type": {
-              "summary": "RenderClassName<ItemRenderProps>"
-            }
-          }
-        },
-        "style": {
-          "name": "style",
-          "description": "",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "RenderStyle<ItemRenderProps> | undefined"
-          },
-          "table": {
-            "type": {
-              "summary": "RenderStyle<ItemRenderProps> | undefined"
-            }
-          }
+          "control": false
         },
         "href": {
           "name": "href",
           "description": "A URL to link to. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#href).",
-          "type": {
-            "required": false,
-            "name": "string"
-          },
-          "table": {
-            "type": {
-              "summary": "string"
-            }
-          }
-        },
-        "hrefLang": {
-          "name": "hrefLang",
-          "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
           "type": {
             "required": false,
             "name": "string"
@@ -785,6 +677,208 @@
             }
           }
         },
+        "isDisabled": {
+          "name": "isDisabled",
+          "description": "Marks the chip as disabled (`aria-disabled`) and disables its remove button",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "category": "State"
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Handler that is called when the user\nclicks the remove button for the chip",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "Associated callback when an action is performed on this item",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPress": {
+          "name": "onPress",
+          "description": "Handler that is called when the press is released over the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressStart": {
+          "name": "onPressStart",
+          "description": "Handler that is called when a press interaction starts.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressEnd": {
+          "name": "onPressEnd",
+          "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressChange": {
+          "name": "onPressChange",
+          "description": "Handler that is called when the press state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isPressed: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isPressed: boolean) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onPressUp": {
+          "name": "onPressUp",
+          "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(e: PressEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(e: PressEvent) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "id": {
+          "name": "id",
+          "description": "Id for this item",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Key | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Key | undefined"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "An accessibility label for this item.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<ItemRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<ItemRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<ItemRenderProps> | undefined"
+            },
+            "category": "Render Props"
+          }
+        },
+        "hrefLang": {
+          "name": "hrefLang",
+          "description": "Hints at the human language of the linked URL. See[MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#hreflang).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "category": "Advanced"
+          }
+        },
         "download": {
           "name": "download",
           "description": "Causes the browser to download the linked URL. A string may be provided to suggest a file name. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#download).",
@@ -796,7 +890,8 @@
           "table": {
             "type": {
               "summary": "string | boolean | undefined"
-            }
+            },
+            "category": "Advanced"
           }
         },
         "ping": {
@@ -809,7 +904,8 @@
           "table": {
             "type": {
               "summary": "string"
-            }
+            },
+            "category": "Advanced"
           }
         },
         "referrerPolicy": {
@@ -834,7 +930,8 @@
           "table": {
             "type": {
               "summary": "\"\" | \"no-referrer\" | \"no-referrer-when-downgrade\" | \"origin\" | \"origin-when-cross-origin\" | \"same-origin\" | \"strict-origin\" | \"strict-origin-when-cross-origin\" | \"unsafe-url\""
-            }
+            },
+            "category": "Advanced"
           }
         },
         "routerOptions": {
@@ -848,7 +945,8 @@
           "table": {
             "type": {
               "summary": "undefined"
-            }
+            },
+            "category": "Advanced"
           }
         },
         "isPressed": {
@@ -861,7 +959,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "Advanced"
           }
         },
         "preventFocusOnPress": {
@@ -874,7 +973,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "Advanced"
           }
         },
         "shouldCancelOnPointerExit": {
@@ -887,7 +987,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
+            },
+            "category": "Advanced"
           }
         },
         "allowTextSelectionOnPress": {
@@ -900,77 +1001,8 @@
           "table": {
             "type": {
               "summary": "boolean"
-            }
-          }
-        },
-        "onPress": {
-          "name": "onPress",
-          "description": "Handler that is called when the press is released over the target.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "onPressStart": {
-          "name": "onPressStart",
-          "description": "Handler that is called when a press interaction starts.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "onPressEnd": {
-          "name": "onPressEnd",
-          "description": "Handler that is called when a press interaction ends, either\nover the target or when the pointer leaves the target.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
-          }
-        },
-        "onPressChange": {
-          "name": "onPressChange",
-          "description": "Handler that is called when the press state changes.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(isPressed: boolean) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(isPressed: boolean) => void"
-            }
-          }
-        },
-        "onPressUp": {
-          "name": "onPressUp",
-          "description": "Handler that is called when a press is released over the target, regardless of\nwhether it started on the target or not.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(e: PressEvent) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(e: PressEvent) => void"
-            }
+            },
+            "category": "Advanced"
           }
         }
       }

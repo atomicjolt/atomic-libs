@@ -11,6 +11,25 @@
         "exportName": "SkeletonLoader",
         "filePath": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/index.tsx",
         "props": {
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "Argument | Argument[]"
+            },
+            "description": "Class names for the svg element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SkeletonLoaderProps",
+              "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonLoaderProps",
+                "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
+              }
+            ]
+          },
           "isAnimated": {
             "name": "isAnimated",
             "required": false,
@@ -151,25 +170,6 @@
                 "fileName": "packages/atomic-elements/src/components/Feedback/SkeletonLoader/SkeletonLoader.component.tsx"
               }
             ]
-          },
-          "className": {
-            "name": "className",
-            "required": false,
-            "type": {
-              "name": "Argument | Argument[]"
-            },
-            "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
-            "defaultValue": null,
-            "parent": {
-              "name": "HasClassName",
-              "fileName": "packages/atomic-elements/src/types/common.ts"
-            },
-            "declarations": [
-              {
-                "name": "HasClassName",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
-              }
-            ]
           }
         }
       },
@@ -281,7 +281,7 @@
         },
         "className": {
           "name": "className",
-          "description": "Add classes to the root element of the component.\nRefer to this for possible values: https://github.com/JedWatson/classnames#readme",
+          "description": "Class names for the svg element.",
           "type": {
             "required": false,
             "name": "other",
@@ -289,8 +289,12 @@
           },
           "table": {
             "type": {
-              "summary": "Argument | Argument[]"
-            }
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
           }
         }
       }
