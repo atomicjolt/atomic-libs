@@ -4,6 +4,10 @@ import { ComboBoxField } from ".";
 import { Label } from "../Atoms/Label";
 import { Input } from "../Atoms/Input";
 import { ComboInput } from "../ComboInput";
+import { Popover } from "@components/Overlays/Popover";
+import { ListBox } from "@components/Dropdowns/ListBox";
+import { Item } from "@components/Collection";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 function renderComboBoxField(props: { size?: "full" | "small" } = {}) {
   return render(
@@ -33,4 +37,21 @@ describe("ComboBoxField", () => {
       );
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-combobox",
+  render: (props) => (
+    <ComboBoxField {...props}>
+      <Label>Label</Label>
+      <ComboInput>
+        <Input />
+      </ComboInput>
+      <Popover>
+        <ListBox>
+          <Item id="a">Apple</Item>
+        </ListBox>
+      </Popover>
+    </ComboBoxField>
+  ),
 });

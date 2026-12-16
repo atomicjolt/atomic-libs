@@ -28,7 +28,7 @@ import {
   FieldMessageContext,
   FieldProps,
 } from "@components/Fields";
-import { useRenderProps } from "@hooks";
+import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
 import { useContextProps } from "@hooks/useContextProps";
 import { Provider } from "@components/Internal/Provider";
 import { useCollectionRenderer } from "@hooks/useCollectionRenderer";
@@ -51,7 +51,7 @@ import { ChipLeaf } from "@components/Chips/Chip";
 
 export interface ChipGroupFieldProps
   extends MultipleSelection,
-    RenderStyleProps<never>,
+    RenderStyleProps<FieldStatusProps>,
     DomProps,
     AriaLabelProps,
     Omit<FieldStatusProps, "isReadOnly"> {
@@ -123,6 +123,7 @@ function ChipGroupFieldInner<T extends object>(
   const renderProps = useRenderProps({
     componentClassName: "aje-chip-group",
     ...props,
+    values: fieldRenderValues(props),
     size,
     selectors: {
       "data-disabled": isDisabled,

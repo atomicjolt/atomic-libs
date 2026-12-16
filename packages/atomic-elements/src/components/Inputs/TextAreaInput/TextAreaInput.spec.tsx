@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { TextAreaInput } from ".";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("TextAreaInput", () => {
   it("matches snapshot", () => {
@@ -27,4 +28,9 @@ describe("TextAreaInput", () => {
     const result = render(<TextAreaInput value="value" />);
     expect(result.getByDisplayValue("value")).toBeInTheDocument();
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-input__textarea",
+  render: (props) => <TextAreaInput label="Label" {...props} />,
 });

@@ -10,6 +10,7 @@
     "src/**/*.spec.tsx",
     "src/**/*.stories.ts",
     "src/**/*.stories.tsx",
-    "src/**/__tests__/**"
+    "src/**/__tests__/**",
+    "src/test/**"
   ]
 }

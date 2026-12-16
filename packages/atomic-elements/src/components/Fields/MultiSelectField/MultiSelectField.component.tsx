@@ -4,7 +4,7 @@ import { PressResponder } from "@react-aria/interactions";
 
 import { ListBoxContext, ListStateContext } from "../../Dropdowns/ListBox";
 import { OverlayTriggerStateContext } from "@components/Overlays/OverlayTrigger/context";
-import { useRenderProps } from "@hooks/useRenderProps";
+import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
 import { useContextProps } from "@hooks/useContextProps";
 import { BaseCollection, CollectionBuilder } from "@react-aria/collections";
 import { Provider } from "@components/Internal/Provider";
@@ -80,6 +80,8 @@ function MultiSelectFieldInner<T extends object>(
   const renderProps = useRenderProps({
     componentClassName: "aje-multiselect",
     ...props,
+    values: fieldRenderValues(props),
+    size,
     selectors: {
       "data-invalid": isInvalid,
       "data-disabled": isDisabled,

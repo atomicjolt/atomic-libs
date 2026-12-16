@@ -5,6 +5,8 @@ import { ListBox } from "@components/Dropdowns/ListBox";
 import { Item } from "@components/Collection";
 import { Button } from "@components/Buttons/Button";
 import { MultiSelectField } from ".";
+import { Label } from "../Atoms/Label";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("MultiSelectField", () => {
   describe("matches snapshots", () => {
@@ -70,4 +72,19 @@ describe("MultiSelectField", () => {
       expect(screen.getByRole("button")).not.toHaveClass("is-medium");
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-multiselect",
+  render: (props) => (
+    <MultiSelectField {...props}>
+      <Label>Label</Label>
+      <Button variant="dropdown">Open</Button>
+      <Popover>
+        <ListBox>
+          <Item id="a">Apple</Item>
+        </ListBox>
+      </Popover>
+    </MultiSelectField>
+  ),
 });

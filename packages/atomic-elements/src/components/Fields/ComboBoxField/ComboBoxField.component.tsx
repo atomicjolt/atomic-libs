@@ -4,7 +4,7 @@ import { useContextProps } from "@hooks/useContextProps";
 import { PressResponder } from "@react-aria/interactions";
 import { CollectionBuilder } from "@react-aria/collections";
 import { useComboBoxState } from "react-stately";
-import { useRenderProps } from "@hooks";
+import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
 import { useComboBox } from "@react-aria/combobox";
 import { Provider } from "@components/Internal/Provider";
 import { useFilter } from "@react-aria/i18n";
@@ -103,6 +103,7 @@ function ComboBoxFieldInner<T extends object>(
   const renderProps = useRenderProps({
     componentClassName: "aje-combobox",
     ...props,
+    values: fieldRenderValues(props),
     size,
     selectors: {
       "data-disabled": isDisabled,

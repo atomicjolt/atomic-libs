@@ -1,11 +1,14 @@
 import React from "react";
 import { styled } from "styled-components";
 import mixins from "../../../../styles/mixins";
-import { ElementWrapperProps } from "../../../../types";
+import {
+  ElementWrapper,
+  ExtendedSize,
+  RenderStyleProps,
+} from "../../../../types";
 import { useContextProps } from "@hooks/useContextProps";
 import { LabelContext } from "./Label.context";
 import { useRenderProps } from "@hooks";
-import { filterDOMProps } from "@react-aria/utils";
 
 const StyledLabel = styled.label<{ $paddingBottom: string }>`
   ${mixins.Bold}
@@ -19,7 +22,14 @@ const StyledLabel = styled.label<{ $paddingBottom: string }>`
 `;
 
 export interface LabelProps
-  extends ElementWrapperProps<React.LabelHTMLAttributes<HTMLLabelElement>> {
+  extends ElementWrapper<
+      HTMLLabelElement,
+      React.LabelHTMLAttributes<HTMLLabelElement>
+    >,
+    RenderStyleProps<never> {
+  children?: React.ReactNode;
+  /** Size of the component */
+  size?: ExtendedSize;
   /** Element or component to render as.
    * @default "label"
    */
@@ -37,6 +47,7 @@ export const Label = React.forwardRef(function Label(
 
   const {
     className,
+    style,
     size,
     as = "label",
     $paddingBottom,
@@ -45,7 +56,9 @@ export const Label = React.forwardRef(function Label(
   } = props;
 
   const renderProps = useRenderProps({
-    componentClassName: className,
+    componentClassName: undefined,
+    className,
+    style,
     size,
   });
 
@@ -55,8 +68,7 @@ export const Label = React.forwardRef(function Label(
       ref={ref}
       $paddingBottom={$paddingBottom}
       {...renderProps}
-      {...filterDOMProps(rest)}
-      htmlFor={rest.htmlFor}
+      {...rest}
     >
       {children}
     </StyledLabel>

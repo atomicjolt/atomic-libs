@@ -1,18 +1,18 @@
 import React, { useId, useMemo } from "react";
-import classNames from "classnames";
+import classNames, { Argument } from "classnames";
 import { useLocale } from "@react-aria/i18n";
 import {
   GradientEndPoint,
   GradientMidPoint,
   Svg,
 } from "./SkeletonLoader.styles";
-import { HasClassName } from "../../../types";
 
 // Based on https://github.com/danilowoz/react-content-loader
 
 export interface SkeletonLoaderProps
-  extends Omit<React.SVGAttributes<SVGElement>, "className">,
-    HasClassName {
+  extends Omit<React.SVGAttributes<SVGElement>, "className"> {
+  /** Class names for the svg element. */
+  className?: Argument | Argument[];
   /** Whether or not to animate the skeleton
    * @default true
    */

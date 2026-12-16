@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { Time } from "@internationalized/date";
 import { TimeInput } from ".";
+import { describeFieldStyleProps } from "../../../../test/fieldStyleProps";
 
 describe("TimeInput", () => {
   it("shows the error message when invalid", () => {
@@ -18,4 +19,9 @@ describe("TimeInput", () => {
     render(<TimeInput label="Start" message="Local time" defaultValue={new Time(9, 30)} />);
     expect(screen.getByRole("group", { name: "Start", description: /Local time/ })).toBeInTheDocument();
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-input__time",
+  render: (props) => <TimeInput label="Label" {...props} />,
 });

@@ -1,10 +1,15 @@
 import React from "react";
-import cn from "classnames";
+import { composeClassName } from "@hooks/useRenderProps";
 import { AriaTextFieldProps } from "@react-aria/textfield";
 
 import { AriaProps, FieldInputProps } from "../../../types";
-import { TextAreaWrapper } from "./TextAreaInput.styles";
-import { Label, Message, TextArea, ErrorMessage } from "../../Fields";
+import {
+  Label,
+  Message,
+  TextArea,
+  TextField,
+  ErrorMessage,
+} from "../../Fields";
 
 export interface TextAreaInputProps
   extends FieldInputProps,
@@ -40,10 +45,9 @@ export const TextAreaInput = React.forwardRef(function TextAreaInput(
     cols,
     ...rest
   } = props;
-
   return (
-    <TextAreaWrapper
-      className={cn("aje-input__textarea", className)}
+    <TextField
+      className={composeClassName(className, "aje-input__textarea")}
       size={size}
       isDisabled={isDisabled}
       isInvalid={isInvalid}
@@ -56,7 +60,7 @@ export const TextAreaInput = React.forwardRef(function TextAreaInput(
       {message && <Message>{message}</Message>}
       <TextArea ref={ref} rows={rows} cols={cols} />
       <ErrorMessage>{error}</ErrorMessage>
-    </TextAreaWrapper>
+    </TextField>
   );
 });
 
