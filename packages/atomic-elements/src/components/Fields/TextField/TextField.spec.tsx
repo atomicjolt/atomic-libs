@@ -3,6 +3,7 @@ import { render } from "@testing-library/react";
 import { TextField } from ".";
 import { Label } from "../Atoms/Label";
 import { Input } from "../Atoms/Input";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("TextField", () => {
   describe("size", () => {
@@ -27,4 +28,14 @@ describe("TextField", () => {
       expect(container.firstElementChild).not.toHaveClass("is-medium");
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-input__text",
+  render: (props) => (
+    <TextField {...props}>
+      <Label>Label</Label>
+      <Input />
+    </TextField>
+  ),
 });

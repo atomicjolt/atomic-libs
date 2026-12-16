@@ -3,7 +3,7 @@ import { parseDate, isWeekend, DateValue } from "@internationalized/date";
 import { Calendar } from ".";
 import { IconButton } from "@components/Buttons/IconButton";
 import { Flex } from "@components/Layout/Flex";
-import { RenderPropsArgTypes } from "@sb/helpers";
+
 import { ErrorMessage } from "@components/Fields";
 
 // A fixed date, so visual tests stay the same from day to day.
@@ -42,7 +42,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     children: {
       control: false,
       table: {

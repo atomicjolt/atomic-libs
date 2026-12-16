@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { Grid } from ".";
-import { LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { LayoutArgTypes } from "@sb/helpers";
 import { SpacingSteps } from "@styles/spacing";
 import { View } from "../View";
 import { Text } from "../../Typography/Text";
@@ -24,7 +24,6 @@ const meta = preview.meta({
   },
 
   argTypes: {
-    ...RenderPropsArgTypes,
     ...LayoutArgTypes,
     $display: {
       control: "select",

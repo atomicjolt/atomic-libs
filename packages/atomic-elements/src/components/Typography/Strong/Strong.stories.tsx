@@ -1,17 +1,12 @@
 import preview from "#.storybook/preview";
 import { Text } from "../Text";
 import { Strong } from ".";
-import {
-  ColorArgTypes,
-  MarginArgTypes,
-  RenderPropsArgTypes,
-} from "@sb/helpers";
+import { ColorArgTypes, MarginArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Typography/Strong",
   component: Strong,
   argTypes: {
-    ...RenderPropsArgTypes,
     ...MarginArgTypes,
     ...ColorArgTypes,
   },

@@ -5,15 +5,15 @@ import {
   MenuTriggerProps as AriaMenuTriggerProps,
   useMenuTriggerState,
 } from "react-stately";
-import { HasChildren } from "../../../types";
 import { Provider } from "../../Internal/Provider";
 import { PopoverContext } from "../../Overlays/Popover/Popover.context";
 import { MenuContext } from "./Menu.context";
 import { OverlayTriggerStateContext } from "../../Overlays/OverlayTrigger/context";
 
-export interface MenuTriggerProps<T>
-  extends AriaMenuTriggerProps,
-    HasChildren {}
+export interface MenuTriggerProps<T> extends AriaMenuTriggerProps {
+  /** Content of the component. */
+  children: React.ReactNode;
+}
 
 /**
  * MenuTrigger wraps a menu target element and a menu, and manages the open state of the menu.

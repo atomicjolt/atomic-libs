@@ -1,7 +1,7 @@
 import preview from "#.storybook/preview";
 import { tab } from "@styles/theme/component";
 import { fn } from "storybook/test";
-import { RenderPropsArgTypes } from "@sb/helpers";
+
 import { Text } from "@components/Typography/Text";
 import { Tabs } from ".";
 
@@ -21,7 +21,6 @@ const meta = preview.meta({
     cssprops: { tab },
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     variant: {
       control: "select",
       options: ["default", "card", "toggle"],

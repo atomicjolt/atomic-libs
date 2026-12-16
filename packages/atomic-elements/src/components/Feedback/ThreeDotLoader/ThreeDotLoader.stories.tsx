@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { loader } from "@styles/theme/component";
-import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
+
 import { ThreeDotLoader } from ".";
 
 const meta = preview.meta({
@@ -10,8 +10,6 @@ const meta = preview.meta({
     cssprops: { loader },
   },
   argTypes: {
-    ...AriaLabelArgTypes,
-    ...RenderStylePropsArgTypes,
     isLoading: {
       control: "boolean",
       table: { category: "State" },

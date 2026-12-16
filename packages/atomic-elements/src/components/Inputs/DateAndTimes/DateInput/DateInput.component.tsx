@@ -8,7 +8,7 @@ import {
   DateField,
   ComboInput,
 } from "../../../Fields";
-import { useRenderProps, fieldStatusSelectors } from "@hooks/useRenderProps";
+import { composeClassName, composeStyle } from "@hooks/useRenderProps";
 
 export interface DateInputProps<T extends DateValue>
   extends AriaProps<AriaDateFieldProps<T>>,
@@ -27,30 +27,23 @@ export function DateInput<T extends DateValue>(props: DateInputProps<T>) {
     message,
     isLoading,
     loadingLabel,
+    className,
+    style,
     ...dateFieldProps
   } = props;
 
-  const renderProps = useRenderProps({
-    componentClassName: "aje-input__date",
-    ...props,
-    // DateField adds the size class itself; adding it here too would put two
-    // size classes on the same element.
-    size: undefined,
-    selectors: fieldStatusSelectors(props),
-  });
-
+  // DateField resolves className and style itself, with its status.
   return (
     <DateField
-      {...renderProps}
       {...dateFieldProps}
       size={size}
-      style={{
+      className={composeClassName(className, "aje-input__date")}
+      style={composeStyle(style, {
         // The props of DateInput can affect the width due to number of segments shown,
         // so we shrink-to-fit the content but keep the default size as a floor.
         width: "fit-content",
         minWidth: "var(--size-x)",
-        ...renderProps.style,
-      }}
+      })}
     >
       {label && <Label>{label}</Label>}
       {message && <Message>{message}</Message>}

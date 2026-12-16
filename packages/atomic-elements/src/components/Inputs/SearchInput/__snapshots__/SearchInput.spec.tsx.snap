@@ -3,7 +3,7 @@
 exports[`matches snapshot > displays with search button 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-field__search is-medium"
+    class="sc-iqkkDd iMLZBP aje-field__search is-medium"
   >
     <label
       class="sc-bdDsCe bLPJOA"
@@ -45,7 +45,7 @@ exports[`matches snapshot > displays with search button 1`] = `
 exports[`matches snapshot > displays without button 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-field__search is-medium"
+    class="sc-iqkkDd iMLZBP aje-field__search is-medium"
   >
     <label
       class="sc-bdDsCe bLPJOA"

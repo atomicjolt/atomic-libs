@@ -6,7 +6,6 @@ import { Message } from "../Atoms/Message";
 import { Input } from "../Atoms/Input";
 import { ErrorMessage } from "../Atoms/ErrorMessage";
 import { Group } from "../../Layout/Group";
-import { FieldStateControls, LoadingArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Fields/NumberField",
@@ -15,8 +14,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...FieldStateControls,
-    ...LoadingArgTypes,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },

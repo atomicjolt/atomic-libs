@@ -4,13 +4,7 @@ import { Button } from "../Button";
 import { IconButton } from "../IconButton";
 import { Item } from "../../Collection";
 import { IconMenu } from "../../Dropdowns/IconMenu";
-import {
-  FlexArgTypes,
-  FlexItemArgTypes,
-  LayoutArgTypes,
-  LoadingArgTypes,
-  RenderPropsArgTypes,
-} from "@sb/helpers";
+import { FlexArgTypes, FlexItemArgTypes, LayoutArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Actions/ButtonGroup",
@@ -19,10 +13,8 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     ...LayoutArgTypes,
     ...FlexArgTypes,
-    ...LoadingArgTypes,
     $direction: {
       ...FlexArgTypes.$direction,
       table: {

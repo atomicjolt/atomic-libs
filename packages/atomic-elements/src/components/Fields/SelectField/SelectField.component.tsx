@@ -11,7 +11,7 @@ import {
   ListStateContext,
 } from "@components/Dropdowns/ListBox";
 import { OverlayTriggerStateContext } from "../../Overlays/OverlayTrigger/context";
-import { useRenderProps } from "@hooks/useRenderProps";
+import { fieldRenderValues, useRenderProps } from "@hooks/useRenderProps";
 import { useContextProps } from "@hooks/useContextProps";
 import { Provider } from "@components/Internal/Provider";
 import {
@@ -61,9 +61,7 @@ export const SelectField = forwardRef(function SelectField<T extends object>(
 
 setDisplayName(SelectField, "SelectField");
 
-function SelectFieldInner<T extends object>(
-  props: SelectFieldInnerProps<T>
-) {
+function SelectFieldInner<T extends object>(props: SelectFieldInnerProps<T>) {
   const state = useSelectState<T>({ ...props, children: undefined });
   const { selectRef: ref } = props;
 
@@ -88,6 +86,8 @@ function SelectFieldInner<T extends object>(
   const renderProps = useRenderProps({
     componentClassName: "aje-select",
     ...props,
+    values: fieldRenderValues(props),
+    size,
     selectors: {
       "data-invalid": isInvalid,
       "data-disabled": isDisabled,

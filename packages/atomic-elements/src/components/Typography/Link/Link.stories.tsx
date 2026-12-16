@@ -1,12 +1,7 @@
 import preview from "#.storybook/preview";
 import { Link } from ".";
 import { link } from "@styles/theme/component";
-import {
-  ColorArgTypes,
-  MarginArgTypes,
-  RenderPropsArgTypes,
-  TypographyArgTypes,
-} from "@sb/helpers";
+import { ColorArgTypes, MarginArgTypes, TypographyArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Typography/Link",
@@ -17,7 +12,6 @@ const meta = preview.meta({
   },
   argTypes: {
     ...MarginArgTypes,
-    ...RenderPropsArgTypes,
     ...TypographyArgTypes,
     ...ColorArgTypes,
     $decoration: {

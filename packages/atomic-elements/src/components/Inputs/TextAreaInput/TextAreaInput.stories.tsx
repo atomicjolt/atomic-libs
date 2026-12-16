@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { TextAreaInput } from ".";
-import { TextInputControls, LoadingArgTypes } from "@sb/helpers";
+
 import { input, textarea } from "@styles/theme/component";
 
 const meta = preview.meta({
@@ -10,8 +10,6 @@ const meta = preview.meta({
     cssprops: { input, textarea },
   },
   argTypes: {
-    ...TextInputControls,
-    ...LoadingArgTypes,
     size: {
       table: {
         defaultValue: { summary: '"medium"' },

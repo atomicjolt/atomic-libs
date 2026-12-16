@@ -1,7 +1,6 @@
 import preview from "#.storybook/preview";
 import { Disclosure, DisclosureGroup } from ".";
 import { Flex } from "../../Layout/Flex";
-import { RenderPropsArgTypes } from "@sb/helpers";
 import { fn } from "storybook/test";
 
 const meta = preview.meta({
@@ -12,9 +11,6 @@ const meta = preview.meta({
     children: undefined,
   },
   argTypes: {
-    // DisclosureGroup renders no element of its own, so it takes no
-    // className or style.
-    children: RenderPropsArgTypes.children,
     allowsMultipleExpanded: {
       type: "boolean",
       description: "Allow multiple panels to be expanded at once",

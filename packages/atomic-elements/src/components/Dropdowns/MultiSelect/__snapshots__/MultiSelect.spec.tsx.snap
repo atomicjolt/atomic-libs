@@ -6,7 +6,7 @@ exports[`MultiSelect > matches default variant 1`] = `
     data-react-aria-hidden="true"
   />
   <div
-    class="sc-bYgEKt kBqHDs aje-multiselect sc-ikBzZv gKOcxP aje-multiselect aje-multiselect--default is-medium"
+    class="sc-bYgEKt cgPJVX aje-multiselect aje-multiselect--default is-medium"
   >
     <label
       class="sc-dkXsAU bCsPXP"
@@ -25,7 +25,7 @@ exports[`MultiSelect > matches default variant 1`] = `
       type="button"
     >
       <span
-        class="sc-hiunUN gMbxPL"
+        class="sc-ikBzZv jqcLfQ"
       >
         Select an option
       </span>
@@ -47,7 +47,7 @@ exports[`MultiSelect > matches floating variant 1`] = `
     data-react-aria-hidden="true"
   />
   <div
-    class="sc-bYgEKt kBqHDs aje-multiselect sc-ikBzZv gKOcxP aje-multiselect aje-multiselect--floating is-medium aje-multiselect--floating"
+    class="sc-bYgEKt cgPJVX aje-multiselect aje-multiselect--floating is-medium"
   >
     <div
       class="sc-ezjgic inJFVa"

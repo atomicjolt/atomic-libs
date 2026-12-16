@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { List } from ".";
-import { MarginArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { MarginArgTypes } from "@sb/helpers";
 import { Text } from "../../Typography/Text";
 import { Flex } from "../../Layout/Flex";
 import { View } from "@components/Layout/View";
@@ -16,7 +16,6 @@ const meta = preview.meta({
     cssprops: { list },
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     ...MarginArgTypes,
   },
 });

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { parseDate, now, getLocalTimeZone } from '@internationalized/date';
 import { DatePicker } from '.';
 import { freezeTime } from '../../../../test/freezeTime';
+import { describeFieldStyleProps } from '../../../../test/fieldStyleProps';
 
 describe('DatePicker', () => {
   describe('matches snapshots', () => {
@@ -183,4 +184,9 @@ describe('DatePicker', () => {
       expect(within(dialog).getByRole('grid')).toBeInTheDocument();
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-date-picker",
+  render: (props) => <DatePicker label="Label" {...props} />,
 });

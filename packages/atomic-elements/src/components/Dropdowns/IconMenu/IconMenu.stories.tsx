@@ -1,5 +1,4 @@
 import preview from "#.storybook/preview";
-import { AriaLabelArgTypes } from "@sb/helpers";
 import { button, dropdown, menu } from "@styles/theme/component";
 import { IconMenu } from ".";
 import { Item, MaterialIcon, Section } from "../../";
@@ -36,9 +35,6 @@ const meta = preview.meta({
     icon: {
       table: { defaultValue: { summary: '"more_vert"' } },
     },
-    size: {
-      table: { defaultValue: { summary: '"medium"' } },
-    },
     iconVariant: {
       control: "select",
       options: ["default", "outlined", "round", "sharp", "two-tone"],
@@ -47,7 +43,6 @@ const meta = preview.meta({
       control: false,
     },
     "aria-label": {
-      ...AriaLabelArgTypes["aria-label"],
       description:
         "Accessible label for the icon-only trigger button and the menu.",
     },

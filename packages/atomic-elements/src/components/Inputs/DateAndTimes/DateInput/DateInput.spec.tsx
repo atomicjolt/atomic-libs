@@ -3,6 +3,7 @@ import { render } from "@testing-library/react";
 import { parseDate, now, getLocalTimeZone } from "@internationalized/date";
 import { DateInput } from ".";
 import { freezeTime } from "../../../../test/freezeTime";
+import { describeFieldStyleProps } from "../../../../test/fieldStyleProps";
 
 describe("DateInput", () => {
   describe("matches snapshots", () => {
@@ -154,4 +155,9 @@ describe("DateInput", () => {
       }
     );
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-input__date",
+  render: (props) => <DateInput label="Label" {...props} />,
 });

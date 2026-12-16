@@ -5,6 +5,7 @@ import { mergeProps } from "@react-aria/utils";
 import { useId } from "@react-aria/utils";
 
 import { useRenderProps } from "../../../hooks";
+import { fieldRenderValues } from "@hooks/useRenderProps";
 import { AriaLabelProps, FieldInputProps } from "../../../types";
 import {
   FileInputSpan,
@@ -59,6 +60,7 @@ export const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>(
       isRequired = false,
       isInvalid = false,
       className,
+      style,
       placeholder = "No file selected",
       size = "medium",
       id = inputId,
@@ -91,7 +93,9 @@ export const FileInput = React.forwardRef<HTMLInputElement, FileInputProps>(
     const renderProps = useRenderProps({
       componentClassName: "aje-input__file",
       className,
+      style,
       size,
+      values: fieldRenderValues(props),
       selectors: {
         "data-invalid": isInvalid,
         "data-disabled": isDisabled,

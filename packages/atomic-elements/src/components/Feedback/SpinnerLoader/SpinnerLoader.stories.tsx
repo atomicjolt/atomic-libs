@@ -2,7 +2,6 @@ import preview from "#.storybook/preview";
 import { expect } from "storybook/test";
 import { loader } from "@styles/theme/component";
 import { SpinnerLoader } from ".";
-import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Feedback/Loading/SpinnerLoader",
@@ -12,8 +11,6 @@ const meta = preview.meta({
     cssprops: { loader },
   },
   argTypes: {
-    ...AriaLabelArgTypes,
-    ...RenderStylePropsArgTypes,
     isLoading: {
       control: "boolean",
       table: { category: "State" },

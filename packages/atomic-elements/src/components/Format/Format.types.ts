@@ -1,7 +1,3 @@
-export interface FormatSecondsOptions {
-  precision?: "seconds" | "minutes" | "hours";
-}
-
 export type FormatterChildren<T> = (formatted: T) => React.ReactNode;
 
 export interface FormatterProps<Type, FormattedType = Type> {

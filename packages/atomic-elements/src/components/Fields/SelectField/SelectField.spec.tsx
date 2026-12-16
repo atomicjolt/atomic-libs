@@ -5,6 +5,8 @@ import { ListBox } from "@components/Dropdowns/ListBox";
 import { Item } from "@components/Collection";
 import { SelectField } from ".";
 import { Button } from "@components/Buttons/Button";
+import { Label } from "../Atoms/Label";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("SelectField", () => {
   describe("matches snapshots", () => {
@@ -44,4 +46,21 @@ describe("SelectField", () => {
       expect(result.asFragment()).toMatchSnapshot();
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-select",
+  render: (props) => (
+    <SelectField {...props}>
+      <Label>Label</Label>
+      <Button variant="dropdown">
+        <SelectField.Value />
+      </Button>
+      <Popover>
+        <ListBox>
+          <Item id="a">Apple</Item>
+        </ListBox>
+      </Popover>
+    </SelectField>
+  ),
 });

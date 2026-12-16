@@ -2,7 +2,7 @@ import { setDisplayName } from "@utils/displayName";
 import { MenuTriggerProps } from "react-stately";
 import { AriaMenuProps } from "@react-aria/menu";
 import { Placement } from "@react-aria/overlays";
-import { BaseProps, CanHaveIcon, LoadingProps } from "../../../types";
+import { CanHaveIcon, DomProps, LoadingProps } from "../../../types";
 import { Popover } from "../../Overlays/Popover";
 import { MenuTrigger } from "../Menu/MenuTrigger";
 import { Menu, MenuSectionProps } from "../Menu";
@@ -13,7 +13,7 @@ import { CollectionChildren } from "@react-types/shared";
 
 export type IconMenuProps<T extends object> = AriaMenuProps<T> &
   MenuTriggerProps &
-  BaseProps &
+  DomProps &
   CanHaveIcon &
   LoadingProps & {
     /** Whether the trigger button is disabled, so the menu can't be opened. */
