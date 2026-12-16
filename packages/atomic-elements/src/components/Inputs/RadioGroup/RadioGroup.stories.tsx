@@ -1,10 +1,5 @@
 import preview from "#.storybook/preview";
 import { expect } from "storybook/test";
-import {
-  FieldStateControls,
-  RenderPropsArgTypes,
-  LoadingArgTypes,
-} from "@sb/helpers";
 import { radio } from "@styles/theme/component";
 import { Radio, RadioGroup } from ".";
 
@@ -17,9 +12,6 @@ const meta = preview.meta({
   component: RadioGroup,
   subcomponents: { Radio },
   argTypes: {
-    ...FieldStateControls,
-    ...LoadingArgTypes,
-    ...RenderPropsArgTypes,
     label: {
       control: "text",
       table: {
@@ -39,7 +31,6 @@ const meta = preview.meta({
       },
     },
     children: {
-      ...RenderPropsArgTypes.children,
       description: "The `Radio` options in the group",
     },
     isReadOnly: {

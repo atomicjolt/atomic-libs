@@ -3,7 +3,6 @@ import { ScrollArea } from ".";
 import { Flex } from "../Flex";
 import { View } from "../View";
 import { scrollArea } from "@styles/theme/component";
-import { RenderPropsArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Layout/ScrollArea",
@@ -15,9 +14,7 @@ const meta = preview.meta({
   parameters: {
     cssprops: { scrollArea },
   },
-  argTypes: {
-    ...RenderPropsArgTypes,
-  },
+  argTypes: {},
 });
 
 const gradient =

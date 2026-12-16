@@ -3,11 +3,7 @@ import { useRenderProps } from "@hooks/useRenderProps";
 import { Text, TextProps } from "@components/Typography/Text";
 import { ViewProps } from "@components/Layout/View";
 import { Grid, GridProps } from "@components/Layout/Grid";
-import {
-  CanHaveVariant,
-  ElementWrapper,
-  RenderBaseProps,
-} from "../../../types";
+import { ElementWrapper, HasVariant, RenderBaseProps } from "../../../types";
 import { Flex, FlexProps } from "../../Layout/Flex";
 import { StyledCardPanel, CardWrapper, StyleProps } from "./Card.styles";
 
@@ -15,7 +11,7 @@ export interface CardProps
   extends RenderBaseProps<never>,
     ElementWrapper<HTMLDivElement>,
     StyleProps,
-    CanHaveVariant<"raised"> {}
+    HasVariant<"raised"> {}
 
 /**
  * Card component groups a set of related pieces of content and actions.

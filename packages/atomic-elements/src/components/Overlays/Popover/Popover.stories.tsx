@@ -1,7 +1,6 @@
 import preview from "#.storybook/preview";
 import { useRef, useState } from "react";
 import { expect, screen } from "storybook/test";
-import { PlacementArgType } from "@sb/helpers";
 import { popover } from "@styles/theme/component";
 import { MenuTrigger } from "../../Dropdowns/Menu/MenuTrigger";
 import { Popover } from ".";
@@ -44,7 +43,6 @@ const meta = preview.meta({
       table: { defaultValue: { summary: "false" } },
     },
     placement: {
-      ...PlacementArgType.placement,
       table: { defaultValue: { summary: '"bottom"' } },
     },
   },

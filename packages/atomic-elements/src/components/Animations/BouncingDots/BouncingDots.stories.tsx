@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { BouncingDots } from ".";
-import { RenderStylePropsArgTypes, AriaLabelArgTypes } from "@sb/helpers";
+
 import { animation } from "@styles/theme/component";
 
 const meta = preview.meta({
@@ -10,10 +10,7 @@ const meta = preview.meta({
     layout: "centered",
     cssprops: { animation },
   },
-  argTypes: {
-    ...RenderStylePropsArgTypes,
-    ...AriaLabelArgTypes,
-  },
+  argTypes: {},
 });
 
 export const Primary = meta.story({

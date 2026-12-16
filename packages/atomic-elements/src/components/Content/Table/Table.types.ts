@@ -15,7 +15,6 @@ import {
   MaterialIcons,
   RenderBaseProps,
   SearchDescriptor,
-  SuggestStrings,
 } from "../../../types";
 import { TableCollection } from "./TableCollection";
 import type { DragAndDropHooks } from "../../DragAndDrop/useDragAndDrop";
@@ -53,8 +52,6 @@ export interface ColumnReorderProps {
   /** Handler called whenever a column is reordered */
   onColumnReorder?: (newOrder: Key[]) => void;
 }
-
-export type TableVariants = SuggestStrings<"default" | "grid" | "full-borders">;
 
 export interface RenderEmptyProps {
   /** The content to render when the table has no rows

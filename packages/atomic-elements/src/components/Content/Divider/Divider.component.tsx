@@ -1,10 +1,13 @@
 import React from "react";
 import { useSeparator } from "@react-aria/separator";
-import { AriaLabelProps, BaseProps } from "../../../types";
+import { AriaLabelProps, DomProps, RenderStyleProps } from "../../../types";
 import { useRenderProps } from "@hooks/useRenderProps";
 import { StyledDivider } from "./Divider.styles";
 
-export interface DividerProps extends Omit<BaseProps, "size">, AriaLabelProps {
+export interface DividerProps
+  extends DomProps,
+    RenderStyleProps<never>,
+    AriaLabelProps {
   /** The orientation of the divider
    * @default "horizontal"
    */

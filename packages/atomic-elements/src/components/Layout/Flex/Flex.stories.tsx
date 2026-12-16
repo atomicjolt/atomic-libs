@@ -4,7 +4,7 @@ import { View } from "@components/Layout/View";
 import { Button } from "@components/Buttons/Button";
 import { Heading } from "@components/Typography/Heading";
 import { Text } from "@components/Typography/Text";
-import { FlexArgTypes, LayoutArgTypes, RenderPropsArgTypes } from "@sb/helpers";
+import { FlexArgTypes, LayoutArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Layout/Flex",
@@ -22,7 +22,6 @@ const meta = preview.meta({
     ],
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     ...LayoutArgTypes,
     ...FlexArgTypes,
     $display: {

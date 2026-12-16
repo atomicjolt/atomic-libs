@@ -54,7 +54,7 @@ exports[`Table > Snapshots > Should match the snapshot when searchable 1`] = `
                     value="search"
                   />
                   <button
-                    class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                    class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                     data-icon-button="true"
                     tabindex="0"
                     type="button"
@@ -204,7 +204,7 @@ exports[`Table > Snapshots > Should match the snapshot when searchable 1`] = `
                   value="search"
                 />
                 <button
-                  class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                  class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                   data-icon-button="true"
                   tabindex="0"
                   type="button"
@@ -411,7 +411,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
                     value=""
                   />
                   <button
-                    class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                    class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                     data-icon-button="true"
                     tabindex="0"
                     type="button"
@@ -425,7 +425,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
                   </button>
                 </div>
                 <button
-                  class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                  class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                   data-icon-button="true"
                   tabindex="0"
                   type="button"
@@ -574,7 +574,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
                   value=""
                 />
                 <button
-                  class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                  class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                   data-icon-button="true"
                   tabindex="0"
                   type="button"
@@ -588,7 +588,7 @@ exports[`Table > Snapshots > should match the snapshot 1`] = `
                 </button>
               </div>
               <button
-                class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                 data-icon-button="true"
                 tabindex="0"
                 type="button"
@@ -794,7 +794,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
                     value=""
                   />
                   <button
-                    class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                    class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                     data-icon-button="true"
                     tabindex="0"
                     type="button"
@@ -808,7 +808,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
                   </button>
                 </div>
                 <button
-                  class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                  class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                   data-icon-button="true"
                   tabindex="0"
                   type="button"
@@ -2105,7 +2105,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
                   value=""
                 />
                 <button
-                  class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                  class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                   data-icon-button="true"
                   tabindex="0"
                   type="button"
@@ -2119,7 +2119,7 @@ exports[`Table > Snapshots > should match the snapshot when in a loading state 1
                 </button>
               </div>
               <button
-                class="sc-dYjPD sc-bqqMSY cvyufw dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
+                class="sc-dYjPD sc-bqqMSY dRozoN dIQBXN aje-btn aje-icon-btn aje-btn--content is-small"
                 data-icon-button="true"
                 tabindex="0"
                 type="button"

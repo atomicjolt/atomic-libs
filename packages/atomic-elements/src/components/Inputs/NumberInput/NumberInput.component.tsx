@@ -1,12 +1,11 @@
 import React from "react";
 import { AriaNumberFieldProps } from "@react-aria/numberfield";
-import classNames from "classnames";
+import { composeClassName } from "@hooks/useRenderProps";
 
 import { AriaProps, FieldInputProps, HasVariant } from "../../../types";
-import { Input, ComboInput } from "../../Fields";
+import { Input, ComboInput, NumberField } from "../../Fields";
 import { Group } from "../../Layout/Group";
 import { FloatingFieldInputWrapper } from "../../Internal/FloatingFieldInputWrapper";
-import { StyledNumberField } from "../Inputs.styles";
 import { IconButton } from "@components/Buttons/IconButton";
 
 export interface NumberInputProps
@@ -29,13 +28,10 @@ export const NumberInput = React.forwardRef(
       variant = "default",
       ...rest
     } = props;
-
     return (
-      <StyledNumberField
+      <NumberField
         size={size}
-        className={classNames(className, {
-          [`aje-input--${variant}`]: variant,
-        })}
+        className={composeClassName(className, `aje-input--${variant}`)}
         {...rest}
       >
         <FloatingFieldInputWrapper
@@ -71,7 +67,7 @@ export const NumberInput = React.forwardRef(
             </Group>
           </ComboInput>
         </FloatingFieldInputWrapper>
-      </StyledNumberField>
+      </NumberField>
     );
   }
 );

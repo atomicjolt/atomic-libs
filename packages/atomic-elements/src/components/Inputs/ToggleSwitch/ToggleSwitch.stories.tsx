@@ -1,5 +1,5 @@
 import preview from "#.storybook/preview";
-import { LoadingArgTypes } from "@sb/helpers";
+
 import { ToggleSwitch } from ".";
 import { toggle } from "@styles/theme/component";
 
@@ -11,7 +11,6 @@ const meta = preview.meta({
     cssprops: { toggle },
   },
   argTypes: {
-    ...LoadingArgTypes,
     children: {
       control: "text",
       description: "Label rendered next to the switch",

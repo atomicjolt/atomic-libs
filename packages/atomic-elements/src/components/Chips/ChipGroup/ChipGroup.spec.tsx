@@ -2,6 +2,7 @@ import { describe, test, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ChipGroup } from ".";
 import { Chip } from "../Chip";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("ChipGroup", () => {
   test("matches snapshot", () => {
@@ -59,4 +60,14 @@ describe("ChipGroup", () => {
       expect(link).toHaveAttribute("href", chip.href);
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-chip-group",
+  render: (props) => (
+    <ChipGroup label="Label" {...props}>
+      <Chip>Chip</Chip>
+    </ChipGroup>
+  ),
+  flags: ["isInvalid", "isDisabled", "isRequired"],
 });

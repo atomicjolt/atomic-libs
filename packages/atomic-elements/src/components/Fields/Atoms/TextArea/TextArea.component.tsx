@@ -1,5 +1,10 @@
 import React, { forwardRef } from "react";
-import { ElementWrapperProps, LoadingProps } from "../../../../types";
+import {
+  ElementWrapper,
+  ExtendedSize,
+  LoadingProps,
+  RenderStyleProps,
+} from "../../../../types";
 import { StyledLoadingTextArea, StyledTextArea } from "./TextArea.styles";
 import { useContextProps } from "@hooks/useContextProps";
 import { useRenderProps } from "@hooks";
@@ -7,10 +12,15 @@ import { TextAreaContext } from "./TextArea.context";
 import { useLoading } from "@components/Feedback/Loading";
 
 export interface TextAreaProps
-  extends ElementWrapperProps<
+  extends ElementWrapper<
+      HTMLTextAreaElement,
       React.TextareaHTMLAttributes<HTMLTextAreaElement>
     >,
-    LoadingProps {}
+    RenderStyleProps<never>,
+    LoadingProps {
+  /** Size of the component */
+  size?: ExtendedSize;
+}
 
 /** A wrapped `<textarea />` element */
 export const TextArea = forwardRef(function TextArea(
@@ -30,7 +40,8 @@ export const TextArea = forwardRef(function TextArea(
   } = props;
 
   const renderProps = useRenderProps({
-    componentClassName: className,
+    componentClassName: undefined,
+    className,
     size,
     style,
   });

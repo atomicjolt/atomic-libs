@@ -15,7 +15,13 @@ export interface RenderBaseProps<T extends object> extends RenderStyleProps<T> {
   children?: RenderChildren<T>;
 }
 
-export type ElementWrapper<T extends HTMLElement> = Omit<
-  React.HTMLAttributes<T>,
-  "children" | "className" | "style"
->;
+/**
+ * The HTML attributes of the element a component renders, without the ones
+ * the component handles itself. Pass the element's own attributes type as
+ * the second parameter for elements that have more, such as
+ * `React.InputHTMLAttributes<HTMLInputElement>`.
+ */
+export type ElementWrapper<
+  T extends HTMLElement,
+  Attributes extends React.HTMLAttributes<T> = React.HTMLAttributes<T>
+> = Omit<Attributes, "children" | "className" | "style">;

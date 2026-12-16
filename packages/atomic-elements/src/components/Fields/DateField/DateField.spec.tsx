@@ -4,6 +4,7 @@ import { parseDate } from "@internationalized/date";
 import { DateField } from ".";
 import { Label, Message, ErrorMessage, ComboInput } from "../";
 import { freezeTime } from "../../../test/freezeTime";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("DateField", () => {
   describe("matches snapshots", () => {
@@ -134,4 +135,18 @@ describe("DateField", () => {
       expect(container.firstElementChild).not.toHaveClass("is-medium");
     });
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-datefield",
+  render: (props) => (
+    <DateField {...props}>
+      <Label>Label</Label>
+      <ComboInput>
+        <DateField.Segments>
+          {(_, index) => <DateField.Segment key={index} index={index} />}
+        </DateField.Segments>
+      </ComboInput>
+    </DateField>
+  ),
 });

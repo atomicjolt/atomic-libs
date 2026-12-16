@@ -1,6 +1,6 @@
 import preview from "#.storybook/preview";
 import { ProgressCircle } from ".";
-import { AriaLabelArgTypes, RenderStylePropsArgTypes } from "@sb/helpers";
+
 import { progressCircle } from "@styles/theme/component";
 
 const meta = preview.meta({
@@ -11,8 +11,6 @@ const meta = preview.meta({
     cssprops: { progressCircle },
   },
   argTypes: {
-    ...AriaLabelArgTypes,
-    ...RenderStylePropsArgTypes,
     value: {
       control: "number",
       description:

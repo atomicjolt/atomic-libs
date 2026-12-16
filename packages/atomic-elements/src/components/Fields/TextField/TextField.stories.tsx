@@ -8,7 +8,6 @@ import { ErrorMessage } from "../Atoms/ErrorMessage";
 import { TextArea } from "../Atoms/TextArea";
 import { Group } from "../../Layout/Group";
 import { IconButton } from "../../Buttons/IconButton";
-import { FieldStateControls, LoadingArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Fields/TextField",
@@ -17,8 +16,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...FieldStateControls,
-    ...LoadingArgTypes,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },

@@ -6,7 +6,7 @@ exports[`matches snapshots > matches default variant 1`] = `
     data-react-aria-hidden="true"
   />
   <div
-    class="sc-ezjgic gpbumi aje-select sc-jJwPsw itReAH aje-select aje-select--default is-medium"
+    class="sc-ezjgic cBOnkc aje-select aje-select--default is-medium"
   >
     <div
       aria-hidden="true"
@@ -43,7 +43,7 @@ exports[`matches snapshots > matches default variant 1`] = `
       aria-expanded="false"
       aria-haspopup="listbox"
       aria-labelledby="react-aria-:r7: react-aria-:r3:"
-      class="sc-krVzYl dQQqNT aje-btn aje-btn--dropdown is-medium"
+      class="sc-krVzYl cqyUou aje-btn aje-btn--dropdown is-medium"
       id="react-aria-:r2:"
       tabindex="0"
       type="button"
@@ -72,7 +72,7 @@ exports[`matches snapshots > matches floating variant 1`] = `
     data-react-aria-hidden="true"
   />
   <div
-    class="sc-ezjgic gpbumi aje-select sc-jJwPsw itReAH aje-select aje-select--floating is-medium aje-select--floating"
+    class="sc-ezjgic cBOnkc aje-select aje-select--floating is-medium"
   >
     <div
       aria-hidden="true"
@@ -106,7 +106,7 @@ exports[`matches snapshots > matches floating variant 1`] = `
         aria-expanded="false"
         aria-haspopup="listbox"
         aria-labelledby="react-aria-:rf: react-aria-:rb:"
-        class="sc-krVzYl dQQqNT aje-btn aje-btn--dropdown is-medium"
+        class="sc-krVzYl cqyUou aje-btn aje-btn--dropdown is-medium"
         id="react-aria-:ra:"
         tabindex="0"
         type="button"

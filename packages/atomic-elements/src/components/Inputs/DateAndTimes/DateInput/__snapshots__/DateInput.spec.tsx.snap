@@ -3,7 +3,7 @@
 exports[`DateInput > matches snapshots > 24 hour cycle 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -153,7 +153,7 @@ exports[`DateInput > matches snapshots > 24 hour cycle 1`] = `
 exports[`DateInput > matches snapshots > day granularity 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -264,7 +264,7 @@ exports[`DateInput > matches snapshots > day granularity 1`] = `
 exports[`DateInput > matches snapshots > default variant 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -375,7 +375,7 @@ exports[`DateInput > matches snapshots > default variant 1`] = `
 exports[`DateInput > matches snapshots > disabled state 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     data-disabled="true"
     style="min-width: var(--size-x);"
   >
@@ -399,7 +399,6 @@ exports[`DateInput > matches snapshots > disabled state 1`] = `
         aria-disabled="true"
         aria-labelledby="react-aria-:r4q:"
         class="sc-dlwHGs bXJHod aje-input__date-segments"
-        data-disabled="true"
         id="react-aria-:r4p:"
         role="group"
         style="unicode-bidi: isolate;"
@@ -477,7 +476,7 @@ exports[`DateInput > matches snapshots > disabled state 1`] = `
 exports[`DateInput > matches snapshots > hour granularity 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -653,7 +652,7 @@ exports[`DateInput > matches snapshots > hour granularity 1`] = `
 exports[`DateInput > matches snapshots > invalid state 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     data-invalid="true"
     style="min-width: var(--size-x);"
   >
@@ -676,7 +675,6 @@ exports[`DateInput > matches snapshots > invalid state 1`] = `
         aria-describedby="react-aria-:r69: react-aria-:r6a:"
         aria-labelledby="react-aria-:r67:"
         class="sc-dlwHGs bXJHod aje-input__date-segments"
-        data-invalid="true"
         id="react-aria-:r66:"
         role="group"
         style="unicode-bidi: isolate;"
@@ -777,7 +775,7 @@ exports[`DateInput > matches snapshots > invalid state 1`] = `
 exports[`DateInput > matches snapshots > large size 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-large"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-large"
     style="min-width: var(--size-x);"
   >
     <label
@@ -888,7 +886,7 @@ exports[`DateInput > matches snapshots > large size 1`] = `
 exports[`DateInput > matches snapshots > medium size 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -999,7 +997,7 @@ exports[`DateInput > matches snapshots > medium size 1`] = `
 exports[`DateInput > matches snapshots > minimal props 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <div
@@ -1096,7 +1094,7 @@ exports[`DateInput > matches snapshots > minimal props 1`] = `
 exports[`DateInput > matches snapshots > minute granularity 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -1299,7 +1297,7 @@ exports[`DateInput > matches snapshots > minute granularity 1`] = `
 exports[`DateInput > matches snapshots > readonly state 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     data-readonly="true"
     style="min-width: var(--size-x);"
   >
@@ -1322,7 +1320,6 @@ exports[`DateInput > matches snapshots > readonly state 1`] = `
         aria-describedby="react-aria-:r5q:"
         aria-labelledby="react-aria-:r5o:"
         class="sc-dlwHGs bXJHod aje-input__date-segments"
-        data-readonly="true"
         id="react-aria-:r5n:"
         role="group"
         style="unicode-bidi: isolate;"
@@ -1403,7 +1400,7 @@ exports[`DateInput > matches snapshots > readonly state 1`] = `
 exports[`DateInput > matches snapshots > required state 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     data-required="true"
     style="min-width: var(--size-x);"
   >
@@ -1426,7 +1423,6 @@ exports[`DateInput > matches snapshots > required state 1`] = `
         aria-describedby="react-aria-:r5b:"
         aria-labelledby="react-aria-:r59:"
         class="sc-dlwHGs bXJHod aje-input__date-segments"
-        data-required="true"
         id="react-aria-:r58:"
         role="group"
         style="unicode-bidi: isolate;"
@@ -1519,7 +1515,7 @@ exports[`DateInput > matches snapshots > required state 1`] = `
 exports[`DateInput > matches snapshots > second granularity 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -1749,7 +1745,7 @@ exports[`DateInput > matches snapshots > second granularity 1`] = `
 exports[`DateInput > matches snapshots > small size 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-small"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-small"
     style="min-width: var(--size-x);"
   >
     <label
@@ -1860,7 +1856,7 @@ exports[`DateInput > matches snapshots > small size 1`] = `
 exports[`DateInput > matches snapshots > with default value 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -1968,7 +1964,7 @@ exports[`DateInput > matches snapshots > with default value 1`] = `
 exports[`DateInput > matches snapshots > with leading zeros 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -2079,7 +2075,7 @@ exports[`DateInput > matches snapshots > with leading zeros 1`] = `
 exports[`DateInput > matches snapshots > with min and max values 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -2190,7 +2186,7 @@ exports[`DateInput > matches snapshots > with min and max values 1`] = `
 exports[`DateInput > matches snapshots > with value 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -2298,7 +2294,7 @@ exports[`DateInput > matches snapshots > with value 1`] = `
 exports[`DateInput > matches snapshots > without error 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label
@@ -2409,7 +2405,7 @@ exports[`DateInput > matches snapshots > without error 1`] = `
 exports[`DateInput > matches snapshots > without label 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <p
@@ -2514,7 +2510,7 @@ exports[`DateInput > matches snapshots > without label 1`] = `
 exports[`DateInput > matches snapshots > without message 1`] = `
 <DocumentFragment>
   <div
-    class="sc-iqkkDd igZiBH aje-datefield aje-input__date is-medium"
+    class="sc-iqkkDd iMLZBP aje-datefield aje-input__date is-medium"
     style="min-width: var(--size-x);"
   >
     <label

@@ -22,7 +22,7 @@ exports[`matches snapshot 1`] = `
     >
       <input
         checked=""
-        class="sc-ezjgic bKLnNL"
+        class="sc-iJSMbW bkbPlL"
         id="react-aria-:r6:"
         name="radiogroup"
         tabindex="0"
@@ -40,7 +40,7 @@ exports[`matches snapshot 1`] = `
       class="sc-gKkgUA jiORyJ aje-radio"
     >
       <input
-        class="sc-ezjgic bKLnNL"
+        class="sc-iJSMbW bkbPlL"
         id="react-aria-:r9:"
         name="radiogroup"
         tabindex="-1"
@@ -58,7 +58,7 @@ exports[`matches snapshot 1`] = `
       class="sc-gKkgUA jiORyJ aje-radio"
     >
       <input
-        class="sc-ezjgic bKLnNL"
+        class="sc-iJSMbW bkbPlL"
         id="react-aria-:rc:"
         name="radiogroup"
         tabindex="-1"

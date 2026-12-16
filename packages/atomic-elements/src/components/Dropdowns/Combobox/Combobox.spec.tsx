@@ -4,6 +4,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ComboBox } from ".";
 import { Item } from "../../Collection";
+import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
 
 describe("matches snapshots", () => {
   const shared = {
@@ -71,4 +72,16 @@ describe("the open listbox", () => {
     expect(screen.getByRole("listbox").closest("[aria-hidden]")).toBeNull();
     expect(screen.getByRole("option", { name: "Fall" })).toBeInTheDocument();
   });
+});
+
+describeFieldStyleProps({
+  rootClass: "aje-combobox",
+  render: (props) => (
+    <ComboBox label="Label" {...props}>
+      <Item id="a">Apple</Item>
+      <Item id="b">Banana</Item>
+    </ComboBox>
+  ),
+  variants: [["floating", "aje-combobox--floating"]],
+  loading: true,
 });

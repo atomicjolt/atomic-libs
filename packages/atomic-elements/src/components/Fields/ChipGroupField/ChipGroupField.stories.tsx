@@ -15,6 +15,7 @@ const meta = preview.meta({
   },
   // Each story renders its own children.
   args: {
+    onSelectionChange: fn(),
     children: undefined,
   },
   argTypes: {

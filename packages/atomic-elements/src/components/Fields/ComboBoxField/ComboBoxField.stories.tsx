@@ -9,11 +9,7 @@ import { ListBox } from "@components/Dropdowns/ListBox";
 import { Item } from "@components/Collection";
 import { Message } from "../Atoms/Message";
 import { ErrorMessage } from "../Atoms/ErrorMessage";
-import {
-  FieldStateControls,
-  RenderPropsArgTypes,
-  LoadingArgTypes,
-} from "@sb/helpers";
+
 import { fn } from "storybook/test";
 
 const meta = preview.meta({
@@ -23,9 +19,6 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...FieldStateControls,
-    ...LoadingArgTypes,
-    ...RenderPropsArgTypes,
     size: {
       table: { defaultValue: { summary: '"medium"' } },
     },

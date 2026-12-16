@@ -4,7 +4,6 @@ import {
   ColorArgTypes,
   DimensionsArgTypes,
   MarginArgTypes,
-  RenderPropsArgTypes,
   TypographyArgTypes,
 } from "@sb/helpers";
 import { Link } from "../Link";
@@ -30,7 +29,6 @@ const meta = preview.meta({
   },
   argTypes: {
     ...MarginArgTypes,
-    ...RenderPropsArgTypes,
     ...TypographyArgTypes,
     ...ColorArgTypes,
     ...DimensionsArgTypes,

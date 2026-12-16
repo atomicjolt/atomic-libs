@@ -6,7 +6,6 @@ import { Input } from "../Atoms/Input";
 import { NumberField } from "../NumberField";
 import { Group } from "@components/Layout/Group";
 import { Text } from "@components/Typography/Text";
-import { LoadingArgTypes, RenderPropsArgTypes } from "@sb/helpers";
 
 const meta = preview.meta({
   title: "Fields/ComboInput",
@@ -15,12 +14,10 @@ const meta = preview.meta({
     layout: "centered",
   },
   argTypes: {
-    ...RenderPropsArgTypes,
     padding: {
       control: "select",
       options: ["left", "right", "both"],
     },
-    ...LoadingArgTypes,
   },
 });
 

@@ -6,7 +6,7 @@ exports[`matches snapshots > matches default variant 1`] = `
     data-react-aria-hidden="true"
   />
   <div
-    class="sc-bYgEKt kBqHDs aje-combobox sc-ikBzZv jPdlyD is-medium"
+    class="sc-ezjgic cxqQyl aje-combobox aje-combobox--default is-medium"
   >
     <label
       class="sc-crPgjm gzYIYu"
@@ -44,7 +44,7 @@ exports[`matches snapshots > matches default variant 1`] = `
         aria-haspopup="listbox"
         aria-label="Show suggestions"
         aria-labelledby="react-aria-:r0: react-aria-:r4:"
-        class="sc-gtcBCx sc-dkXsAU hXCcUy foOSKo aje-btn aje-icon-btn aje-btn--content is-auto"
+        class="sc-gtcBCx sc-dkXsAU hIIzJz foOSKo aje-btn aje-icon-btn aje-btn--content is-auto"
         data-icon-button="true"
         id="react-aria-:r0:"
         tabindex="-1"
@@ -68,10 +68,10 @@ exports[`matches snapshots > matches floating variant 1`] = `
     data-react-aria-hidden="true"
   />
   <div
-    class="sc-bYgEKt kBqHDs aje-combobox sc-ikBzZv jPdlyD aje-combobox--floating is-medium"
+    class="sc-ezjgic cxqQyl aje-combobox aje-combobox--floating is-medium"
   >
     <div
-      class="sc-ezjgic inJFVa"
+      class="sc-bYgEKt eUxwLE"
     >
       <div
         class="sc-dILkzW hgrNDK aje-combo-input"
@@ -96,7 +96,7 @@ exports[`matches snapshots > matches floating variant 1`] = `
           aria-haspopup="listbox"
           aria-label="Show suggestions"
           aria-labelledby="react-aria-:ra: react-aria-:re:"
-          class="sc-gtcBCx sc-dkXsAU hXCcUy foOSKo aje-btn aje-icon-btn aje-btn--content is-auto"
+          class="sc-gtcBCx sc-dkXsAU hIIzJz foOSKo aje-btn aje-icon-btn aje-btn--content is-auto"
           data-icon-button="true"
           id="react-aria-:ra:"
           tabindex="-1"
