@@ -3,6 +3,7 @@ import { test, expect } from "vitest";
 import { render } from "@testing-library/react";
 import { Tabs } from ".";
 import { Item } from "../../Collection";
+import { describeCollectionProps } from "../../../test/collectionProps";
 
 test("matches snapshot", () => {
   const res = render(
@@ -31,4 +32,19 @@ test("matches snapshot", () => {
   );
 
   expect(res.asFragment()).toMatchSnapshot();
+});
+
+describeCollectionProps({
+  render: ({ children, items, ...props }) => (
+    <Tabs {...props}>
+      <Tabs.List aria-label="Tabs" items={items}>
+        {children}
+      </Tabs.List>
+    </Tabs>
+  ),
+  itemRole: "tab",
+  rootClass: "aje-tabs",
+  itemClass: "aje-tabs__tab",
+  // Tabs don't track focus yet: Tab passes isFocused: false.
+  itemFocusValues: false,
 });

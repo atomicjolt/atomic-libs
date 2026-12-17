@@ -11,7 +11,12 @@ import {
 } from "@react-aria/collections";
 import { createContext, useContext } from "react";
 import { copyStaticProperties } from "@utils/clone";
-import { Key, RenderBaseProps, RenderStyleProps } from "../types";
+import {
+  Key,
+  RenderBaseProps,
+  RenderChildren,
+  RenderStyleProps,
+} from "../types";
 import { LinkDOMProps } from "@react-types/shared";
 
 export interface ItemRenderProps {
@@ -71,10 +76,18 @@ export const Item = createLeafComponent(
 copyStaticProperties(RSItem, Item);
 
 export interface ElementSectionProps<T, R extends object = object>
-  extends RSSectionProps<T>,
+  extends Omit<RSSectionProps<T>, "children">,
     RenderStyleProps<R> {
   id?: Key;
+  /** The items of the section: `Item` elements, which may be rendered
+   * conditionally or by other components, or a function that renders each
+   * object of `items`. */
+  children?: RenderChildren<T>;
 }
+
+type SectionComponent = <T extends object>(
+  props: ElementSectionProps<T> & React.RefAttributes<HTMLElement>
+) => React.ReactElement | null;
 
 interface SectionContextValue {
   render: (
@@ -111,7 +124,7 @@ export const Section = createBranchComponent(
     const { render } = useContext(SectionContext)!;
     return render(props, ref, section);
   }
-);
+) as SectionComponent;
 
 copyStaticProperties(RSSection, Section);
 

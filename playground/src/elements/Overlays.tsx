@@ -10,6 +10,7 @@ import {
   Popover,
   Pressable,
   Section,
+  ToggleSwitch,
   ToolTip,
   ToolTipTrigger,
 } from "@atomicjolt/atomic-elements";
@@ -22,6 +23,7 @@ function PopoverContent() {
 export default function Overlays() {
   const ref = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const [showExtraItem, setShowExtraItem] = useState(true);
 
   return (
     <DemoPage>
@@ -44,17 +46,27 @@ export default function Overlays() {
           </IconMenu>
         </Demo>
 
-        <Demo title="MenuTrigger">
+        <Demo
+          title="MenuTrigger"
+          description="Toggle the switch to add or remove a conditional item."
+        >
+          <ToggleSwitch isSelected={showExtraItem} onChange={setShowExtraItem}>
+            Show conditional item
+          </ToggleSwitch>
           <MenuTrigger>
             <Button>
               Open menu
               <MaterialIcon icon="arrow_drop_down" />
             </Button>
             <Popover placement="bottom left">
-              <Menu>
-                <Item>Item 1</Item>
-                <Item>Item 2</Item>
-                <Item>Item 3</Item>
+              <Menu
+                items={[
+                  { key: "item-1" },
+                  { key: "item-2" },
+                  { key: "item-3" },
+                ]}
+              >
+                {(item) => <Item key={item.key}>{item.key}</Item>}
               </Menu>
             </Popover>
           </MenuTrigger>
@@ -69,7 +81,10 @@ export default function Overlays() {
           </OverlayTrigger>
         </Demo>
 
-        <Demo title="Custom trigger element" description="A plain button wrapped in Pressable.">
+        <Demo
+          title="Custom trigger element"
+          description="A plain button wrapped in Pressable."
+        >
           <OverlayTrigger type="dialog">
             <Pressable>
               <button>Custom element</button>
@@ -80,7 +95,10 @@ export default function Overlays() {
           </OverlayTrigger>
         </Demo>
 
-        <Demo title="Manually managed Popover" description="isOpen and triggerRef controlled by the page.">
+        <Demo
+          title="Manually managed Popover"
+          description="isOpen and triggerRef controlled by the page."
+        >
           <button ref={ref} onClick={() => setIsOpen(!isOpen)}>
             Toggle popover
           </button>

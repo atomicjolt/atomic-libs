@@ -1,5 +1,11 @@
 import { CollectionBase, SingleSelection } from "@react-types/shared";
-import { DomProps, HasVariant, Key, RenderStyleProps } from "../../../types";
+import {
+  DomProps,
+  HasVariant,
+  Key,
+  RenderChildren,
+  RenderStyleProps,
+} from "../../../types";
 import { ItemProps } from "../../Collection";
 
 export type TabVariant = "default" | "card" | "toggle";
@@ -17,4 +23,8 @@ export interface TabsProps<T>
 
 export interface TabProps<T> extends ItemProps {}
 
-export interface TabListProps<T> extends CollectionBase<T> {}
+export interface TabListProps<T> extends Omit<CollectionBase<T>, "children"> {
+  /** The tabs: `Item` elements, which may be rendered conditionally or by
+   * other components, or a function that renders each object of `items`. */
+  children?: RenderChildren<T>;
+}

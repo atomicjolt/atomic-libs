@@ -1,8 +1,7 @@
 import { setDisplayName } from "@utils/displayName";
 import React, { forwardRef, RefAttributes, useContext, type JSX } from "react";
-import classNames from "classnames";
 import { useTreeState } from "react-stately";
-import { Node, SectionProps } from "@react-types/shared";
+import { Node } from "@react-types/shared";
 import {
   AriaMenuProps,
   useMenu,
@@ -18,7 +17,7 @@ import {
   createLeafComponent,
 } from "@react-aria/collections";
 
-import { RenderBaseProps, RenderStyleProps } from "../../../types";
+import { RenderChildren, RenderStyleProps } from "../../../types";
 import { Divider } from "@components/Content/Divider";
 import { useForwardedRef } from "@hooks/useForwardedRef";
 import { Provider } from "@components/Internal/Provider";
@@ -26,7 +25,12 @@ import { useCollectionRenderer } from "@hooks/useCollectionRenderer";
 import { useRenderProps } from "@hooks";
 import { useFocusRing } from "@hooks/useFocusRing";
 import { useContextProps } from "@hooks/useContextProps";
-import { ItemContext, ItemProps, SectionContext } from "@components/Collection";
+import {
+  ItemContext,
+  ItemProps,
+  SectionContext,
+  SectionProps,
+} from "@components/Collection";
 
 import { MenuContext, MenuStateContext } from "./Menu.context";
 import {
@@ -36,9 +40,21 @@ import {
   MenuSectionList,
 } from "./Menu.styles";
 
+export interface MenuRenderProps {
+  /** Whether focus is on the menu or one of its items. */
+  isFocused: boolean;
+  /** Whether that focus came from the keyboard. */
+  isFocusVisible: boolean;
+}
+
 export interface MenuProps<T>
-  extends AriaMenuProps<T>,
-    Omit<RenderBaseProps<never>, "children"> {}
+  extends Omit<AriaMenuProps<T>, "children">,
+    RenderStyleProps<MenuRenderProps> {
+  /** The items of the menu: `Item` and `Section` elements, which may be
+   * rendered conditionally or by other components, or a function that renders
+   * each object of `items`. */
+  children?: RenderChildren<T>;
+}
 
 type ForwardedMenu = {
   <T>(props: MenuProps<T> & RefAttributes<HTMLUListElement>): JSX.Element;
@@ -80,19 +96,34 @@ interface MenuInnerProps<T> extends MenuProps<T> {
 }
 
 function MenuInner<T extends object>(props: MenuInnerProps<T>) {
-  const { menuRef, className } = props;
-  const state = useTreeState(props);
+  const { menuRef, className, style, collection } = props;
+  // The collection is already built, so react-stately does not need children.
+  const ariaProps = {
+    ...props,
+    children: undefined,
+  } as unknown as AriaMenuProps<T>;
+  const state = useTreeState({ ...ariaProps, collection });
   const ref = useForwardedRef<HTMLUListElement>(menuRef);
-  const { menuProps } = useMenu(props, state, ref);
+  const { menuProps } = useMenu(ariaProps, state, ref);
+  const { focusProps, isFocused, isFocusVisible } = useFocusRing({
+    within: true,
+  });
 
   const { CollectionRenderer } = useCollectionRenderer();
+
+  const renderProps = useRenderProps({
+    componentClassName: "aje-menu",
+    className,
+    style,
+    values: { isFocused, isFocusVisible },
+  });
 
   return (
     <MenuList
       ref={ref}
-      className={classNames("aje-menu", className)}
-      {...menuProps}
+      {...mergeProps(menuProps, focusProps)}
       {...filterDOMProps(props)}
+      {...renderProps}
     >
       <Provider
         values={[
@@ -107,9 +138,7 @@ function MenuInner<T extends object>(props: MenuInnerProps<T>) {
   );
 }
 
-export interface MenuSectionProps<T extends object>
-  extends SectionProps<T>,
-    RenderStyleProps<never> {}
+export type MenuSectionProps<T extends object> = SectionProps<T, never>;
 
 function MenuSection<T extends object>(
   props: MenuSectionProps<T>,

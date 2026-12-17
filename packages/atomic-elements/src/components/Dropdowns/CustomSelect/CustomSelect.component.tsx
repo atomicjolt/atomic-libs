@@ -5,6 +5,7 @@ import {
   DropdownProps,
   FieldInputProps,
   HasVariant,
+  RenderChildren,
 } from "../../../types";
 import {
   composeClassName,
@@ -25,10 +26,15 @@ import { useLoading } from "@components/Feedback/Loading";
 export type CustomSelectVariants = "default" | "floating" | "ghost";
 
 export interface CustomSelectProps<T extends object>
-  extends AriaProps<SelectProps<T>>,
+  extends Omit<AriaProps<SelectProps<T>>, "children">,
     FieldInputProps,
     HasVariant<CustomSelectVariants>,
-    DropdownProps {}
+    DropdownProps {
+  /** The options: `Item` and `Section` elements, which may be rendered
+   * conditionally or by other components, or a function that renders each
+   * object of `items`. */
+  children?: RenderChildren<T>;
+}
 
 const buttonVariantMap: Record<string, string> = {
   default: "dropdown",

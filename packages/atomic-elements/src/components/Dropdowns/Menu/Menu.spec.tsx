@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vitest } from "vitest";
 import { Item } from "@components/Collection";
 import { Menu } from ".";
+import { describeCollectionProps } from "../../../test/collectionProps";
 
 describe("Menu", () => {
   it("renders correctly", () => {
@@ -68,4 +69,13 @@ describe("Menu", () => {
     expect(secondOnAction).toHaveBeenCalledTimes(1);
     expect(onAction).toHaveBeenCalledTimes(3);
   });
+});
+
+describeCollectionProps({
+  render: (props) => <Menu aria-label="Menu" {...props} />,
+  itemRole: "menuitem",
+  rootClass: "aje-menu",
+  rootFocusValues: true,
+  itemClass: "aje-menu__item",
+  sectionClass: "aje-menu__section",
 });

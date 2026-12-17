@@ -1,17 +1,15 @@
 import { setDisplayName } from "@utils/displayName";
 import { MenuTriggerProps } from "react-stately";
-import { AriaMenuProps } from "@react-aria/menu";
 import { Placement } from "@react-aria/overlays";
 import { CanHaveIcon, DomProps, LoadingProps } from "../../../types";
 import { Popover } from "../../Overlays/Popover";
 import { MenuTrigger } from "../Menu/MenuTrigger";
-import { Menu, MenuSectionProps } from "../Menu";
+import { Menu, MenuProps, MenuSectionProps } from "../Menu";
 import { IconButton } from "@components/Buttons/IconButton";
 import { ButtonVariants } from "@components/Buttons/Button";
 import { ItemProps } from "@components/Collection";
-import { CollectionChildren } from "@react-types/shared";
 
-export type IconMenuProps<T extends object> = AriaMenuProps<T> &
+export type IconMenuProps<T extends object> = MenuProps<T> &
   MenuTriggerProps &
   DomProps &
   CanHaveIcon &
@@ -24,11 +22,10 @@ export type IconMenuProps<T extends object> = AriaMenuProps<T> &
      * @default "bottom right"
      */
     menuPlacement?: Placement;
-    children: CollectionChildren<ItemProps>;
   };
 
 /** An icon-only button that opens a menu of actions when pressed. */
-export function IconMenu<T extends {}>(props: IconMenuProps<T>) {
+export function IconMenu<T extends object>(props: IconMenuProps<T>) {
   const {
     trigger,
     isOpen,
@@ -51,6 +48,8 @@ export function IconMenu<T extends {}>(props: IconMenuProps<T>) {
     selectionMode,
     shouldFocusWrap,
     children,
+    className,
+    style,
     menuPlacement = "bottom right",
     icon = "more_vert",
     buttonVariant,
@@ -87,8 +86,10 @@ export function IconMenu<T extends {}>(props: IconMenuProps<T>) {
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledby}
           shouldFocusWrap={shouldFocusWrap}
+          className={className}
+          style={style}
         >
-          {props.children}
+          {children}
         </Menu>
       </Popover>
     </MenuTrigger>

@@ -1,8 +1,10 @@
 import { describe, test, expect } from "vitest";
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { CustomSelect } from ".";
 import { Item } from "../../Collection";
 import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
+import { describeCollectionProps } from "../../../test/collectionProps";
 
 describe("matches snapshots", () => {
   const shared = {
@@ -70,4 +72,12 @@ describeFieldStyleProps({
     ["ghost", "aje-select--ghost"],
   ],
   loading: true,
+});
+
+describeCollectionProps({
+  render: (props) => <CustomSelect label="Fruit" {...props} />,
+  open: () => userEvent.click(screen.getByRole("button")),
+  itemRole: "option",
+  itemClass: "aje-listbox__item",
+  sectionClass: "aje-listbox__section",
 });

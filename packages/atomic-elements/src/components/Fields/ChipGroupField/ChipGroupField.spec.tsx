@@ -4,6 +4,7 @@ import { ChipGroupField } from ".";
 import { Chip } from "@components/Chips/Chip";
 import { Label } from "../Atoms/Label";
 import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
+import { describeCollectionProps } from "../../../test/collectionProps";
 
 describe("ChipGroupField", () => {
   const chips = [
@@ -157,4 +158,14 @@ describeFieldStyleProps({
     </ChipGroupField>
   ),
   flags: ["isInvalid", "isDisabled", "isRequired"],
+});
+
+describeCollectionProps({
+  render: ({ children, items, ...props }) => (
+    <ChipGroupField aria-label="Chips" {...props}>
+      <ChipGroupField.List items={items}>{children}</ChipGroupField.List>
+    </ChipGroupField>
+  ),
+  itemRole: "row",
+  itemClass: "aje-chip",
 });

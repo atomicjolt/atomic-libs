@@ -2,6 +2,7 @@ import { describe, test, expect, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { ListBox } from ".";
 import { Item } from "@components/Collection";
+import { describeCollectionProps } from "../../../test/collectionProps";
 
 describe("ListBox", () => {
   describe("matches snapshots", () => {
@@ -16,4 +17,12 @@ describe("ListBox", () => {
       expect(result.asFragment()).toMatchSnapshot();
     });
   });
+});
+
+describeCollectionProps({
+  render: (props) => <ListBox aria-label="List" {...props} />,
+  itemRole: "option",
+  rootClass: "aje-listbox",
+  itemClass: "aje-listbox__item",
+  sectionClass: "aje-listbox__section",
 });
