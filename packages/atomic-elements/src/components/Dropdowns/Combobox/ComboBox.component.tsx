@@ -7,6 +7,7 @@ import {
   FieldInputProps,
   HasVariant,
   MaterialIcons,
+  RenderChildren,
 } from "../../../types";
 import { IconButton } from "../../Buttons/IconButton";
 import { Popover } from "../../Overlays/Popover";
@@ -20,13 +21,17 @@ import { composeClassName } from "@hooks/useRenderProps";
 import { useLoading } from "@components/Feedback/Loading";
 
 export interface ComboBoxProps<T>
-  extends AriaProps<AriaComboBoxProps<T>>,
+  extends Omit<AriaProps<AriaComboBoxProps<T>>, "children">,
     FieldInputProps,
     CanHaveIcon,
     HasVariant<"default" | "floating">,
     DropdownProps {
   /** Optional icon to render before the input */
   prefixIcon?: MaterialIcons;
+  /** The options: `Item` and `Section` elements, which may be rendered
+   * conditionally or by other components, or a function that renders each
+   * object of `items`. */
+  children?: RenderChildren<T>;
 }
 
 /** ComboBox combines a text input field with a dropdown list of options for the user to select from */

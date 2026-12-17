@@ -44,6 +44,7 @@ import {
   DomProps,
   ExtendedSize,
   FieldStatusProps,
+  RenderChildren,
   RenderStyleProps,
 } from "../../../types";
 import { ItemContext } from "@components/Collection";
@@ -151,8 +152,12 @@ function ChipGroupFieldInner<T extends object>(
 }
 
 export interface ChipGroupFieldListProps<T>
-  extends CollectionBase<T>,
+  extends Omit<CollectionBase<T>, "children">,
     Omit<DOMAttributes<FocusableElement>, "children"> {
+  /** The chips: `Chip` or `Item` elements, which may be rendered
+   * conditionally or by other components, or a function that renders each
+   * object of `items`. */
+  children?: RenderChildren<T>;
   beforeChildren?: React.ReactNode;
 }
 

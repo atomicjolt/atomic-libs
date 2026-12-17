@@ -1,5 +1,5 @@
 import React, { forwardRef, RefAttributes, useContext, type JSX } from "react";
-import { useListState, Node, ListState, SectionProps } from "react-stately";
+import { useListState, Node, ListState } from "react-stately";
 import { useListBox, useListBoxSection, useOption } from "@react-aria/listbox";
 import { mergeProps } from "@react-aria/utils";
 import {
@@ -16,7 +16,12 @@ import { useCollectionRenderer } from "@hooks/useCollectionRenderer";
 import { Label } from "@components/Fields";
 import { Divider } from "@components/Content/Divider";
 import { Provider } from "@components/Internal/Provider";
-import { ItemContext, ItemProps, SectionContext } from "@components/Collection";
+import {
+  ItemContext,
+  ItemProps,
+  SectionContext,
+  SectionProps,
+} from "@components/Collection";
 import { useContextProps } from "@hooks/useContextProps";
 
 import { List, ListItem, SectionTitle, SubList } from "./ListBox.styles";
@@ -68,7 +73,8 @@ interface ManagedListBoxProps<T extends object> extends ListBoxProps<T> {
 }
 
 function ManagedListBox<T extends object>(props: ManagedListBoxProps<T>) {
-  const state = useListState(props);
+  // The collection is already built, so react-stately does not need children.
+  const state = useListState({ ...props, children: undefined });
   return <InternalListBox {...props} state={state} />;
 }
 
@@ -79,13 +85,14 @@ export interface InternalListBoxProps<T>
 }
 
 export function InternalListBox<T>(props: InternalListBoxProps<T>) {
-  const { state, className, size = "medium", listBoxRef } = props;
+  const { state, className, style, size = "medium", listBoxRef } = props;
   const { listBoxProps, labelProps } = useListBox(props, state, listBoxRef);
   const { CollectionRenderer } = useCollectionRenderer();
 
   const renderProps = useRenderProps({
     componentClassName: "aje-listbox",
     className,
+    style,
     size,
   });
 
@@ -109,9 +116,7 @@ export function InternalListBox<T>(props: InternalListBoxProps<T>) {
   );
 }
 
-interface ListBoxSectionProps<T extends object>
-  extends SectionProps<T>,
-    RenderStyleProps<never> {}
+type ListBoxSectionProps<T extends object> = SectionProps<T, never>;
 
 function ListBoxSection<T extends object>(
   props: ListBoxSectionProps<T>,

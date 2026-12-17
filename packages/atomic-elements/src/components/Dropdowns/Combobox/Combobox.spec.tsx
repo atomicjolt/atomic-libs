@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { ComboBox } from ".";
 import { Item } from "../../Collection";
 import { describeFieldStyleProps } from "../../../test/fieldStyleProps";
+import { describeCollectionProps } from "../../../test/collectionProps";
 
 describe("matches snapshots", () => {
   const shared = {
@@ -84,4 +85,15 @@ describeFieldStyleProps({
   ),
   variants: [["floating", "aje-combobox--floating"]],
   loading: true,
+});
+
+describeCollectionProps({
+  render: (props) => <ComboBox label="Fruit" {...props} />,
+  open: () => userEvent.click(screen.getByRole("button")),
+  itemRole: "option",
+  itemClass: "aje-listbox__item",
+  // The input keeps DOM focus and options get virtual focus, so the
+  // helper's focus() and blur() don't reach them.
+  itemFocusValues: false,
+  sectionClass: "aje-listbox__section",
 });
