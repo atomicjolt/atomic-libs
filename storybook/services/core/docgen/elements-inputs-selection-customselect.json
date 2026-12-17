@@ -13,58 +13,20 @@
         "props": {
           "children": {
             "name": "children",
-            "required": true,
-            "type": {
-              "name": "CollectionChildren<object>"
-            },
-            "description": "The contents of the collection.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-              }
-            ]
-          },
-          "items": {
-            "name": "items",
             "required": false,
             "type": {
-              "name": "Iterable<object>"
+              "name": "RenderChildren<object>"
             },
-            "description": "Item objects in the collection.",
+            "description": "The options: `Item` and `Section` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
             "defaultValue": null,
             "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              "name": "CustomSelectProps",
+              "fileName": "packages/atomic-elements/src/components/Dropdowns/CustomSelect/CustomSelect.component.tsx"
             },
             "declarations": [
               {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-              }
-            ]
-          },
-          "disabledKeys": {
-            "name": "disabledKeys",
-            "required": false,
-            "type": {
-              "name": "Iterable<Key>"
-            },
-            "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                "name": "CustomSelectProps",
+                "fileName": "packages/atomic-elements/src/components/Dropdowns/CustomSelect/CustomSelect.component.tsx"
               }
             ]
           },
@@ -179,6 +141,44 @@
               {
                 "name": "KeyboardEvents",
                 "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "Iterable<object>"
+            },
+            "description": "Item objects in the collection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "disabledKeys": {
+            "name": "disabledKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
               }
             ]
           },
@@ -1411,6 +1411,25 @@
                   }
                 ]
               },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<object>"
+                },
+                "description": "The items of the section: `Item` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementSectionProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementSectionProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
               "title": {
                 "name": "title",
                 "required": false,
@@ -1449,30 +1468,11 @@
                   }
                 ]
               },
-              "children": {
-                "name": "children",
-                "required": true,
-                "type": {
-                  "name": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-                },
-                "description": "Static child items or a function to render children.",
-                "defaultValue": null,
-                "parent": {
-                  "name": "SectionProps",
-                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "SectionProps",
-                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-                  }
-                ]
-              },
               "items": {
                 "name": "items",
                 "required": false,
                 "type": {
-                  "name": "Iterable<any>"
+                  "name": "Iterable<object>"
                 },
                 "description": "Item objects in the section.",
                 "defaultValue": null,
@@ -1566,6 +1566,21 @@
             }
           },
           "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The items of the section: `Item` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<object>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<object>"
+                }
+              },
+              "control": false
+            },
             "title": {
               "name": "title",
               "description": "Rendered contents of the section, e.g. a header.",
@@ -1583,31 +1598,17 @@
                 "type": "text"
               }
             },
-            "children": {
-              "name": "children",
-              "description": "Static child items or a function to render children.",
-              "type": {
-                "required": true,
-                "name": "other",
-                "value": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-              },
-              "table": {
-                "type": {
-                  "summary": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-                }
-              }
-            },
             "items": {
               "name": "items",
               "description": "Item objects in the section.",
               "type": {
                 "required": false,
                 "name": "other",
-                "value": "Iterable<any>"
+                "value": "Iterable<object>"
               },
               "table": {
                 "type": {
-                  "summary": "Iterable<any>"
+                  "summary": "Iterable<object>"
                 }
               }
             },
@@ -1679,18 +1680,31 @@
       "argTypes": {
         "children": {
           "name": "children",
-          "description": "The contents of the collection.",
+          "description": "The options: `Item` and `Section` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
           "type": {
-            "required": true,
+            "required": false,
             "name": "other",
-            "value": "CollectionChildren<object>"
+            "value": "RenderChildren<object>"
           },
           "table": {
             "type": {
-              "summary": "CollectionChildren<object>"
+              "summary": "RenderChildren<object>"
             }
           },
           "control": false
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether the element should receive focus on render.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
         },
         "items": {
           "name": "items",
@@ -1703,19 +1717,6 @@
           "table": {
             "type": {
               "summary": "Iterable<object>"
-            }
-          }
-        },
-        "autoFocus": {
-          "name": "autoFocus",
-          "description": "Whether the element should receive focus on render.",
-          "type": {
-            "required": false,
-            "name": "boolean"
-          },
-          "table": {
-            "type": {
-              "summary": "boolean"
             }
           }
         },

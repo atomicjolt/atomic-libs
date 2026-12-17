@@ -626,7 +626,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+              Using <code>react-component-meta</code>. Generation took <strong>0.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -4616,9 +4616,11 @@ aria-labelledby?: string
 autoFocus?: boolean
 
 /**
- * The contents of the collection.
+ * The options: `Item` and `Section` elements, which may be rendered
+ * conditionally or by other components, or a function that renders each
+ * object of `items`.
  */
-children: CollectionChildren&lt;object&gt;
+children?: RenderChildren&lt;object&gt;
 
 className?: RenderClassName&lt;FieldStatusProps&gt;
 
@@ -5913,9 +5915,11 @@ allow for consistent styling &amp; an extended feature set</div>
 autoFocus?: boolean
 
 /**
- * The contents of the collection.
+ * The options: `Item` and `Section` elements, which may be rendered
+ * conditionally or by other components, or a function that renders each
+ * object of `items`.
  */
-children: CollectionChildren&lt;object&gt;
+children?: RenderChildren&lt;object&gt;
 
 className?: RenderClassName&lt;FieldStatusProps&gt;
 
@@ -6336,9 +6340,11 @@ textValue?: string</code></pre>
 aria-label?: string
 
 /**
- * Static child items or a function to render children.
+ * The items of the section: `Item` elements, which may be rendered
+ * conditionally or by other components, or a function that renders each
+ * object of `items`.
  */
-children: ItemElement&lt;any&gt; | ItemElement&lt;any&gt;[] | ItemRenderer&lt;any&gt;
+children?: RenderChildren&lt;object&gt;
 
 className?: RenderClassName&lt;object&gt;
 
@@ -6347,7 +6353,7 @@ id?: Key | undefined
 /**
  * Item objects in the section.
  */
-items?: Iterable&lt;any&gt;
+items?: Iterable&lt;object&gt;
 
 key?: Key | null | undefined
 
@@ -11868,7 +11874,7 @@ variant?: SuggestStrings&lt;ButtonVariants&gt; | undefined = &quot;border&quot;<
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> IconMenu</h2>
       <div class="badges">
-        <label for="c-47-elements-actions-menus-iconmenu-props" class="badge ok as-toggle">28 prop types</label>
+        <label for="c-47-elements-actions-menus-iconmenu-props" class="badge ok as-toggle">30 prop types</label>
         
         <label for="c-47-elements-actions-menus-iconmenu-stories" class="badge ok as-toggle">4 stories</label>
         
@@ -11897,7 +11903,7 @@ variant?: SuggestStrings&lt;ButtonVariants&gt; | undefined = &quot;border&quot;<
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">28 prop types</span>
+              <span class="badge ok">30 prop types</span>
             </div>
             <pre><code>Component: packages/atomic-elements/src/components/Dropdowns/IconMenu/index.tsx::IconMenu</code></pre>
             <pre><code>Props:</code></pre>
@@ -11932,9 +11938,13 @@ autoFocus?: boolean | FocusStrategy | undefined
 buttonVariant?: ButtonVariants | undefined
 
 /**
- * The contents of the collection.
+ * The items of the menu: `Item` and `Section` elements, which may be
+ * rendered conditionally or by other components, or a function that renders
+ * each object of `items`.
  */
-children: ((ReactElement&lt;SectionProps&lt;{}&gt;, string | JSXElementConstructor&lt;any&gt;&gt; | ReactElement&lt;ItemProps&lt;{}&gt;, string | JSXElementConstructor&lt;...&gt;&gt; | CollectionElement&lt;...&gt;[] | ((item: {}) =&gt; CollectionElement&lt;...&gt;)) &amp; (ReactElement&lt;...&gt; | ... 2 more ... | ((item: ElementItemProps&lt;...&gt;) =&gt; CollectionElement&lt;...&gt;))) | null
+children?: RenderChildren&lt;object&gt;
+
+className?: RenderClassName&lt;MenuRenderProps&gt;
 
 /**
  * Whether the overlay is open by default (uncontrolled).
@@ -11991,7 +12001,7 @@ isOpen?: boolean
 /**
  * Item objects in the collection.
  */
-items?: Iterable&lt;{}&gt;
+items?: Iterable&lt;object&gt;
 
 /**
  * Label announced to screen readers while loading.
@@ -12037,6 +12047,8 @@ selectionMode?: &quot;none&quot; | &quot;single&quot; | &quot;multiple&quot;
  * Whether keyboard navigation is circular.
  */
 shouldFocusWrap?: boolean
+
+style?: RenderStyle&lt;MenuRenderProps&gt; | undefined
 
 /**
  * How the menu is triggered.
@@ -12274,9 +12286,11 @@ textValue?: string</code></pre>
 aria-label?: string
 
 /**
- * Static child items or a function to render children.
+ * The items of the section: `Item` elements, which may be rendered
+ * conditionally or by other components, or a function that renders each
+ * object of `items`.
  */
-children: ItemElement&lt;any&gt; | ItemElement&lt;any&gt;[] | ItemRenderer&lt;any&gt;
+children?: RenderChildren&lt;object&gt;
 
 className?: RenderClassName&lt;object&gt;
 
@@ -12285,7 +12299,7 @@ id?: Key | undefined
 /**
  * Item objects in the section.
  */
-items?: Iterable&lt;any&gt;
+items?: Iterable&lt;object&gt;
 
 key?: Key | null | undefined
 
@@ -14271,9 +14285,11 @@ aria-labelledby?: string
 autoFocus?: boolean | FocusStrategy | undefined
 
 /**
- * The contents of the collection.
+ * The options of the listbox: `Item` and `Section` elements, which may be
+ * rendered conditionally or by other components, or a function that renders
+ * each object of `items`.
  */
-children: CollectionChildren&lt;unknown&gt;
+children?: RenderChildren&lt;unknown&gt;
 
 className?: RenderClassName&lt;never&gt;
 
@@ -14585,9 +14601,11 @@ textValue?: string</code></pre>
 aria-label?: string
 
 /**
- * Static child items or a function to render children.
+ * The items of the section: `Item` elements, which may be rendered
+ * conditionally or by other components, or a function that renders each
+ * object of `items`.
  */
-children: ItemElement&lt;any&gt; | ItemElement&lt;any&gt;[] | ItemRenderer&lt;any&gt;
+children?: RenderChildren&lt;object&gt;
 
 className?: RenderClassName&lt;object&gt;
 
@@ -14596,7 +14614,7 @@ id?: Key | undefined
 /**
  * Item objects in the section.
  */
-items?: Iterable&lt;any&gt;
+items?: Iterable&lt;object&gt;
 
 key?: Key | null | undefined
 
@@ -15627,11 +15645,13 @@ aria-labelledby?: string
 autoFocus?: boolean | FocusStrategy | undefined
 
 /**
- * The contents of the collection.
+ * The items of the menu: `Item` and `Section` elements, which may be
+ * rendered conditionally or by other components, or a function that renders
+ * each object of `items`.
  */
-children: CollectionChildren&lt;unknown&gt;
+children?: RenderChildren&lt;unknown&gt;
 
-className?: RenderClassName&lt;never&gt;
+className?: RenderClassName&lt;MenuRenderProps&gt;
 
 /**
  * The initial selected keys in the collection (uncontrolled).
@@ -15697,7 +15717,7 @@ selectionMode?: &quot;none&quot; | &quot;single&quot; | &quot;multiple&quot;
  */
 shouldFocusWrap?: boolean
 
-style?: RenderStyle&lt;never&gt; | undefined</code></pre>
+style?: RenderStyle&lt;MenuRenderProps&gt; | undefined</code></pre>
           </div>
         </div>
     
@@ -15894,9 +15914,11 @@ textValue?: string</code></pre>
 aria-label?: string
 
 /**
- * Static child items or a function to render children.
+ * The items of the section: `Item` elements, which may be rendered
+ * conditionally or by other components, or a function that renders each
+ * object of `items`.
  */
-children: ItemElement&lt;any&gt; | ItemElement&lt;any&gt;[] | ItemRenderer&lt;any&gt;
+children?: RenderChildren&lt;object&gt;
 
 className?: RenderClassName&lt;object&gt;
 
@@ -15905,7 +15927,7 @@ id?: Key | undefined
 /**
  * Item objects in the section.
  */
-items?: Iterable&lt;any&gt;
+items?: Iterable&lt;object&gt;
 
 key?: Key | null | undefined
 
@@ -20166,9 +20188,11 @@ totalPages?: number</code></pre>
 autoFocus?: boolean
 
 /**
- * The contents of the collection.
+ * The options: `Item` and `Section` elements, which may be rendered
+ * conditionally or by other components, or a function that renders each
+ * object of `items`.
  */
-children: CollectionChildren&lt;object&gt;
+children?: RenderChildren&lt;object&gt;
 
 className?: RenderClassName&lt;FieldStatusProps&gt;
 
@@ -25961,9 +25985,10 @@ import { fn } from 'storybook/test';</code></pre>
       
           <pre><code>Component: packages/atomic-elements/src/components/Content/Tabs/index.tsx::Tabs (react-component-meta)</code></pre>
           <pre><code>/**
- * The contents of the collection.
+ * The tabs: `Item` elements, which may be rendered conditionally or by
+ * other components, or a function that renders each object of `items`.
  */
-children: CollectionChildren&lt;object&gt;
+children?: RenderChildren&lt;object&gt;
 
 /**
  * The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.

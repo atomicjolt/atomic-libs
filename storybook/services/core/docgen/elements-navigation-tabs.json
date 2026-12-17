@@ -234,20 +234,20 @@
             "props": {
               "children": {
                 "name": "children",
-                "required": true,
+                "required": false,
                 "type": {
-                  "name": "CollectionChildren<object>"
+                  "name": "RenderChildren<object>"
                 },
-                "description": "The contents of the collection.",
+                "description": "The tabs: `Item` elements, which may be rendered conditionally or by\nother components, or a function that renders each object of `items`.",
                 "defaultValue": null,
                 "parent": {
-                  "name": "CollectionBase",
-                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                  "name": "TabListProps",
+                  "fileName": "packages/atomic-elements/src/components/Content/Tabs/Tabs.types.ts"
                 },
                 "declarations": [
                   {
-                    "name": "CollectionBase",
-                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                    "name": "TabListProps",
+                    "fileName": "packages/atomic-elements/src/components/Content/Tabs/Tabs.types.ts"
                   }
                 ]
               },
@@ -294,15 +294,15 @@
           "argTypes": {
             "children": {
               "name": "children",
-              "description": "The contents of the collection.",
+              "description": "The tabs: `Item` elements, which may be rendered conditionally or by\nother components, or a function that renders each object of `items`.",
               "type": {
-                "required": true,
+                "required": false,
                 "name": "other",
-                "value": "CollectionChildren<object>"
+                "value": "RenderChildren<object>"
               },
               "table": {
                 "type": {
-                  "summary": "CollectionChildren<object>"
+                  "summary": "RenderChildren<object>"
                 }
               },
               "control": false

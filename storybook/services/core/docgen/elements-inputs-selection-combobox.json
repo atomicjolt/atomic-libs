@@ -6737,39 +6737,20 @@
           },
           "children": {
             "name": "children",
-            "required": true,
-            "type": {
-              "name": "CollectionChildren<object>"
-            },
-            "description": "The contents of the collection.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-              }
-            ]
-          },
-          "disabledKeys": {
-            "name": "disabledKeys",
             "required": false,
             "type": {
-              "name": "Iterable<Key>"
+              "name": "RenderChildren<object>"
             },
-            "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+            "description": "The options: `Item` and `Section` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
             "defaultValue": null,
             "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              "name": "ComboBoxProps",
+              "fileName": "packages/atomic-elements/src/components/Dropdowns/Combobox/ComboBox.component.tsx"
             },
             "declarations": [
               {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                "name": "ComboBoxProps",
+                "fileName": "packages/atomic-elements/src/components/Dropdowns/Combobox/ComboBox.component.tsx"
               }
             ]
           },
@@ -7145,6 +7126,25 @@
               {
                 "name": "ComboBoxProps",
                 "fileName": "node_modules/@react-types/combobox/src/index.d.ts"
+              }
+            ]
+          },
+          "disabledKeys": {
+            "name": "disabledKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
               }
             ]
           },
@@ -17280,15 +17280,15 @@
         },
         "children": {
           "name": "children",
-          "description": "The contents of the collection.",
+          "description": "The options: `Item` and `Section` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
           "type": {
-            "required": true,
+            "required": false,
             "name": "other",
-            "value": "CollectionChildren<object>"
+            "value": "RenderChildren<object>"
           },
           "table": {
             "type": {
-              "summary": "CollectionChildren<object>"
+              "summary": "RenderChildren<object>"
             }
           },
           "control": false
@@ -19920,21 +19920,6 @@
             "category": "State"
           }
         },
-        "disabledKeys": {
-          "name": "disabledKeys",
-          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Iterable<Key>"
-          },
-          "table": {
-            "type": {
-              "summary": "Iterable<Key>"
-            },
-            "category": "Selection"
-          }
-        },
         "onSelectionChange": {
           "name": "onSelectionChange",
           "description": "Handler that is called when the selection changes.",
@@ -19950,6 +19935,21 @@
             "category": "Selection"
           },
           "control": false
+        },
+        "disabledKeys": {
+          "name": "disabledKeys",
+          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<Key>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<Key>"
+            },
+            "category": "Selection"
+          }
         },
         "label": {
           "name": "label",

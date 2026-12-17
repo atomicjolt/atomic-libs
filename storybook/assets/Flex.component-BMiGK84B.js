@@ -1,0 +1,4 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{J as t,Rt as n,St as r,Y as i}from"./iframe-DXHPnTil.js";import{i as a,n as o,r as s,t as c}from"./utils-Y9KeazpX.js";import{a as l,o as u}from"./useRenderProps-95c_LSnC.js";import{c as d,i as f,r as p,s as m}from"./layout-CX9rIFJ_.js";var h;function g(){return(g=e((()=>{o(),h=c()})))()}var _;function v(){return(v=e((()=>{i(),p(),d(),_=t.div`
+  ${m}
+  ${f}
+`})))()}var y,b,x;function S(){return(S=e((()=>{y=n(),s(),l(),g(),v(),b=r(),x=(0,y.forwardRef)(function(e,t){[e,t]=a(h,e,t);let{className:n,style:r,children:i,...o}=e,s=u({componentClassName:`aje-flex`,className:n,style:r,children:i});return(0,b.jsx)(_,{ref:t,...s,...o,children:s.children})}),x.displayName=`Flex`})))()}export{S as n,x as t};

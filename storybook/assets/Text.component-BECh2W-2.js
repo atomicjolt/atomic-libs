@@ -1,0 +1,6 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{J as t,Rt as n,St as r,Y as i}from"./iframe-DXHPnTil.js";import{i as a,n as o,r as s,t as c}from"./utils-Y9KeazpX.js";import{a as l,o as u}from"./useRenderProps-95c_LSnC.js";import{a as d,r as f}from"./colors-DpoKO_sN.js";import{a as p,r as m,t as h}from"./layout-CX9rIFJ_.js";import{n as g,t as _}from"./typography-yTlbRq3p.js";var v;function y(){return(y=e((()=>{o(),v=c()})))()}var b;function x(){return(x=e((()=>{i(),_(),m(),f(),b=t.span`
+  ${g}
+  ${p}
+  ${d.defaults({$color:`text-clr`})}
+  ${h}
+`})))()}var S,C,w;function T(){return(T=e((()=>{S=n(),s(),l(),y(),x(),C=r(),w=(0,S.forwardRef)(function(e,t){[e,t]=a(v,e,t);let{className:n,style:r,children:i,...o}=e,s=u({componentClassName:`aje-text`,className:n,style:r,children:i});return(0,C.jsx)(b,{ref:t,...s,...o,children:s.children})}),w.displayName=`Text`})))()}export{T as n,w as t};

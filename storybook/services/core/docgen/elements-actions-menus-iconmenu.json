@@ -11,6 +11,25 @@
         "exportName": "IconMenu",
         "filePath": "packages/atomic-elements/src/components/Dropdowns/IconMenu/index.tsx",
         "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<object>"
+            },
+            "description": "The items of the menu: `Item` and `Section` elements, which may be\nrendered conditionally or by other components, or a function that renders\neach object of `items`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "packages/atomic-elements/src/components/Dropdowns/Menu/Menu.component.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "packages/atomic-elements/src/components/Dropdowns/Menu/Menu.component.tsx"
+              }
+            ]
+          },
           "autoFocus": {
             "name": "autoFocus",
             "required": false,
@@ -87,26 +106,102 @@
               }
             ]
           },
-          "children": {
-            "name": "children",
-            "required": true,
+          "id": {
+            "name": "id",
+            "required": false,
             "type": {
-              "name": "((ReactElement<SectionProps<{}>, string | JSXElementConstructor<any>> | ReactElement<ItemProps<{}>, string | JSXElementConstructor<...>> | CollectionElement<...>[] | ((item: {}) => CollectionElement<...>)) & (ReactElement<...> | ... 2 more ... | ((item: ElementItemProps<...>) => CollectionElement<...>))) | null"
+              "name": "string"
             },
-            "description": "The contents of the collection.",
+            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).\nUnique id for the component",
             "defaultValue": null,
             "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              "name": "DOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
             },
             "declarations": [
               {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+                "name": "DOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
               },
               {
-                "name": "TypeLiteral",
-                "fileName": "packages/atomic-elements/src/components/Dropdowns/IconMenu/IconMenu.component.tsx"
+                "name": "DomProps",
+                "fileName": "packages/atomic-elements/src/types/common.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
               }
             ]
           },
@@ -114,7 +209,7 @@
             "name": "items",
             "required": false,
             "type": {
-              "name": "Iterable<{}>"
+              "name": "Iterable<object>"
             },
             "description": "Item objects in the collection.",
             "defaultValue": null,
@@ -255,102 +350,41 @@
               }
             ]
           },
-          "id": {
-            "name": "id",
+          "className": {
+            "name": "className",
             "required": false,
             "type": {
-              "name": "string"
+              "name": "RenderClassName<MenuRenderProps>"
             },
-            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).\nUnique id for the component",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "DOMProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
             },
             "declarations": [
               {
-                "name": "DOMProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              },
-              {
-                "name": "DomProps",
-                "fileName": "packages/atomic-elements/src/types/common.ts"
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
               }
             ]
           },
-          "aria-label": {
-            "name": "aria-label",
+          "style": {
+            "name": "style",
             "required": false,
             "type": {
-              "name": "string"
+              "name": "RenderStyle<MenuRenderProps> | undefined"
             },
-            "description": "Defines a string value that labels the current element.",
+            "description": "",
             "defaultValue": null,
             "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              "name": "RenderStyleProps",
+              "fileName": "packages/atomic-elements/src/types/render.ts"
             },
             "declarations": [
               {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              }
-            ]
-          },
-          "aria-labelledby": {
-            "name": "aria-labelledby",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Identifies the element (or elements) that labels the current element.",
-            "defaultValue": null,
-            "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              }
-            ]
-          },
-          "aria-describedby": {
-            "name": "aria-describedby",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Identifies the element (or elements) that describes the object.",
-            "defaultValue": null,
-            "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              }
-            ]
-          },
-          "aria-details": {
-            "name": "aria-details",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
-            "defaultValue": null,
-            "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+                "name": "RenderStyleProps",
+                "fileName": "packages/atomic-elements/src/types/render.ts"
               }
             ]
           },
@@ -8010,6 +8044,25 @@
                   }
                 ]
               },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<object>"
+                },
+                "description": "The items of the section: `Item` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementSectionProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementSectionProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
               "title": {
                 "name": "title",
                 "required": false,
@@ -8048,30 +8101,11 @@
                   }
                 ]
               },
-              "children": {
-                "name": "children",
-                "required": true,
-                "type": {
-                  "name": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-                },
-                "description": "Static child items or a function to render children.",
-                "defaultValue": null,
-                "parent": {
-                  "name": "SectionProps",
-                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "SectionProps",
-                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-                  }
-                ]
-              },
               "items": {
                 "name": "items",
                 "required": false,
                 "type": {
-                  "name": "Iterable<any>"
+                  "name": "Iterable<object>"
                 },
                 "description": "Item objects in the section.",
                 "defaultValue": null,
@@ -8165,6 +8199,21 @@
             }
           },
           "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The items of the section: `Item` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<object>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<object>"
+                }
+              },
+              "control": false
+            },
             "title": {
               "name": "title",
               "description": "Rendered contents of the section, e.g. a header.",
@@ -8182,31 +8231,17 @@
                 "type": "text"
               }
             },
-            "children": {
-              "name": "children",
-              "description": "Static child items or a function to render children.",
-              "type": {
-                "required": true,
-                "name": "other",
-                "value": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-              },
-              "table": {
-                "type": {
-                  "summary": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-                }
-              }
-            },
             "items": {
               "name": "items",
               "description": "Item objects in the section.",
               "type": {
                 "required": false,
                 "name": "other",
-                "value": "Iterable<any>"
+                "value": "Iterable<object>"
               },
               "table": {
                 "type": {
-                  "summary": "Iterable<any>"
+                  "summary": "Iterable<object>"
                 }
               }
             },
@@ -8276,6 +8311,21 @@
         }
       },
       "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The items of the menu: `Item` and `Section` elements, which may be\nrendered conditionally or by other components, or a function that renders\neach object of `items`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<object>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<object>"
+            }
+          },
+          "control": false
+        },
         "autoFocus": {
           "name": "autoFocus",
           "description": "Where the focus should be set.",
@@ -8290,32 +8340,17 @@
             }
           }
         },
-        "children": {
-          "name": "children",
-          "description": "The contents of the collection.",
-          "type": {
-            "required": true,
-            "name": "function",
-            "value": "((ReactElement<SectionProps<{}>, string | JSXElementConstructor<any>> | ReactElement<ItemProps<{}>, string | JSXElementConstructor<...>> | CollectionElement<...>[] | ((item: {}) => CollectionElement<...>)) & (ReactElement<...> | ... 2 more ... | ((item: ElementItemProps<...>) => CollectionElement<...>))) | null"
-          },
-          "table": {
-            "type": {
-              "summary": "((ReactElement<SectionProps<{}>, string | JSXElementConstructor<any>> | ReactElement<ItemProps<{}>, string | JSXElementConstructor<...>> | CollectionElement<...>[] | ((item: {}) => CollectionElement<...>)) & (ReactElement<...> | ... 2 more ... | ((item: ElementItemProps<...>) => CollectionElement<...>))) | null"
-            }
-          },
-          "control": false
-        },
         "items": {
           "name": "items",
           "description": "Item objects in the collection.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "Iterable<{}>"
+            "value": "Iterable<object>"
           },
           "table": {
             "type": {
-              "summary": "Iterable<{}>"
+              "summary": "Iterable<object>"
             }
           }
         },
@@ -10948,6 +10983,39 @@
               "summary": "string"
             },
             "category": "Accessibility"
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Class names for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderClassName<MenuRenderProps>"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | Record<string, boolean> | ((renderProps) => string)"
+            },
+            "category": "Render Props"
+          },
+          "control": {
+            "type": "text"
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "Inline styles for the root element. A function receives the render state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderStyle<MenuRenderProps> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderStyle<MenuRenderProps> | undefined"
+            },
+            "category": "Render Props"
           }
         },
         "shouldFocusWrap": {

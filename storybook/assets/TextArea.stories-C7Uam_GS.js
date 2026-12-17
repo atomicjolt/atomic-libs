@@ -1,0 +1,11 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{n as t,r as n}from"./iframe-DXHPnTil.js";import{n as r,t as i}from"./TextArea.component-rEHSV5yy.js";var a,o,s,c;function l(){return(l=e((()=>{t(),r(),a=n.meta({title:`Fields/Parts/TextArea`,component:i,parameters:{layout:`centered`},argTypes:{}}),o=a.story({args:{placeholder:`Placeholder`}}),s=a.story({args:{...o.input.args,isLoading:!0,loadingLabel:`Loading`}}),c=[`Primary`,`Loading`],o.input.parameters={...o.input.parameters,docs:{...o.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    placeholder: "Placeholder",
+  },
+})`,...o.input.parameters?.docs?.source}}},s.input.parameters={...s.input.parameters,docs:{...s.input.parameters?.docs,source:{originalSource:`meta.story({
+  args: {
+    ...Primary.input.args,
+    isLoading: true,
+    loadingLabel: "Loading",
+  },
+})`,...s.input.parameters?.docs?.source}}}})))()}l();export{s as Loading,o as Primary,c as __namedExportsOrder};

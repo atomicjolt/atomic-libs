@@ -11,6 +11,25 @@
         "exportName": "ListBox",
         "filePath": "packages/atomic-elements/src/components/Dropdowns/ListBox/index.tsx",
         "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "RenderChildren<unknown>"
+            },
+            "description": "The options of the listbox: `Item` and `Section` elements, which may be\nrendered conditionally or by other components, or a function that renders\neach object of `items`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListBoxProps",
+              "fileName": "packages/atomic-elements/src/components/Dropdowns/ListBox/ListBox.types.ts"
+            },
+            "declarations": [
+              {
+                "name": "ListBoxProps",
+                "fileName": "packages/atomic-elements/src/components/Dropdowns/ListBox/ListBox.types.ts"
+              }
+            ]
+          },
           "size": {
             "name": "size",
             "required": false,
@@ -47,6 +66,234 @@
               {
                 "name": "ListBoxProps",
                 "fileName": "packages/atomic-elements/src/components/Dropdowns/ListBox/ListBox.types.ts"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean | FocusStrategy | undefined"
+            },
+            "description": "Whether to auto focus the listbox or an option.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListBoxProps",
+              "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ListBoxProps",
+                "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
+              }
+            ]
+          },
+          "shouldFocusWrap": {
+            "name": "shouldFocusWrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether focus should wrap around when the end/start is reached.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListBoxProps",
+              "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "ListBoxProps",
+                "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
+              }
+            ]
+          },
+          "id": {
+            "name": "id",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DOMProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "DOMProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Defines a string value that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-labelledby": {
+            "name": "aria-labelledby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that labels the current element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-describedby": {
+            "name": "aria-describedby",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that describes the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "aria-details": {
+            "name": "aria-details",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AriaLabelingProps",
+              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "AriaLabelingProps",
+                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
+              }
+            ]
+          },
+          "onFocus": {
+            "name": "onFocus",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element receives focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onBlur": {
+            "name": "onBlur",
+            "required": false,
+            "type": {
+              "name": "(e: FocusEvent<Element, Element>) => void"
+            },
+            "description": "Handler that is called when the element loses focus.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "onFocusChange": {
+            "name": "onFocusChange",
+            "required": false,
+            "type": {
+              "name": "(isFocused: boolean) => void"
+            },
+            "description": "Handler that is called when the element's focus status changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FocusEvents",
+              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "FocusEvents",
+                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
+              }
+            ]
+          },
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "Iterable<unknown>"
+            },
+            "description": "Item objects in the collection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+              }
+            ]
+          },
+          "disabledKeys": {
+            "name": "disabledKeys",
+            "required": false,
+            "type": {
+              "name": "Iterable<Key>"
+            },
+            "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CollectionBase",
+              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "CollectionBase",
+                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
               }
             ]
           },
@@ -113,101 +360,6 @@
               {
                 "name": "AriaListBoxProps",
                 "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
-              }
-            ]
-          },
-          "autoFocus": {
-            "name": "autoFocus",
-            "required": false,
-            "type": {
-              "name": "boolean | FocusStrategy | undefined"
-            },
-            "description": "Whether to auto focus the listbox or an option.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ListBoxProps",
-              "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ListBoxProps",
-                "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
-              }
-            ]
-          },
-          "shouldFocusWrap": {
-            "name": "shouldFocusWrap",
-            "required": false,
-            "type": {
-              "name": "boolean"
-            },
-            "description": "Whether focus should wrap around when the end/start is reached.",
-            "defaultValue": null,
-            "parent": {
-              "name": "ListBoxProps",
-              "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "ListBoxProps",
-                "fileName": "node_modules/@react-types/listbox/src/index.d.ts"
-              }
-            ]
-          },
-          "children": {
-            "name": "children",
-            "required": true,
-            "type": {
-              "name": "CollectionChildren<unknown>"
-            },
-            "description": "The contents of the collection.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-              }
-            ]
-          },
-          "items": {
-            "name": "items",
-            "required": false,
-            "type": {
-              "name": "Iterable<unknown>"
-            },
-            "description": "Item objects in the collection.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-              }
-            ]
-          },
-          "disabledKeys": {
-            "name": "disabledKeys",
-            "required": false,
-            "type": {
-              "name": "Iterable<Key>"
-            },
-            "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
-            "defaultValue": null,
-            "parent": {
-              "name": "CollectionBase",
-              "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "CollectionBase",
-                "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
               }
             ]
           },
@@ -315,158 +467,6 @@
               {
                 "name": "MultipleSelection",
                 "fileName": "node_modules/@react-types/shared/src/selection.d.ts"
-              }
-            ]
-          },
-          "onFocus": {
-            "name": "onFocus",
-            "required": false,
-            "type": {
-              "name": "(e: FocusEvent<Element, Element>) => void"
-            },
-            "description": "Handler that is called when the element receives focus.",
-            "defaultValue": null,
-            "parent": {
-              "name": "FocusEvents",
-              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FocusEvents",
-                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
-              }
-            ]
-          },
-          "onBlur": {
-            "name": "onBlur",
-            "required": false,
-            "type": {
-              "name": "(e: FocusEvent<Element, Element>) => void"
-            },
-            "description": "Handler that is called when the element loses focus.",
-            "defaultValue": null,
-            "parent": {
-              "name": "FocusEvents",
-              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FocusEvents",
-                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
-              }
-            ]
-          },
-          "onFocusChange": {
-            "name": "onFocusChange",
-            "required": false,
-            "type": {
-              "name": "(isFocused: boolean) => void"
-            },
-            "description": "Handler that is called when the element's focus status changes.",
-            "defaultValue": null,
-            "parent": {
-              "name": "FocusEvents",
-              "fileName": "node_modules/@react-types/shared/src/events.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "FocusEvents",
-                "fileName": "node_modules/@react-types/shared/src/events.d.ts"
-              }
-            ]
-          },
-          "id": {
-            "name": "id",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "The element's unique identifier. See [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id).",
-            "defaultValue": null,
-            "parent": {
-              "name": "DOMProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "DOMProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              }
-            ]
-          },
-          "aria-label": {
-            "name": "aria-label",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Defines a string value that labels the current element.",
-            "defaultValue": null,
-            "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              }
-            ]
-          },
-          "aria-labelledby": {
-            "name": "aria-labelledby",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Identifies the element (or elements) that labels the current element.",
-            "defaultValue": null,
-            "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              }
-            ]
-          },
-          "aria-describedby": {
-            "name": "aria-describedby",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Identifies the element (or elements) that describes the object.",
-            "defaultValue": null,
-            "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-              }
-            ]
-          },
-          "aria-details": {
-            "name": "aria-details",
-            "required": false,
-            "type": {
-              "name": "string"
-            },
-            "description": "Identifies the element (or elements) that provide a detailed, extended description for the object.",
-            "defaultValue": null,
-            "parent": {
-              "name": "AriaLabelingProps",
-              "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
-            },
-            "declarations": [
-              {
-                "name": "AriaLabelingProps",
-                "fileName": "node_modules/@react-types/shared/src/dom.d.ts"
               }
             ]
           },
@@ -1186,6 +1186,25 @@
                   }
                 ]
               },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "RenderChildren<object>"
+                },
+                "description": "The items of the section: `Item` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "ElementSectionProps",
+                  "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "ElementSectionProps",
+                    "fileName": "packages/atomic-elements/src/components/Collection.tsx"
+                  }
+                ]
+              },
               "title": {
                 "name": "title",
                 "required": false,
@@ -1224,30 +1243,11 @@
                   }
                 ]
               },
-              "children": {
-                "name": "children",
-                "required": true,
-                "type": {
-                  "name": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-                },
-                "description": "Static child items or a function to render children.",
-                "defaultValue": null,
-                "parent": {
-                  "name": "SectionProps",
-                  "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-                },
-                "declarations": [
-                  {
-                    "name": "SectionProps",
-                    "fileName": "node_modules/@react-types/shared/src/collections.d.ts"
-                  }
-                ]
-              },
               "items": {
                 "name": "items",
                 "required": false,
                 "type": {
-                  "name": "Iterable<any>"
+                  "name": "Iterable<object>"
                 },
                 "description": "Item objects in the section.",
                 "defaultValue": null,
@@ -1341,6 +1341,21 @@
             }
           },
           "argTypes": {
+            "children": {
+              "name": "children",
+              "description": "The items of the section: `Item` elements, which may be rendered\nconditionally or by other components, or a function that renders each\nobject of `items`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "RenderChildren<object>"
+              },
+              "table": {
+                "type": {
+                  "summary": "RenderChildren<object>"
+                }
+              },
+              "control": false
+            },
             "title": {
               "name": "title",
               "description": "Rendered contents of the section, e.g. a header.",
@@ -1358,31 +1373,17 @@
                 "type": "text"
               }
             },
-            "children": {
-              "name": "children",
-              "description": "Static child items or a function to render children.",
-              "type": {
-                "required": true,
-                "name": "other",
-                "value": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-              },
-              "table": {
-                "type": {
-                  "summary": "ItemElement<any> | ItemElement<any>[] | ItemRenderer<any>"
-                }
-              }
-            },
             "items": {
               "name": "items",
               "description": "Item objects in the section.",
               "type": {
                 "required": false,
                 "name": "other",
-                "value": "Iterable<any>"
+                "value": "Iterable<object>"
               },
               "table": {
                 "type": {
-                  "summary": "Iterable<any>"
+                  "summary": "Iterable<object>"
                 }
               }
             },
@@ -1452,6 +1453,21 @@
         }
       },
       "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The options of the listbox: `Item` and `Section` elements, which may be\nrendered conditionally or by other components, or a function that renders\neach object of `items`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RenderChildren<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "RenderChildren<unknown>"
+            }
+          },
+          "control": false
+        },
         "size": {
           "name": "size",
           "description": "The size of the listbox",
@@ -1476,6 +1492,34 @@
             }
           }
         },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether to auto focus the listbox or an option.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | FocusStrategy | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | FocusStrategy | undefined"
+            }
+          }
+        },
+        "items": {
+          "name": "items",
+          "description": "Item objects in the collection.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Iterable<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "Iterable<unknown>"
+            }
+          }
+        },
         "label": {
           "name": "label",
           "description": "An optional visual label for the listbox.",
@@ -1493,47 +1537,19 @@
             "type": "text"
           }
         },
-        "autoFocus": {
-          "name": "autoFocus",
-          "description": "Whether to auto focus the listbox or an option.",
+        "disabledKeys": {
+          "name": "disabledKeys",
+          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
           "type": {
             "required": false,
             "name": "other",
-            "value": "boolean | FocusStrategy | undefined"
+            "value": "Iterable<Key>"
           },
           "table": {
             "type": {
-              "summary": "boolean | FocusStrategy | undefined"
-            }
-          }
-        },
-        "children": {
-          "name": "children",
-          "description": "The contents of the collection.",
-          "type": {
-            "required": true,
-            "name": "other",
-            "value": "CollectionChildren<unknown>"
-          },
-          "table": {
-            "type": {
-              "summary": "CollectionChildren<unknown>"
-            }
-          },
-          "control": false
-        },
-        "items": {
-          "name": "items",
-          "description": "Item objects in the collection.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Iterable<unknown>"
-          },
-          "table": {
-            "type": {
-              "summary": "Iterable<unknown>"
-            }
+              "summary": "Iterable<Key>"
+            },
+            "category": "Selection"
           }
         },
         "selectionBehavior": {
@@ -1551,21 +1567,6 @@
           "table": {
             "type": {
               "summary": "\"toggle\" | \"replace\""
-            },
-            "category": "Selection"
-          }
-        },
-        "disabledKeys": {
-          "name": "disabledKeys",
-          "description": "The item keys that are disabled. These items cannot be selected, focused, or otherwise interacted with.",
-          "type": {
-            "required": false,
-            "name": "other",
-            "value": "Iterable<Key>"
-          },
-          "table": {
-            "type": {
-              "summary": "Iterable<Key>"
             },
             "category": "Selection"
           }
@@ -1650,22 +1651,6 @@
           },
           "control": false
         },
-        "onAction": {
-          "name": "onAction",
-          "description": "Handler that is called when a user performs an action on an item. The exact user event depends on\nthe collection's `selectionBehavior` prop and the interaction modality.",
-          "type": {
-            "required": false,
-            "name": "function",
-            "value": "(key: Key) => void"
-          },
-          "table": {
-            "type": {
-              "summary": "(key: Key) => void"
-            },
-            "category": "Events"
-          },
-          "control": false
-        },
         "onFocus": {
           "name": "onFocus",
           "description": "Handler that is called when the element receives focus.",
@@ -1709,6 +1694,22 @@
           "table": {
             "type": {
               "summary": "(isFocused: boolean) => void"
+            },
+            "category": "Events"
+          },
+          "control": false
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "Handler that is called when a user performs an action on an item. The exact user event depends on\nthe collection's `selectionBehavior` prop and the interaction modality.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: Key) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: Key) => void"
             },
             "category": "Events"
           },
