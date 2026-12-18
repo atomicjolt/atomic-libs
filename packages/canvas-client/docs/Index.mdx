@@ -5,8 +5,8 @@ sidebar_position: 1
 # Introduction
 
 `@atomicjolt/canvas-client` holds small React helpers for tools that run inside Canvas LMS: a form for
-sending the user into your server's Canvas OAuth flow, and utilities that keep the Canvas iframe sized to
-your content.
+sending the user into your server's Canvas OAuth flow, and (until the next major version) re-exports of
+[`@atomicjolt/lti-client`](/lti-client/ResizeHandling)'s iframe resizer.
 
 ## Installation
 
@@ -26,25 +26,24 @@ npm install @atomicjolt/lti-client
 | Export | Kind | Use it to | Docs |
 | --- | --- | --- | --- |
 | `CanvasAuthenticationForm` | component | POST hidden settings to your server to start Canvas OAuth, automatically or on a button click. | [Authentication](./Authentication.mdx) |
-| `ResizeIframe` | component | Wrap your app so the Canvas iframe follows the content's height. | [Resize Handling](./ResizeHandling.mdx) |
-| `useResizeHandler` | hook | Run `watchForResize` for the lifetime of a component. | [Resize Handling](./ResizeHandling.mdx#useresizehandler) |
-| `watchForResize` | function | Watch the DOM for changes and report new heights (framework-free). | [Resize Handling](./ResizeHandling.mdx#watchforresize) |
+| `ResizeIframe` | component | Deprecated: import it from `@atomicjolt/lti-client/react` instead. | [Resize Handling](./ResizeHandling.mdx) |
+| `useResizeHandler` | hook | Deprecated: import it from `@atomicjolt/lti-client/react` instead. | [Resize Handling](./ResizeHandling.mdx) |
+| `watchForResize` | function | Deprecated: import it from `@atomicjolt/lti-client` instead. | [Resize Handling](./ResizeHandling.mdx) |
 
 Types: `CanvasAuthenticationFormProps`, `ResizeIframeProps`, `WatchForResizeOptions`.
 
 ## Quick start
 
 ```tsx
-import { ResizeIframe } from "@atomicjolt/canvas-client";
+import { CanvasAuthenticationForm } from "@atomicjolt/canvas-client";
 
-export function App() {
+export function AuthorizeCanvas({ launchToken }: { launchToken: string }) {
   return (
-    <ResizeIframe>
-      <CourseDashboard />
-    </ResizeIframe>
+    <CanvasAuthenticationForm
+      action="/canvas/oauth/start"
+      settings={{ launch_token: launchToken }}
+      autoSubmit
+    />
   );
 }
 ```
-
-As the dashboard renders more content, `ResizeIframe` asks Canvas (via `lti.frameResize`) to grow the
-iframe so the tool doesn't get its own scrollbar.

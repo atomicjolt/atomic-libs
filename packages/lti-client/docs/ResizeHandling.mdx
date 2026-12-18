@@ -1,0 +1,172 @@
+---
+sidebar_position: 4
+---
+
+# Resize Handling
+
+LMSs render LTI tools in a fixed-height iframe. These helpers watch your page for changes and ask the
+platform for the new content height with `lti.frameResize`, so the iframe grows and shrinks with the
+content instead of scrolling. Canvas and Brightspace support the message, and so does Blackboard for
+tools embedded in its content editor; elsewhere the request is ignored.
+
+There are three layers; use the highest one that fits:
+
+1. [`ResizeIframe`](#resizeiframe): a React component that measures its children and sends `lti.frameResize` for you.
+2. [`useResizeHandler`](#useresizehandler): a React hook around `watchForResize` for custom measuring or reporting.
+3. [`watchForResize`](#watchforresize): the framework-free watcher.
+
+The React component and hook come from `@atomicjolt/lti-client/react`, so the main entry doesn't need
+React. Install `react` (18 or 19) to use them.
+
+:::note
+These moved here from `@atomicjolt/canvas-client`, which re-exports them until its next major version.
+:::
+
+## How heights are detected
+
+`watchForResize` re-measures when:
+
+- anything in the document changes (a `MutationObserver` on `document.documentElement` watching
+  children, attributes and text in the whole tree), and
+- the window is resized, and
+- with `observeImages` (the default), an image whose attributes changed (such as a new `src`) finishes loading.
+
+It calls `onResize` only when the measured height differs from the last height reported. It doesn't
+measure when it starts; the first report happens on the first change.
+
+## `ResizeIframe`
+
+Wrap your app (or the part of the page that grows):
+
+```tsx
+import { ResizeIframe } from "@atomicjolt/lti-client/react";
+
+function App() {
+  return (
+    <ResizeIframe>
+      <CourseDashboard />
+    </ResizeIframe>
+  );
+}
+```
+
+`ResizeIframe` renders its children followed by an empty marker `<div id="content-measuring-stick">`.
+The content height is that marker's `offsetTop`, i.e. everything above it. While an atomic-elements
+popover is open that the frame cuts short, the height is what [`popoverFrameHeight`](#popoverframeheight)
+returns instead, if that's more. By default each new height is sent with the
+[`ResizeIframe` postMessage class](./PostMessage/ResizeIframe.mdx) (`lti.frameResize`).
+
+### Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | | The content to measure. |
+| `getHeight` | `(height: number) => number` | | Adjusts the height, e.g. to add padding. Receives the default: the content's height, or more while an open popover needs room. |
+| `onResize` | `(height: number) => void` | sends `lti.frameResize` | Replaces the default resize request, e.g. to log or to use a different message. |
+| `observeImages` | `boolean` | `true` | Also re-measure when images finish loading. |
+
+```tsx
+<ResizeIframe getHeight={(height) => height + 32}>
+  <CourseDashboard />
+</ResizeIframe>
+```
+
+## `popoverFrameHeight`
+
+```ts
+function popoverFrameHeight(): number;
+```
+
+How tall the iframe must be for the open [atomic-elements](/elements/) popovers (menus, selects,
+date pickers, ...), or `0` if they need no room. Popovers are portaled to the end of the body, outside
+the content you measure, so a popover near the bottom of a short frame can be cut off. `ResizeIframe`
+already includes it; call it yourself when you measure the page another way:
+
+```ts
+import { popoverFrameHeight, watchForResize } from "@atomicjolt/lti-client";
+
+watchForResize({
+  getHeight: () =>
+    Math.max(document.getElementById("content")!.offsetHeight, popoverFrameHeight()),
+  onResize: (height) => resizer.resize(height).catch(() => {}),
+});
+```
+
+It asks for room only for a popover the frame cuts short: one React Aria capped at the room it had,
+so it scrolls. A popover that fits, or a select held to its own `maxHeight`, needs none.
+
+:::warning
+Don't grow the frame for a popover that fits. The LMS resizes the frame a moment after the popover
+opens, and a menu that opened upward is placed from the frame's bottom edge, so it slides down over its
+button. The release of the click that opened it then lands on the menu's last item and picks it.
+:::
+
+For a popover it cuts short, it asks for room for the popover's full height from where it starts (below
+its trigger, for one that opened upward, since it flips down once there's room), and keeps that height
+while the popover is open so the frame doesn't shrink back. Once the popover's own `maxHeight` is what
+holds it back in the taller frame, it settles on where the popover ends. It reads the `data-placement`
+and `data-max-height` attributes an atomic-elements `Popover` renders, so it needs a version of
+atomic-elements that has them.
+
+## `useResizeHandler`
+
+```ts
+function useResizeHandler(options: WatchForResizeOptions): void;
+```
+
+Starts `watchForResize` when the component mounts and stops it on unmount. It restarts whenever
+`getHeight`, `onResize` or `observeImages` change, so keep the functions stable with `useCallback` (or
+define them outside the component).
+
+```tsx
+import { useCallback } from "react";
+import { ResizeIframe as FrameResizer, popoverFrameHeight } from "@atomicjolt/lti-client";
+import { useResizeHandler } from "@atomicjolt/lti-client/react";
+
+const resizer = new FrameResizer();
+const getHeight = () =>
+  Math.max(document.documentElement.scrollHeight, popoverFrameHeight());
+
+function Layout({ children }: { children: React.ReactNode }) {
+  const onResize = useCallback((height: number) => {
+    resizer.resize(height).catch(() => {});
+  }, []);
+
+  useResizeHandler({ getHeight, onResize });
+
+  return <main>{children}</main>;
+}
+```
+
+## `watchForResize`
+
+```ts
+function watchForResize(options: WatchForResizeOptions): () => void;
+```
+
+The underlying watcher. Returns a cleanup function that disconnects the observer and removes all listeners.
+
+```ts
+import { watchForResize } from "@atomicjolt/lti-client";
+
+const stop = watchForResize({
+  getHeight: () => document.documentElement.scrollHeight,
+  onResize: (height) => console.log("New height:", height),
+});
+
+// later
+stop();
+```
+
+### `WatchForResizeOptions`
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `getHeight` | `() => number` | | Returns the height the iframe should be. Required. |
+| `onResize` | `(height: number) => void` | | Called with each new height. Required. |
+| `observeImages` | `boolean` | `true` | Also re-measure when images finish loading. |
+
+:::note
+The last reported height is shared by every watcher on the page, so running more than one watcher at a
+time can suppress reports. Use a single `ResizeIframe` (or watcher) per page.
+:::

@@ -8,8 +8,9 @@ sidebar_position: 3
 `lti.frameResize` postMessage. Canvas and Brightspace support it; check `isSupported()` on other platforms.
 
 :::tip
-In a React app, [`@atomicjolt/canvas-client`](/canvas-client/ResizeHandling)'s `ResizeIframe` component
-watches the page and calls this class for you whenever the content height changes.
+To keep the frame sized as the content changes, use [`ResizeIframe` from `@atomicjolt/lti-client/react`](../ResizeHandling.mdx#resizeiframe)
+(or [`watchForResize`](../ResizeHandling.mdx#watchforresize) without React). They watch the page and call
+this class for you.
 :::
 
 ## Setup

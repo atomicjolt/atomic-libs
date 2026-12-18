@@ -1,0 +1,4 @@
+{
+  "main": "../dist/react/index.js",
+  "types": "../dist/types/react/index.d.ts"
+}
