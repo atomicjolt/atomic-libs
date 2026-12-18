@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { popoverFrameHeight } from "./popoverFrameHeight";
+import { popoverFrameHeight } from "./popover_frame_height";
 
 interface Placement {
   top: number;

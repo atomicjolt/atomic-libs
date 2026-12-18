@@ -6,7 +6,7 @@ const TRIGGER = 100;
 // The least the frame grows by for a popover it cuts short
 const MIN_GROWTH = 250;
 
-// Open popovers the frame has been grown for: the height each needs, and
+// Open atomic-elements popovers (.aje-popover) the frame has been grown for: the height each needs, and
 // whether it has settled
 const grown = new WeakMap<HTMLElement, { height: number; settled?: boolean }>();
 
@@ -28,8 +28,10 @@ type Place = ReturnType<typeof measure>;
 
 // Where a popover is and what holds its height back. React Aria caps a
 // popover's height (style.maxHeight) at the room it has on its side of its
-// trigger, so it scrolls, or at the maxHeight it was given (data-max-height),
-// as Selects are: the frame cuts it short only in the first case.
+// trigger, so it scrolls, or at the maxHeight it was given, as Selects are:
+// the frame cuts it short only in the first case. An atomic-elements Popover
+// marks the side it opened on (data-placement) and the maxHeight it was given
+// (data-max-height).
 function measure(popover: HTMLElement) {
   const maxHeight = parseFloat(popover.style.maxHeight);
   const ownMaxHeight = parseFloat(popover.dataset.maxHeight ?? "");
@@ -56,10 +58,11 @@ function neededFor(popover: HTMLElement, { height, top, opensUp }: Place) {
 }
 
 /**
- * How tall an LTI tool's iframe must be for the open popovers, or 0 if they
- * need no room. Popovers are portaled to the body, outside the content a tool
- * measures, so a tool's frame-height function takes the larger of this and its
- * content's height.
+ * How tall an LTI tool's iframe must be for the open atomic-elements popovers,
+ * or 0 if they need no room. Popovers are portaled to the body, outside the
+ * content a tool measures, so a tool's frame-height function takes the larger
+ * of this and its content's height. `ResizeIframe` from
+ * `@atomicjolt/lti-client/react` does this for you.
  *
  * It asks for room only for a popover the frame cuts short. Growing the frame
  * for one that fits moves that popover: the LMS resizes the frame a few frames

@@ -25,6 +25,13 @@ Validate the request including checking the nonce server side. Check for a valid
 
     `import { ltiLaunch } from '@atomicjolt/lti-client';`
 
+## Iframe resizing
+Keep the LMS iframe sized to your content (and to open atomic-elements popovers) with `lti.frameResize`:
+
+    `import { ResizeIframe } from '@atomicjolt/lti-client/react';`
+
+Without React, use `watchForResize` and `popoverFrameHeight` from `@atomicjolt/lti-client`. See the Resize Handling docs.
+
 ## Contributing
 Report any issues using Github
 

@@ -154,9 +154,9 @@ const PopoverInternal = (props: PopoverInternalProps) => {
           "--trigger-width": `${triggerWidth}px`,
         }}
         $transformOrigin={transformOrigin}
-        // For popoverFrameHeight: which side of its trigger React Aria placed
-        // it on, and the maxHeight it was given (style.maxHeight is the lower
-        // of that and the room it has)
+        // For sizing an LTI tool's iframe (lti-client's popoverFrameHeight):
+        // which side of its trigger React Aria placed it on, and the maxHeight
+        // it was given (style.maxHeight is the lower of that and the room it has)
         data-placement={placementAxis ?? undefined}
         data-max-height={rest.maxHeight}
       >

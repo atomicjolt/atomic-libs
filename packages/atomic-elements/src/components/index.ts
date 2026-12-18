@@ -31,7 +31,7 @@ export { ToolTipTrigger, ToolTip, ToolTipTarget } from "./Overlays/ToolTip";
 export { Modal, ModalContext } from "./Overlays/Modal";
 export { ConfirmationModal } from "./Overlays/ConfirmationModal";
 export { ErrorModal } from "./Overlays/ErrorModal";
-export { Popover, popoverFrameHeight } from "./Overlays/Popover";
+export { Popover } from "./Overlays/Popover";
 
 export { CheckBox } from "./Inputs/CheckBox";
 export { NumberInput } from "./Inputs/NumberInput";

@@ -6,8 +6,8 @@ sidebar_position: 1
 
 `@atomicjolt/lti-client` is the browser half of an LTI 1.3 tool. It runs the client-side steps of the
 OIDC launch (including the [platform storage](https://www.imsglobal.org/spec/lti-cs-oidc/v0p1) fallback
-for browsers that block third-party cookies), reads common facts out of an LTI ID token, and talks to the
-LMS over the [LTI postMessage APIs](https://www.imsglobal.org/spec/lti-cs-pm/v0p1).
+for browsers that block third-party cookies), reads common facts out of an LTI ID token, keeps the tool's
+iframe sized to its content, and talks to the LMS over the [LTI postMessage APIs](https://www.imsglobal.org/spec/lti-cs-pm/v0p1).
 
 ## Installation
 
@@ -16,7 +16,8 @@ npm install @atomicjolt/lti-client
 ```
 
 Peer dependencies: `@atomicjolt/lti-types`, `i18next` and `i18next-browser-languagedetector` (used to
-translate the launch's error and cookie messages into Spanish and French).
+translate the launch's error and cookie messages into Spanish and French), and optionally `react` 18 or
+19 for `@atomicjolt/lti-client/react`.
 
 ```bash
 npm install @atomicjolt/lti-types i18next i18next-browser-languagedetector
@@ -33,9 +34,18 @@ npm install @atomicjolt/lti-types i18next i18next-browser-languagedetector
 | `PlatformStorage` | Read and write LTI platform storage (`lti.get_data` / `lti.put_data`). | [Platform Storage](./PostMessage/PlatformStorage.mdx) |
 | `ResizeIframe` | Ask the platform to resize the tool's iframe (`lti.frameResize`). | [Resize Iframe](./PostMessage/ResizeIframe.mdx) |
 | `PostMessageError`, `PostMessageErrorType` | The error thrown by the postMessage classes. | [PostMessageClient](./PostMessage/PostMessageClient.mdx#errors) |
+| `watchForResize` | Watch the page for changes and report new heights (framework-free). | [Resize Handling](./ResizeHandling.mdx#watchforresize) |
+| `popoverFrameHeight` | How tall the iframe must be for open atomic-elements popovers the frame cuts short. | [Resize Handling](./ResizeHandling.mdx#popoverframeheight) |
+
+From `@atomicjolt/lti-client/react` (needs `react` 18 or 19):
+
+| Export | What it does | Docs |
+| --- | --- | --- |
+| `ResizeIframe` | A component that keeps the iframe sized to its children, and to open popovers. | [Resize Handling](./ResizeHandling.mdx#resizeiframe) |
+| `useResizeHandler` | Run `watchForResize` for the lifetime of a component. | [Resize Handling](./ResizeHandling.mdx#useresizehandler) |
 
 Types: `InitSettings`, `LaunchSettings`, `LTIStorageParams`, `RedirectSettings`, `Capability`,
-`PostMessageClientOptions`, and the postMessage request/response types (`PostMessageRequest`,
+`PostMessageClientOptions`, `WatchForResizeOptions`, `ResizeIframeProps`, and the postMessage request/response types (`PostMessageRequest`,
 `PostMessageResponse`, `PostMessageCapability`, ...).
 
 ## Related packages
