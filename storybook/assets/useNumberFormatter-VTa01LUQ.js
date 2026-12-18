@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-DUjHZjTj.js";import{Rt as t}from"./iframe-CAYbBX0I.js";import{n,t as r}from"./context-BxQn-eK4.js";import{n as i,t as a}from"./NumberFormatter---YshG0d.js";function o(e={}){let{locale:t}=r();return(0,s.useMemo)(()=>new a(t,e),[t,e])}var s;function c(){return(c=e((()=>{n(),i(),s=t()})))()}export{c as n,o as t};
